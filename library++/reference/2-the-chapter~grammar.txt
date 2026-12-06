@@ -1,0 +1,43 @@
+/* W3C EBNF. "..." is a literal; | separates alternatives;
+   ? is zero or one; * is zero or more; + is one or more. */
+
+Chapter       ::= Definition Rule Writings
+
+/* THE DEFINITION. A field is one line. */
+
+Definition    ::= Title Book Type Index Part?
+Title         ::= "# Title: " Link NL
+Book          ::= "Book: " Link NL
+Type          ::= "Type: " Name NL
+Index         ::= "Index: " Number? NL
+Part          ::= "Part: " Name NL
+Rule          ::= NL "---" NL NL
+
+/* THE WRITINGS. */
+
+Writings      ::= ( Section | Block )*
+Section       ::= Heading Block* Annotations?
+Heading       ::= "##" "#"* " " Inline+ NL NL
+Block         ::= Paragraph | List | Resource
+Paragraph     ::= Inline+ NL NL
+List          ::= ( "- " Inline+ NL )+ NL
+Resource      ::= "![[ " File " ]]" NL NL
+Annotations   ::= "### Annotations" NL Entry+ NL
+Entry         ::= "- [" Number "]: " Name NL Held*
+Held          ::= "  - " Text NL
+
+/* THE INLINES. */
+
+Inline        ::= Text | Link | Hidden | Mark
+Link          ::= "[" Text "](" Address ")"
+Hidden        ::= "(" Inline+ ")"
+Mark          ::= "[" Number "]"
+
+/* THE TERMINALS. */
+
+Name          ::= Text
+Address       ::= Text
+File          ::= Text
+Number        ::= [0-9]+
+Text          ::= [^#x0A]+
+NL            ::= #x0A

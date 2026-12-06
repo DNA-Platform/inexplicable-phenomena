@@ -1,7 +1,7 @@
 import { Chapter, Content, Heading, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
 import { TableOfContents } from '../../.reference/4-the-faces~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <TableOfContents />
         <Title>

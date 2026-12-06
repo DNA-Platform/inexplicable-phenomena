@@ -1,6 +1,6 @@
 import { Chapter, Means, Paragraph, Title } from '@dna-platform/public';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ On the Representation of a Large Even Integer ]]( Chen 1973 )</Title>
         <Paragraph>

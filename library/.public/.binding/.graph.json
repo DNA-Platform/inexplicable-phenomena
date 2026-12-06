@@ -2,97 +2,97 @@
   "books": [
     {
       "folder": ".design",
-      "digest": "43393d3a878faf7c",
+      "digest": "bb57c370607c2e24",
       "walked": 157
     },
     {
       "folder": ".identity/.subject",
-      "digest": "b3a06713299b31f3",
+      "digest": "7bf046c7c0f53474",
       "walked": 19
     },
     {
       "folder": ".reference",
-      "digest": "0bafa743bf57d00c",
+      "digest": "98d0be35580c93e6",
       "walked": 256
     },
     {
       "folder": ".subject",
-      "digest": "7df041602571bf89",
+      "digest": "cf7caa1f382430bc",
       "walked": 86
     },
     {
       "folder": ".subject/dictionary",
-      "digest": "0a90e9944dddc8d2",
+      "digest": "852228e30cc7a222",
       "walked": 160
     },
     {
       "folder": "chemistry/.subject",
-      "digest": "493c6d2effee57ea",
+      "digest": "bee376555b63991f",
       "walked": 14
     },
     {
       "folder": "mathematics/.design",
-      "digest": "2a6f8cf77f0f7f18",
+      "digest": "b7e7c2328c36879d",
       "walked": 81
     },
     {
       "folder": "mathematics/.identity",
-      "digest": "a3d90ab6b5c9e0b9",
-      "walked": 22
+      "digest": "de15d99109b18d02",
+      "walked": 23
     },
     {
       "folder": "mathematics/.library",
-      "digest": "7963a6fbf8a8b062",
+      "digest": "97e4fbbf7dbd2c4e",
       "walked": 190
     },
     {
       "folder": "mathematics/.reference",
-      "digest": "7fc3e58b0648475e",
+      "digest": "03dcd3a700a48d5e",
       "walked": 27
     },
     {
       "folder": "mathematics/.subject",
-      "digest": "08b8e47e0146c103",
+      "digest": "8989e51ccb65794e",
       "walked": 64
     },
     {
       "folder": "mathematics/.textbook",
-      "digest": "143f014f98513b46",
+      "digest": "c0e348fe177b7d00",
       "walked": 14
     },
     {
       "folder": "mathematics/arithmetic/.notebook",
-      "digest": "84e1e52bd4a54d35",
+      "digest": "a52835a91d047a14",
       "walked": 1134
     },
     {
       "folder": "mathematics/arithmetic/.project",
-      "digest": "6e5c48f07daf0dac",
+      "digest": "93586d3af28e360a",
       "walked": 148
     },
     {
       "folder": "mathematics/arithmetic/.subject",
-      "digest": "5faefb4adb2f3e82",
+      "digest": "605560325b437c4f",
       "walked": 40
     },
     {
       "folder": "mathematics/arithmetic/.textbook",
-      "digest": "317b2c7148ee5d05",
+      "digest": "050f0c5f1bae5e77",
       "walked": 16
     },
     {
       "folder": "neuroscience/.subject",
-      "digest": "3cbea7d0fe08f56b",
+      "digest": "15d141cbf806ef91",
       "walked": 14
     },
     {
       "folder": "philosophy/.subject",
-      "digest": "317fc74d1d33ee9d",
+      "digest": "cee3e452601e9d2c",
       "walked": 14
     },
     {
       "folder": "physics/.subject",
-      "digest": "5cf48e2911460273",
+      "digest": "8517897a8b4b8951",
       "walked": 14
     }
   ]

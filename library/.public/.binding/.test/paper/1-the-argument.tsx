@@ -3,7 +3,7 @@ import { Catchword } from '../manual/.book';
 
 const evidence = '$[[ ./The Evidence ]]';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ The Argument ]]</Title>
         <Section>

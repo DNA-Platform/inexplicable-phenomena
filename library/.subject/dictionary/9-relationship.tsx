@@ -1,6 +1,6 @@
 import { Chapter, Emphasis, Means, Paragraph, Title, Word } from '@dna-platform/public';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Relationship ]]</Title>
         <Paragraph>

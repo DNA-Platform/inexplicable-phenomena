@@ -1,13 +1,13 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../opened';
 import $Book from '../../../../.design/.book';
-import Cover from '../../../../.design/.cover';
-import Synopsis from '../../../../.design/.synopsis';
-import Table from '../../../../.design/.table';
-import TheTopPage1 from '../../../../.design/1-the-top-page';
-import TheManualsPage2 from '../../../../.design/2-the-manuals-page';
-import TheProjectsPage3 from '../../../../.design/3-the-projects-page';
-import TheSketchsTools4 from '../../../../.design/4-the-sketchs-tools';
+import { chapter as Cover } from '../../../../.design/.cover';
+import { chapter as Synopsis } from '../../../../.design/.synopsis';
+import { chapter as Table } from '../../../../.design/.table';
+import { chapter as TheTopPage1 } from '../../../../.design/1-the-top-page';
+import { chapter as TheManualsPage2 } from '../../../../.design/2-the-manuals-page';
+import { chapter as TheProjectsPage3 } from '../../../../.design/3-the-projects-page';
+import { chapter as TheSketchsTools4 } from '../../../../.design/4-the-sketchs-tools';
 
 const Book = $($Book);
 

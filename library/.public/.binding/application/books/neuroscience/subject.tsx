@@ -1,9 +1,9 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../opened';
 import $Book from '../../../../../neuroscience/.subject/.book';
-import Cover from '../../../../../neuroscience/.subject/.cover';
-import Synopsis from '../../../../../neuroscience/.subject/.synopsis';
-import Table from '../../../../../neuroscience/.subject/.table';
+import { chapter as Cover } from '../../../../../neuroscience/.subject/.cover';
+import { chapter as Synopsis } from '../../../../../neuroscience/.subject/.synopsis';
+import { chapter as Table } from '../../../../../neuroscience/.subject/.table';
 
 const Book = $($Book);
 

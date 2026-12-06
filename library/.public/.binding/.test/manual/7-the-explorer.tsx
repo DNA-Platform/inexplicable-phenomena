@@ -1,7 +1,7 @@
 import { Append, Chapter, Code, Heading, Image, Means, Paragraph, Part, Section, Title } from '@dna-platform/public';
 import { Appendix, Catchword } from './.book';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>The explorer</Part>
         <Title>[[ The Explorer ]]</Title>

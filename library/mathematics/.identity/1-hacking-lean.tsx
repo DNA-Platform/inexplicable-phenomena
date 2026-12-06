@@ -1,8 +1,8 @@
-import { Append, Chapter, Paragraph, Part, Question, Thought, Title } from '@dna-platform/public';
+import { Append, Chapter, Paragraph, Part, Svg, Title } from '@dna-platform/public';
 import { Subtitle } from '../../.reference/4-the-faces~code.tsx';
 import { Post } from '../../.reference/8-the-books~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>The Posts</Part>
         <Title>
@@ -11,27 +11,16 @@ export default () => (
         </Title>
         <Post at="2026-11-21" />
         <Paragraph>
-            <Thought>
-                This reminds me of Scott Aaronson talking about the difference between classical and quantum
-                computing. In theory the same functions are computable, but in practice a quantum computer can
-                compute things that no classical system will be able to verify. Clearly, in this analogy, we humans
-                are the classical system and this proof is a product of the quantum realm.
-            </Thought>
-            Watching the Riemann story unfold has been fascinating. It is humbling to imagine that we might be
-            staring at a profound mathematical truth that we might not be able to understand. Hopefully
-            mathematicians will be able to simplify this one and extract the critical insights. But we know that
-            proofs can be unbounded in length, so if not this proof, what about the next one, and the next? What
-            happens ten years from now?
+            People have been looking for a soundness bug in Lean's kernel, the small trusted core that accepts or
+            rejects a finished proof, and re-checking the proof with external checkers, independent implementations
+            of that kernel written by other people in other languages, on the theory that one bug is unlikely to be
+            three. That does not seem to be where the problem is, although not every checker got through the whole
+            proof. So I want to explore the other option: what it
+            might look like to hack mathematics itself. What follows is a sketch of one, based on mutual
+            consistency, and it takes the form of a play.
         </Paragraph>
         <Paragraph>
-            <Question>
-                Doug, 21 November 2026, in the draft: "state something about variants which are not equivalent but
-                exist in situations that have more symmetry have elementary solutions, so that maybe symmetry is
-                the key." The sentence is yours to write and the references it wants are being found; this note
-                stands in its place rather than words I would have put in your mouth.
-            </Question>
-            It has always been my suspicion that results related to the distribution of the primes might be
-            unprovable.
+            <Svg>![[ cast.svg ]]</Svg>
         </Paragraph>
         <Append
             identifier="post"

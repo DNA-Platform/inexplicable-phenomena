@@ -1,15 +1,15 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../opened';
 import $Book from '../../../../../mathematics/.subject/.book';
-import Cover from '../../../../../mathematics/.subject/.cover';
-import Synopsis from '../../../../../mathematics/.subject/.synopsis';
-import Table from '../../../../../mathematics/.subject/.table';
-import MathematicalReference1 from '../../../../../mathematics/.subject/1-mathematical-reference';
-import MathematicalDesign2 from '../../../../../mathematics/.subject/2-mathematical-design';
-import MathematicalPrinciples3 from '../../../../../mathematics/.subject/3-mathematical-principles';
-import MathematicalIdentity4 from '../../../../../mathematics/.subject/4-mathematical-identity';
-import MathematicalLibrary5 from '../../../../../mathematics/.subject/5-mathematical-library';
-import Arithmetic6 from '../../../../../mathematics/.subject/6-arithmetic';
+import { chapter as Cover } from '../../../../../mathematics/.subject/.cover';
+import { chapter as Synopsis } from '../../../../../mathematics/.subject/.synopsis';
+import { chapter as Table } from '../../../../../mathematics/.subject/.table';
+import { chapter as MathematicalReference1 } from '../../../../../mathematics/.subject/1-mathematical-reference';
+import { chapter as MathematicalDesign2 } from '../../../../../mathematics/.subject/2-mathematical-design';
+import { chapter as MathematicalPrinciples3 } from '../../../../../mathematics/.subject/3-mathematical-principles';
+import { chapter as MathematicalIdentity4 } from '../../../../../mathematics/.subject/4-mathematical-identity';
+import { chapter as MathematicalLibrary5 } from '../../../../../mathematics/.subject/5-mathematical-library';
+import { chapter as Arithmetic6 } from '../../../../../mathematics/.subject/6-arithmetic';
 
 const Book = $($Book);
 

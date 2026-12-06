@@ -1,6 +1,6 @@
 import { Chapter, Means, Paragraph, Reference, Title, Word } from '@dna-platform/public';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Extensions of Some Theorems of Gödel and Church ]]( Rosser 1936 )</Title>
         <Paragraph>

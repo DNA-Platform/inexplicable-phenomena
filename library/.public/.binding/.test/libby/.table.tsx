@@ -1,7 +1,7 @@
 import { Chapter, Content, Heading, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
 import { Table, TableOfContents, Catchword } from '../manual/.book';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <TableOfContents />
         <Title>

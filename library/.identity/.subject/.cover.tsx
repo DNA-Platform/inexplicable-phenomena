@@ -1,7 +1,7 @@
 import { About, Author, Autobiography, Chapter, Subject, Title } from '@dna-platform/public';
 import { Cover, Tagline } from '../../.reference/4-the-faces~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Cover />
         <Autobiography />

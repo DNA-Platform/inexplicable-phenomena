@@ -1,7 +1,7 @@
 import { Chapter, Emphasis, Image, Means, Paragraph, Reference, Title, Word } from '@dna-platform/public';
 import { Opening, Plate } from '../../.reference/6-the-paper~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Paragraph>
             <Plate>

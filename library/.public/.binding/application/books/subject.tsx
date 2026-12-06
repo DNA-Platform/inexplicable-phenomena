@@ -1,18 +1,18 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../opened';
 import $Book from '../../../../.subject/.book';
-import Cover from '../../../../.subject/.cover';
-import Synopsis from '../../../../.subject/.synopsis';
-import Table from '../../../../.subject/.table';
-import OurTeam1 from '../../../../.subject/1-our-team';
-import Dictionary2 from '../../../../.subject/2-dictionary';
-import Chemistry3 from '../../../../.subject/3-chemistry';
-import OurMath4 from '../../../../.subject/4-our-math';
-import Neuroscience5 from '../../../../.subject/5-neuroscience';
-import Philosophy6 from '../../../../.subject/6-philosophy';
-import Physics7 from '../../../../.subject/7-physics';
-import OurReference8 from '../../../../.subject/8-our-reference';
-import TheDesign9 from '../../../../.subject/9-the-design';
+import { chapter as Cover } from '../../../../.subject/.cover';
+import { chapter as Synopsis } from '../../../../.subject/.synopsis';
+import { chapter as Table } from '../../../../.subject/.table';
+import { chapter as OurTeam1 } from '../../../../.subject/1-our-team';
+import { chapter as Dictionary2 } from '../../../../.subject/2-dictionary';
+import { chapter as Chemistry3 } from '../../../../.subject/3-chemistry';
+import { chapter as OurMath4 } from '../../../../.subject/4-our-math';
+import { chapter as Neuroscience5 } from '../../../../.subject/5-neuroscience';
+import { chapter as Philosophy6 } from '../../../../.subject/6-philosophy';
+import { chapter as Physics7 } from '../../../../.subject/7-physics';
+import { chapter as OurReference8 } from '../../../../.subject/8-our-reference';
+import { chapter as TheDesign9 } from '../../../../.subject/9-the-design';
 
 const Book = $($Book);
 

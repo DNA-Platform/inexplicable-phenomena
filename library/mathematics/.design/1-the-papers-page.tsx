@@ -1,6 +1,6 @@
 import { Append, Chapter, Heading, Image, Means, Paragraph, Section, Title } from '@dna-platform/public';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ The Paper's Page ]]</Title>
         <Section>

@@ -1,21 +1,21 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../opened';
 import $Book from '../../../../../.subject/dictionary/.book';
-import Cover from '../../../../../.subject/dictionary/.cover';
-import Synopsis from '../../../../../.subject/dictionary/.synopsis';
-import Table from '../../../../../.subject/dictionary/.table';
-import Definition1 from '../../../../../.subject/dictionary/1-definition';
-import Dichotomy2 from '../../../../../.subject/dictionary/2-dichotomy';
-import Identification3 from '../../../../../.subject/dictionary/3-identification';
-import Identity4 from '../../../../../.subject/dictionary/4-identity';
-import Individuality5 from '../../../../../.subject/dictionary/5-individuality';
-import Object6 from '../../../../../.subject/dictionary/6-object';
-import Reference7 from '../../../../../.subject/dictionary/7-reference';
-import Referent8 from '../../../../../.subject/dictionary/8-referent';
-import Relationship9 from '../../../../../.subject/dictionary/9-relationship';
-import Representation10 from '../../../../../.subject/dictionary/10-representation';
-import Representative11 from '../../../../../.subject/dictionary/11-representative';
-import Subject12 from '../../../../../.subject/dictionary/12-subject';
+import { chapter as Cover } from '../../../../../.subject/dictionary/.cover';
+import { chapter as Synopsis } from '../../../../../.subject/dictionary/.synopsis';
+import { chapter as Table } from '../../../../../.subject/dictionary/.table';
+import { chapter as Definition1 } from '../../../../../.subject/dictionary/1-definition';
+import { chapter as Dichotomy2 } from '../../../../../.subject/dictionary/2-dichotomy';
+import { chapter as Identification3 } from '../../../../../.subject/dictionary/3-identification';
+import { chapter as Identity4 } from '../../../../../.subject/dictionary/4-identity';
+import { chapter as Individuality5 } from '../../../../../.subject/dictionary/5-individuality';
+import { chapter as Object6 } from '../../../../../.subject/dictionary/6-object';
+import { chapter as Reference7 } from '../../../../../.subject/dictionary/7-reference';
+import { chapter as Referent8 } from '../../../../../.subject/dictionary/8-referent';
+import { chapter as Relationship9 } from '../../../../../.subject/dictionary/9-relationship';
+import { chapter as Representation10 } from '../../../../../.subject/dictionary/10-representation';
+import { chapter as Representative11 } from '../../../../../.subject/dictionary/11-representative';
+import { chapter as Subject12 } from '../../../../../.subject/dictionary/12-subject';
 
 const Book = $($Book);
 

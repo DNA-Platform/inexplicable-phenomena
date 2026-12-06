@@ -1,8 +1,8 @@
 import { Chapter, Title } from '@dna-platform/public';
 import { Synopsis } from '../manual/.book';
-import LibbySynopsis from '../libby/.synopsis';
+import { chapter as LibbySynopsis } from '../libby/.synopsis';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Of Libby ]]</Title>
         <Synopsis>{LibbySynopsis()}</Synopsis>

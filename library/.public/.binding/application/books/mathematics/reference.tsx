@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../opened';
 import $Book from '../../../../../mathematics/.reference/.book';
-import Cover from '../../../../../mathematics/.reference/.cover';
-import Synopsis from '../../../../../mathematics/.reference/.synopsis';
-import Table from '../../../../../mathematics/.reference/.table';
-import TheTextbook1 from '../../../../../mathematics/.reference/1-the-textbook';
+import { chapter as Cover } from '../../../../../mathematics/.reference/.cover';
+import { chapter as Synopsis } from '../../../../../mathematics/.reference/.synopsis';
+import { chapter as Table } from '../../../../../mathematics/.reference/.table';
+import { chapter as TheTextbook1 } from '../../../../../mathematics/.reference/1-the-textbook';
 
 const Book = $($Book);
 

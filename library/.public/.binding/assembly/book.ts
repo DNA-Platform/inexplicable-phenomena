@@ -28,10 +28,18 @@ const classed = (file: string): string => {
 //
 // AND IT IS A FUNCTION THAT CALLS ITS CHAPTERS. Doug: "Books will be compiled to import the chapter
 // components call the functions and send them into the book as children", and "So too for books." A
-// chapter file default-exports a function returning its Chapter, and it is CALLED here, never
-// rendered: written as `<TheArgument />` it would reach the book as a function chemical its parts
-// never see, where `{TheArgument()}` hands the book the Chapter itself. So `book` is called when the
-// page draws it, and each chapter when the book is made.
+// chapter file exports a function returning its Chapter, and it is CALLED here, never rendered:
+// written as `<TheArgument />` it would reach the book as a function chemical its parts never see,
+// where `{TheArgument()}` hands the book the Chapter itself. So `book` is called when the page
+// draws it, and each chapter when the book is made.
+//
+// AND A CHAPTER FILE EXPORTS `chapter`, NOT A DEFAULT. Doug, 2026-12-06: "I don't like the default.
+// It's too not bookish." A default names nothing, and `export default () => (` is the one line in a
+// chapter file that says what it is in JavaScript's words rather than the library's. The name is
+// the one this module already compiles to: it writes `export const book = …` below, so a chapter
+// saying `export const chapter = …` reads the same way one level down. A `.book.tsx` keeps its
+// default, on his ruling the same day: "we can leave book, it's more of a utility." A book file is
+// not a chapter and is not read as one; its class names itself, which is the fault the chapters had.
 //
 // AND THE BOOK IS HANDED ITS BOOKMARK BY WHOEVER DRAWS IT, on the instance and never as a prop: the
 // render and the app build the book from this function once, set its bookmark — the url the page is
@@ -70,7 +78,7 @@ export const assembled = (book: Book, from = relative(dirname(book.module), book
         `import { $ } from '@dna-platform/chemistry';`,
         `import { opened } from '${application}opened';`,
         `import $Book from '${from}/.book';`,
-        ...book.files.map(file => `import ${classed(file)} from '${from}/${named(file)}';`),
+        ...book.files.map(file => `import { chapter as ${classed(file)} } from '${from}/${named(file)}';`),
         ``,
         `const Book = $($Book);`,
         ``,

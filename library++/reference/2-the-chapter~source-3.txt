@@ -1,0 +1,14 @@
+<Chapter>
+    <Part>On Books</Part>
+    <Title>[[ The Chapter ]]</Title>
+    <Section>
+        <Heading>1. A book and its parts</Heading>
+        <Paragraph>A book is a composition of parts.</Paragraph>
+    </Section>
+    <Append
+        identifier="code"
+        type=".tsx"
+    >
+        ![[ code.tsx ]]
+    </Append>
+</Chapter>

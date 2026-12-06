@@ -1,7 +1,7 @@
 import { Chapter, Means, Paragraph, Reference, Title, Word } from '@dna-platform/public';
 import { Opening } from '../../.reference/6-the-paper~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Solution of a Problem of Leon Henkin ]]( Löb 1955 )</Title>
         <Paragraph>

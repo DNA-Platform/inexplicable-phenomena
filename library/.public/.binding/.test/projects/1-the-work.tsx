@@ -3,7 +3,7 @@ import { Catchword } from '../manual/.book';
 
 // [[ A Ghost Title ]] — a form in a comment names nothing: the compiler reads writing, never the
 // machinery around it, so this chapter is The Work and this line is left as it is. Sprint 90.
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ The Work ]]</Title>
         <Section>

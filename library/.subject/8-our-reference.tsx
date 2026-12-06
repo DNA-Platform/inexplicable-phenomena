@@ -1,8 +1,8 @@
 import { Chapter, Means, Paragraph, Title } from '@dna-platform/public';
 import { Synopsis } from '../.reference/4-the-faces~code.tsx';
-import OurReferenceSynopsis from '../.reference/.synopsis.tsx';
+import { chapter as OurReferenceSynopsis } from '../.reference/.synopsis.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Subjective Reference ]]( Our Reference )</Title>
         <Synopsis>{OurReferenceSynopsis()}</Synopsis>

@@ -1,0 +1,18 @@
+/* A PART IS A NAME A CHAPTER WEARS. It is said in every
+   chapter of the part and is the field Part of a definition. */
+
+Part              ::= "Part: " Name NL
+
+/* A TABLE OF CONTENTS OF A BOOK THAT HAS PARTS holds one
+   section for each part, in the order the chapters stand. */
+
+TableDefinition   ::= Title Book TypeTable Parts
+Parts             ::= PartSection+
+PartSection       ::= Fold Synopsis Contents
+Fold              ::= "## " Name NL NL
+Synopsis          ::= Inline+ NL NL
+Contents          ::= ( "- " Link NL )+ NL
+
+/* AND A BOOK THAT HAS NO PARTS KEEPS THE ONE SECTION. */
+
+TableDefinition   ::= Title Book TypeTable Contents

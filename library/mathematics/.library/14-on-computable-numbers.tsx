@@ -1,7 +1,7 @@
 import { Chapter, Means, Paragraph, Reference, Title, Word } from '@dna-platform/public';
 import { Opening } from '../../.reference/6-the-paper~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ On Computable Numbers ]]( Turing 1936 )</Title>
         <Paragraph>

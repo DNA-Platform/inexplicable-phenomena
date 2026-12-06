@@ -2,7 +2,7 @@ import { Chapter, Content, Heading, Paragraph, Parenthetical, TableOfContents, T
 import { Catchword } from '../manual/.book';
 import { Entries } from './.table.tsx.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <TableOfContents />
         <Title>

@@ -1,8 +1,8 @@
 import { Chapter, Means, Paragraph, Title } from '@dna-platform/public';
 import { Synopsis } from '../../.reference/4-the-faces~code.tsx';
-import MathematicalReferenceSynopsis from '../.reference/.synopsis.tsx';
+import { chapter as MathematicalReferenceSynopsis } from '../.reference/.synopsis.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Referential Objectivity ]]( Mathematical Reference )</Title>
         <Synopsis>{MathematicalReferenceSynopsis()}</Synopsis>

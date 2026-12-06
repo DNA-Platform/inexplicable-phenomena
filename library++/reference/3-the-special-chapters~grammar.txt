@@ -1,0 +1,21 @@
+/* A SPECIAL CHAPTER REPLACES Definition AND NOTHING ELSE.
+   Rule and Writings are the chapter's, unchanged. Every
+   production not restated below is the chapter's own. */
+
+CoverDefinition   ::= Title Book TypeCover Subtitle?
+                      Author Subject About? Tagline?
+TypeCover         ::= "Type: Cover" NL
+Subtitle          ::= "Subtitle: " Text NL
+Author            ::= "Author: " Link NL
+Subject           ::= "Subject: " Link NL
+About             ::= "About: " Link NL
+Tagline           ::= "Tagline: " Text NL
+
+SynopsisDefinition
+                  ::= Title Book TypeSynopsis Of
+TypeSynopsis      ::= "Type: Synopsis" NL
+Of                ::= "Of: " Link NL
+
+TableDefinition   ::= Title Book TypeTable Contents
+TypeTable         ::= "Type: Table of Contents" NL
+Contents          ::= ( "- " Link NL )+

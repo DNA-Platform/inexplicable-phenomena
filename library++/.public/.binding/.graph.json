@@ -1,0 +1,24 @@
+{
+  "books": [
+    {
+      "folder": ".subject",
+      "digest": "a5331380ae77dedc",
+      "walked": 38
+    },
+    {
+      "folder": "identity/.subject",
+      "digest": "1be3ec02a989d54b",
+      "walked": 19
+    },
+    {
+      "folder": "project",
+      "digest": "43fe83f296f37138",
+      "walked": 21
+    },
+    {
+      "folder": "reference",
+      "digest": "dbc4e960d9dd94b3",
+      "walked": 418
+    }
+  ]
+}

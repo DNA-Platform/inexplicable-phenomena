@@ -19,7 +19,7 @@ describe('a book whose digest is the closure of its imports', () => {
     const helper = write('manual/2-the-helper~code.tsx', "export const helper = 1;\n");
     const aside = write('manual/3-aside~code.tsx', "export const aside = 1;\n");
     const bookFile = write('a-book/.book.tsx', "import { $Manual } from '../manual/.book';\nimport cover from './.cover.tsx';\nexport default class $ABook extends $Manual {}\n");
-    write('a-book/.cover.tsx', "import { $Said } from '../manual/1-the-word~code.tsx';\nexport default () => null;\n");
+    write('a-book/.cover.tsx', "import { $Said } from '../manual/1-the-word~code.tsx';\nexport const chapter = () => null;\n");
     write('other/.book.tsx', "export default class $Other {}\n");
 
     const book: Book = { folder: 'a-book', path: join(root, 'a-book'), files: ['.cover.tsx'], resources: new Map(), unaccounted: [], clashing: [], module: '' };

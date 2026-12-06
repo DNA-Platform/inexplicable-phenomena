@@ -1,7 +1,7 @@
 import { Chapter, Means, Paragraph, Parenthetical, Title } from '@dna-platform/public';
 import { Synopsis } from '../../../.reference/4-the-faces~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Synopsis />
         <Parenthetical />

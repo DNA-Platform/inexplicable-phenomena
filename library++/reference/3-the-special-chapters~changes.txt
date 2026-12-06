@@ -1,0 +1,30 @@
+/* THE CHANGE FROM THE CHAPTER'S OWN Definition.
+   +  adds a field after the fields it inherits
+   ~  replaces a field and keeps the place it was given
+   -  removes a field, and nothing prints in its place */
+
+ChapterDefinition
+     Title          necessary, a link to the chapter's own address
+     Book           necessary, a link to the book
+     Type           necessary
+     Index          necessary
+     Part           optional
+
+CoverDefinition    extends ChapterDefinition
+  -  Index
+  ~  Type           Cover
+  +  Subtitle       optional
+  +  Author         necessary, a link
+  +  Subject        necessary, a link
+  +  About          optional, a link
+  +  Tagline        optional
+
+SynopsisDefinition extends ChapterDefinition
+  -  Index
+  ~  Type           Synopsis
+  +  Of             necessary, a link to the book it summarizes
+
+TableDefinition    extends ChapterDefinition
+  -  Index
+  ~  Type           Table of Contents
+  +  Contents       necessary, one link for every chapter

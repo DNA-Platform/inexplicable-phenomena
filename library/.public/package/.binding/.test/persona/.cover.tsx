@@ -1,7 +1,7 @@
 import { About, Author, Biography, Chapter, Subject, Title } from '@dna-platform/public';
 import { Cover, Catchword } from '../manual/.book';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Cover />
         <Biography />

@@ -2,7 +2,7 @@ import { Chapter, Content, Heading, Paragraph, Parenthetical, Section, Title, Wo
 import { TableOfContents } from '../.reference/4-the-faces~code.tsx';
 import { Appendix } from '../.reference/7-the-reference-manual~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <TableOfContents />
         <Title>

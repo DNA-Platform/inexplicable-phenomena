@@ -1,7 +1,7 @@
 import { Append, Chapter, Code, Emphasis, Heading, Means, Paragraph, Section, Title, Word } from '@dna-platform/public';
 import { Catchword } from '../manual/.book';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Writing a Theme ]]</Title>
         <Section>

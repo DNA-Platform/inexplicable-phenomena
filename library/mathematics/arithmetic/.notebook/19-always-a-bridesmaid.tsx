@@ -1,7 +1,7 @@
 import { Chapter, Heading, Line, List, Means, Paragraph, Part, Section, Sentence, Title, Word } from '@dna-platform/public';
 import { Table } from '../../../.reference/4-the-faces~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>The Formalism</Part>
         <Title>[[ Always a Bridesmaid ]]</Title>
