@@ -1,9 +1,6 @@
 <Section>
     <Fold>On Books</Fold>
     <Paragraph>
-        What a book is made of, said once and in one place.
-    </Paragraph>
-    <Paragraph>
         <Content>$[[ ./The Chapter ]]</Content>
     </Paragraph>
     <Paragraph>

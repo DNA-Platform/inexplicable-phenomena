@@ -1,13 +1,9 @@
 import { ElementType, ReactNode } from 'react';
 import { $, $check, $Chemical, selection } from '@dna-platform/chemistry';
-import { $Annotation, $Append, $Book, $Chapter, $Content, $Format, $Paragraph, $Section, $Word, $Writing, AnnotationSpecification, Code as code, ContainerProps, Given, html, specify } from '@dna-platform/public';
+import { $Annotation, $Append, $Book, $Chapter, $Content, $Cover, $Format, $Paragraph, $Part, $Section, $Synopsis, $TableOfContents, $Word, $Writing, AnnotationSpecification, Code as code, ContainerProps, Given, html, specify } from '@dna-platform/public';
+import { $Fold, $PartCover, Folder, Toggle as toggle } from './4-the-parts~code.tsx';
+import { Label as label } from './8-the-running-head-and-the-byline~code.tsx';
 
-// THE LISTING IS HIS, Doug, 2026-11-17, Sprint 131: "the code should probably look identical to what's in mine, but
-// the container for the specification might not" — measured off his manual the same day and carried into the theme's
-// listing part: JetBrains Mono at 12 on 20.4, the ink on the night, the four colours, the numbers in their column, his
-// light palette behind the bar's switch. The modes and the options are annotations said of the book, as his panel's
-// states are: a word on the bar sets the book's edit, the book wears the mode's class, and the sheet decides what
-// shows, so a flip costs one paint and draws nothing twice.
 export class OfABookSpecification extends AnnotationSpecification {
     @specify('this is said of a book')
     $saidOfABook(writing: $Writing): void {
@@ -15,10 +11,6 @@ export class OfABookSpecification extends AnnotationSpecification {
     }
 }
 
-// ONE MODE AT A TIME, Doug, 2026-11-17: "a full screen versus page mode for the reference manual like you do for the
-// code", "So it can be book like and editor like". The page is the book-like mode, the chapter at the measure with the
-// listing as its plate; the editor is the full screen, the table as the tree, the words beside it, the file's page at
-// the right. A mode said later suppresses the one said earlier, so the book's own default yields to a press.
 export class $Mode extends $Annotation {
     specification = new OfABookSpecification();
 
@@ -55,7 +47,6 @@ export class $Option extends $Annotation {
     }
 }
 
-// THE WORDS PUT AWAY, as his words tab does: the tree and the file stand alone.
 export class $WordsAway extends $Option {
     override defines(writing: $Writing): void {
         writing.classes.add(this, 'pa-words-away');
@@ -80,8 +71,6 @@ export class $UnnumberedCode extends $Option {
     }
 }
 
-// A SWITCH TOGGLES ONE ANNOTATION OF THE BOOK; pressed when the book carries it, or, inverted, when it does not, so
-// that words reads pressed while the words show and lines while the numbers do.
 export class $Switch extends $Word {
     $annotation: Given<$Annotation> | undefined = undefined;
     $inverse = false;
@@ -115,8 +104,6 @@ export class $Switch extends $Word {
     }
 }
 
-// A TAB CHOOSES ONE OF A FAMILY; pressed when the book's edit holds it, or, while the edit holds none of the family,
-// when the book says it at its define, which is how a manual reads the editor pressed before any press.
 export class $Tab extends $Switch {
     $family: Given<$Annotation>[] = [];
     override get on(): boolean {
@@ -141,21 +128,12 @@ export const languages: Record<string, string> = { tsx: 'typescript', ts: 'types
 
 export const fileNameOf = (file: $Append): string => `${file.$identifier}${file.$type}`;
 
-// An annotation added is prepended, so a chapter's appends are found newest first; the written order is the reverse.
 export const filesOf = (chapter: $Chapter | undefined): $Append[] => [...(chapter?.annotations.find($Append) ?? [])].reverse();
 
-// THE FACE, Doug, 2026-11-17: JetBrains Mono from Google Fonts, as his page takes it.
 export const face = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap';
 
 export const editorOf = (writing: $Writing): $Editor | undefined => writing.book?.annotations.expressed($Editor);
 
-// THE LISTING, the package's Code figure dressed: one tab per file the chapter appends, or the one file it names, the
-// open file numbered by the figure in the pane beneath the bar. CODE ANYWHERE IT IS NEEDED, Doug, 2026-11-17: "It is
-// important to be able to write code anywhere it is needed" — a listing stands in any chapter of any book, and its
-// dress follows the file, never the book's kind. AN APPENDED HTML HAS TWO FACES, his ruling lifted by Sprint 130's
-// room the same day, "the reference manual should have this code": the listing of its source, and the page itself
-// run in a frame, which in the editor mode is the full screen. The open file is the book's editor's, one for the
-// book, so the chapter's plate, the file's page and the tree agree on it.
 export class $Listing extends $Paragraph {
     $identifier = '';
     $type = '';
@@ -180,6 +158,7 @@ export class $Listing extends $Paragraph {
     override write(): ReactNode {
         const file = this.openFile;
         if (file === undefined) return null;
+        if (this.parent instanceof $Chapter && [...(this.book?.classes ?? [])].includes('pa-editing')) return null;
         const Bar = $(listingBar);
         const Code = $(code);
         const language = languages[file.$type.replace(/^\./u, '')] ?? '';
@@ -213,8 +192,6 @@ export class $Listing extends $Paragraph {
     }
 }
 
-// THE BAR AS DRAWN, Doug, 2026-11-17: "I like the bar" — the file tabs, run for a page, then light, wrap and lines,
-// then words, the page and the editor.
 export class $ListingBar extends $Paragraph {
     $listing: $Listing | undefined = undefined;
 
@@ -354,50 +331,29 @@ export class $Run extends $Word {
     }
 }
 
-// THE EDITOR, said of every book by the library's book class, before Paginated so its layer is the book's nearest:
-// the format whose layer is the grid of the editor view, the table of contents as the tree at the left, the open
-// chapter's words beside it, the file's page at the right the window's height, three pages of one sheet. Doug,
-// 2026-11-17: "the editor view does use the table as the file tree", "Not bookish with shading. Paperish as in
-// unfinished", "The white paper and the vscode with UI options is absolutely breathtaking in contrast" — no shadow,
-// no rule but the running heads' hairlines. The book wears editing while the editor mode is on and the open chapter
-// holds a listing; a chapter without a file reads as the page whatever the mode, so a book is never gridded around
-// an empty right-hand page. The editor holds the book's open file, which the tree's leaves and the file tabs set.
 export class $Editor extends $Format {
     specification = new OfABookSpecification();
     $openFile: $Append | undefined = undefined;
     override style: ElementType = selection.div`
-        &:has(> .pd-book.pa-editing) { display: grid; grid-template-columns: 13rem minmax(0, 44rem) minmax(0, 1fr); align-items: start; min-height: 100vh; }
-        &:has(> .pd-book.pa-editing.pa-words-away) { grid-template-columns: 13rem minmax(0, 1fr); }
+        &:has(> .pd-book.pa-editing) { display: grid; grid-template-columns: 15rem minmax(0, 44rem) minmax(0, 1fr); align-items: start; min-height: 100vh; }
+        &:has(> .pd-book.pa-editing.pa-words-away) { grid-template-columns: 15rem minmax(0, 1fr); }
         & > .pd-book.pa-editing { display: contents; }
         & > .pd-book.pa-editing > * { grid-column: 2; box-sizing: border-box; min-width: 0; padding-inline: 1.5rem; }
         & > .pd-book.pa-editing > .pd-running-head { padding-block-start: calc(2 * ${({ theme }) => theme.space}); }
         & > .pd-book.pa-editing.pa-words-away > :not(.pd-file-page):not(.pd-container:has(.pa-table-of-contents)) { display: none; }
         & > .pd-book.pa-editing .pa-page.pa-open > .pd-listing { display: none; }
-        & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { grid-column: 1; grid-row: 1 / span 99; position: sticky; top: 0; height: 100vh; overflow: auto; padding: calc(2 * ${({ theme }) => theme.space}) ${({ theme }) => theme.space} ${({ theme }) => theme.space} 1.5rem; font-size: .86em; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+        & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { grid-column: 1; grid-row: 1 / span 99; position: sticky; top: 0; height: 100vh; overflow: auto; padding: calc(2 * ${({ theme }) => theme.space}) .5rem ${({ theme }) => theme.space} 1.5rem; font-size: .86em; scrollbar-width: thin; scrollbar-color: transparent transparent; }
         & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents):hover { scrollbar-color: color-mix(in srgb, ${({ theme }) => theme.ink} 25%, transparent) transparent; }
         & > .pd-book.pa-editing .pa-table-of-contents.pa-page:not(.pa-open) { display: block; }
         & > .pd-book.pa-editing .pd-container:has(> .pa-table-of-contents) { display: block; }
         & > .pd-book.pa-editing .pd-container:has(> .pa-table-of-contents) > .pd-navigation { display: none; }
         & > .pd-book.pa-editing .pa-table-of-contents { margin-block: 0; }
         & > .pd-book.pa-editing .pa-table-of-contents .pd-title, & > .pd-book.pa-editing .pa-table-of-contents .pd-paragraph:has(> .pa-parenthetical), & > .pd-book.pa-editing .pa-table-of-contents .pa-parenthetical { display: none; }
-        & > .pd-book.pa-editing .pa-table-of-contents .pd-section { margin-block: 0 ${({ theme }) => theme.space}; }
-        & > .pd-book.pa-editing .pa-table-of-contents .pd-heading { margin-block: 0 1rem; }
-        & > .pd-book.pa-editing .pa-table-of-contents .pd-paragraph { margin: 0 0 .25rem -1.5rem; padding: .15rem 0 .15rem calc(1.5rem - 2px); border-inline-start: 2px solid transparent; color: color-mix(in srgb, ${({ theme }) => theme.ink} 72%, ${({ theme }) => theme.paper}); }
-        & > .pd-book.pa-editing .pa-table-of-contents .pd-paragraph.pa-open { border-inline-start-color: ${({ theme }) => theme.link}; color: ${({ theme }) => theme.ink}; }
         & > .pd-book.pa-editing > .pd-file-page { display: grid; grid-column: 3; grid-row: 1 / span 99; grid-template-rows: auto minmax(0, 1fr); position: sticky; top: 0; height: 100vh; padding: calc(2 * ${({ theme }) => theme.space}) 2rem ${({ theme }) => theme.space}; margin-block: 0; background: ${({ theme }) => theme.paper}; }
         & > .pd-book.pa-editing > .pd-file-page .pd-listing { margin: 0; min-height: 0; }
         & > .pd-book.pa-editing > .pd-file-page .pd-pane { max-height: none; }
         & > .pd-book.pa-editing > .pd-file-page .pd-run { height: 100%; }
-        .pd-file-page { display: none; }
-        /* the files, a parenthesis on the chapter's row in the code's face at the label's size: the square before
-           each opens the page at the file, the name the editor; the open file in ink and underlined */
-        .pa-table-of-contents .pd-container:has(> .pd-files) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .55em; }
-        .pd-files { font: 400 12px 'JetBrains Mono', ui-monospace, monospace; color: color-mix(in srgb, ${({ theme }) => theme.ink} 50%, ${({ theme }) => theme.paper}); white-space: nowrap; }
-        .pd-files .pd-square { font-family: ${({ theme }) => theme.font}; font-size: 13px; margin-inline-end: .3em; color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); text-decoration: none; }
-        .pd-files .pd-square:hover { color: ${({ theme }) => theme.ink}; }
-        .pd-files .pd-leaf { color: inherit; text-decoration: none; }
-        .pd-files .pd-leaf:hover, .pd-files .pd-leaf.pa-open { color: ${({ theme }) => theme.ink}; text-decoration: underline; text-underline-offset: .15em; }
-        & > .pd-book.pa-editing .pa-table-of-contents .pd-files { white-space: normal; }
+        .pd-file-page, .pa-table-of-contents .pd-files, .pa-table-of-contents .pd-square, .pa-table-of-contents .pd-toggle { display: none; }
         @media (max-width: 640px) {
             &:has(> .pd-book.pa-editing), &:has(> .pd-book.pa-editing.pa-words-away) { display: block; }
             & > .pd-book.pa-editing { display: block; }
@@ -409,8 +365,6 @@ export class $Editor extends $Format {
         }
     `;
 
-    // THE FACE COMES ONCE WITH THE EDITOR: one link to Google Fonts per book, in the editor's note, where a link per
-    // listing had stood a dozen stylesheet links on a page and held its turn to the bookmark past a second.
     override note(): ReactNode {
         return (
             <link
@@ -425,7 +379,7 @@ export class $Editor extends $Format {
         writing.classes.add(this, 'pa-editor');
         if (!(writing instanceof $Book)) return;
         const open = writing.bookmark ?? writing.cover;
-        const front = open === undefined || (open.annotations.expressed($Format) !== undefined && open.text.find($Listing).length === 0);
+        const front = open === undefined || open.is($Cover) || open.is($Synopsis) || open.is($TableOfContents);
         if (writing.annotations.expressed($EditorMode) !== undefined && !front)
             writing.classes.add(this, 'pa-editing');
     }
@@ -436,8 +390,6 @@ export class $Editor extends $Format {
     }
 }
 
-// THE FILE'S PAGE, drawn by the book after its chapters and shown by the editor's layer at the right: a head naming
-// the file in the running head's voice, and the open chapter's listing beneath it the height of the page.
 export class $FilePage extends $Paragraph {
     $FilePage(...chemicals: $Chemical[]) {
         this.$Writing(...chemicals);
@@ -466,71 +418,124 @@ export class $FilePage extends $Paragraph {
     }
 }
 
-// A BRANCH, said of each entry of the table of contents by the book at its bond, as the binder's explorer did: it
-// finds the chapter the entry means, marks the entry while that chapter is open, and hangs the chapter's files
-// beneath it as leaves, each a press that opens the chapter in the editor turned to that file. The written table
-// catalogues chapters and nothing else; the leaves are the view's, shown in the tree and under an appendix's rows.
-export class $Branch extends $Format {
+export class $Leaf extends $Word {
+    $branch: $Branch | undefined = undefined;
+    $file: $Append | undefined = undefined;
+    get mode(): Given<$Annotation> { return editorMode; }
+    get on(): boolean { return this.$branch?.open === true && this.$branch.openFile === this.$file; }
+
+    $Leaf(...chemicals: $Chemical[]) {
+        this.$Writing(...chemicals);
+        this.containers.replace(this, 'span', 'a');
+    }
+
+    override container(props: ContainerProps): ReactNode {
+        return super.container({ href: this.$branch?.meant?.mention?.identifier, 'aria-current': this.on, onClick: () => this.press(), ...props });
+    }
+
+    press(): void {
+        this.$branch?.press(this.$file, this.mode);
+    }
+
+    override write(): ReactNode {
+        return this.$file === undefined ? '' : fileNameOf(this.$file);
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-leaf');
+    }
+}
+
+export class $PageLeaf extends $Leaf {
+    override get mode(): Given<$Annotation> { return pageMode; }
+    override get on(): boolean { return false; }
+
+    override write(): ReactNode {
+        return '☐';
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.remove(this, 'pd-leaf');
+        this.classes.add(this, 'pd-square');
+    }
+}
+
+export class $Branch extends $Format implements Folder {
+    $shut = false;
     get meant(): $Chapter | undefined {
         const identifier = this.parent?.annotations.expressed($Content)?.identifier;
         if (identifier === undefined || identifier === '') return undefined;
         return this.book?.text.find($Chapter).find(chapter => chapter.mention?.identifier === identifier);
     }
+    get files(): $Append[] {
+        return this.meant?.text.find($Listing)[0]?.files ?? [];
+    }
+    get open(): boolean {
+        const chapter = this.meant;
+        return chapter !== undefined && this.book?.bookmark === chapter;
+    }
+    get openFile(): $Append | undefined {
+        const files = this.files;
+        const wanted = editorOf(this)?.$openFile;
+        return wanted !== undefined && files.includes(wanted) ? wanted : files[0];
+    }
 
     $Branch(...chemicals: $Chemical[]) {
         this.$Format(...chemicals);
+        const Leaf = $(leaf);
+        const PageLeaf = $(pageLeaf);
+        const Toggle = $(toggle);
         this.style = ({ className, children }: { className?: string; children?: ReactNode }) => {
-            const chapter = this.meant;
-            const files = chapter === undefined || chapter.text.find($Listing).length === 0 ? [] : filesOf(chapter);
-            const wanted = editorOf(this)?.$openFile;
-            const current = wanted !== undefined && files.includes(wanted) ? wanted : files[0];
-            const open = this.book?.bookmark === chapter;
-            // THE FILES ARE A PARENTHESIS ON THE CHAPTER'S ROW, Doug, 2026-11-19: "Make resources parenthetical and
-            // include them in the regular table with our little white square in the font perhaps or back (try
-            // front) and have the square take them to the book view and the main link to the fullscreen view."
+            const files = this.files;
+            if (this.meant === undefined)
+                return (
+                    <div className={className}>
+                        {children}
+                    </div>
+                );
+            if (files.length < 2)
+                return (
+                    <div className={className}>
+                        <PageLeaf
+                            branch={this}
+                            file={files[0]}
+                        />
+                        {children}
+                    </div>
+                );
             return (
-                <div className={className}>
+                <div className={`${className ?? ''} pd-folder`}>
+                    <Toggle folder={this} />
                     {children}
-                    {files.length === 0 ? null : (
-                        <span className="pd-files">
-                            (
-                            {files.map((file, index) => (
-                                <span
-                                    key={fileNameOf(file)}
-                                    className="pd-file"
-                                >
-                                    {index === 0 ? '' : ', '}
-                                    <a
-                                        className="pd-square"
-                                        href={chapter?.mention?.identifier}
-                                        title="the page"
-                                        onClick={() => this.press(file, pageMode)}
-                                    >
-                                        ☐
-                                    </a>
-                                    <a
-                                        className={open && current === file ? 'pd-leaf pa-open' : 'pd-leaf'}
-                                        href={chapter?.mention?.identifier}
-                                        title="the editor"
-                                        onClick={() => this.press(file, editorMode)}
-                                    >
-                                        {fileNameOf(file)}
-                                    </a>
-                                </span>
-                            ))}
-                            )
-                        </span>
-                    )}
+                    <span className="pd-files">
+                        {files.map(file => (
+                            <span
+                                key={fileNameOf(file)}
+                                className="pd-file"
+                            >
+                                <PageLeaf
+                                    branch={this}
+                                    file={file}
+                                />
+                                <Leaf
+                                    branch={this}
+                                    file={file}
+                                />
+                            </span>
+                        ))}
+                    </span>
                 </div>
             );
         };
     }
 
-    press(file: $Append, mode: Given<$Annotation>): void {
+    press(file: $Append | undefined, mode: Given<$Annotation>): void {
         const book = this.book;
         if (book === undefined) return;
         const editor = editorOf(this);
-        if (editor !== undefined) editor.$openFile = file;
+        if (editor !== undefined && file !== undefined) editor.$openFile = file;
         const annotations = [book.$is].flat().filter(annotation => !modes.includes(annotation));
         book.$is = [mode, ...annotations];
     }
@@ -553,11 +558,147 @@ export class $Branch extends $Format {
     }
 }
 
-// THE APPENDIX, Doug, 2026-11-17: "it uses reference manual components, and is like a special part of a book that
-// can refer to code that is specific to the book", "By default yeah it can be another part of the table, since it's
-// kind of different" — said of a section of the table of contents whose heading is the part's name and whose rows
-// are the part's chapters; the theme sets it at the table's foot in the smaller voice, and the branch hangs each
-// row's files beneath it, so an appendix reads as its own reference manual inside the book it is in.
+export class $Turn extends $Word {
+    $cover: $Chapter | undefined = undefined;
+
+    $Turn(...chemicals: $Chemical[]) {
+        this.$Writing(...chemicals);
+        this.containers.replace(this, 'span', 'a');
+    }
+
+    override container(props: ContainerProps): ReactNode {
+        return super.container({ href: this.$cover?.mention?.identifier, ...props });
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-turn');
+    }
+}
+
+export class $PartNavigation extends $Paragraph {
+    get covers(): $Chapter[] {
+        return this.book?.text.find($Chapter).filter(chapter => chapter.annotations.expressed($PartCover) !== undefined) ?? [];
+    }
+    get at(): number {
+        const name = this.chapter?.annotations.expressed($ContentTree)?.name ?? '';
+        return name === '' ? -1 : this.covers.findIndex(cover => cover.annotations.expressed($Part)?.name === name);
+    }
+
+    override write(): ReactNode {
+        const covers = this.covers;
+        if (covers.length === 0) return null;
+        const at = this.at;
+        const Label = $(label);
+        const Turn = $(turn);
+        return (
+            <>
+                <Label>
+                    parts
+                </Label>
+                <span className="pd-turns">
+                    <Turn cover={at < 1 ? undefined : covers[at - 1]}>
+                        ◁
+                    </Turn>
+                    <Turn cover={at < 0 ? undefined : covers[at + 1]}>
+                        ▷
+                    </Turn>
+                </span>
+            </>
+        );
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-parts');
+    }
+}
+
+export class $ContentTree extends $Format {
+    specification = new ContentTreeSpecification();
+    protected _layer?: ElementType;
+    override style = selection.div`
+        & > .pd-parts, .pd-files, .pd-square, .pd-toggle { display: none; }
+        .pd-book.pa-editing & { font: 400 13px/22px ${({ theme }) => theme.font}; color: color-mix(in srgb, ${({ theme }) => theme.ink} 78%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & > .pd-parts:not(:empty) { display: flex; align-items: center; justify-content: space-between; margin: 0 0 2px; }
+        .pd-book.pa-editing & > .pd-parts .pd-label { font-size: 11px; font-weight: 600; letter-spacing: .04em; opacity: 1; color: color-mix(in srgb, ${({ theme }) => theme.ink} 55%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & > .pd-parts .pd-turns { font-size: 11px; white-space: nowrap; letter-spacing: .3em; }
+        .pd-book.pa-editing & > .pd-parts .pd-turn { color: color-mix(in srgb, ${({ theme }) => theme.ink} 25%, ${({ theme }) => theme.paper}); text-decoration: none; }
+        .pd-book.pa-editing & > .pd-parts .pd-turn[href] { color: color-mix(in srgb, ${({ theme }) => theme.ink} 60%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & > .pd-parts .pd-turn[href]:hover { color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-section { margin: 0; }
+        .pd-book.pa-editing & .pd-section .pd-heading, .pd-book.pa-editing & .pd-section .pd-paragraph { display: block; margin: 0; padding: 0; font: inherit; color: color-mix(in srgb, ${({ theme }) => theme.ink} 78%, ${({ theme }) => theme.paper}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pd-book.pa-editing & .pd-section > :first-child { display: block; }
+        .pd-book.pa-editing & .pd-toggle { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 22px; vertical-align: top; cursor: pointer; color: color-mix(in srgb, ${({ theme }) => theme.ink} 55%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-toggle::before { content: ''; box-sizing: border-box; width: 6px; height: 6px; margin: 0 0 3px; border: solid currentColor; border-width: 0 1.2px 1.2px 0; transform: rotate(45deg); }
+        .pd-book.pa-editing & .pd-toggle[aria-expanded='false']::before { margin: 0 2px 0 0; transform: rotate(-45deg); }
+        .pd-book.pa-editing & .pd-toggle:hover { color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-section > :not(:first-child) { display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; margin: 0 0 0 -1.5rem; padding: 0 0 0 calc(1.5rem + 8px); border-inline-start: 2px solid transparent; }
+        .pd-book.pa-editing & .pd-section > :not(:first-child):has(.pd-paragraph.pa-open) { border-inline-start-color: ${({ theme }) => theme.link}; }
+        .pd-book.pa-editing & .pd-section > :first-child:has(.pd-toggle[aria-expanded='false']) ~ * { display: none; }
+        .pd-book.pa-editing & .pd-section.pa-open .pd-heading, .pd-book.pa-editing & .pd-section:not(:has(.pd-fold)) .pd-heading, .pd-book.pa-editing & .pd-section .pd-paragraph.pa-open, .pd-book.pa-editing & .pd-leaf[aria-current='true'] { color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-square { display: flex; align-items: center; justify-content: center; width: 16px; height: 22px; font-size: 0; color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); text-decoration: none; }
+        .pd-book.pa-editing & .pd-square::before { content: ''; box-sizing: border-box; width: 8px; height: 8px; border: 1px solid currentColor; }
+        .pd-book.pa-editing & .pd-square:hover { color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-folder > .pd-files { display: block; grid-column: 1 / -1; }
+        .pd-book.pa-editing & .pd-folder > .pd-toggle[aria-expanded='false'] ~ .pd-files { display: none; }
+        .pd-book.pa-editing & .pd-file { display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; padding: 0 0 0 8px; }
+        .pd-book.pa-editing & .pd-leaf { display: block; color: inherit; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    `;
+    get parts(): $Section[] {
+        return (this.chapter?.text.find($Section) ?? []).filter(section => section.text.find($Fold).length > 0);
+    }
+    get name(): string {
+        const standing = this.chapter?.book?.bookmark?.annotations.expressed($Part)?.name ?? '';
+        return standing === '' ? this.parts[0]?.text.find($Fold)[0]?.name ?? '' : standing;
+    }
+    get section(): $Section | undefined {
+        return this.name === '' ? undefined : this.parts.find(section => section.text.find($Fold)[0]?.name === this.name);
+    }
+    protected get layer(): ElementType {
+        if (this._layer !== undefined) return this._layer;
+        const Style = this.style as ElementType;
+        const [head] = [...this.text];
+        const Head = $(head);
+        return this._layer = ({ className, children }: { className?: string; children?: ReactNode }) => (
+            <Style className={className}>
+                <Head />
+                {children}
+            </Style>
+        );
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        const Head = $(partNavigation);
+        this.text.add(this,
+            <Head />
+        );
+    }
+
+    override defines(writing: $Writing): void {
+        writing.classes.add(this, 'pa-content-tree');
+        writing.containers.add(this, this.layer);
+        const open = this.section;
+        const opened = this.parts.find(section => [...section.classes].includes('pa-open'));
+        if (opened === open) return;
+        opened?.classes.revert(writing);
+        open?.classes.add(writing, 'pa-open');
+    }
+
+    override erase(writing: $Writing): void {
+        writing.containers.revert(this);
+        writing.classes.revert(this);
+    }
+}
+
+export class ContentTreeSpecification extends AnnotationSpecification {
+    @specify('a content tree is said of a table of contents')
+    $saidOfATableOfContents(writing: $Writing): void {
+        $check(writing instanceof $Chapter && writing.is($TableOfContents), 'a content tree is said of a table of contents, and this is not one');
+    }
+}
+
 export class $Appendix extends $Annotation {
     specification = new AppendixSpecification();
 
@@ -591,7 +732,12 @@ export const FileTab = $($FileTab);
 export const Run = $($Run);
 export const Editor = $($Editor);
 export const FilePage = $($FilePage);
+export const Leaf = $($Leaf);
+export const PageLeaf = $($PageLeaf);
 export const Branch = $($Branch);
+export const Turn = $($Turn);
+export const PartNavigation = $($PartNavigation);
+export const ContentTree = $($ContentTree);
 export const Appendix = $($Appendix);
 export const modes: Given<$Annotation>[] = [PageMode, EditorMode];
 const pageMode = PageMode;
@@ -606,3 +752,7 @@ const listing = Listing;
 const listingBar = ListingBar;
 const fileTab = FileTab;
 const run = Run;
+const leaf = Leaf;
+const pageLeaf = PageLeaf;
+const turn = Turn;
+const partNavigation = PartNavigation;

@@ -12,7 +12,7 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <List />
-                <Line>1.1 Everything said of chapters reaches them. The drawn title, the navigation, the editor's grid: they are chapters first, and a book writes no special layout for any of them.</Line>
+                <Line>1.1 Everything said of chapters reaches them. The drawn title and the navigation: they are chapters first, and a book writes no special layout for any of them. The editor's grid alone passes over the three, by asking each what it is, <Means>$[[ ./The Reference Manual ]]</Means> 5.11.</Line>
                 <Line>1.2 A book's specification may demand exactly one of each, because a book asks its chapters what they are rather than being handed three slots to fill.</Line>
                 <Line>1.3 A special chapter replaces the chapter's Definition and nothing else. Its Rule and its Writings are the chapter's, unchanged.</Line>
             </Paragraph>

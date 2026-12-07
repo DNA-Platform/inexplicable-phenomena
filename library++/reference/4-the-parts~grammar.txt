@@ -8,9 +8,8 @@ Part              ::= "Part: " Name NL
 
 TableDefinition   ::= Title Book TypeTable Parts
 Parts             ::= PartSection+
-PartSection       ::= Fold Synopsis Contents
+PartSection       ::= Fold Contents
 Fold              ::= "## " Name NL NL
-Synopsis          ::= Inline+ NL NL
 Contents          ::= ( "- " Link NL )+ NL
 
 /* AND A BOOK THAT HAS NO PARTS KEEPS THE ONE SECTION. */

@@ -1,7 +1,7 @@
 import { Append, Chapter, Heading, Line, List, Means, Paragraph, Part, Section, Title } from '@dna-platform/public';
 import { Listing } from './12-the-reference-manual~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>The Tools</Part>
         <Title>[[ An Example Tool ]]</Title>

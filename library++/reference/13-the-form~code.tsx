@@ -1,29 +1,16 @@
-import { $check } from '@dna-platform/chemistry';
-import { $Book, $Chapter, $Heading, $Line, $Paragraph, $Part, $Section, BookSpecification, html, specify } from '@dna-platform/public';
+import { $, $check } from '@dna-platform/chemistry';
+import { $Book, $Chapter, $Cover, $Heading, $Line, $Paragraph, $Part, $Section, $Synopsis, $TableOfContents, BookSpecification, html, specify } from '@dna-platform/public';
+import { $TheLibrary } from './6-the-book~code.tsx';
+import { $ContentTree, ContentTree as contentTree, EditorMode } from './12-the-reference-manual~code.tsx';
 
-// A special chapter is left out: a cover, a synopsis, a table and a part's cover are not written as
-// specifications and have no numbered sections to count. They are found by the mark the counter keeps rather
-// than by the word they wear, because every chapter of this library wears a format of some kind — measured 6
-// December 2026, 0 of 17 chapters of this manual carry none — and only a special chapter takes the canonical
-// mark off itself when it defines.
 const chaptersOf = (book: $Book): $Chapter[] =>
     book.text.find($Chapter).filter(chapter => [...chapter.classes].includes('pd-canonical'));
 
-// find() is one level deep, and a clause stands in a paragraph inside the section rather than in the section.
 const clausesOf = (section: $Section): $Line[] =>
     section.text.find($Paragraph).flatMap(paragraph => paragraph.text.find($Line));
 
 const opening = (writing: $Heading | $Line): string => html.copy(writing.text).trim();
 
-// THE FORM OF A MANUAL'S CHAPTERS, HELD BY THE BOOK AND NOT BY EACH CHAPTER. Doug, 2026-12-06: "We need to
-// specify the reference manual more specifically. Guess and check isn't working." The form had been stated in a
-// chapter of the manual and struck on 21 November 2026 to be specified again from nothing; stated alone it is a
-// convention, and a convention is the thing guess and check is for. Here it is a refusal carrying a sentence, so
-// a chapter written the wrong way does not reach a page for him to find.
-//
-// IT IS THE BOOK'S BECAUSE THE BOOK IS THE LAYOUT, and because a rule said in every chapter is a rule eight
-// chapters can disagree about. Nothing is written in a chapter to opt into this: standing in the manual is the
-// opting in.
 export class ManualSpecification extends BookSpecification {
     @specify('every chapter of a manual stands in a part')
     $everyChapterStandsInAPart(book: $Book): void {
@@ -50,5 +37,31 @@ export class ManualSpecification extends BookSpecification {
                 for (const [index, line] of clausesOf(section).entries())
                     $check(opening(line).startsWith(`${at + 1}.${index + 1} `),
                         `a manual numbers its clauses within their section, and "${chapter.canonical?.name}" stands "${opening(line).slice(0, 32)}" at ${at + 1}.${index + 1}`);
+    }
+}
+
+export class $TheManual extends $TheLibrary {
+    override specification = new ManualSpecification();
+    override get start(): $Chapter | undefined {
+        return this.text.find($Chapter).find(chapter => !chapter.is($Cover) && !chapter.is($Synopsis) && !chapter.is($TableOfContents)) ?? super.start;
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.annotations.add(this,
+            <EditorMode />
+        );
+    }
+
+    protected override $Bound(): void {
+        const table = this.table;
+        if (table !== undefined && table.annotations.expressed($ContentTree) === undefined) {
+            const ContentTree = $(contentTree);
+            table.annotations.add(this,
+                <ContentTree />
+            );
+            table.annotations.define();
+        }
+        super.$Bound();
     }
 }

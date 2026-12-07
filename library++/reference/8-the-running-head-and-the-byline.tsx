@@ -1,4 +1,4 @@
-import { Append, Chapter, Heading, Line, List, Paragraph, Part, Section, Title } from '@dna-platform/public';
+import { Append, Chapter, Heading, Line, List, Means, Paragraph, Part, Section, Title } from '@dna-platform/public';
 import { Listing } from './12-the-reference-manual~code.tsx';
 
 export const chapter = () => (
@@ -9,7 +9,7 @@ export const chapter = () => (
             <Heading>1. The running head</Heading>
             <Paragraph>
                 <List />
-                <Line>1.1 The running head is the book's title alone, the minimal heading in the page's top margin, ruled on 16 November 2026: pressed, it opens the table of contents, except on the table itself, where it opens the cover.</Line>
+                <Line>1.1 The running head is the book's title alone, the minimal heading in the page's top margin, ruled on 16 November 2026. Pressed, it opens the book at its start, <Means>$[[ ./The Book ]]</Means> 2.5, which is the table of contents in a book and the first part in a manual, except on the table itself, where it opens the cover.</Line>
                 <Line>1.2 One running head stands on every page, the title written twice with its destination carried by its own attribute and chosen by the theme in one place; the square to the cover stands beside it everywhere, the table's page like any other, since the table-ness is an attribute and not a different head.</Line>
             </Paragraph>
         </Section>

@@ -77,20 +77,20 @@
     "assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff",
     "assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2",
     "assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf",
-    "assets/books/.synopsis-CDWfQcvw.js",
-    "assets/books/.synopsis-CQ3XbwJ7.js",
-    "assets/books/.synopsis-U5mPosEg.js",
-    "assets/books/6-the-book~code-BvQZ4XCY.js",
-    "assets/books/identity-subject-CQ__2PAb.js",
-    "assets/books/project-HUe2p05m.js",
-    "assets/books/reference-C_kRQUXP.js",
-    "assets/books/subject-CobhRjwX.js",
+    "assets/books/.synopsis-5pcnbyXN.js",
+    "assets/books/.synopsis-Bt9ngQhC.js",
+    "assets/books/.synopsis-JuR5wuJr.js",
+    "assets/books/6-the-book~code-B3LRBha5.js",
+    "assets/books/identity-subject-B-2nqzTc.js",
+    "assets/books/project-D3auRwkl.js",
+    "assets/books/reference-9F2lNtzO.js",
+    "assets/books/subject-IvvFkEWc.js",
     "assets/index-CaH6IAI_.css",
-    "assets/index-D-ju4TM0.js",
+    "assets/index-CjkuorVk.js",
     "assets/shared/_shared_react-6pQpRABW.js",
     "assets/shared/_shared_styled-components-DGpG2R0g.js",
     "assets/shared/at-dna-platform-chemistry-DA5qn-Y5.js",
-    "assets/shared/at-dna-platform-public-chQWeRp_.js",
+    "assets/shared/at-dna-platform-public-oTwMCKmq.js",
     "assets/shared/chemistry-Cg0NX0d6.js",
     "assets/shared/index-DxuSlcUF.js",
     "assets/shared/jsx-runtime-BHIWlbBZ.js",
@@ -102,47 +102,47 @@
   "pages": {
     "/public-library": {
       "folder": ".subject",
-      "digest": "a5331380ae77dedc",
+      "digest": "2236a895af38447e",
       "references": "ad159a53698196f6",
-      "binder": "6a9cabae88b71ed1",
-      "sheet": "sheets/dcdad3cdf9fc.css",
+      "binder": "ae3228eb43afd5da",
+      "sheet": "sheets/b67d0dd82293.css",
       "markup": ".pages/public-library.html"
     },
     "/public-identity": {
       "folder": "identity/.subject",
-      "digest": "1be3ec02a989d54b",
+      "digest": "fd6c840cc25597b6",
       "references": "b77f1fc7460cf04e",
-      "binder": "6a9cabae88b71ed1",
-      "sheet": "sheets/dcdad3cdf9fc.css",
+      "binder": "ae3228eb43afd5da",
+      "sheet": "sheets/b67d0dd82293.css",
       "markup": ".pages/public-identity.html"
     },
     "/public-project": {
       "folder": "project",
-      "digest": "43fe83f296f37138",
+      "digest": "478c8cc79727f363",
       "references": "159720fa55f51d75",
-      "binder": "6a9cabae88b71ed1",
-      "sheet": "sheets/dcdad3cdf9fc.css",
+      "binder": "ae3228eb43afd5da",
+      "sheet": "sheets/b67d0dd82293.css",
       "markup": ".pages/public-project.html"
     },
     "/public-reference-manual": {
       "folder": "reference",
-      "digest": "dbc4e960d9dd94b3",
-      "references": "549825585f3f5b1a",
-      "binder": "6a9cabae88b71ed1",
-      "sheet": "sheets/38ad920296ab.css",
+      "digest": "af1e436410f15366",
+      "references": "47cdfd73e495aa06",
+      "binder": "ae3228eb43afd5da",
+      "sheet": "sheets/17ac5ecde224.css",
       "markup": ".pages/public-reference-manual.html"
     }
   },
   "chunks": {
     ".subject": {
-      "digest": "53a4e8f57b55b0bc",
-      "entry": "assets/books/subject-CobhRjwX.js",
+      "digest": "4e7bb3cfcc3ae2cf",
+      "entry": "assets/books/subject-IvvFkEWc.js",
       "files": [
-        "assets/books/.synopsis-CDWfQcvw.js",
-        "assets/books/.synopsis-CQ3XbwJ7.js",
-        "assets/books/.synopsis-U5mPosEg.js",
-        "assets/books/6-the-book~code-BvQZ4XCY.js",
-        "assets/books/subject-CobhRjwX.js"
+        "assets/books/.synopsis-5pcnbyXN.js",
+        "assets/books/.synopsis-Bt9ngQhC.js",
+        "assets/books/.synopsis-JuR5wuJr.js",
+        "assets/books/6-the-book~code-B3LRBha5.js",
+        "assets/books/subject-IvvFkEWc.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -158,7 +158,10 @@
           "$Content",
           "$Cover",
           "$Format",
+          "$Heading",
           "$Paragraph",
+          "$Part",
+          "$Referent",
           "$Section",
           "$Synopsis",
           "$Table",
@@ -173,6 +176,7 @@
           "Code",
           "Content",
           "Heading",
+          "Letter",
           "Means",
           "Next",
           "Paginated",
@@ -186,6 +190,7 @@
           "Theme",
           "Title",
           "Word",
+          "binder",
           "html",
           "specify"
         ],
@@ -200,12 +205,12 @@
       }
     },
     "identity/.subject": {
-      "digest": "383f58b309a4e593",
-      "entry": "assets/books/identity-subject-CQ__2PAb.js",
+      "digest": "bb7230b09a1766e3",
+      "entry": "assets/books/identity-subject-B-2nqzTc.js",
       "files": [
-        "assets/books/.synopsis-CDWfQcvw.js",
-        "assets/books/6-the-book~code-BvQZ4XCY.js",
-        "assets/books/identity-subject-CQ__2PAb.js"
+        "assets/books/.synopsis-Bt9ngQhC.js",
+        "assets/books/6-the-book~code-B3LRBha5.js",
+        "assets/books/identity-subject-B-2nqzTc.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -221,7 +226,10 @@
           "$Content",
           "$Cover",
           "$Format",
+          "$Heading",
           "$Paragraph",
+          "$Part",
+          "$Referent",
           "$Section",
           "$Synopsis",
           "$Table",
@@ -231,12 +239,14 @@
           "$Word",
           "About",
           "AnnotationSpecification",
+          "Append",
           "Author",
           "Autobiography",
           "Chapter",
           "Code",
           "Content",
           "Heading",
+          "Letter",
           "Means",
           "Next",
           "Paginated",
@@ -250,6 +260,7 @@
           "Theme",
           "Title",
           "Word",
+          "binder",
           "html",
           "specify"
         ],
@@ -264,12 +275,12 @@
       }
     },
     "project": {
-      "digest": "0c530315fd465b2e",
-      "entry": "assets/books/project-HUe2p05m.js",
+      "digest": "3ab4bbb191d25cd2",
+      "entry": "assets/books/project-D3auRwkl.js",
       "files": [
-        "assets/books/.synopsis-CQ3XbwJ7.js",
-        "assets/books/6-the-book~code-BvQZ4XCY.js",
-        "assets/books/project-HUe2p05m.js"
+        "assets/books/.synopsis-JuR5wuJr.js",
+        "assets/books/6-the-book~code-B3LRBha5.js",
+        "assets/books/project-D3auRwkl.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -285,7 +296,10 @@
           "$Content",
           "$Cover",
           "$Format",
+          "$Heading",
           "$Paragraph",
+          "$Part",
+          "$Referent",
           "$Section",
           "$Synopsis",
           "$Table",
@@ -300,6 +314,7 @@
           "Code",
           "Content",
           "Heading",
+          "Letter",
           "Means",
           "Next",
           "Paginated",
@@ -313,6 +328,7 @@
           "Theme",
           "Title",
           "Word",
+          "binder",
           "html",
           "specify"
         ],
@@ -327,12 +343,12 @@
       }
     },
     "reference": {
-      "digest": "397631dcaae65cec",
-      "entry": "assets/books/reference-C_kRQUXP.js",
+      "digest": "18a07dbdf0f9e097",
+      "entry": "assets/books/reference-9F2lNtzO.js",
       "files": [
-        "assets/books/.synopsis-U5mPosEg.js",
-        "assets/books/6-the-book~code-BvQZ4XCY.js",
-        "assets/books/reference-C_kRQUXP.js"
+        "assets/books/.synopsis-5pcnbyXN.js",
+        "assets/books/6-the-book~code-B3LRBha5.js",
+        "assets/books/reference-9F2lNtzO.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -369,6 +385,7 @@
           "Code",
           "Content",
           "Heading",
+          "Letter",
           "Line",
           "List",
           "Means",
@@ -385,6 +402,7 @@
           "Theme",
           "Title",
           "Word",
+          "binder",
           "html",
           "specify"
         ],
@@ -400,10 +418,10 @@
     }
   },
   "shared": {
-    "digest": "3c96e1b07c239a0f",
+    "digest": "faf214cc39759afe",
     "map": {
       "@dna-platform/chemistry": "assets/shared/at-dna-platform-chemistry-DA5qn-Y5.js",
-      "@dna-platform/public": "assets/shared/at-dna-platform-public-chQWeRp_.js",
+      "@dna-platform/public": "assets/shared/at-dna-platform-public-oTwMCKmq.js",
       "react": "assets/shared/react-DCSQQElp.js",
       "react-dom/client": "assets/shared/react-dom-client-DNbMwQ3v.js",
       "react/jsx-runtime": "assets/shared/react-jsx-runtime-GMpOKiQA.js",
@@ -413,7 +431,7 @@
       "assets/shared/_shared_react-6pQpRABW.js",
       "assets/shared/_shared_styled-components-DGpG2R0g.js",
       "assets/shared/at-dna-platform-chemistry-DA5qn-Y5.js",
-      "assets/shared/at-dna-platform-public-chQWeRp_.js",
+      "assets/shared/at-dna-platform-public-oTwMCKmq.js",
       "assets/shared/chemistry-Cg0NX0d6.js",
       "assets/shared/index-DxuSlcUF.js",
       "assets/shared/jsx-runtime-BHIWlbBZ.js",
@@ -424,7 +442,7 @@
     ]
   },
   "app": {
-    "digest": "69ebf156fa164230",
+    "digest": "c65d3a86149eb9a1",
     "files": [
       "assets/KaTeX_AMS-Regular-BQhdFMY1.woff2",
       "assets/KaTeX_AMS-Regular-DMm9YOAa.woff",
@@ -486,7 +504,7 @@
       "assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2",
       "assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf",
       "assets/index-CaH6IAI_.css",
-      "assets/index-D-ju4TM0.js"
+      "assets/index-CjkuorVk.js"
     ],
     "bindings": {
       "@dna-platform/chemistry": [
@@ -506,6 +524,6 @@
         "hydrateRoot"
       ]
     },
-    "shell": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Inexplicable Phenomena</title>\n    <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23faf8f4'/%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%2323262a' stroke-width='2'/%3E%3C/svg%3E\" />\n    <script type=\"module\" crossorigin src=\"/inexplicable-phenomena/assets/index-D-ju4TM0.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/inexplicable-phenomena/assets/index-CaH6IAI_.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
+    "shell": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Inexplicable Phenomena</title>\n    <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23faf8f4'/%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%2323262a' stroke-width='2'/%3E%3C/svg%3E\" />\n    <script type=\"module\" crossorigin src=\"/inexplicable-phenomena/assets/index-CjkuorVk.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/inexplicable-phenomena/assets/index-CaH6IAI_.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
   }
 }

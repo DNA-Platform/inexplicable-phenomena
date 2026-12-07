@@ -10,19 +10,6 @@ const written = (at: string): string => {
     return name === undefined || day === undefined ? at : `${Number(day)} ${name} ${year}`;
 };
 
-// A POST IS A BLOG POST. Doug, 2026-11-21, when this was hedged at him as a styling question: "But literally it
-// will be on the web, with a link, writing my thoughts about a topic. It is MORE real as a blog post than anything
-// else." He is right and the hedge was the error. A book in this library is a metaphor for a thing made of paper
-// and a conversation is a transcript of something that already happened; a post is the thing itself, published at
-// an address, read by whoever follows the link. So it is built as what it is rather than as a chapter pretending.
-//
-// It is still said of a chapter, because that is how every special chapter here works — a base chapter wearing a
-// word, The Book's 1.4, as a cover and a table of contents are. What being a post changes:
-//   - the chapter is not counted. A book numbers its chapters because a reader wants to know where they are in it;
-//     a reader arriving at a post from a link is not anywhere in anything, and "Chapter 1" over a post was wrong.
-//   - the post carries its date, which is what a post has and a chapter does not. It draws where it is written,
-//     under the title, in a time element the machine can read, so the page says when the thought was had.
-// PROXY name.
 export class $Post extends $Annotation {
     specification = new PostSpecification();
     $at = '';

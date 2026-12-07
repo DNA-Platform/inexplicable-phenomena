@@ -5,9 +5,9 @@ export const chapter = () => (
         <Title>[[ The Specification ]]( Sprint 134 )</Title>
         <Paragraph>
             The sprint that says what this library is made of. What a chapter is and how one is written; what a
-            cover is; which words of <Means>$[[ The .Public Reference Manual ]]( Public Reference Manual )</Means>
-            draw each of them; and how every link in the library resolves. Said once, plainly, rather than derived
-            again each time a book is written.
+            cover is; which words of <Means>$[[ The .Public Reference Manual ]]( Public Reference Manual )</Means> draw each of them; and how
+            every link in the library resolves. Said once, plainly, rather than derived again each time a book is
+            written.
         </Paragraph>
         <Paragraph>
             It is said twice over, because a thing said in one form only is a thing nobody can check. Every

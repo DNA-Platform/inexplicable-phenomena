@@ -1,11 +1,10 @@
 import { Chapter, Content, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
 import { TableOfContents } from './9-the-faces~code.tsx';
-import { Fold, Folded } from './4-the-parts~code.tsx';
+import { Fold } from './4-the-parts~code.tsx';
 
 export const chapter = () => (
     <Chapter>
         <TableOfContents />
-        <Folded />
         <Title>
             [[ Table of Contents ]]
         </Title>

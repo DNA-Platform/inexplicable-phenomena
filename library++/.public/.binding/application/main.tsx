@@ -40,6 +40,8 @@ const bookmarkOf = (url: { pathname: string; hash: string }): string =>
 // fragment, so the book is first drawn at the address, and the fragment is a move the router makes
 // once the book listens. Found 2026-09-29 by the manual's explorer, whose spread a fragment opens:
 // loaded at a file's own address, the page kept the printed chapter and never showed the file.
+// A PAGE WITH NO PRINT HAS NOTHING TO AGREE WITH, the dev server's, so it is first drawn at its
+// fragment. Doug, 2026-12-07: "The cover flickers on refresh for non cover chapters."
 let book: $Book | undefined;
 const building = (make: () => ReactElement, place = bookmarkOf(location)): $Book => {
     book = $(make(), Book);
@@ -60,7 +62,7 @@ const loading: Promise<{ book?: () => ReactElement; probe?: unknown }> = probing
 // keeps the served markup, listens from this moment, and replays a click it could not yet
 // answer once the boundary hydrates. The book's chunk is what the boundary waits for.
 const Opened = lazy(() => loading.then(loaded => ({
-    default: probing ? $(loaded.probe as never) as ComponentType : $(building(loaded.book!, bookmarkOf({ pathname: location.pathname, hash: '' }))),
+    default: probing ? $(loaded.probe as never) as ComponentType : $(building(loaded.book!, bookmarkOf({ pathname: location.pathname, hash: served ? '' : location.hash }))),
 })));
 const mount = document.getElementById('root');
 if (!mount) throw new Error('no #root element');

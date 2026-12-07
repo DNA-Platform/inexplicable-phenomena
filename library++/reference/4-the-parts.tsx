@@ -33,9 +33,10 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <List />
-                <Line>3.1 A part's cover is a section of the table of contents: its name, a synopsis of what the part holds, and then the chapters of the part.</Line>
-                <Line>3.2 The synopsis is written in the table and nowhere else, because a part's name is said in every chapter of the part and a synopsis said eight times is eight synopses.</Line>
-                <Line>3.3 Nothing else is written twice. The chapters a part holds are the chapters that wear its name, and the table lists them in the order they stand.</Line>
+                <Line>3.1 A part's cover is a chapter. It wears the part, it is titled as the part is named, and it says in its own words what the part holds.</Line>
+                <Line>3.2 A part's cover is not counted. It is where a reader of the part begins and not a chapter they are anywhere in, so the numbering passes over it.</Line>
+                <Line>3.3 The cover keeps an example beside it, which is the file a reader of the part reads before any chapter of it.</Line>
+                <Line>3.4 Nothing is written twice. The chapters a part holds are the chapters that wear its name, the table lists them in the order they stand, and what the part is is said on its cover and nowhere else.</Line>
             </Paragraph>
             <Example
                 source="source-1"
@@ -43,24 +44,26 @@ export const chapter = () => (
             />
         </Section>
         <Section>
-            <Heading>4. The parts fold</Heading>
+            <Heading>4. The fold</Heading>
             <Paragraph>
-                Doug, 5 December 2026: "They start collapsed and when you click on another one, it is more like a chapter transition."
+                Doug, 7 December 2026: "The table has no indent. It should list the part as the root node."
             </Paragraph>
             <Paragraph>
                 <List />
-                <Line>4.1 A table of contents whose sections are parts is Folded. One section stands open and the rest are shut, which is what makes opening one read as a turn rather than as a disclosure.</Line>
-                <Line>4.2 A fold is the part's name, and it is pressed to open the part. It is a word whose element is a button, which is how this library has made a thing pressable since the bar's switches. It is not a heading: a heading mints a referent and wears a self-reference, and a button inside an anchor is neither valid nor pressable.</Line>
-                <Line>4.3 Folded keeps only the name of the open part. The sections are marked the way a paginated book marks its pages, by moving one class rather than by building anything, so a press costs a paint and never a remount.</Line>
-                <Line>4.4 Where nothing has been pressed, the part holding the open chapter stands open. That is one step from what he asked for and it is deliberate: a reader is never shown a table that does not say where they are. It is his to change.</Line>
+                <Line>4.1 A fold is the part's name at the head of the part's section of the table of contents, the root the part's chapters stand under. A table writes a fold over each part's chapters and nothing else for its parts.</Line>
+                <Line>4.2 A fold is a heading whose words are a reference to the part's cover, so pressing a fold's name is an ordinary chapter turn, on my word of 5 December 2026: "when you click on another one, it is more like a chapter transition." The theme takes the press away from every other heading's link and leaves a fold's, since a fold's goes to its part's cover and its toggle stands inside it.</Line>
+                <Line>4.3 A fold is anonymous. A heading whose words are a reference takes the target's own address for itself, and two elements answering to one address is a page the binder refuses, so the fold keeps the link and gives up the address.</Line>
+                <Line>4.4 A fold holds whether it is shut, and starts open. Before its name it writes a toggle, a word with the role of a button, handed the fold as its folder, whose press shuts or opens that folder and never turns the page. The state is the fold's own field, so a fold shut stays shut across a turn. On my word of 7 December 2026: "Drive the app and check every arrow of the tree... The tree needs to work."</Line>
+                <Line>4.5 A folder is whatever holds whether it is shut, and a toggle is handed any folder. A fold is one; the other is a chapter that keeps several files, <Means>$[[ ./The Reference Manual ]]</Means> 5.3.</Line>
+                <Line>4.6 What a table makes of its folds is not this chapter's. In a manual the table is a content tree and a part is a folder of it, <Means>$[[ ./The Reference Manual ]]</Means>, section 5. On a table's own page, and in a book that is not a manual, a fold is the part's name over its chapters and its toggle is not drawn, <Means>$[[ ./The Faces ]]</Means> 1.5.</Line>
             </Paragraph>
         </Section>
         <Section>
             <Heading>5. What is not built</Heading>
             <Paragraph>
                 <List />
-                <Line>5.1 The example resource a part might show. His "perhaps an example resource for what's in the part" is not built. A part's cover carries a name, a synopsis and its chapters, and nothing beside them.</Line>
-                <Line>5.2 The manual is the only book with parts. The other three keep the one section their tables already have, which the grammar's second form allows, and neither is Folded. See <Means>$[[ ./The Reference Manual ]]</Means> for the tree the editor draws from this same table.</Line>
+                <Line>5.1 The manual is the only book with parts. The other three keep the one section their tables already have, which the grammar's second form allows. See <Means>$[[ ./The Reference Manual ]]</Means>, section 5, for the content tree drawn from this same table.</Line>
+                <Line>5.2 A part's section of the table holds its chapters and no synopsis. The synopsis the grammar once required was struck when the cover became a chapter, since what a part is is said there.</Line>
             </Paragraph>
         </Section>
         <Listing

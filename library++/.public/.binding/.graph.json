@@ -2,23 +2,23 @@
   "books": [
     {
       "folder": ".subject",
-      "digest": "a5331380ae77dedc",
+      "digest": "2236a895af38447e",
       "walked": 38
     },
     {
       "folder": "identity/.subject",
-      "digest": "1be3ec02a989d54b",
-      "walked": 19
+      "digest": "fd6c840cc25597b6",
+      "walked": 21
     },
     {
       "folder": "project",
-      "digest": "43fe83f296f37138",
+      "digest": "478c8cc79727f363",
       "walked": 21
     },
     {
       "folder": "reference",
-      "digest": "dbc4e960d9dd94b3",
-      "walked": 418
+      "digest": "af1e436410f15366",
+      "walked": 481
     }
   ]
 }
