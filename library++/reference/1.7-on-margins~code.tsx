@@ -1,11 +1,12 @@
 import { KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { $, $Atom, $check } from '@dna-platform/chemistry';
-import { $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section, $Title, $Writing, AnnotationSpecification, html, specify } from '@dna-platform/public';
+import { $Annotation, $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section, $Title, $Writing, AnnotationSpecification, html, specify } from '@dna-platform/public';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
 import { Square as square } from './3.4-on-squares~code.tsx';
 
 export class $Notes extends $Atom {
     notes = '';
+    shown = false;
     get all(): Record<string, string> {
         try {
             return JSON.parse(this.notes || '{}');
@@ -17,7 +18,6 @@ export class $Notes extends $Atom {
     of(place: string): string {
         return this.all[place] ?? '';
     }
-
 
     write(place: string, text: string): void {
         const all = this.all;
@@ -37,6 +37,7 @@ export class $Margin extends $Format {
     get noted(): string { return notes.of(this.$place); }
 
     override note(): ReactNode {
+        if (!notes.shown) return null;
         const noted = this.noted;
         const Square = $(square);
         return (
@@ -65,7 +66,7 @@ export class $Margin extends $Format {
     override defines(writing: $Writing): void {
         super.defines(writing);
         writing.classes.add(this, 'pa-margin');
-        if (this.noted !== '') writing.classes.add(this, 'pa-noted');
+        if (notes.shown && this.noted !== '') writing.classes.add(this, 'pa-noted');
     }
 
     override erase(writing: $Writing): void {
@@ -105,6 +106,26 @@ export class MarginSpecification extends AnnotationSpecification {
     }
 }
 
+export class $NotesSwitch extends $Annotation {
+    override note(): ReactNode {
+        const Square = $(square);
+        return (
+            <span className="pd-notes-switch">
+                <Square
+                    pressed={notes.shown}
+                    label="the notes"
+                    press={event => this.press(event)}
+                />
+            </span>
+        );
+    }
+
+    press(event: MouseEvent<HTMLElement>): void {
+        event.preventDefault();
+        notes.shown = !notes.shown;
+    }
+}
+
 export function margins(chapter: $Chapter, author: $Writing): void {
     const book = chapter.book?.title?.name ?? '';
     const title = chapter.title?.name ?? '';
@@ -122,6 +143,14 @@ export function withMargin(writing: $Writing, place: string, author: $Writing): 
     );
 }
 
+export function withNotesSwitch(writing: $Writing, author: $Writing): void {
+    if (writing.annotations.find($NotesSwitch).length > 0) return;
+    const NotesSwitch = $(notesSwitch);
+    writing.annotations.append(author,
+        <NotesSwitch />
+    );
+}
+
 export function writings(of: $Writing): $Writing[] {
     return [...of.text].flatMap(chemical => {
         if (chemical instanceof $Listing) return [];
@@ -132,5 +161,7 @@ export function writings(of: $Writing): $Writing[] {
 }
 
 export const Margin = $($Margin);
+export const NotesSwitch = $($NotesSwitch);
 
 const margin = Margin;
+const notesSwitch = NotesSwitch;

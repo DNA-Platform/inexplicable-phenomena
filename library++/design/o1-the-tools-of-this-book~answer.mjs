@@ -52,6 +52,7 @@ const result = await page.evaluate(given => {
         written += 1;
     }
     atom.notes = JSON.stringify(notes);
+    atom.shown = true;
     delete atom.answers;
     localStorage.setItem('$Chemistry.hydration', JSON.stringify(held));
     location.reload();

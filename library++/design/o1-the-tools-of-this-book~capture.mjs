@@ -7,9 +7,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const library = resolve(here, '..');
 
 const renamed = {
-    $Branch: '$Folder',
-    $Leaf: '$File',
-    $PageLeaf: '$Square',
     $Viewer: '$Sketch',
     $Design: '$DesignBook',
     $DesignAlone: '$Alone',
@@ -163,8 +160,14 @@ const typed = one => {
         if (at.id === 'package/$Annotation') return true;
     return false;
 };
-const glossary = { captured: model.captured, classes: classes.map(one => ({ name: one.name, where: one.where, chapter: one.chapter, typed: typed(one), planned: one.where === 'planned' || one.standing === 'planned', says: one.says[0] ?? '' })) };
-writeFileSync(resolve(here, '../reference/2.3.4-on-code-abstractions~glossary.json'), JSON.stringify(glossary, null, 1));
+const quoted = text => `'${text.replace(/\\/gu, '\\\\').replace(/'/gu, "\\'")}'`;
+const booksOf = { manual: 'Public Reference Manual', package: 'Public Reference Manual', planned: 'Public Designs', identity: 'Public Identity' };
+const referenceOf = one => {
+    const chapter = one.chapter !== '' ? one.chapter : one.where === 'package' ? 'On Public' : '';
+    return chapter === '' ? '' : `$[[ ${chapter} ]]( ${booksOf[one.where]} / ${chapter} )`;
+};
+const entries = classes.map(one => `    { name: ${quoted(one.name)}, where: ${quoted(one.where)}, chapter: ${quoted(one.chapter)}, typed: ${typed(one)}, planned: ${one.where === 'planned' || one.standing === 'planned'}, says: ${quoted(one.says[0] ?? '')}, reference: ${quoted(referenceOf(one))} },`);
+writeFileSync(resolve(here, '../reference/2.3.4-on-code-abstractions~glossary.tsx'), `import type { Entry } from './2.3.3-on-abstractions~code.tsx';\n\nexport const glossary: Entry[] = [\n${entries.join('\n')}\n];\n`);
 
 const counts = Object.fromEntries(Object.keys(order).map(where => [where, classes.filter(one => one.where === where).length]));
 console.log(`${classes.length} classes captured into ${chapters.length} chapters:`, counts, `${classes.filter(one => one.standing === 'renamed').length} renamed, ${classes.filter(one => one.standing === 'struck').length} struck, ${classes.filter(one => one.plannedBase !== undefined).length} to be moved`);

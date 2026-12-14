@@ -116,7 +116,7 @@ export class $Listing extends $Paragraph {
     get language(): string { return this.languages[this.openFile?.$type.replace(/^\./u, '') ?? ''] ?? ''; }
     get component(): ElementType { return listing; }
     get hidden(): boolean { return this.$illustrator === undefined && this.parent instanceof $Chapter && this.editor?.editing === true; }
-    get noting(): string[] { return this.$noting === '' ? [] : this.$noting.split('\n'); }
+    get noting(): string[] { return !notes.shown || this.$noting === '' ? [] : this.$noting.split('\n'); }
     get drafts(): Record<string, string> { return this._drafts ??= {}; }
 
     $Listing(...chemicals: $Chemical[]) {
@@ -163,6 +163,7 @@ export class $Listing extends $Paragraph {
     }
 
     square(place: string, what: string): ReactNode {
+        if (!notes.shown) return null;
         const Square = $(square);
         return (
             <Square

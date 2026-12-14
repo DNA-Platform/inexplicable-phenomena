@@ -28,19 +28,9 @@ declare class $Picture extends $Illustration {
     get nearest(): $Figure | undefined;
 }
 
-declare class $Formal extends $Illustration {
-    get markdown(): string;
-}
-
 declare class $Frontispiece extends $Illustration {
     get front(): $Chapter | undefined;
 }
-
-declare class $Folder extends $Format {}
-
-declare class $File extends $Word {}
-
-declare class $Square extends $File {}
 
 declare class $Alone extends $Option {}
 

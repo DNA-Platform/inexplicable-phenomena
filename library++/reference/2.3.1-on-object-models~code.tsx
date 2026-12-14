@@ -56,7 +56,7 @@ export class $Hierarchy extends $Figure {
     }
     get folded(): string[] { return this.$folded === '' ? [] : this.$folded.split('\n'); }
     get shown(): string[] { return this.$shown === '' ? [] : this.$shown.split('\n'); }
-    get noting(): string[] { return this.$noting === '' ? [] : this.$noting.split('\n'); }
+    get noting(): string[] { return !notes.shown || this.$noting === '' ? [] : this.$noting.split('\n'); }
 
     $Hierarchy(...chemicals: $Chemical[]) {
         this.$Writing(...chemicals);
@@ -90,7 +90,7 @@ export class $Hierarchy extends $Figure {
         const children = this.$depth > 0 && level >= this.$depth ? [] : this.children(of, model);
         const folded = this.folded.includes(of.id);
         const shown = this.shown.includes(of.id);
-        const note = notes.of(of.id);
+        const note = notes.shown ? notes.of(of.id) : '';
         const className = ['pd-card', `pd-${of.standing}`, folded ? 'pd-folded' : '', shown ? 'pd-shown' : '', note !== '' ? 'pd-noted' : ''].filter(Boolean).join(' ');
         return (
             <div
@@ -179,6 +179,7 @@ export class $Hierarchy extends $Figure {
     }
 
     square(of: Class): ReactNode {
+        if (!notes.shown) return null;
         const Square = $(square);
         return (
             <Square

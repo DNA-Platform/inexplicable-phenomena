@@ -83,29 +83,29 @@
     "assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff",
     "assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2",
     "assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf",
-    "assets/books/.synopsis-C9p73scp.js",
-    "assets/books/.synopsis-CHOdrQY_.js",
-    "assets/books/.synopsis-D729uEXd.js",
-    "assets/books/.synopsis-DJz6FoWx.js",
-    "assets/books/.synopsis-DURliBAB.js",
-    "assets/books/.synopsis-Dmn8ulzT.js",
-    "assets/books/1.1-on-contents~code-BOZAetRv.js",
-    "assets/books/2.3.2-on-wireframes~code-BAHRV3Jd.js",
-    "assets/books/2.3.4-on-code-abstractions~code-DkGoA9TY.js",
-    "assets/books/chemistry-B0xZid9_.js",
-    "assets/books/design-WkW4jk6i.js",
-    "assets/books/identity-subject-Dp0GfOn9.js",
-    "assets/books/project-_GVhpPwN.js",
-    "assets/books/public-YA5v69_H.js",
-    "assets/books/reference-Dt4oUHFc.js",
-    "assets/books/subject-Be3s9_zX.js",
+    "assets/books/.synopsis-BMwISXqZ.js",
+    "assets/books/.synopsis-BZLm_RBq.js",
+    "assets/books/.synopsis-CjTAdOw6.js",
+    "assets/books/.synopsis-CxQjzFpB.js",
+    "assets/books/.synopsis-DWRqbcBD.js",
+    "assets/books/.synopsis-TRE58Fyu.js",
+    "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
+    "assets/books/2.3.2-on-wireframes~code-DnyPswhy.js",
+    "assets/books/2.3.4-on-code-abstractions~code-BmvqqMAL.js",
+    "assets/books/chemistry-BKpQETpH.js",
+    "assets/books/design-CZY3HS0c.js",
+    "assets/books/identity-subject-CbIZdGo1.js",
+    "assets/books/project-DRsv4l5G.js",
+    "assets/books/public-qDqqsNBB.js",
+    "assets/books/reference-Zk7hLQ2K.js",
+    "assets/books/subject-D2pb7hmv.js",
+    "assets/index-Bvq2L1wt.js",
     "assets/index-CaH6IAI_.css",
-    "assets/index-jaisTh77.js",
     "assets/shared/_commonjsHelpers-CV2jkJYL.js",
     "assets/shared/_shared_react-DVCk5qLh.js",
     "assets/shared/_shared_styled-components-D3wDz5B1.js",
     "assets/shared/at-dna-platform-chemistry-CdgL1ZWd.js",
-    "assets/shared/at-dna-platform-public-C9TQFwYT.js",
+    "assets/shared/at-dna-platform-public-CGubcjyP.js",
     "assets/shared/chemistry-D2I7RQFI.js",
     "assets/shared/highlight-js-COdkCt9U.js",
     "assets/shared/index-DxuSlcUF.js",
@@ -116,10 +116,10 @@
     "assets/shared/styled-components-CJkYcT8q.js"
   ],
   "placed": [
-    "sheets/fe2706c5adaf.css",
-    "sheets/3b1754f6ff1a.css",
-    "sheets/01ea5b4d72d9.css",
-    "sheets/2d81deccbf49.css",
+    "sheets/baaa55924f1f.css",
+    "sheets/d146510b0526.css",
+    "sheets/381dfd2e3baa.css",
+    "sheets/11e12f35cd23.css",
     "design/1.1-the-book~page.html",
     "design/2.1-the-manuals-parts~sketch.html",
     "identity/.subject/3-my-sense-of-organization~chapters.png",
@@ -128,70 +128,70 @@
   "pages": {
     "/public": {
       "folder": ".public",
-      "digest": "281add51fc4742f0",
+      "digest": "d28853ffe9367e3e",
       "references": "9a6082f7d5ad4a3c",
       "binder": "ae3228eb43afd5da",
-      "sheet": "sheets/fe2706c5adaf.css",
+      "sheet": "sheets/baaa55924f1f.css",
       "markup": ".pages/public.html"
     },
     "/public-library": {
       "folder": ".subject",
-      "digest": "c2999c4961bbd1ba",
+      "digest": "251b157ff632ecb2",
       "references": "9c664815416b687c",
       "binder": "ae3228eb43afd5da",
-      "sheet": "sheets/3b1754f6ff1a.css",
+      "sheet": "sheets/d146510b0526.css",
       "markup": ".pages/public-library.html"
     },
     "/chemistry": {
       "folder": "chemistry",
-      "digest": "50abbcc00557eb83",
+      "digest": "0bd42e067214ebca",
       "references": "a8ac59beb1f54e64",
       "binder": "ae3228eb43afd5da",
-      "sheet": "sheets/01ea5b4d72d9.css",
+      "sheet": "sheets/381dfd2e3baa.css",
       "markup": ".pages/chemistry.html"
     },
     "/public-designs": {
       "folder": "design",
-      "digest": "33ce07019e2d29f9",
+      "digest": "be2457cb19986fa2",
       "references": "afe96469f611f8f4",
       "binder": "ae3228eb43afd5da",
-      "sheet": "sheets/2d81deccbf49.css",
+      "sheet": "sheets/11e12f35cd23.css",
       "markup": ".pages/public-designs.html"
     },
     "/public-identity": {
       "folder": "identity/.subject",
-      "digest": "5b25ae30cb1528ee",
+      "digest": "d63643d85a00e0c3",
       "references": "226a1dee43ef7521",
       "binder": "ae3228eb43afd5da",
-      "sheet": "sheets/3b1754f6ff1a.css",
+      "sheet": "sheets/d146510b0526.css",
       "markup": ".pages/public-identity.html"
     },
     "/public-project": {
       "folder": "project",
-      "digest": "5755b349d1f5d9af",
+      "digest": "ad40d56ef73a66de",
       "references": "b1c756eccffff5da",
       "binder": "ae3228eb43afd5da",
-      "sheet": "sheets/3b1754f6ff1a.css",
+      "sheet": "sheets/d146510b0526.css",
       "markup": ".pages/public-project.html"
     },
     "/public-reference-manual": {
       "folder": "reference",
-      "digest": "7a9fbd54b5e1722f",
-      "references": "19785d24341ade49",
+      "digest": "13f1b1748b616a07",
+      "references": "801b2ecb3b4080d4",
       "binder": "ae3228eb43afd5da",
-      "sheet": "sheets/01ea5b4d72d9.css",
+      "sheet": "sheets/381dfd2e3baa.css",
       "markup": ".pages/public-reference-manual.html"
     }
   },
   "chunks": {
     ".public": {
-      "digest": "4ab81cb0ed2dff9d",
-      "entry": "assets/books/public-YA5v69_H.js",
+      "digest": "0ae158a86567f41b",
+      "entry": "assets/books/public-qDqqsNBB.js",
       "files": [
-        "assets/books/.synopsis-CHOdrQY_.js",
-        "assets/books/1.1-on-contents~code-BOZAetRv.js",
-        "assets/books/2.3.4-on-code-abstractions~code-DkGoA9TY.js",
-        "assets/books/public-YA5v69_H.js"
+        "assets/books/.synopsis-BZLm_RBq.js",
+        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
+        "assets/books/2.3.4-on-code-abstractions~code-BmvqqMAL.js",
+        "assets/books/public-qDqqsNBB.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -228,6 +228,7 @@
           "BookSpecification",
           "Code",
           "Content",
+          "FigureSpecification",
           "Line",
           "List",
           "Means",
@@ -236,6 +237,7 @@
           "Parenthetical",
           "Part",
           "Reference",
+          "Referent",
           "Section",
           "Self",
           "Subject",
@@ -265,17 +267,17 @@
       }
     },
     ".subject": {
-      "digest": "a1d5bfbbba1643c9",
-      "entry": "assets/books/subject-Be3s9_zX.js",
+      "digest": "69c1bf00dacaa4a1",
+      "entry": "assets/books/subject-D2pb7hmv.js",
       "files": [
-        "assets/books/.synopsis-C9p73scp.js",
-        "assets/books/.synopsis-CHOdrQY_.js",
-        "assets/books/.synopsis-D729uEXd.js",
-        "assets/books/.synopsis-DJz6FoWx.js",
-        "assets/books/.synopsis-DURliBAB.js",
-        "assets/books/.synopsis-Dmn8ulzT.js",
-        "assets/books/1.1-on-contents~code-BOZAetRv.js",
-        "assets/books/subject-Be3s9_zX.js"
+        "assets/books/.synopsis-BMwISXqZ.js",
+        "assets/books/.synopsis-BZLm_RBq.js",
+        "assets/books/.synopsis-CjTAdOw6.js",
+        "assets/books/.synopsis-CxQjzFpB.js",
+        "assets/books/.synopsis-DWRqbcBD.js",
+        "assets/books/.synopsis-TRE58Fyu.js",
+        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
+        "assets/books/subject-D2pb7hmv.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -342,13 +344,13 @@
       }
     },
     "chemistry": {
-      "digest": "1ae8cb90bcb6084b",
-      "entry": "assets/books/chemistry-B0xZid9_.js",
+      "digest": "92e0c1c70c560a9c",
+      "entry": "assets/books/chemistry-BKpQETpH.js",
       "files": [
-        "assets/books/.synopsis-Dmn8ulzT.js",
-        "assets/books/1.1-on-contents~code-BOZAetRv.js",
-        "assets/books/2.3.4-on-code-abstractions~code-DkGoA9TY.js",
-        "assets/books/chemistry-B0xZid9_.js"
+        "assets/books/.synopsis-DWRqbcBD.js",
+        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
+        "assets/books/2.3.4-on-code-abstractions~code-BmvqqMAL.js",
+        "assets/books/chemistry-BKpQETpH.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -385,12 +387,14 @@
           "BookSpecification",
           "Code",
           "Content",
+          "FigureSpecification",
           "Means",
           "Paginated",
           "Paragraph",
           "Parenthetical",
           "Part",
           "Reference",
+          "Referent",
           "Section",
           "Self",
           "Subject",
@@ -420,14 +424,14 @@
       }
     },
     "design": {
-      "digest": "dfb938d24ddea4da",
-      "entry": "assets/books/design-WkW4jk6i.js",
+      "digest": "0bd5cc643df2a6de",
+      "entry": "assets/books/design-CZY3HS0c.js",
       "files": [
-        "assets/books/.synopsis-DURliBAB.js",
-        "assets/books/1.1-on-contents~code-BOZAetRv.js",
-        "assets/books/2.3.2-on-wireframes~code-BAHRV3Jd.js",
-        "assets/books/2.3.4-on-code-abstractions~code-DkGoA9TY.js",
-        "assets/books/design-WkW4jk6i.js"
+        "assets/books/.synopsis-TRE58Fyu.js",
+        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
+        "assets/books/2.3.2-on-wireframes~code-DnyPswhy.js",
+        "assets/books/2.3.4-on-code-abstractions~code-BmvqqMAL.js",
+        "assets/books/design-CZY3HS0c.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -464,6 +468,7 @@
           "BookSpecification",
           "Code",
           "Content",
+          "FigureSpecification",
           "Heading",
           "Line",
           "List",
@@ -473,6 +478,7 @@
           "Parenthetical",
           "Part",
           "Reference",
+          "Referent",
           "Section",
           "Self",
           "Subject",
@@ -503,12 +509,12 @@
       }
     },
     "identity/.subject": {
-      "digest": "e60f12b737eb2b3f",
-      "entry": "assets/books/identity-subject-Dp0GfOn9.js",
+      "digest": "e39daec20acbf08f",
+      "entry": "assets/books/identity-subject-CbIZdGo1.js",
       "files": [
-        "assets/books/.synopsis-DJz6FoWx.js",
-        "assets/books/1.1-on-contents~code-BOZAetRv.js",
-        "assets/books/identity-subject-Dp0GfOn9.js"
+        "assets/books/.synopsis-CxQjzFpB.js",
+        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
+        "assets/books/identity-subject-CbIZdGo1.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -578,12 +584,12 @@
       }
     },
     "project": {
-      "digest": "4240c8cd233febf7",
-      "entry": "assets/books/project-_GVhpPwN.js",
+      "digest": "13dade0ba81c7181",
+      "entry": "assets/books/project-DRsv4l5G.js",
       "files": [
-        "assets/books/.synopsis-C9p73scp.js",
-        "assets/books/1.1-on-contents~code-BOZAetRv.js",
-        "assets/books/project-_GVhpPwN.js"
+        "assets/books/.synopsis-BMwISXqZ.js",
+        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
+        "assets/books/project-DRsv4l5G.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -649,14 +655,14 @@
       }
     },
     "reference": {
-      "digest": "2eeb80c0336bf92c",
-      "entry": "assets/books/reference-Dt4oUHFc.js",
+      "digest": "f11326de1ad83486",
+      "entry": "assets/books/reference-Zk7hLQ2K.js",
       "files": [
-        "assets/books/.synopsis-D729uEXd.js",
-        "assets/books/1.1-on-contents~code-BOZAetRv.js",
-        "assets/books/2.3.2-on-wireframes~code-BAHRV3Jd.js",
-        "assets/books/2.3.4-on-code-abstractions~code-DkGoA9TY.js",
-        "assets/books/reference-Dt4oUHFc.js"
+        "assets/books/.synopsis-CjTAdOw6.js",
+        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
+        "assets/books/2.3.2-on-wireframes~code-DnyPswhy.js",
+        "assets/books/2.3.4-on-code-abstractions~code-BmvqqMAL.js",
+        "assets/books/reference-Zk7hLQ2K.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -679,6 +685,7 @@
           "$Heading",
           "$Paragraph",
           "$Part",
+          "$Reference",
           "$Referent",
           "$Section",
           "$Synopsis",
@@ -693,6 +700,7 @@
           "BookSpecification",
           "Code",
           "Content",
+          "FigureSpecification",
           "Heading",
           "Means",
           "Mention",
@@ -701,6 +709,7 @@
           "Parenthetical",
           "Part",
           "Reference",
+          "Referent",
           "Section",
           "Self",
           "Subject",
@@ -731,10 +740,10 @@
     }
   },
   "shared": {
-    "digest": "a6e8c5cea9a01170",
+    "digest": "d0f7ae447c84fc62",
     "map": {
       "@dna-platform/chemistry": "assets/shared/at-dna-platform-chemistry-CdgL1ZWd.js",
-      "@dna-platform/public": "assets/shared/at-dna-platform-public-C9TQFwYT.js",
+      "@dna-platform/public": "assets/shared/at-dna-platform-public-CGubcjyP.js",
       "highlight.js": "assets/shared/highlight-js-COdkCt9U.js",
       "react": "assets/shared/react--e8LEFcK.js",
       "react-dom/client": "assets/shared/react-dom-client-DNbMwQ3v.js",
@@ -746,7 +755,7 @@
       "assets/shared/_shared_react-DVCk5qLh.js",
       "assets/shared/_shared_styled-components-D3wDz5B1.js",
       "assets/shared/at-dna-platform-chemistry-CdgL1ZWd.js",
-      "assets/shared/at-dna-platform-public-C9TQFwYT.js",
+      "assets/shared/at-dna-platform-public-CGubcjyP.js",
       "assets/shared/chemistry-D2I7RQFI.js",
       "assets/shared/highlight-js-COdkCt9U.js",
       "assets/shared/index-DxuSlcUF.js",
@@ -758,7 +767,7 @@
     ]
   },
   "app": {
-    "digest": "bb85bf0b738db1ee",
+    "digest": "e2b319f81deef115",
     "files": [
       "assets/KaTeX_AMS-Regular-BQhdFMY1.woff2",
       "assets/KaTeX_AMS-Regular-DMm9YOAa.woff",
@@ -819,8 +828,8 @@
       "assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff",
       "assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2",
       "assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf",
-      "assets/index-CaH6IAI_.css",
-      "assets/index-jaisTh77.js"
+      "assets/index-Bvq2L1wt.js",
+      "assets/index-CaH6IAI_.css"
     ],
     "bindings": {
       "@dna-platform/chemistry": [
@@ -840,7 +849,7 @@
         "hydrateRoot"
       ]
     },
-    "shell": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Inexplicable Phenomena</title>\n    <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23faf8f4'/%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%2323262a' stroke-width='2'/%3E%3C/svg%3E\" />\n    <script type=\"module\" crossorigin src=\"/inexplicable-phenomena/assets/index-jaisTh77.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/inexplicable-phenomena/assets/index-CaH6IAI_.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
+    "shell": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Inexplicable Phenomena</title>\n    <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23faf8f4'/%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%2323262a' stroke-width='2'/%3E%3C/svg%3E\" />\n    <script type=\"module\" crossorigin src=\"/inexplicable-phenomena/assets/index-Bvq2L1wt.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/inexplicable-phenomena/assets/index-CaH6IAI_.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
   },
   "face": ".public/.public"
 }

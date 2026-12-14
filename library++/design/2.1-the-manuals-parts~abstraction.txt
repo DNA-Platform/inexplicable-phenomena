@@ -1,4 +1,4 @@
-[ Under On Designs ]  Where the Illustrations Go
+[ Under On Designs ]
   On Books
   ├── On Designs
   │     ├── On Object Models
@@ -10,7 +10,7 @@
 
   nothing else moves
 
-[ A Part of Their Own ]  Where the Illustrations Go
+[ A Part of Their Own ]
   On Illustrations                 what every book shows beside its Page
   ├── On Listings                  code
   ├── On Abstractions              drawn in characters, any book

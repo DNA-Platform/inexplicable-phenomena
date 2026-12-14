@@ -1,7 +1,6 @@
 import { Append, Means, Paragraph, Part, Title } from '@dna-platform/public';
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Hierarchy, ObjectModel } from '../reference/2.3.1-on-object-models~code.tsx';
-import { Specification } from '../reference/2.4.5-on-specifications~code.tsx';
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
 
 export const chapter = () => (
@@ -25,7 +24,7 @@ export const chapter = () => (
         </Paragraph>
         <Hierarchy root="manual/$Abstraction" />
         <Paragraph>
-            An Abstraction is an illustration drawn in characters, light on dark, and any book may have one; a Code Abstraction is the kind a design book keeps of its code. Its drawings go down the Illustrator, each a plate of its own with a lighter border; a press on one takes the Page to the section that discusses it, and a press on a box opens the place that documents the class, in a tab of its own. Both are built, in <Means>$[[ On Abstractions ]]( Public Reference Manual / On Abstractions )</Means> and <Means>$[[ On Code Abstractions ]]( Public Reference Manual / On Code Abstractions )</Means>.
+            An Abstraction is an illustration drawn in characters, light on dark, and any book may have one; a Code Abstraction is the kind a design book keeps of its code. Its drawings go down the Illustrator, each on a plate of its own; a press on one takes the Page to the Drawing that discusses it, the same drawing set as a figure in the words, and a press on a box opens the place that documents the class, in a tab of its own. Both are built, in <Means>$[[ On Abstractions ]]( Public Reference Manual / On Abstractions )</Means> and <Means>$[[ On Code Abstractions ]]( Public Reference Manual / On Code Abstractions )</Means>.
         </Paragraph>
         <Paragraph>
             A Figure on the Page holds an illustration, with its caption and its controls, and the same illustration stands in the Illustrator, the more immersive space, so a page often shows one in both.
@@ -33,7 +32,6 @@ export const chapter = () => (
         <Paragraph>
             A Sketch is drawn in HTML and a Code Abstraction in characters, and both are designs. Is Design a class they both extend, or a type said of either in a design book, carrying its versions and its devices? Both are drawn beside.
         </Paragraph>
-        <Specification />
         <Paragraph>
             Design Book or Sketchbook, Sketch or Screen, Object Model or Class Hierarchy are open.
         </Paragraph>
@@ -50,12 +48,6 @@ export const chapter = () => (
             type=".json"
         >
             ![[ model.json ]]
-        </Append>
-        <Append
-            identifier="specification"
-            type=".md"
-        >
-            ![[ specification.md ]]
         </Append>
     </Chapter>
 );

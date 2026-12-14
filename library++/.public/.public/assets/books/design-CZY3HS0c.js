@@ -1,4 +1,4 @@
-var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});import{jsx as e,jsxs as i,Fragment as ee}from"react/jsx-runtime";import{$ as g}from"@dna-platform/chemistry";import{Theme as ne,$Cover as ie,$TableOfContents as ae,html as te,$Annotation as re,Title as u,Author as se,Subject as oe,Section as p,Paragraph as t,Content as m,Parenthetical as de,Word as I,Part as b,Svg as ce,Means as r,Append as d,Heading as h,List as pe,Line as $}from"@dna-platform/public";import{css as _}from"styled-components";import{d as ge,W as ue,e as le,m as me,f as be,g as he,w as $e,h as ke,i as fe,j as ve,k as we,O as ye,C as l,a as xe,T as C,b as Ie,c as Ce,F as D,A as De,P as K,l as k,L as We,n as B,o as Ae}from"./1.1-on-contents~code-BOZAetRv.js";import{$ as Re,C as J,A as Te}from"./2.3.4-on-code-abstractions~code-DkGoA9TY.js";import{c as Oe}from"./.synopsis-DURliBAB.js";import{W as Ne,H as c,O as x}from"./2.3.2-on-wireframes~code-BAHRV3Jd.js";import"highlight.js";import"react";const F=class F extends ge{parts(){return[...super.parts(),this.viewer(),this.hierarchy()]}viewer(){return _`
+var Z=Object.defineProperty;var o=(V,n)=>Z(V,"name",{value:n,configurable:!0});import{jsx as e,jsxs as i,Fragment as X}from"react/jsx-runtime";import{$ as g}from"@dna-platform/chemistry";import{Theme as ee,$Cover as ne,$TableOfContents as ie,html as ae,$Annotation as te,Title as u,Author as re,Subject as se,Section as p,Paragraph as t,Content as m,Parenthetical as oe,Word as I,Part as b,Svg as de,Means as r,Append as d,Heading as h,List as ce,Line as $}from"@dna-platform/public";import{css as q}from"styled-components";import{d as pe,W as ge,e as ue,m as le,f as me,g as be,w as he,h as $e,i as ke,j as fe,k as ve,l as we,O as ye,C as l,a as xe,T as C,b as Ie,c as Ce,F as D,A as De,P as z,n as k,L as Ae,o as Re,p as We}from"./1.1-on-contents~code-Cm5RYS2Z.js";import{$ as Te,D as Oe,C as K,A as Ne}from"./2.3.4-on-code-abstractions~code-BmvqqMAL.js";import{c as Se}from"./.synopsis-TRE58Fyu.js";import{W as Be,H as c,O as x}from"./2.3.2-on-wireframes~code-DnyPswhy.js";import"highlight.js";import"react";const P=class P extends pe{parts(){return[...super.parts(),this.viewer(),this.hierarchy()]}viewer(){return q`
             .pd-viewer { --width: 1536; --height: 864; --bezel: 14; --chin: 14; --radius: 14; --screen-radius: 3; --base: 18; --overhang: 64; --frame: color-mix(in oklch, var(--night) 84%, var(--glow)); --frame-line: color-mix(in oklch, var(--glow) 55%, transparent); }
             .pd-design.pa-tablet-device .pd-viewer, .pd-viewer .pd-preview.pd-tablet { --width: 820; --height: 1180; --bezel: 26; --chin: 26; --radius: 46; --screen-radius: 18; --base: 0; --overhang: 0; }
             .pd-design.pa-phone-device .pd-viewer, .pd-viewer .pd-preview.pd-phone { --width: 390; --height: 844; --bezel: 16; --chin: 16; --radius: 58; --screen-radius: 44; --base: 0; --overhang: 0; }
@@ -33,7 +33,7 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
             .pd-design.pa-design-alone .pd-viewer .pd-stage { container-type: normal; }
             .pd-design.pa-design-alone .pd-viewer .pd-device { position: static; transform: none; }
             .pd-design.pa-design-alone .pd-viewer .pd-screen iframe, .pd-design.pa-design-alone .pd-viewer .pd-screen img { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100vh; }
-        `}hierarchy(){return _`
+        `}hierarchy(){return q`
             .pd-hierarchy { --card-ink: var(--glow); --card-dim: var(--dim); --card-rule: color-mix(in oklch, var(--glow) 18%, transparent); --card-new: var(--string); --card-said: var(--name); --card-note: var(--note); display: block; padding: 10px 14px 12px 6px; background: var(--night); margin-block: ${({theme:n})=>n.space}; font: 400 12.5px/20px ${({theme:n})=>n.codeFont}; color: var(--card-ink); }
             .pd-listing .pd-hierarchy { margin: 0; padding: 10px 14px 14px 6px; background: none; }
             .pd-hierarchy .pd-card { margin: 0; padding: 0; }
@@ -65,10 +65,10 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
             .pd-hierarchy .pd-card.pd-noted > .pd-card-head > .pd-square { color: ${({theme:n})=>n.dougsTiffanyBlue}; }
             .pd-hierarchy .pd-note { display: block; box-sizing: border-box; width: calc(100% - 18px); margin: 2px 0 6px 18px; padding: 4px 10px; border: 0; border-inline-start: 2px solid ${({theme:n})=>n.dougsTiffanyBlue}; background: var(--card-note); font: 400 ${({theme:n})=>n.size}/1.45 ${({theme:n})=>n.font}; color: var(--card-ink); white-space: pre-wrap; }
             .pd-hierarchy textarea.pd-note { field-sizing: content; min-height: 3lh; overflow: hidden; outline: 0; resize: none; }
-        `}};o(F,"$DesignTheme");let A=F;const Se=g(A),L=class L extends Re{get devices(){return[U,Q,V]}get device(){return this.devices.findIndex(n=>this.annotations.expressed(n)!==void 0)}key(n){if(!(n.defaultPrevented||n.repeat||n.metaKey||n.ctrlKey||n.altKey)&&!this.typing(n)){switch(n.key){case"1":case"2":case"3":this.show(this.devices[Number(n.key)-1]);break;case"f":case"F":this.toggle(W);break;case"Escape":if(![this.$is].flat().includes(W))return super.key(n);this.$is=[this.$is].flat().filter(a=>a!==W);break;default:return super.key(n)}n.preventDefault()}}show(n){const a=[this.$is].flat().filter(s=>!this.devices.includes(s));this.$is=a,this.$is=[n,...a]}toggle(n){const a=[this.$is].flat();this.$is=a.includes(n)?a.filter(s=>s!==n):[n,...a]}popOut(n,a=String(this.device)){super.popOut(n,a)}reopen(n){super.reopen(n);const a=this.devices[Number(n[1])];a!==void 0&&this.show(a)}$Define(){super.$Define(),this.classes.add(this,"pd-design");const n=g(S),a=g(ue);this.annotations.add(this,e(n,{}),e(a,{}))}$Bound(){for(const a of this.text.find(le))!a.is(ie)&&!a.is(ae)&&me(a,this);super.$Bound();const n=this.table?.annotations.expressed(be)?.text.find(he)[0];n!==void 0&&$e(n,`${this.title?.name??""} / Navigator / Contents`,this)}};o(L,"$Design");let f=L;const y=class y extends re{constructor(){super(...arguments),this.specification=new ye}defines(n){for(const a of n.annotations.after(this))a instanceof y&&n.annotations.express(a,!1)}erase(n){n.classes.revert(this)}};o(y,"$Device");let v=y;const M=class M extends v{defines(n){super.defines(n),n.classes.add(this,"pa-phone-device")}};o(M,"$PhoneDevice");let R=M;const E=class E extends v{defines(n){super.defines(n),n.classes.add(this,"pa-tablet-device")}};o(E,"$TabletDevice");let T=E;const j=class j extends v{defines(n){super.defines(n),n.classes.add(this,"pa-desktop-device")}};o(j,"$DesktopDevice");let O=j;const H=class H extends ke{defines(n){n.classes.add(this,"pa-design-alone")}};o(H,"$DesignAlone");let w=H;const q=class q extends fe{constructor(){super(...arguments),this.designs=[".html",".png",".jpg"],this.sizes={phone:[390,844],tablet:[820,1180],desktop:[1536,864]}}get component(){return P}get files(){return super.files.filter(n=>this.designs.includes(n.$type))}get address(){return this.openFile===void 0?"":te.copy(this.openFile.text).trim()}get designBook(){const n=this.book;return n instanceof f?n:void 0}get alone(){const n=this.book?.annotations;return n?.expressed(ve)!==void 0||n?.expressed(w)!==void 0}write(){const n=this.openFile;if(n===void 0||this.hidden)return null;if(this.alone)return i(ee,{children:[this.options(),e("div",{className:"pd-stage",children:this.device(n,"")})]});const a=["phone","tablet","desktop"];return e("div",{className:"pd-previews",children:[2,1,0].map(s=>i("div",{className:`pd-preview pd-${a[s]}`,children:[i("span",{className:"pd-caption",children:[a[s],this.square(this.place(a[s]),`the ${a[s]}`)]}),e("div",{className:"pd-frame",children:this.device(n,a[s],()=>this.choose(n,a[s]))}),this.noting.includes(this.place(a[s]))?this.writing(this.place(a[s]),`the ${a[s]}`):null]},a[s]))})}device(n,a,s){return i("div",{className:"pd-device",children:[i("div",{className:"pd-body",children:[i("div",{className:"pd-screen",children:[this.draw(n,a),s===void 0?null:e("button",{type:"button",className:"pd-open","aria-label":"open this design in a browser tab of its own",onClick:s})]}),e("span",{className:"pd-island"}),e("span",{className:"pd-lens"})]}),e("div",{className:"pd-base"})]})}choose(n,a){const[s,Z]=this.sizes[a]??this.sizes.desktop;open(`${this.address}?device=${a}`,`${n.$identifier}-${a}`,`popup,width=${s},height=${Z}`)}options(){const n=g(we),a=[G,z,S];return i("span",{className:"pd-options",children:[e("span",{className:"pd-phone",children:e(n,{annotation:G,family:a,children:"phone"})}),e("span",{className:"pd-tablet",children:e(n,{annotation:z,family:a,children:"tablet"})}),e("span",{className:"pd-desktop",children:e(n,{annotation:S,family:a,children:"desktop"})})]})}draw(n,a){return n.$type!==".html"?e("img",{src:this.address,alt:""}):e("iframe",{src:a===""?this.address:`${this.address}?device=${a}`,title:`${n.$identifier}${n.$type}`,onLoad:this.loaded})}loaded(n){const a=this.designBook;n.currentTarget.contentWindow?.addEventListener("keydown",s=>{s.key.startsWith("Arrow")||a?.key(s)})}$Define(){super.$Define(),this.classes.add(this,"pd-viewer","pd-illustration")}};o(q,"$Viewer");let N=q;const Be=g(f),U=g(R),Q=g(T),V=g(O),W=g(w),P=g(N);g(Be,ne)(Se);const G=U,z=Q,S=V,Pe=o(()=>i(l,{children:[e(xe,{}),i(u,{children:["[The .Public Designs](/inexplicable-phenomena/public-designs/)",e(C,{children:"The"}),e(C,{children:".Public"}),e(C,{children:"Designs"})]}),e(se,{children:"[Doug](/inexplicable-phenomena/public-identity/)"}),e(oe,{children:"[Inexplicable Phenomena](/inexplicable-phenomena/public-library/)"}),e(Ie,{children:"The designs of the library, one chapter each."})]}),"chapter$b"),Fe=o(()=>i(l,{children:[e(Ce,{}),e(u,{children:"[Table of Contents](/inexplicable-phenomena/public-designs/#table-of-contents)"}),i(p,{children:[e(D,{children:"[The Class Hierarchy](/inexplicable-phenomena/public-designs/#the-class-hierarchy)"}),e(t,{children:e(m,{children:"[The Book](/inexplicable-phenomena/public-designs/#the-book)"})}),e(t,{children:e(m,{children:"[The Design](/inexplicable-phenomena/public-designs/#the-design)"})}),e(t,{children:e(m,{children:"[The Manual](/inexplicable-phenomena/public-designs/#the-manual)"})}),e(t,{children:e(m,{children:"[The Library](/inexplicable-phenomena/public-designs/#the-library)"})}),e(t,{children:e(m,{children:"[The Biography](/inexplicable-phenomena/public-designs/#the-biography)"})})]}),i(p,{children:[e(D,{children:"[On Reference Manuals](/inexplicable-phenomena/public-designs/#on-reference-manuals)"}),e(t,{children:e(m,{children:"[The Manual's Parts](/inexplicable-phenomena/public-designs/#the-manuals-parts)"})}),e(t,{children:e(m,{children:"[The Manual's Questions](/inexplicable-phenomena/public-designs/#the-manuals-questions)"})}),i(t,{children:[e(de,{}),e(I,{children:e(m,{children:"[Public Designs](/inexplicable-phenomena/public-designs/)"})}),e(I,{children:e(m,{children:"[Synopsis](/inexplicable-phenomena/public-designs/#synopsis)"})}),e(I,{children:e(m,{children:"[Table of Contents](/inexplicable-phenomena/public-designs/#table-of-contents)"})})]})]}),i(p,{children:[e(De,{}),e(D,{children:"[Appendix](/inexplicable-phenomena/public-designs/#the-tools-of-this-book)"}),e(t,{children:e(m,{children:"[The Tools of This Book](/inexplicable-phenomena/public-designs/#the-tools-of-this-book)"})})]})]}),"chapter$a"),Le=o(()=>i(l,{children:[e(K,{}),e(b,{children:"The Class Hierarchy"}),e(u,{children:"[The Class Hierarchy](/inexplicable-phenomena/public-designs/#the-class-hierarchy)"}),e(ce,{identifier:"books",type:".svg"}),i(t,{children:["The library is a closed set of four books on one base. ",e(r,{children:"[The Book](/inexplicable-phenomena/public-designs/#the-book)"})," is the base, everything every Book is made of. ",e(r,{children:"[The Design](/inexplicable-phenomena/public-designs/#the-design)"})," and ",e(r,{children:"[The Manual](/inexplicable-phenomena/public-designs/#the-manual)"})," have their own versions of it. ",e(r,{children:"[The Library](/inexplicable-phenomena/public-designs/#the-library)"})," and ",e(r,{children:"[The Biography](/inexplicable-phenomena/public-designs/#the-biography)"})," use it as it is, with a theme and an illustration of their own. Each chapter is a walk through its classes, one figure at a time, with the decision beside each, and the whole model beside the words to browse and annotate."]}),e(d,{identifier:"books",type:".svg",children:`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="206" viewBox="0 0 640 206" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="currentColor">
+        `}};o(P,"$DesignTheme");let R=P;const Pe=g(R),F=class F extends Te{get devices(){return[J,U,Q]}get device(){return this.devices.findIndex(n=>this.annotations.expressed(n)!==void 0)}key(n){if(!(n.defaultPrevented||n.repeat||n.metaKey||n.ctrlKey||n.altKey)&&!this.typing(n)){switch(n.key){case"1":case"2":case"3":this.show(this.devices[Number(n.key)-1]);break;case"f":case"F":this.toggle(A);break;case"Escape":if(![this.$is].flat().includes(A))return super.key(n);this.$is=[this.$is].flat().filter(a=>a!==A);break;default:return super.key(n)}n.preventDefault()}}show(n){const a=[this.$is].flat().filter(s=>!this.devices.includes(s));this.$is=a,this.$is=[n,...a]}toggle(n){const a=[this.$is].flat();this.$is=a.includes(n)?a.filter(s=>s!==n):[n,...a]}popOut(n,a=String(this.device)){super.popOut(n,a)}reopen(n){super.reopen(n);const a=this.devices[Number(n[1])];a!==void 0&&this.show(a)}$Define(){super.$Define(),this.classes.add(this,"pd-design");const n=g(S),a=g(ge);this.annotations.add(this,e(n,{}),e(a,{}))}$Bound(){for(const a of this.text.find(ue))!a.is(ne)&&!a.is(ie)&&le(a,this);super.$Bound();const n=this.table?.annotations.expressed(me)?.text.find(be)[0];n!==void 0&&(he(n,`${this.title?.name??""} / Navigator / Contents`,this),$e(n,this))}};o(F,"$Design");let f=F;const y=class y extends te{constructor(){super(...arguments),this.specification=new ye}defines(n){for(const a of n.annotations.after(this))a instanceof y&&n.annotations.express(a,!1)}erase(n){n.classes.revert(this)}};o(y,"$Device");let v=y;const L=class L extends v{defines(n){super.defines(n),n.classes.add(this,"pa-phone-device")}};o(L,"$PhoneDevice");let W=L;const M=class M extends v{defines(n){super.defines(n),n.classes.add(this,"pa-tablet-device")}};o(M,"$TabletDevice");let T=M;const E=class E extends v{defines(n){super.defines(n),n.classes.add(this,"pa-desktop-device")}};o(E,"$DesktopDevice");let O=E;const j=class j extends ke{defines(n){n.classes.add(this,"pa-design-alone")}};o(j,"$DesignAlone");let w=j;const H=class H extends fe{constructor(){super(...arguments),this.designs=[".html",".png",".jpg"],this.sizes={phone:[390,844],tablet:[820,1180],desktop:[1536,864]}}get component(){return B}get files(){return super.files.filter(n=>this.designs.includes(n.$type))}get address(){return this.openFile===void 0?"":ae.copy(this.openFile.text).trim()}get designBook(){const n=this.book;return n instanceof f?n:void 0}get alone(){const n=this.book?.annotations;return n?.expressed(ve)!==void 0||n?.expressed(w)!==void 0}write(){const n=this.openFile;if(n===void 0||this.hidden)return null;if(this.alone)return i(X,{children:[this.options(),e("div",{className:"pd-stage",children:this.device(n,"")})]});const a=["phone","tablet","desktop"];return e("div",{className:"pd-previews",children:[2,1,0].map(s=>i("div",{className:`pd-preview pd-${a[s]}`,children:[i("span",{className:"pd-caption",children:[a[s],this.square(this.place(a[s]),`the ${a[s]}`)]}),e("div",{className:"pd-frame",children:this.device(n,a[s],()=>this.choose(n,a[s]))}),this.noting.includes(this.place(a[s]))?this.writing(this.place(a[s]),`the ${a[s]}`):null]},a[s]))})}device(n,a,s){return i("div",{className:"pd-device",children:[i("div",{className:"pd-body",children:[i("div",{className:"pd-screen",children:[this.draw(n,a),s===void 0?null:e("button",{type:"button",className:"pd-open","aria-label":"open this design in a browser tab of its own",onClick:s})]}),e("span",{className:"pd-island"}),e("span",{className:"pd-lens"})]}),e("div",{className:"pd-base"})]})}choose(n,a){const[s,Y]=this.sizes[a]??this.sizes.desktop;open(`${this.address}?device=${a}`,`${n.$identifier}-${a}`,`popup,width=${s},height=${Y}`)}options(){const n=g(we),a=[_,G,S];return i("span",{className:"pd-options",children:[e("span",{className:"pd-phone",children:e(n,{annotation:_,family:a,children:"phone"})}),e("span",{className:"pd-tablet",children:e(n,{annotation:G,family:a,children:"tablet"})}),e("span",{className:"pd-desktop",children:e(n,{annotation:S,family:a,children:"desktop"})})]})}draw(n,a){return n.$type!==".html"?e("img",{src:this.address,alt:""}):e("iframe",{src:a===""?this.address:`${this.address}?device=${a}`,title:`${n.$identifier}${n.$type}`,onLoad:this.loaded})}loaded(n){const a=this.designBook;n.currentTarget.contentWindow?.addEventListener("keydown",s=>{s.key.startsWith("Arrow")||a?.key(s)})}$Define(){super.$Define(),this.classes.add(this,"pd-viewer","pd-illustration")}};o(H,"$Viewer");let N=H;const Fe=g(f),J=g(W),U=g(T),Q=g(O),A=g(w),B=g(N);g(Fe,ee)(Pe);const _=J,G=U,S=Q,Le=o(()=>i(l,{children:[e(xe,{}),i(u,{children:["[The .Public Designs](/inexplicable-phenomena/public-designs/)",e(C,{children:"The"}),e(C,{children:".Public"}),e(C,{children:"Designs"})]}),e(re,{children:"[Doug](/inexplicable-phenomena/public-identity/)"}),e(se,{children:"[Inexplicable Phenomena](/inexplicable-phenomena/public-library/)"}),e(Ie,{children:"The designs of the library, one chapter each."})]}),"chapter$b"),Me=o(()=>i(l,{children:[e(Ce,{}),e(u,{children:"[Table of Contents](/inexplicable-phenomena/public-designs/#table-of-contents)"}),i(p,{children:[e(D,{children:"[The Class Hierarchy](/inexplicable-phenomena/public-designs/#the-class-hierarchy)"}),e(t,{children:e(m,{children:"[The Book](/inexplicable-phenomena/public-designs/#the-book)"})}),e(t,{children:e(m,{children:"[The Design](/inexplicable-phenomena/public-designs/#the-design)"})}),e(t,{children:e(m,{children:"[The Manual](/inexplicable-phenomena/public-designs/#the-manual)"})}),e(t,{children:e(m,{children:"[The Library](/inexplicable-phenomena/public-designs/#the-library)"})}),e(t,{children:e(m,{children:"[The Biography](/inexplicable-phenomena/public-designs/#the-biography)"})})]}),i(p,{children:[e(D,{children:"[On Reference Manuals](/inexplicable-phenomena/public-designs/#on-reference-manuals)"}),e(t,{children:e(m,{children:"[The Manual's Parts](/inexplicable-phenomena/public-designs/#the-manuals-parts)"})}),e(t,{children:e(m,{children:"[The Manual's Questions](/inexplicable-phenomena/public-designs/#the-manuals-questions)"})}),i(t,{children:[e(oe,{}),e(I,{children:e(m,{children:"[Public Designs](/inexplicable-phenomena/public-designs/)"})}),e(I,{children:e(m,{children:"[Synopsis](/inexplicable-phenomena/public-designs/#synopsis)"})}),e(I,{children:e(m,{children:"[Table of Contents](/inexplicable-phenomena/public-designs/#table-of-contents)"})})]})]}),i(p,{children:[e(De,{}),e(D,{children:"[Appendix](/inexplicable-phenomena/public-designs/#the-tools-of-this-book)"}),e(t,{children:e(m,{children:"[The Tools of This Book](/inexplicable-phenomena/public-designs/#the-tools-of-this-book)"})})]})]}),"chapter$a"),Ee=o(()=>i(l,{children:[e(z,{}),e(b,{children:"The Class Hierarchy"}),e(u,{children:"[The Class Hierarchy](/inexplicable-phenomena/public-designs/#the-class-hierarchy)"}),e(de,{identifier:"books",type:".svg"}),i(t,{children:["The library is a closed set of four books on one base. ",e(r,{children:"[The Book](/inexplicable-phenomena/public-designs/#the-book)"})," is the base, everything every Book is made of. ",e(r,{children:"[The Design](/inexplicable-phenomena/public-designs/#the-design)"})," and ",e(r,{children:"[The Manual](/inexplicable-phenomena/public-designs/#the-manual)"})," have their own versions of it. ",e(r,{children:"[The Library](/inexplicable-phenomena/public-designs/#the-library)"})," and ",e(r,{children:"[The Biography](/inexplicable-phenomena/public-designs/#the-biography)"})," use it as it is, with a theme and an illustration of their own. Each chapter is a walk through its classes, one figure at a time, with the decision beside each, and the whole model beside the words to browse and annotate."]}),e(d,{identifier:"books",type:".svg",children:`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="206" viewBox="0 0 640 206" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="currentColor">
 <text x="0" y="12" font-size="10" font-weight="600" letter-spacing=".06em" fill="currentColor" fill-opacity=".6">THE FOUR BOOKS, AND THE BASE THEY SHARE</text><path d="M2,29 l5,5 l5,-5" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><line x1="7" y1="41" x2="7" y2="101" stroke="currentColor" stroke-opacity=".22"/><text x="18" y="35" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="currentColor" fill-opacity=".6" >$Book</text><path d="M22,51 l5,5 l5,-5" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><line x1="27" y1="63" x2="27" y2="101" stroke="currentColor" stroke-opacity=".22"/><text x="38" y="57" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="currentColor" >$ReferenceManual</text><path d="M42,73 l5,5 l5,-5" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><line x1="47" y1="85" x2="47" y2="101" stroke="currentColor" stroke-opacity=".22"/><text x="58" y="79" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="currentColor" >$DesignBook</text><text x="145.75" y="79" font-style="italic" font-size="12" fill="currentColor" fill-opacity=".6">was $Design, the book; a stand-in</text><rect x="63" y="93" width="8" height="8" fill="none" stroke="currentColor" stroke-opacity=".5"/><text x="78" y="101" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="currentColor" >$WristDesignBook</text><text x="202" y="101" font-style="italic" font-size="12" fill="currentColor" fill-opacity=".6">the example</text><path d="M2,117 l5,5 l5,-5" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><line x1="7" y1="129" x2="7" y2="145" stroke="currentColor" stroke-opacity=".22"/><text x="18" y="123" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="currentColor" fill-opacity=".6" >$Subject</text><rect x="23" y="137" width="8" height="8" fill="none" stroke="currentColor" stroke-opacity=".5"/><text x="38" y="145" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="currentColor" >the library’s catalogue</text><text x="212.75" y="145" font-style="italic" font-size="12" fill="currentColor" fill-opacity=".6">on the base</text><path d="M2,161 l5,5 l5,-5" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><line x1="7" y1="173" x2="7" y2="189" stroke="currentColor" stroke-opacity=".22"/><text x="18" y="167" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="currentColor" fill-opacity=".6" >$Autobiography</text><rect x="23" y="181" width="8" height="8" fill="none" stroke="currentColor" stroke-opacity=".5"/><text x="38" y="189" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="currentColor" >the identity book</text><text x="169.25" y="189" font-style="italic" font-size="12" fill="currentColor" fill-opacity=".6">on the base</text>
 </svg>
-`})]}),"chapter$9"),Me=o(()=>i(l,{children:[e(b,{children:"The Class Hierarchy"}),i(u,{children:["[The Book](/inexplicable-phenomena/public-designs/#the-book)",e(k,{children:"Everything Every Book Is Made Of"})]}),e(Ne,{identifier:"regions",type:".json"}),i(t,{children:["A Book is read through three regions: the Navigator, the Page and the Illustrator. The Theme lays them out, three columns on a desktop and one on a phone, so there is no mode: what a reader chooses is an annotation of the Book. The whole model stands beside this chapter, every class with its members and a square for a note, captured off the code by a tool in the ",e(r,{children:"[appendix](/inexplicable-phenomena/public-designs/#the-tools-of-this-book)"}),"; what is planned is read off the design file beside it, which is where a class is added, moved or renamed. Each figure below starts at one class of the model, and a press on a name opens its members. Every title and paragraph of this book has a square of its own at its right, under the pointer."]}),i(p,{children:[e(h,{children:"The Book and Its Types"}),e(c,{root:"manual/$Book"}),i(t,{children:["The library's own Book, under the package's name as the manual rules, with one type, the ",e(r,{children:"[Reference Manual](/inexplicable-phenomena/public-designs/#the-manual)"}),", and the ",e(r,{children:"[Design Book](/inexplicable-phenomena/public-designs/#the-design)"})," a type of that. Every other book is a Book as it is."]})]}),i(p,{children:[e(h,{children:"The Navigator"}),e(We,{}),e(c,{root:"planned/$Navigator manual/$ContentTree manual/$Folder manual/$File"}),i(t,{children:["The instrument a reader finds their way with. The ",e(r,{children:"[Content Tree](/inexplicable-phenomena/public-reference-manual/#on-content-trees)"})," is its first component, reading the table's parts, chapters and files and never the written table. Branch, Leaf and Page Leaf become Folder, File and Square, because a name says what it draws."]})]}),i(p,{children:[e(h,{children:"The Illustrator"}),e(c,{root:"planned/$Illustrator planned/$Illustration"}),i(t,{children:["The instrument a Chapter illustrates its point with. One class, composed with Illustrations, which are Figures shown beside the Page instead of in it: a ",e(r,{children:"[Listing](/inexplicable-phenomena/public-reference-manual/#on-listings)"})," shows code, a ",e(r,{children:"[Design](/inexplicable-phenomena/public-designs/#the-design)"})," the design of an interface, a Picture a photograph or a painting, the Formal the Chapter as its formal text. A generic would type the pane and nothing more, and a subclass per Book would double the hierarchy."]}),e(c,{root:"manual/$Switch manual/$Option"}),i(t,{children:["What a reader presses is a ",e(r,{children:"[Switch](/inexplicable-phenomena/public-reference-manual/#on-switches)"}),", and a Switch says an Option of the Book, each costing one paint. The arrow at the right of the bar says Words Away: the Illustrator slides over the Page, and the arrow turns to bring it back. Alone gives the illustration the window."]})]}),i(p,{children:[e(h,{children:"The Theme"}),e(c,{root:"manual/$Theme planned/$ChapterTheme"}),i(t,{children:["One paper, one ink and one type; a Book changes its accents, as atlas.love does for each photograph, every colour named and sampled from something real. A Chapter weighs in one level down through a Format whose ",e(r,{children:"[Theme](/inexplicable-phenomena/public-reference-manual/#on-themes)"})," extends the Book's, because themes nest."]})]}),i(p,{children:[e(h,{children:"What a Book Keeps"}),e(c,{root:"planned/$Kept package/$Note manual/$Margin planned/$Reviewing manual/$Notes manual/$Journey"}),e(t,{children:"A browser keeps four things of a library between visits: where each book was left open, the path taken through the library in a day, what the reader pressed, and what the reader wrote. The first name offered for the thing that holds them was a reader. A reader is a person, and a person is not in the library; the package says as much, naming its reader once, in the clause that a reaction holds how its writing struck its reader. What is in the library is what the person leaves behind."}),i(t,{children:["The library's own words already hold three of the four. A bookmark is where a book was left open, and the package's Book keeps one. A journey is the path taken, and ",e(r,{children:"[On Journeys](/inexplicable-phenomena/public-reference-manual/#on-journeys)"})," says it is kept in the browser and starts again each morning. A note holds what was noted of its writing. The fourth, what was pressed, is an Option, said of the Book. None of them wants a holder; each of them wants to be kept. Reading, the dual of Writing, was weighed and set aside, since a reading is of one book and the keeping is of the library; Copy, the library's physical word, collides with the verb."]}),e(t,{children:"So the statefulness of the library is one word, said of a writing: kept. Kept is said of a Book, and its bookmark survives a refresh. Kept is said of a Note, and the note survives, by its place. Kept is said of an Option, and whether it is said survives. Kept is the library's one reach into chemistry, where an atom's fields survive by the same means; nothing else in a library persists, and no book's code reaches past the package for it again. Journey and Notes, which reach past it today, are the two classes this replaces."}),e(t,{children:"A kept note is kept by its place: the book, the chapter, the writing's position in the chapter and its first words. The position survives a rewording, and the words say which paragraph it was when the chapter is reordered. Every writing can say its place."}),i(t,{children:["A ",e(r,{children:"[Margin](/inexplicable-phenomena/public-reference-manual/#on-margins)"})," is said of a title, a heading or a paragraph: the square at the writing's right under the pointer, then the note under the writing. Reviewing is the Option that says a Margin of every writing in the book, always there and off until asked. This book says it of every chapter already, which is why every paragraph here has a square. Notes, the atom beside the Margin, keeps the notes until Kept is built, and goes when it is."]}),e(t,{children:"A chapter is read as a document: a title, headings, paragraphs and figures, with nothing of the interface in it until the reader asks. A square exists only under the pointer, a note is drawn in the margin's colour under its writing, and a book that is not reviewing holds nothing but the writing."}),e(B,{})]}),i(p,{children:[e(h,{children:"What Goes"}),e(c,{root:"manual/$Mode"}),e(t,{children:"A Book has no pages and no modes, so nothing is named for one."})]}),e(P,{}),e(J,{}),e(d,{identifier:"page",type:".html",children:"/inexplicable-phenomena/design/1.1-the-book~page.html"}),e(d,{identifier:"regions",type:".json",children:`{
+`})]}),"chapter$9"),je=o(()=>i(l,{children:[e(b,{children:"The Class Hierarchy"}),i(u,{children:["[The Book](/inexplicable-phenomena/public-designs/#the-book)",e(k,{children:"Everything Every Book Is Made Of"})]}),e(Be,{identifier:"regions",type:".json"}),i(t,{children:["A Book is read through three regions: the Navigator, the Page and the Illustrator. The Theme lays them out, three columns on a desktop and one on a phone, so there is no mode: what a reader chooses is an annotation of the Book. The whole model stands beside this chapter, every class with its members and a square for a note, captured off the code by a tool in the ",e(r,{children:"[appendix](/inexplicable-phenomena/public-designs/#the-tools-of-this-book)"}),"; what is planned is read off the design file beside it, which is where a class is added, moved or renamed. Each figure below starts at one class of the model, and a press on a name opens its members. Every title and paragraph of this book has a square of its own at its right, under the pointer."]}),i(p,{children:[e(h,{children:"The Book and Its Types"}),e(Oe,{name:"Book",children:"The Book, what it has one of and what it holds"}),i(t,{children:["The library's own Book, under the package's name as the manual rules, with one type, the ",e(r,{children:"[Reference Manual](/inexplicable-phenomena/public-designs/#the-manual)"}),", and the ",e(r,{children:"[Design Book](/inexplicable-phenomena/public-designs/#the-design)"})," a type of that. Every other book is a Book as it is."]})]}),i(p,{children:[e(h,{children:"The Navigator"}),e(Ae,{}),e(c,{root:"planned/$Navigator manual/$ContentTree manual/$Folder manual/$File"}),i(t,{children:["The instrument a reader finds their way with. The ",e(r,{children:"[Content Tree](/inexplicable-phenomena/public-reference-manual/#on-content-trees)"})," is its first component, reading the table's parts, chapters and files and never the written table. Branch, Leaf and Page Leaf become Folder, File and Square, because a name says what it draws."]})]}),i(p,{children:[e(h,{children:"The Illustrator"}),e(c,{root:"planned/$Illustrator planned/$Illustration"}),i(t,{children:["The instrument a Chapter illustrates its point with. One class, composed with Illustrations, which are Figures shown beside the Page instead of in it: a ",e(r,{children:"[Listing](/inexplicable-phenomena/public-reference-manual/#on-listings)"})," shows code, a ",e(r,{children:"[Design](/inexplicable-phenomena/public-designs/#the-design)"})," the design of an interface, a Picture a photograph or a painting, the Formal the Chapter as its formal text. A generic would type the pane and nothing more, and a subclass per Book would double the hierarchy."]}),e(c,{root:"manual/$Switch manual/$Option"}),i(t,{children:["What a reader presses is a ",e(r,{children:"[Switch](/inexplicable-phenomena/public-reference-manual/#on-switches)"}),", and a Switch says an Option of the Book, each costing one paint. The arrow at the right of the bar says Words Away: the Illustrator slides over the Page, and the arrow turns to bring it back. Alone gives the illustration the window."]})]}),i(p,{children:[e(h,{children:"The Theme"}),e(c,{root:"manual/$Theme planned/$ChapterTheme"}),i(t,{children:["One paper, one ink and one type; a Book changes its accents, as atlas.love does for each photograph, every colour named and sampled from something real. A Chapter weighs in one level down through a Format whose ",e(r,{children:"[Theme](/inexplicable-phenomena/public-reference-manual/#on-themes)"})," extends the Book's, because themes nest."]})]}),i(p,{children:[e(h,{children:"What a Book Keeps"}),e(c,{root:"planned/$Kept package/$Note manual/$Margin planned/$Reviewing manual/$Notes manual/$Journey"}),e(t,{children:"A browser keeps four things of a library between visits: where each book was left open, the path taken through the library in a day, what the reader pressed, and what the reader wrote. The first name offered for the thing that holds them was a reader. A reader is a person, and a person is not in the library; the package says as much, naming its reader once, in the clause that a reaction holds how its writing struck its reader. What is in the library is what the person leaves behind."}),i(t,{children:["The library's own words already hold three of the four. A bookmark is where a book was left open, and the package's Book keeps one. A journey is the path taken, and ",e(r,{children:"[On Journeys](/inexplicable-phenomena/public-reference-manual/#on-journeys)"})," says it is kept in the browser and starts again each morning. A note holds what was noted of its writing. The fourth, what was pressed, is an Option, said of the Book. None of them wants a holder; each of them wants to be kept. Reading, the dual of Writing, was weighed and set aside, since a reading is of one book and the keeping is of the library; Copy, the library's physical word, collides with the verb."]}),e(t,{children:"So the statefulness of the library is one word, said of a writing: kept. Kept is said of a Book, and its bookmark survives a refresh. Kept is said of a Note, and the note survives, by its place. Kept is said of an Option, and whether it is said survives. Kept is the library's one reach into chemistry, where an atom's fields survive by the same means; nothing else in a library persists, and no book's code reaches past the package for it again. Journey and Notes, which reach past it today, are the two classes this replaces."}),e(t,{children:"A kept note is kept by its place: the book, the chapter, the writing's position in the chapter and its first words. The position survives a rewording, and the words say which paragraph it was when the chapter is reordered. Every writing can say its place."}),i(t,{children:["A ",e(r,{children:"[Margin](/inexplicable-phenomena/public-reference-manual/#on-margins)"})," is said of a title, a heading or a paragraph: the square at the writing's right under the pointer, then the note under the writing. Reviewing is the Option that says a Margin of every writing in the book, always there and off until asked. This book says it of every chapter already, which is why every paragraph here has a square. Notes, the atom beside the Margin, keeps the notes until Kept is built, and goes when it is."]}),e(t,{children:"A chapter is read as a document: a title, headings, paragraphs and figures, with nothing of the interface in it until the reader asks. A square exists only under the pointer, a note is drawn in the margin's colour under its writing, and a book that is not reviewing holds nothing but the writing."}),e(Re,{})]}),i(p,{children:[e(h,{children:"What Goes"}),e(c,{root:"manual/$Mode"}),e(t,{children:"A Book has no pages and no modes, so nothing is named for one."})]}),e(B,{}),e(K,{}),e(d,{identifier:"page",type:".html",children:"/inexplicable-phenomena/design/1.1-the-book~page.html"}),e(d,{identifier:"regions",type:".json",children:`{
     "title": "The Three Regions",
     "devices": {
         "desktop": { "caption": "A desktop: three columns, laid out by the Theme. Press a region.", "ratio": 1.75 },
@@ -100,7 +100,7 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
         }
     ]
 }
-`}),e(d,{identifier:"abstraction",type:".txt",children:`[ Book ]  The Book and Its Types
+`}),e(d,{identifier:"abstraction",type:".txt",children:`[ Book ]
                 ┌────────┐
                 │  Book  │
                 └───┬────┘
@@ -117,7 +117,7 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
    │ Reference Manual │ ────────▶ │    Book     │
    └──────────────────┘           └─────────────┘
 
-[ Writing ]  The Book and Its Types
+[ Writing ]
   ┌─────────────┐
   │ Book        │  ‹Theme›  ‹Paginated›
   └──────┬──────┘
@@ -158,7 +158,7 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
   │ Front       │ ─── the Book draws its cover as a front
   └─────────────┘
 
-[ Annotation ]  What a Book Keeps
+[ Annotation ]
   ┌────────────┐
   │ Annotation │  what is said of a writing
   └──┬─────────┘
@@ -171,7 +171,7 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
      ├── Part         said of a chapter
      └── Append       said of a chapter
 
-[ Manual ]  The Book and Its Types
+[ Manual ]
   ┌──────────────────┐  is a △   ┌──────┐
   │ Reference Manual │ ────────▶ │ Book │
   └────────┬─────────┘           └──────┘
@@ -179,12 +179,82 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
   ┌────────┴─────────┐
   │ Chapter          │  ‹Part Cover›  ‹Part›
   └──────────────────┘
-     read in the editor: the Content Tree, the Page,
+     read in three regions: the Navigator, the Page,
      and the Illustrator with its Listings
 
-  ┌────────┐  is a △   ┌──────────────────┐
-  │ Design │ ────────▶ │ Reference Manual │
-  └────────┘           └──────────────────┘
+  ┌─────────────┐  is a △   ┌──────────────────┐
+  │ Design Book │ ────────▶ │ Reference Manual │
+  └─────────────┘           └──────────────────┘
+
+[ Navigator ]
+  ┌──────────────┐
+  │ Navigator    │  how a reader finds their way
+  └──────┬───────┘
+         │ ◆ has one
+  ┌──────┴───────┐
+  │ Content Tree │  the Contents, drawn the way a code
+  └──────┬───────┘  editor draws its file tree
+         │ ◆ holds many
+  ┌──────┴───────┐
+  │ Part         │  opens and shuts
+  └──────┬───────┘
+         │ ◆ holds many
+  ┌──────┴───────┐
+  │ Chapter      │  opens to what is appended beside it
+  └──────┬───────┘
+         │ ◆ holds many
+  ┌──────┴───────┐
+  │ Append       │  a resource: code, a drawing, a design
+  └──────────────┘
+    the file tree is the inspiration for the control,
+    and the library is what it holds
+
+[ Illustrator ]
+  ┌─────────────┐
+  │ Illustrator │  beside the Page, or slid over it
+  └──────┬──────┘
+         │ ◆ holds many
+  ┌──────┴───────┐
+  │ Illustration │  a Figure shown beside the Page
+  └──┬───────────┘
+     △
+     ├── Listing        code, and the Abstraction
+     ├── Design         a Sketch or an Object Model
+     ├── Picture        a photograph or a painting
+     └── Frontispiece   the front, beside the title
+
+  ┌─────────┐   ◆ has one   ┌─────────────┐
+  │ Drawing │ ────────────▶ │ Abstraction │  the same drawing, on the Page
+  └─────────┘               └─────────────┘
+
+  ┌────────┐   says   ┌────────┐
+  │ Switch │ ───────▶ │ Option │  what a reader pressed
+  └────────┘          └────────┘
+
+[ Theme ]
+  ┌───────┐
+  │ Theme │  said of a Book: one paper, one ink, one type
+  └──┬────┘
+     △
+     ├── Library Theme
+     └── Identity Theme
+
+  ┌───────────────┐   ◆ has one   ┌───────┐
+  │ Chapter Theme │ ────────────▶ │ Theme │  extends its Book's
+  └───────────────┘               └───────┘
+     a Format said of a Chapter, one level down
+
+[ Kept ]
+  ┌──────┐
+  │ Kept │  said of a writing, it survives a refresh
+  └──┬───┘
+     ├── of a Book      its bookmark
+     ├── of a Note      by its place
+     └── of an Option   whether it is said
+
+  ┌───────┐   ┌─────────┐
+  │ Notes │   │ Journey │  atoms today, which Kept replaces
+  └───────┘   └─────────┘
 `}),e(d,{identifier:"model",type:".json",children:`{
  "captured": "2026-12-15",
  "classes": [
@@ -3837,6 +3907,12 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
      "scope": "public"
     },
     {
+     "kind": "field",
+     "name": "shown",
+     "signature": "shown = false",
+     "scope": "public"
+    },
+    {
      "kind": "getter",
      "name": "all",
      "signature": "get all(): Record<string, string>",
@@ -3939,6 +4015,32 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
      "signature": "get notes(): $Note[]",
      "scope": "public",
      "planned": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$NotesSwitch",
+   "name": "$NotesSwitch",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: MouseEvent<HTMLElement>): void",
+     "scope": "public"
     }
    ]
   },
@@ -4305,6 +4407,12 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
      "scope": "protected"
     },
     {
+     "kind": "field",
+     "name": "sizes",
+     "signature": "sizes: Record<string, [number, number]>",
+     "scope": "protected"
+    },
+    {
      "kind": "getter",
      "name": "component",
      "signature": "get component(): ElementType",
@@ -4320,8 +4428,8 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
     },
     {
      "kind": "getter",
-     "name": "source",
-     "signature": "get source(): string",
+     "name": "address",
+     "signature": "get address(): string",
      "scope": "public"
     },
     {
@@ -4346,13 +4454,13 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
     {
      "kind": "method",
      "name": "device",
-     "signature": "device(file: $Append, press?: () => void): ReactNode",
+     "signature": "device(file: $Append, device: string, press?: () => void): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "choose",
-     "signature": "choose(file: $Append, device: number): void",
+     "signature": "choose(file: $Append, device: string): void",
      "scope": "public"
     },
     {
@@ -4365,7 +4473,7 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
     {
      "kind": "method",
      "name": "draw",
-     "signature": "draw(file: $Append): ReactNode",
+     "signature": "draw(file: $Append, device: string): ReactNode",
      "scope": "public"
     },
     {
@@ -4792,6 +4900,13 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
    "members": [
     {
      "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
      "name": "drawings",
      "signature": "drawings = ['.txt']",
      "scope": "protected"
@@ -4806,6 +4921,12 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
      "kind": "field",
      "name": "$spot",
      "signature": "$spot = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$over",
+     "signature": "$over = ''",
      "scope": "public"
     },
     {
@@ -4850,26 +4971,68 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
     },
     {
      "kind": "method",
-     "name": "plate",
-     "signature": "plate(plate: Plate, index: number, plates: Plate[]): ReactNode",
+     "name": "drawingOf",
+     "signature": "drawingOf(plate: Plate): $Drawing | undefined",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "menu",
-     "signature": "menu(plate: Plate, plates: Plate[]): ReactNode",
+     "name": "address",
+     "signature": "address(plate: Plate): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "lit",
+     "signature": "lit(index: number): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "plate",
+     "signature": "plate(plate: Plate, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "figure",
+     "signature": "figure(plate: Plate, drawing: $Drawing): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "columns",
+     "signature": "columns(art: Art): CSSProperties",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "art",
+     "signature": "art(art: Art, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "heading",
+     "signature": "heading(name: ReactNode): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "bracketed",
+     "signature": "bracketed(plate: Plate): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "caption",
+     "signature": "caption(drawing: $Drawing): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "title",
      "signature": "title(plate: Plate): ReactNode",
-     "scope": "public"
-    },
-    {
-     "kind": "method",
-     "name": "other",
-     "signature": "other(plate: Plate, at: number): ReactNode",
      "scope": "public"
     },
     {
@@ -4892,27 +5055,128 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
     },
     {
      "kind": "method",
+     "name": "dim",
+     "signature": "dim(name: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "pressed",
      "signature": "pressed(plate: Plate, event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turned",
-     "signature": "turned(plate: Plate, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "go",
+     "signature": "go(address: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Drawing",
+   "name": "$Drawing",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "manual",
+   "file": "reference/2.3.3-on-abstractions~code.tsx",
+   "chapter": "On Abstractions",
+   "standing": "standing",
+   "says": [
+    "a drawing names one its file holds",
+    "a drawing stands beside the abstraction that shows its file",
+    "a drawing stands once in its chapter",
+    "the drawings of a chapter stand in the order of their file"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = '.txt'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$name",
+     "signature": "$name = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "drawn",
+     "signature": "get drawn(): Plate | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "abstraction",
+     "signature": "get abstraction(): $Abstraction | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "number",
+     "signature": "get number(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "address",
+     "signature": "get address(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "caption",
+     "signature": "get caption(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Drawing",
+     "signature": "$Drawing(...chemicals: $Chemical[])",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turn",
-     "signature": "turn(plate: Plate): void",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "bring",
+     "signature": "bring(event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "show",
-     "signature": "show(at: number, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "reveal",
+     "signature": "reveal(): void",
      "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
     },
     {
      "kind": "constructor",
@@ -5015,15 +5279,14 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
    ]
   },
   {
-   "id": "manual/$File",
-   "name": "$File",
+   "id": "manual/$Leaf",
+   "name": "$Leaf",
    "base": "$Word",
    "baseId": "package/$Word",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Leaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -5080,15 +5343,14 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
    ]
   },
   {
-   "id": "manual/$Square",
-   "name": "$Square",
-   "base": "$File",
-   "baseId": "manual/$File",
+   "id": "manual/$PageLeaf",
+   "name": "$PageLeaf",
+   "base": "$Leaf",
+   "baseId": "manual/$Leaf",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$PageLeaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -5115,15 +5377,14 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
    ]
   },
   {
-   "id": "manual/$Folder",
-   "name": "$Folder",
+   "id": "manual/$Branch",
+   "name": "$Branch",
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Branch",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -6675,6 +6936,18 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
     },
     {
      "kind": "field",
+     "name": "band",
+     "signature": "band = '2rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "linger",
+     "signature": "linger = '0.4s'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "pencilGrey",
      "signature": "pencilGrey = '#303030'",
      "scope": "public"
@@ -6968,6 +7241,141 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
    ]
   },
   {
+   "id": "manual/$Salience",
+   "name": "$Salience",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [
+    "a salience is said of a reference"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = ''",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Silent",
+   "name": "$Silent",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'silent'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Quiet",
+   "name": "$Quiet",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'quiet'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Glossed",
+   "name": "$Glossed",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'glossed'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Marked",
+   "name": "$Marked",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'marked'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Cited",
+   "name": "$Cited",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'cited'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
    "id": "identity/$Signature",
    "name": "$Signature",
    "base": "$Word",
@@ -7116,26 +7524,6 @@ var X=Object.defineProperty;var o=(Y,n)=>X(Y,"name",{value:n,configurable:!0});i
    ]
   },
   {
-   "id": "planned/$Formal",
-   "name": "$Formal",
-   "base": "$Illustration",
-   "baseId": "planned/$Illustration",
-   "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
-   "standing": "planned",
-   "says": [],
-   "members": [
-    {
-     "kind": "getter",
-     "name": "markdown",
-     "signature": "get markdown(): string",
-     "scope": "public",
-     "planned": true
-    }
-   ]
-  },
-  {
    "id": "planned/$Frontispiece",
    "name": "$Frontispiece",
    "base": "$Illustration",
@@ -7254,19 +7642,9 @@ declare class $Picture extends $Illustration {
     get nearest(): $Figure | undefined;
 }
 
-declare class $Formal extends $Illustration {
-    get markdown(): string;
-}
-
 declare class $Frontispiece extends $Illustration {
     get front(): $Chapter | undefined;
 }
-
-declare class $Folder extends $Format {}
-
-declare class $File extends $Word {}
-
-declare class $Square extends $File {}
 
 declare class $Alone extends $Option {}
 
@@ -7315,7 +7693,7 @@ declare class $IdentityTheme extends $Theme {}
 # Margin: a Format, said of a Title, a Heading or a Paragraph // the square, then the Note
 # Navigated: a Format, said of a Chapter    // a Navigation above and below
 # ChapterTheme: a Format, said of a Chapter // its theme extends the Book's
-`})]}),"chapter$8"),Ee=o(()=>i(l,{children:[e(b,{children:"The Class Hierarchy"}),i(u,{children:["[The Design](/inexplicable-phenomena/public-designs/#the-design)",e(k,{children:"A Type of Illustration, of Two Interfaces"})]}),e(c,{root:"manual/$DesignBook manual/$Device"}),i(t,{children:["The book of designs reads as a ",e(r,{children:"[Reference Manual](/inexplicable-phenomena/public-designs/#the-manual)"})," does, with Designs where the Manual has Listings, so it takes another name, Design Book, and frees Design for the illustration. A Device is said of the Book, one at a time."]}),e(c,{root:"planned/$Design"}),i(t,{children:["A Design is an Illustration of an interface, and there are two interfaces, so two kinds. A Sketch is the design of a user interface: a page on the Book's device, opened in a tab of its own by a press, where it can be seen at every size. An Object Model is the design of a coder interface, a codebase: its classes as a hierarchy a reader presses open, each with its members and what it says, and a square in its margin for a note. The Object Model is built, in ",e(r,{children:"[On Object Models](/inexplicable-phenomena/public-reference-manual/#on-object-models)"}),", and this book is the first to use it."]}),e(c,{root:"manual/$Hierarchy"}),e(t,{children:"The Hierarchy is the figure an Object Model draws and the words draw, starting at one class or at every root; what it shows is captured off the code and off the design file, never remembered."}),e(c,{root:"manual/$Abstraction"}),i(t,{children:["An Abstraction is an illustration drawn in characters, light on dark, and any book may have one; a Code Abstraction is the kind a design book keeps of its code. Its drawings go down the Illustrator, each a plate of its own with a lighter border; a press on one takes the Page to the section that discusses it, and a press on a box opens the place that documents the class, in a tab of its own. Both are built, in ",e(r,{children:"[On Abstractions](/inexplicable-phenomena/public-reference-manual/#on-abstractions)"})," and ",e(r,{children:"[On Code Abstractions](/inexplicable-phenomena/public-reference-manual/#on-code-abstractions)"}),"."]}),e(t,{children:"A Figure on the Page holds an illustration, with its caption and its controls, and the same illustration stands in the Illustrator, the more immersive space, so a page often shows one in both."}),e(t,{children:"A Sketch is drawn in HTML and a Code Abstraction in characters, and both are designs. Is Design a class they both extend, or a type said of either in a design book, carrying its versions and its devices? Both are drawn beside."}),e(B,{}),e(t,{children:"Design Book or Sketchbook, Sketch or Screen, Object Model or Class Hierarchy are open."}),e(J,{}),e(x,{}),e(d,{identifier:"abstraction",type:".txt",children:`[ Abstraction ]
+`})]}),"chapter$8"),He=o(()=>i(l,{children:[e(b,{children:"The Class Hierarchy"}),i(u,{children:["[The Design](/inexplicable-phenomena/public-designs/#the-design)",e(k,{children:"A Type of Illustration, of Two Interfaces"})]}),e(c,{root:"manual/$DesignBook manual/$Device"}),i(t,{children:["The book of designs reads as a ",e(r,{children:"[Reference Manual](/inexplicable-phenomena/public-designs/#the-manual)"})," does, with Designs where the Manual has Listings, so it takes another name, Design Book, and frees Design for the illustration. A Device is said of the Book, one at a time."]}),e(c,{root:"planned/$Design"}),i(t,{children:["A Design is an Illustration of an interface, and there are two interfaces, so two kinds. A Sketch is the design of a user interface: a page on the Book's device, opened in a tab of its own by a press, where it can be seen at every size. An Object Model is the design of a coder interface, a codebase: its classes as a hierarchy a reader presses open, each with its members and what it says, and a square in its margin for a note. The Object Model is built, in ",e(r,{children:"[On Object Models](/inexplicable-phenomena/public-reference-manual/#on-object-models)"}),", and this book is the first to use it."]}),e(c,{root:"manual/$Hierarchy"}),e(t,{children:"The Hierarchy is the figure an Object Model draws and the words draw, starting at one class or at every root; what it shows is captured off the code and off the design file, never remembered."}),e(c,{root:"manual/$Abstraction"}),i(t,{children:["An Abstraction is an illustration drawn in characters, light on dark, and any book may have one; a Code Abstraction is the kind a design book keeps of its code. Its drawings go down the Illustrator, each on a plate of its own; a press on one takes the Page to the Drawing that discusses it, the same drawing set as a figure in the words, and a press on a box opens the place that documents the class, in a tab of its own. Both are built, in ",e(r,{children:"[On Abstractions](/inexplicable-phenomena/public-reference-manual/#on-abstractions)"})," and ",e(r,{children:"[On Code Abstractions](/inexplicable-phenomena/public-reference-manual/#on-code-abstractions)"}),"."]}),e(t,{children:"A Figure on the Page holds an illustration, with its caption and its controls, and the same illustration stands in the Illustrator, the more immersive space, so a page often shows one in both."}),e(t,{children:"A Sketch is drawn in HTML and a Code Abstraction in characters, and both are designs. Is Design a class they both extend, or a type said of either in a design book, carrying its versions and its devices? Both are drawn beside."}),e(t,{children:"Design Book or Sketchbook, Sketch or Screen, Object Model or Class Hierarchy are open."}),e(K,{}),e(x,{}),e(d,{identifier:"abstraction",type:".txt",children:`[ Abstraction ]
   ┌──────────────┐
   │ Illustration │  planned: what the Illustrator shows
   └──────┬───────┘
@@ -10996,6 +11374,12 @@ declare class $IdentityTheme extends $Theme {}
      "scope": "public"
     },
     {
+     "kind": "field",
+     "name": "shown",
+     "signature": "shown = false",
+     "scope": "public"
+    },
+    {
      "kind": "getter",
      "name": "all",
      "signature": "get all(): Record<string, string>",
@@ -11098,6 +11482,32 @@ declare class $IdentityTheme extends $Theme {}
      "signature": "get notes(): $Note[]",
      "scope": "public",
      "planned": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$NotesSwitch",
+   "name": "$NotesSwitch",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: MouseEvent<HTMLElement>): void",
+     "scope": "public"
     }
    ]
   },
@@ -11464,6 +11874,12 @@ declare class $IdentityTheme extends $Theme {}
      "scope": "protected"
     },
     {
+     "kind": "field",
+     "name": "sizes",
+     "signature": "sizes: Record<string, [number, number]>",
+     "scope": "protected"
+    },
+    {
      "kind": "getter",
      "name": "component",
      "signature": "get component(): ElementType",
@@ -11479,8 +11895,8 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "getter",
-     "name": "source",
-     "signature": "get source(): string",
+     "name": "address",
+     "signature": "get address(): string",
      "scope": "public"
     },
     {
@@ -11505,13 +11921,13 @@ declare class $IdentityTheme extends $Theme {}
     {
      "kind": "method",
      "name": "device",
-     "signature": "device(file: $Append, press?: () => void): ReactNode",
+     "signature": "device(file: $Append, device: string, press?: () => void): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "choose",
-     "signature": "choose(file: $Append, device: number): void",
+     "signature": "choose(file: $Append, device: string): void",
      "scope": "public"
     },
     {
@@ -11524,7 +11940,7 @@ declare class $IdentityTheme extends $Theme {}
     {
      "kind": "method",
      "name": "draw",
-     "signature": "draw(file: $Append): ReactNode",
+     "signature": "draw(file: $Append, device: string): ReactNode",
      "scope": "public"
     },
     {
@@ -11951,6 +12367,13 @@ declare class $IdentityTheme extends $Theme {}
    "members": [
     {
      "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
      "name": "drawings",
      "signature": "drawings = ['.txt']",
      "scope": "protected"
@@ -11965,6 +12388,12 @@ declare class $IdentityTheme extends $Theme {}
      "kind": "field",
      "name": "$spot",
      "signature": "$spot = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$over",
+     "signature": "$over = ''",
      "scope": "public"
     },
     {
@@ -12009,26 +12438,68 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "method",
-     "name": "plate",
-     "signature": "plate(plate: Plate, index: number, plates: Plate[]): ReactNode",
+     "name": "drawingOf",
+     "signature": "drawingOf(plate: Plate): $Drawing | undefined",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "menu",
-     "signature": "menu(plate: Plate, plates: Plate[]): ReactNode",
+     "name": "address",
+     "signature": "address(plate: Plate): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "lit",
+     "signature": "lit(index: number): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "plate",
+     "signature": "plate(plate: Plate, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "figure",
+     "signature": "figure(plate: Plate, drawing: $Drawing): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "columns",
+     "signature": "columns(art: Art): CSSProperties",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "art",
+     "signature": "art(art: Art, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "heading",
+     "signature": "heading(name: ReactNode): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "bracketed",
+     "signature": "bracketed(plate: Plate): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "caption",
+     "signature": "caption(drawing: $Drawing): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "title",
      "signature": "title(plate: Plate): ReactNode",
-     "scope": "public"
-    },
-    {
-     "kind": "method",
-     "name": "other",
-     "signature": "other(plate: Plate, at: number): ReactNode",
      "scope": "public"
     },
     {
@@ -12051,27 +12522,128 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "method",
+     "name": "dim",
+     "signature": "dim(name: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "pressed",
      "signature": "pressed(plate: Plate, event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turned",
-     "signature": "turned(plate: Plate, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "go",
+     "signature": "go(address: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Drawing",
+   "name": "$Drawing",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "manual",
+   "file": "reference/2.3.3-on-abstractions~code.tsx",
+   "chapter": "On Abstractions",
+   "standing": "standing",
+   "says": [
+    "a drawing names one its file holds",
+    "a drawing stands beside the abstraction that shows its file",
+    "a drawing stands once in its chapter",
+    "the drawings of a chapter stand in the order of their file"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = '.txt'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$name",
+     "signature": "$name = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "drawn",
+     "signature": "get drawn(): Plate | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "abstraction",
+     "signature": "get abstraction(): $Abstraction | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "number",
+     "signature": "get number(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "address",
+     "signature": "get address(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "caption",
+     "signature": "get caption(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Drawing",
+     "signature": "$Drawing(...chemicals: $Chemical[])",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turn",
-     "signature": "turn(plate: Plate): void",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "bring",
+     "signature": "bring(event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "show",
-     "signature": "show(at: number, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "reveal",
+     "signature": "reveal(): void",
      "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
     },
     {
      "kind": "constructor",
@@ -12174,15 +12746,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$File",
-   "name": "$File",
+   "id": "manual/$Leaf",
+   "name": "$Leaf",
    "base": "$Word",
    "baseId": "package/$Word",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Leaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -12239,15 +12810,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$Square",
-   "name": "$Square",
-   "base": "$File",
-   "baseId": "manual/$File",
+   "id": "manual/$PageLeaf",
+   "name": "$PageLeaf",
+   "base": "$Leaf",
+   "baseId": "manual/$Leaf",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$PageLeaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -12274,15 +12844,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$Folder",
-   "name": "$Folder",
+   "id": "manual/$Branch",
+   "name": "$Branch",
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Branch",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -13834,6 +14403,18 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "field",
+     "name": "band",
+     "signature": "band = '2rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "linger",
+     "signature": "linger = '0.4s'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "pencilGrey",
      "signature": "pencilGrey = '#303030'",
      "scope": "public"
@@ -14127,6 +14708,141 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
+   "id": "manual/$Salience",
+   "name": "$Salience",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [
+    "a salience is said of a reference"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = ''",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Silent",
+   "name": "$Silent",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'silent'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Quiet",
+   "name": "$Quiet",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'quiet'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Glossed",
+   "name": "$Glossed",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'glossed'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Marked",
+   "name": "$Marked",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'marked'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Cited",
+   "name": "$Cited",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'cited'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
    "id": "identity/$Signature",
    "name": "$Signature",
    "base": "$Word",
@@ -14275,26 +14991,6 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "planned/$Formal",
-   "name": "$Formal",
-   "base": "$Illustration",
-   "baseId": "planned/$Illustration",
-   "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
-   "standing": "planned",
-   "says": [],
-   "members": [
-    {
-     "kind": "getter",
-     "name": "markdown",
-     "signature": "get markdown(): string",
-     "scope": "public",
-     "planned": true
-    }
-   ]
-  },
-  {
    "id": "planned/$Frontispiece",
    "name": "$Frontispiece",
    "base": "$Illustration",
@@ -14383,15 +15079,7 @@ declare class $IdentityTheme extends $Theme {}
    "members": []
   }
  ]
-}`}),e(d,{identifier:"specification",type:".md",children:`# Device: said of a Book, one at a time   // what a Sketch is shown on
-- PhoneDevice, TabletDevice, DesktopDevice: a Device  // 390, 820, 1536 wide
-
-# Design: an Illustration, names a page   // interactive; opens in a tab
-- Sketch: a Design, of a user interface   // on the Book’s device
-- ObjectModel: a Design, of a coder interface   // the classes, with a margin
-
-# Detailed: an Option                     // every class’s members shown
-`})]}),"chapter$7"),je=o(()=>i(l,{children:[e(b,{children:"The Class Hierarchy"}),i(u,{children:["[The Manual](/inexplicable-phenomena/public-designs/#the-manual)",e(k,{children:"Parts, Specifications and Code"})]}),e(c,{root:"manual/$ReferenceManual"}),i(t,{children:["A ",e(r,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"})," is a ",e(r,{children:"[Book](/inexplicable-phenomena/public-designs/#the-book)"})," with Parts. It opens at its first Part, every numbered Chapter stands in one, each Chapter opens with a ",e(r,{children:"[Specification](/inexplicable-phenomena/public-reference-manual/#on-specifications)"}),", and its Illustrations are Listings, one for every text file beside a Chapter. It keeps everything that reads today and changes only what draws it."]}),e(c,{root:"manual/$PartCover manual/$Fold manual/$Appendix manual/$Specification manual/$Listing"}),e(t,{children:"Parts nest, and the model does not know it: a Part says only its name, so a Part's cover writes the Part it stands in and titles the Part it covers, and the Navigator reads the nesting as it reads everything else. The Appendix is every Book's, written here because the Manual has one. Whether a chapter's index belongs in the model is open."}),e(B,{}),e(x,{}),e(d,{identifier:"model",type:".json",children:`{
+}`})]}),"chapter$7"),qe=o(()=>i(l,{children:[e(b,{children:"The Class Hierarchy"}),i(u,{children:["[The Manual](/inexplicable-phenomena/public-designs/#the-manual)",e(k,{children:"Parts, Specifications and Code"})]}),e(c,{root:"manual/$ReferenceManual"}),i(t,{children:["A ",e(r,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"})," is a ",e(r,{children:"[Book](/inexplicable-phenomena/public-designs/#the-book)"})," with Parts. It opens at its first Part, every numbered Chapter stands in one, each Chapter opens with a ",e(r,{children:"[Specification](/inexplicable-phenomena/public-reference-manual/#on-specifications)"}),", and its Illustrations are Listings, one for every text file beside a Chapter. It keeps everything that reads today and changes only what draws it."]}),e(c,{root:"manual/$PartCover manual/$Fold manual/$Appendix manual/$Specification manual/$Listing"}),e(t,{children:"Parts nest, and the model does not know it: a Part says only its name, so a Part's cover writes the Part it stands in and titles the Part it covers, and the Navigator reads the nesting as it reads everything else. The Appendix is every Book's, written here because the Manual has one. Whether a chapter's index belongs in the model is open."}),e(x,{}),e(d,{identifier:"model",type:".json",children:`{
  "captured": "2026-12-15",
  "classes": [
   {
@@ -18043,6 +18731,12 @@ declare class $IdentityTheme extends $Theme {}
      "scope": "public"
     },
     {
+     "kind": "field",
+     "name": "shown",
+     "signature": "shown = false",
+     "scope": "public"
+    },
+    {
      "kind": "getter",
      "name": "all",
      "signature": "get all(): Record<string, string>",
@@ -18145,6 +18839,32 @@ declare class $IdentityTheme extends $Theme {}
      "signature": "get notes(): $Note[]",
      "scope": "public",
      "planned": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$NotesSwitch",
+   "name": "$NotesSwitch",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: MouseEvent<HTMLElement>): void",
+     "scope": "public"
     }
    ]
   },
@@ -18511,6 +19231,12 @@ declare class $IdentityTheme extends $Theme {}
      "scope": "protected"
     },
     {
+     "kind": "field",
+     "name": "sizes",
+     "signature": "sizes: Record<string, [number, number]>",
+     "scope": "protected"
+    },
+    {
      "kind": "getter",
      "name": "component",
      "signature": "get component(): ElementType",
@@ -18526,8 +19252,8 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "getter",
-     "name": "source",
-     "signature": "get source(): string",
+     "name": "address",
+     "signature": "get address(): string",
      "scope": "public"
     },
     {
@@ -18552,13 +19278,13 @@ declare class $IdentityTheme extends $Theme {}
     {
      "kind": "method",
      "name": "device",
-     "signature": "device(file: $Append, press?: () => void): ReactNode",
+     "signature": "device(file: $Append, device: string, press?: () => void): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "choose",
-     "signature": "choose(file: $Append, device: number): void",
+     "signature": "choose(file: $Append, device: string): void",
      "scope": "public"
     },
     {
@@ -18571,7 +19297,7 @@ declare class $IdentityTheme extends $Theme {}
     {
      "kind": "method",
      "name": "draw",
-     "signature": "draw(file: $Append): ReactNode",
+     "signature": "draw(file: $Append, device: string): ReactNode",
      "scope": "public"
     },
     {
@@ -18998,6 +19724,13 @@ declare class $IdentityTheme extends $Theme {}
    "members": [
     {
      "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
      "name": "drawings",
      "signature": "drawings = ['.txt']",
      "scope": "protected"
@@ -19012,6 +19745,12 @@ declare class $IdentityTheme extends $Theme {}
      "kind": "field",
      "name": "$spot",
      "signature": "$spot = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$over",
+     "signature": "$over = ''",
      "scope": "public"
     },
     {
@@ -19056,26 +19795,68 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "method",
-     "name": "plate",
-     "signature": "plate(plate: Plate, index: number, plates: Plate[]): ReactNode",
+     "name": "drawingOf",
+     "signature": "drawingOf(plate: Plate): $Drawing | undefined",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "menu",
-     "signature": "menu(plate: Plate, plates: Plate[]): ReactNode",
+     "name": "address",
+     "signature": "address(plate: Plate): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "lit",
+     "signature": "lit(index: number): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "plate",
+     "signature": "plate(plate: Plate, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "figure",
+     "signature": "figure(plate: Plate, drawing: $Drawing): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "columns",
+     "signature": "columns(art: Art): CSSProperties",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "art",
+     "signature": "art(art: Art, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "heading",
+     "signature": "heading(name: ReactNode): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "bracketed",
+     "signature": "bracketed(plate: Plate): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "caption",
+     "signature": "caption(drawing: $Drawing): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "title",
      "signature": "title(plate: Plate): ReactNode",
-     "scope": "public"
-    },
-    {
-     "kind": "method",
-     "name": "other",
-     "signature": "other(plate: Plate, at: number): ReactNode",
      "scope": "public"
     },
     {
@@ -19098,27 +19879,128 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "method",
+     "name": "dim",
+     "signature": "dim(name: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "pressed",
      "signature": "pressed(plate: Plate, event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turned",
-     "signature": "turned(plate: Plate, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "go",
+     "signature": "go(address: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Drawing",
+   "name": "$Drawing",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "manual",
+   "file": "reference/2.3.3-on-abstractions~code.tsx",
+   "chapter": "On Abstractions",
+   "standing": "standing",
+   "says": [
+    "a drawing names one its file holds",
+    "a drawing stands beside the abstraction that shows its file",
+    "a drawing stands once in its chapter",
+    "the drawings of a chapter stand in the order of their file"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = '.txt'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$name",
+     "signature": "$name = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "drawn",
+     "signature": "get drawn(): Plate | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "abstraction",
+     "signature": "get abstraction(): $Abstraction | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "number",
+     "signature": "get number(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "address",
+     "signature": "get address(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "caption",
+     "signature": "get caption(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Drawing",
+     "signature": "$Drawing(...chemicals: $Chemical[])",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turn",
-     "signature": "turn(plate: Plate): void",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "bring",
+     "signature": "bring(event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "show",
-     "signature": "show(at: number, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "reveal",
+     "signature": "reveal(): void",
      "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
     },
     {
      "kind": "constructor",
@@ -19221,15 +20103,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$File",
-   "name": "$File",
+   "id": "manual/$Leaf",
+   "name": "$Leaf",
    "base": "$Word",
    "baseId": "package/$Word",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Leaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -19286,15 +20167,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$Square",
-   "name": "$Square",
-   "base": "$File",
-   "baseId": "manual/$File",
+   "id": "manual/$PageLeaf",
+   "name": "$PageLeaf",
+   "base": "$Leaf",
+   "baseId": "manual/$Leaf",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$PageLeaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -19321,15 +20201,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$Folder",
-   "name": "$Folder",
+   "id": "manual/$Branch",
+   "name": "$Branch",
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Branch",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -20881,6 +21760,18 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "field",
+     "name": "band",
+     "signature": "band = '2rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "linger",
+     "signature": "linger = '0.4s'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "pencilGrey",
      "signature": "pencilGrey = '#303030'",
      "scope": "public"
@@ -21174,6 +22065,141 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
+   "id": "manual/$Salience",
+   "name": "$Salience",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [
+    "a salience is said of a reference"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = ''",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Silent",
+   "name": "$Silent",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'silent'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Quiet",
+   "name": "$Quiet",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'quiet'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Glossed",
+   "name": "$Glossed",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'glossed'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Marked",
+   "name": "$Marked",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'marked'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Cited",
+   "name": "$Cited",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'cited'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
    "id": "identity/$Signature",
    "name": "$Signature",
    "base": "$Word",
@@ -21322,26 +22348,6 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "planned/$Formal",
-   "name": "$Formal",
-   "base": "$Illustration",
-   "baseId": "planned/$Illustration",
-   "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
-   "standing": "planned",
-   "says": [],
-   "members": [
-    {
-     "kind": "getter",
-     "name": "markdown",
-     "signature": "get markdown(): string",
-     "scope": "public",
-     "planned": true
-    }
-   ]
-  },
-  {
    "id": "planned/$Frontispiece",
    "name": "$Frontispiece",
    "base": "$Illustration",
@@ -21430,11 +22436,7 @@ declare class $IdentityTheme extends $Theme {}
    "members": []
   }
  ]
-}`}),e(d,{identifier:"specification",type:".md",children:`# Part: said of a Chapter                   // the Part the Chapter stands in
-# PartCover: a Format, said of a Chapter    // titles the Part it covers
-# Appendix: said of a Section of the Table  // the chapters hold the tools
-- LightCode, WrappedCode, UnnumberedCode: an Option   // of the Listing
-`})]}),"chapter$6"),He=o(()=>i(l,{children:[e(b,{children:"The Class Hierarchy"}),i(u,{children:["[The Library](/inexplicable-phenomena/public-designs/#the-library)",e(k,{children:"The Catalogue, on the Base"})]}),e(c,{root:"planned/$Frontispiece planned/$LibraryTheme"}),i(t,{children:[e(r,{children:"[The library's own book](/inexplicable-phenomena/public-library/)"})," is a ",e(r,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"}),", a Book that catalogues the other Books, one chapter each with that Book's synopsis in it, and it uses ",e(r,{children:"[The Book](/inexplicable-phenomena/public-designs/#the-book)"})," as it is. Its Illustrator shows each Book's front, the board the cover draws with the title set over its lines, so the catalogue reads as a shelf and a press on the front opens the Book. Frontispiece or Book Front, and the accents, are open."]}),e(x,{}),e(d,{identifier:"model",type:".json",children:`{
+}`})]}),"chapter$6"),_e=o(()=>i(l,{children:[e(b,{children:"The Class Hierarchy"}),i(u,{children:["[The Library](/inexplicable-phenomena/public-designs/#the-library)",e(k,{children:"The Catalogue, on the Base"})]}),e(c,{root:"planned/$Frontispiece planned/$LibraryTheme"}),i(t,{children:[e(r,{children:"[The library's own book](/inexplicable-phenomena/public-library/)"})," is a ",e(r,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"}),", a Book that catalogues the other Books, one chapter each with that Book's synopsis in it, and it uses ",e(r,{children:"[The Book](/inexplicable-phenomena/public-designs/#the-book)"})," as it is. Its Illustrator shows each Book's front, the board the cover draws with the title set over its lines, so the catalogue reads as a shelf and a press on the front opens the Book. Frontispiece or Book Front, and the accents, are open."]}),e(x,{}),e(d,{identifier:"model",type:".json",children:`{
  "captured": "2026-12-15",
  "classes": [
   {
@@ -25086,6 +26088,12 @@ declare class $IdentityTheme extends $Theme {}
      "scope": "public"
     },
     {
+     "kind": "field",
+     "name": "shown",
+     "signature": "shown = false",
+     "scope": "public"
+    },
+    {
      "kind": "getter",
      "name": "all",
      "signature": "get all(): Record<string, string>",
@@ -25188,6 +26196,32 @@ declare class $IdentityTheme extends $Theme {}
      "signature": "get notes(): $Note[]",
      "scope": "public",
      "planned": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$NotesSwitch",
+   "name": "$NotesSwitch",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: MouseEvent<HTMLElement>): void",
+     "scope": "public"
     }
    ]
   },
@@ -25554,6 +26588,12 @@ declare class $IdentityTheme extends $Theme {}
      "scope": "protected"
     },
     {
+     "kind": "field",
+     "name": "sizes",
+     "signature": "sizes: Record<string, [number, number]>",
+     "scope": "protected"
+    },
+    {
      "kind": "getter",
      "name": "component",
      "signature": "get component(): ElementType",
@@ -25569,8 +26609,8 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "getter",
-     "name": "source",
-     "signature": "get source(): string",
+     "name": "address",
+     "signature": "get address(): string",
      "scope": "public"
     },
     {
@@ -25595,13 +26635,13 @@ declare class $IdentityTheme extends $Theme {}
     {
      "kind": "method",
      "name": "device",
-     "signature": "device(file: $Append, press?: () => void): ReactNode",
+     "signature": "device(file: $Append, device: string, press?: () => void): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "choose",
-     "signature": "choose(file: $Append, device: number): void",
+     "signature": "choose(file: $Append, device: string): void",
      "scope": "public"
     },
     {
@@ -25614,7 +26654,7 @@ declare class $IdentityTheme extends $Theme {}
     {
      "kind": "method",
      "name": "draw",
-     "signature": "draw(file: $Append): ReactNode",
+     "signature": "draw(file: $Append, device: string): ReactNode",
      "scope": "public"
     },
     {
@@ -26041,6 +27081,13 @@ declare class $IdentityTheme extends $Theme {}
    "members": [
     {
      "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
      "name": "drawings",
      "signature": "drawings = ['.txt']",
      "scope": "protected"
@@ -26055,6 +27102,12 @@ declare class $IdentityTheme extends $Theme {}
      "kind": "field",
      "name": "$spot",
      "signature": "$spot = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$over",
+     "signature": "$over = ''",
      "scope": "public"
     },
     {
@@ -26099,26 +27152,68 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "method",
-     "name": "plate",
-     "signature": "plate(plate: Plate, index: number, plates: Plate[]): ReactNode",
+     "name": "drawingOf",
+     "signature": "drawingOf(plate: Plate): $Drawing | undefined",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "menu",
-     "signature": "menu(plate: Plate, plates: Plate[]): ReactNode",
+     "name": "address",
+     "signature": "address(plate: Plate): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "lit",
+     "signature": "lit(index: number): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "plate",
+     "signature": "plate(plate: Plate, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "figure",
+     "signature": "figure(plate: Plate, drawing: $Drawing): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "columns",
+     "signature": "columns(art: Art): CSSProperties",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "art",
+     "signature": "art(art: Art, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "heading",
+     "signature": "heading(name: ReactNode): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "bracketed",
+     "signature": "bracketed(plate: Plate): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "caption",
+     "signature": "caption(drawing: $Drawing): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "title",
      "signature": "title(plate: Plate): ReactNode",
-     "scope": "public"
-    },
-    {
-     "kind": "method",
-     "name": "other",
-     "signature": "other(plate: Plate, at: number): ReactNode",
      "scope": "public"
     },
     {
@@ -26141,27 +27236,128 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "method",
+     "name": "dim",
+     "signature": "dim(name: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "pressed",
      "signature": "pressed(plate: Plate, event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turned",
-     "signature": "turned(plate: Plate, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "go",
+     "signature": "go(address: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Drawing",
+   "name": "$Drawing",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "manual",
+   "file": "reference/2.3.3-on-abstractions~code.tsx",
+   "chapter": "On Abstractions",
+   "standing": "standing",
+   "says": [
+    "a drawing names one its file holds",
+    "a drawing stands beside the abstraction that shows its file",
+    "a drawing stands once in its chapter",
+    "the drawings of a chapter stand in the order of their file"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = '.txt'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$name",
+     "signature": "$name = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "drawn",
+     "signature": "get drawn(): Plate | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "abstraction",
+     "signature": "get abstraction(): $Abstraction | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "number",
+     "signature": "get number(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "address",
+     "signature": "get address(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "caption",
+     "signature": "get caption(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Drawing",
+     "signature": "$Drawing(...chemicals: $Chemical[])",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turn",
-     "signature": "turn(plate: Plate): void",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "bring",
+     "signature": "bring(event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "show",
-     "signature": "show(at: number, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "reveal",
+     "signature": "reveal(): void",
      "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
     },
     {
      "kind": "constructor",
@@ -26264,15 +27460,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$File",
-   "name": "$File",
+   "id": "manual/$Leaf",
+   "name": "$Leaf",
    "base": "$Word",
    "baseId": "package/$Word",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Leaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -26329,15 +27524,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$Square",
-   "name": "$Square",
-   "base": "$File",
-   "baseId": "manual/$File",
+   "id": "manual/$PageLeaf",
+   "name": "$PageLeaf",
+   "base": "$Leaf",
+   "baseId": "manual/$Leaf",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$PageLeaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -26364,15 +27558,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$Folder",
-   "name": "$Folder",
+   "id": "manual/$Branch",
+   "name": "$Branch",
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Branch",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -27924,6 +29117,18 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "field",
+     "name": "band",
+     "signature": "band = '2rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "linger",
+     "signature": "linger = '0.4s'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "pencilGrey",
      "signature": "pencilGrey = '#303030'",
      "scope": "public"
@@ -28217,6 +29422,141 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
+   "id": "manual/$Salience",
+   "name": "$Salience",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [
+    "a salience is said of a reference"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = ''",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Silent",
+   "name": "$Silent",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'silent'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Quiet",
+   "name": "$Quiet",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'quiet'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Glossed",
+   "name": "$Glossed",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'glossed'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Marked",
+   "name": "$Marked",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'marked'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Cited",
+   "name": "$Cited",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'cited'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
    "id": "identity/$Signature",
    "name": "$Signature",
    "base": "$Word",
@@ -28365,26 +29705,6 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "planned/$Formal",
-   "name": "$Formal",
-   "base": "$Illustration",
-   "baseId": "planned/$Illustration",
-   "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
-   "standing": "planned",
-   "says": [],
-   "members": [
-    {
-     "kind": "getter",
-     "name": "markdown",
-     "signature": "get markdown(): string",
-     "scope": "public",
-     "planned": true
-    }
-   ]
-  },
-  {
    "id": "planned/$Frontispiece",
    "name": "$Frontispiece",
    "base": "$Illustration",
@@ -28473,7 +29793,7 @@ declare class $IdentityTheme extends $Theme {}
    "members": []
   }
  ]
-}`})]}),"chapter$5"),qe=o(()=>i(l,{children:[e(b,{children:"The Class Hierarchy"}),i(u,{children:["[The Biography](/inexplicable-phenomena/public-designs/#the-biography)",e(k,{children:"A Book of One Person, on the Base"})]}),e(c,{root:"planned/$Picture planned/$IdentityTheme identity/$Signature"}),i(t,{children:[e(r,{children:"[The identity book](/inexplicable-phenomena/public-identity/)"})," is an ",e(r,{children:"[Autobiography](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"}),", and it uses ",e(r,{children:"[The Book](/inexplicable-phenomena/public-designs/#the-book)"})," as it is. Its Illustrator shows Pictures: a photograph or a painting kept beside a chapter, and where a chapter keeps none, a piece of art chosen to go with it, which is part of the work. A Picture follows the words, moving to the nearest figure as the reader scrolls, which is what a book of pictures wants and a book of code does not. The theme takes the opalescent colours of the signature, which stays in the chapter that signs itself. Picture or Plate, and where the art comes from, are open."]}),e(x,{}),e(d,{identifier:"model",type:".json",children:`{
+}`})]}),"chapter$5"),Ge=o(()=>i(l,{children:[e(b,{children:"The Class Hierarchy"}),i(u,{children:["[The Biography](/inexplicable-phenomena/public-designs/#the-biography)",e(k,{children:"A Book of One Person, on the Base"})]}),e(c,{root:"planned/$Picture planned/$IdentityTheme identity/$Signature"}),i(t,{children:[e(r,{children:"[The identity book](/inexplicable-phenomena/public-identity/)"})," is an ",e(r,{children:"[Autobiography](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"}),", and it uses ",e(r,{children:"[The Book](/inexplicable-phenomena/public-designs/#the-book)"})," as it is. Its Illustrator shows Pictures: a photograph or a painting kept beside a chapter, and where a chapter keeps none, a piece of art chosen to go with it, which is part of the work. A Picture follows the words, moving to the nearest figure as the reader scrolls, which is what a book of pictures wants and a book of code does not. The theme takes the opalescent colours of the signature, which stays in the chapter that signs itself. Picture or Plate, and where the art comes from, are open."]}),e(x,{}),e(d,{identifier:"model",type:".json",children:`{
  "captured": "2026-12-15",
  "classes": [
   {
@@ -32125,6 +33445,12 @@ declare class $IdentityTheme extends $Theme {}
      "scope": "public"
     },
     {
+     "kind": "field",
+     "name": "shown",
+     "signature": "shown = false",
+     "scope": "public"
+    },
+    {
      "kind": "getter",
      "name": "all",
      "signature": "get all(): Record<string, string>",
@@ -32227,6 +33553,32 @@ declare class $IdentityTheme extends $Theme {}
      "signature": "get notes(): $Note[]",
      "scope": "public",
      "planned": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$NotesSwitch",
+   "name": "$NotesSwitch",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: MouseEvent<HTMLElement>): void",
+     "scope": "public"
     }
    ]
   },
@@ -32593,6 +33945,12 @@ declare class $IdentityTheme extends $Theme {}
      "scope": "protected"
     },
     {
+     "kind": "field",
+     "name": "sizes",
+     "signature": "sizes: Record<string, [number, number]>",
+     "scope": "protected"
+    },
+    {
      "kind": "getter",
      "name": "component",
      "signature": "get component(): ElementType",
@@ -32608,8 +33966,8 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "getter",
-     "name": "source",
-     "signature": "get source(): string",
+     "name": "address",
+     "signature": "get address(): string",
      "scope": "public"
     },
     {
@@ -32634,13 +33992,13 @@ declare class $IdentityTheme extends $Theme {}
     {
      "kind": "method",
      "name": "device",
-     "signature": "device(file: $Append, press?: () => void): ReactNode",
+     "signature": "device(file: $Append, device: string, press?: () => void): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "choose",
-     "signature": "choose(file: $Append, device: number): void",
+     "signature": "choose(file: $Append, device: string): void",
      "scope": "public"
     },
     {
@@ -32653,7 +34011,7 @@ declare class $IdentityTheme extends $Theme {}
     {
      "kind": "method",
      "name": "draw",
-     "signature": "draw(file: $Append): ReactNode",
+     "signature": "draw(file: $Append, device: string): ReactNode",
      "scope": "public"
     },
     {
@@ -33080,6 +34438,13 @@ declare class $IdentityTheme extends $Theme {}
    "members": [
     {
      "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
      "name": "drawings",
      "signature": "drawings = ['.txt']",
      "scope": "protected"
@@ -33094,6 +34459,12 @@ declare class $IdentityTheme extends $Theme {}
      "kind": "field",
      "name": "$spot",
      "signature": "$spot = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$over",
+     "signature": "$over = ''",
      "scope": "public"
     },
     {
@@ -33138,26 +34509,68 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "method",
-     "name": "plate",
-     "signature": "plate(plate: Plate, index: number, plates: Plate[]): ReactNode",
+     "name": "drawingOf",
+     "signature": "drawingOf(plate: Plate): $Drawing | undefined",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "menu",
-     "signature": "menu(plate: Plate, plates: Plate[]): ReactNode",
+     "name": "address",
+     "signature": "address(plate: Plate): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "lit",
+     "signature": "lit(index: number): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "plate",
+     "signature": "plate(plate: Plate, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "figure",
+     "signature": "figure(plate: Plate, drawing: $Drawing): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "columns",
+     "signature": "columns(art: Art): CSSProperties",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "art",
+     "signature": "art(art: Art, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "heading",
+     "signature": "heading(name: ReactNode): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "bracketed",
+     "signature": "bracketed(plate: Plate): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "caption",
+     "signature": "caption(drawing: $Drawing): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "title",
      "signature": "title(plate: Plate): ReactNode",
-     "scope": "public"
-    },
-    {
-     "kind": "method",
-     "name": "other",
-     "signature": "other(plate: Plate, at: number): ReactNode",
      "scope": "public"
     },
     {
@@ -33180,27 +34593,128 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "method",
+     "name": "dim",
+     "signature": "dim(name: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "pressed",
      "signature": "pressed(plate: Plate, event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turned",
-     "signature": "turned(plate: Plate, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "go",
+     "signature": "go(address: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Drawing",
+   "name": "$Drawing",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "manual",
+   "file": "reference/2.3.3-on-abstractions~code.tsx",
+   "chapter": "On Abstractions",
+   "standing": "standing",
+   "says": [
+    "a drawing names one its file holds",
+    "a drawing stands beside the abstraction that shows its file",
+    "a drawing stands once in its chapter",
+    "the drawings of a chapter stand in the order of their file"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = '.txt'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$name",
+     "signature": "$name = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "drawn",
+     "signature": "get drawn(): Plate | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "abstraction",
+     "signature": "get abstraction(): $Abstraction | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "number",
+     "signature": "get number(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "address",
+     "signature": "get address(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "caption",
+     "signature": "get caption(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Drawing",
+     "signature": "$Drawing(...chemicals: $Chemical[])",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turn",
-     "signature": "turn(plate: Plate): void",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "bring",
+     "signature": "bring(event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "show",
-     "signature": "show(at: number, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "reveal",
+     "signature": "reveal(): void",
      "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
     },
     {
      "kind": "constructor",
@@ -33303,15 +34817,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$File",
-   "name": "$File",
+   "id": "manual/$Leaf",
+   "name": "$Leaf",
    "base": "$Word",
    "baseId": "package/$Word",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Leaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -33368,15 +34881,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$Square",
-   "name": "$Square",
-   "base": "$File",
-   "baseId": "manual/$File",
+   "id": "manual/$PageLeaf",
+   "name": "$PageLeaf",
+   "base": "$Leaf",
+   "baseId": "manual/$Leaf",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$PageLeaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -33403,15 +34915,14 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "manual/$Folder",
-   "name": "$Folder",
+   "id": "manual/$Branch",
+   "name": "$Branch",
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Branch",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -34963,6 +36474,18 @@ declare class $IdentityTheme extends $Theme {}
     },
     {
      "kind": "field",
+     "name": "band",
+     "signature": "band = '2rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "linger",
+     "signature": "linger = '0.4s'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "pencilGrey",
      "signature": "pencilGrey = '#303030'",
      "scope": "public"
@@ -35256,6 +36779,141 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
+   "id": "manual/$Salience",
+   "name": "$Salience",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [
+    "a salience is said of a reference"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = ''",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Silent",
+   "name": "$Silent",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'silent'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Quiet",
+   "name": "$Quiet",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'quiet'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Glossed",
+   "name": "$Glossed",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'glossed'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Marked",
+   "name": "$Marked",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'marked'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Cited",
+   "name": "$Cited",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'cited'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
    "id": "identity/$Signature",
    "name": "$Signature",
    "base": "$Word",
@@ -35404,26 +37062,6 @@ declare class $IdentityTheme extends $Theme {}
    ]
   },
   {
-   "id": "planned/$Formal",
-   "name": "$Formal",
-   "base": "$Illustration",
-   "baseId": "planned/$Illustration",
-   "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
-   "standing": "planned",
-   "says": [],
-   "members": [
-    {
-     "kind": "getter",
-     "name": "markdown",
-     "signature": "get markdown(): string",
-     "scope": "public",
-     "planned": true
-    }
-   ]
-  },
-  {
    "id": "planned/$Frontispiece",
    "name": "$Frontispiece",
    "base": "$Illustration",
@@ -35512,7 +37150,7 @@ declare class $IdentityTheme extends $Theme {}
    "members": []
   }
  ]
-}`})]}),"chapter$4"),_e=o(()=>i(l,{children:[e(K,{}),e(b,{children:"On Reference Manuals"}),e(u,{children:"[On Reference Manuals](/inexplicable-phenomena/public-designs/#on-reference-manuals)"}),i(t,{children:["The designs of ",e(r,{children:"[The .Public Reference Manual](/inexplicable-phenomena/public-reference-manual/)"}),": how its parts are organized, and the questions they leave."]})]}),"chapter$3"),Ge=o(()=>i(l,{children:[e(b,{children:"On Reference Manuals"}),e(u,{children:"[The Manual's Parts](/inexplicable-phenomena/public-designs/#the-manuals-parts)"}),e(t,{children:"Where every part and chapter of the reference manual goes, read out of what was said about the manual."}),i(p,{children:[e(h,{children:"The Patterns in What Was Said"}),e(t,{children:`A part is a type, and its chapters are the types of it: "Perhaps we have On Chapters, On Books, On Annotations, etc… and then it's still just the two level thing, but we have a lot more parts", since the manual is "representing something like type systems in a component library".`}),e(t,{children:'The abstract holds the specific. A type that has types of its own grows into a part inside its part: "if you talk about something in the abstract and then talk about specific versions of it, you could ask one with respect to the other". So "Autobiography is a type of Biography", and On Autobiographies stands in On Biographies. The growth is bounded: "We want some nesting as a way of growing, but make sure the leaves are chapters and make sure not to runaway with nesting."'}),e(t,{children:'Everything stands in a part: "if there are parts, everything is a part", and in a book with parts that is everything but "the three basic chapters", the cover, the synopsis and the table of contents. A part reads like a chapter, "with a parenthetical catalogue for navigating the parts and chapters it has, like a little microcosm of subjects and books", and its cover is "something like a cover and a synopsis" with "an example piece of code".'}),e(t,{children:'Every part and every chapter is titled On and a plural. The parts stand "in order by hand and chapters in alphabetical order in the part", and "On Chapters is first, then On Books".'}),e(t,{children:'The manual holds code: "The reference manual is where we put the code that we use across the library", and each type keeps its code in its chapter, as "the code for the design book should be in a chapter in On Books part called On Design. The code goes in there." What the package already holds is not copied: "Most of that exists already." And the organization "has to adapt to holding lots of code."'}),e(t,{children:`A subject is a type of book that catalogues books, "a subject is a subject catalogue", and the library is a subject, "because the library is the first subject", so On Libraries stands in On Subjects. A subject's table of contents is a catalogue of cards, each card linking to a book and its synopsis, so On Cards stands there too.`})]}),i(p,{children:[e(h,{children:"Where the Code Goes"}),e(t,{children:"A chapter's file is its number and its title. A part's cover is numbered 2, a chapter of it 2.5, and a chapter of a part inside it 2.5.1, which the binder orders number by number. The library's own code stands beside its chapter as its code file. A type the package already holds keeps its code in the package, and its chapter holds its specification. A class that only draws a piece of another stands in that other's chapter, as the words of the front stand in On Covers. Where a chapter keeps more than one piece of code, the tree shows each. The manual holds only what the library has, and the tools are named for what they do to a book, so On Organization holds On Bindings, On Moves and On Proofs."})]}),i(p,{children:[e(h,{children:"Where the Illustrations Go"}),e(t,{children:"An Abstraction is true of any book, and the manual files its illustrations in two places, Listings under On Manuals and the rest under On Designs. Two placements are drawn beside: On Abstractions and On Code Abstractions under On Designs, where nothing else moves, or a part of their own, On Illustrations, for everything a book shows beside its Page. Which should it be?"})]}),e(P,{}),e(Te,{}),e(d,{identifier:"sketch",type:".html",children:"/inexplicable-phenomena/design/2.1-the-manuals-parts~sketch.html"}),e(d,{identifier:"abstraction",type:".txt",children:`[ Under On Designs ]  Where the Illustrations Go
+}`})]}),"chapter$4"),ze=o(()=>i(l,{children:[e(z,{}),e(b,{children:"On Reference Manuals"}),e(u,{children:"[On Reference Manuals](/inexplicable-phenomena/public-designs/#on-reference-manuals)"}),i(t,{children:["The designs of ",e(r,{children:"[The .Public Reference Manual](/inexplicable-phenomena/public-reference-manual/)"}),": how its parts are organized, and the questions they leave."]})]}),"chapter$3"),Ke=o(()=>i(l,{children:[e(b,{children:"On Reference Manuals"}),e(u,{children:"[The Manual's Parts](/inexplicable-phenomena/public-designs/#the-manuals-parts)"}),e(t,{children:"Where every part and chapter of the reference manual goes, read out of what was said about the manual."}),i(p,{children:[e(h,{children:"The Patterns in What Was Said"}),e(t,{children:`A part is a type, and its chapters are the types of it: "Perhaps we have On Chapters, On Books, On Annotations, etc… and then it's still just the two level thing, but we have a lot more parts", since the manual is "representing something like type systems in a component library".`}),e(t,{children:'The abstract holds the specific. A type that has types of its own grows into a part inside its part: "if you talk about something in the abstract and then talk about specific versions of it, you could ask one with respect to the other". So "Autobiography is a type of Biography", and On Autobiographies stands in On Biographies. The growth is bounded: "We want some nesting as a way of growing, but make sure the leaves are chapters and make sure not to runaway with nesting."'}),e(t,{children:'Everything stands in a part: "if there are parts, everything is a part", and in a book with parts that is everything but "the three basic chapters", the cover, the synopsis and the table of contents. A part reads like a chapter, "with a parenthetical catalogue for navigating the parts and chapters it has, like a little microcosm of subjects and books", and its cover is "something like a cover and a synopsis" with "an example piece of code".'}),e(t,{children:'Every part and every chapter is titled On and a plural. The parts stand "in order by hand and chapters in alphabetical order in the part", and "On Chapters is first, then On Books".'}),e(t,{children:'The manual holds code: "The reference manual is where we put the code that we use across the library", and each type keeps its code in its chapter, as "the code for the design book should be in a chapter in On Books part called On Design. The code goes in there." What the package already holds is not copied: "Most of that exists already." And the organization "has to adapt to holding lots of code."'}),e(t,{children:`A subject is a type of book that catalogues books, "a subject is a subject catalogue", and the library is a subject, "because the library is the first subject", so On Libraries stands in On Subjects. A subject's table of contents is a catalogue of cards, each card linking to a book and its synopsis, so On Cards stands there too.`})]}),i(p,{children:[e(h,{children:"Where the Code Goes"}),e(t,{children:"A chapter's file is its number and its title. A part's cover is numbered 2, a chapter of it 2.5, and a chapter of a part inside it 2.5.1, which the binder orders number by number. The library's own code stands beside its chapter as its code file. A type the package already holds keeps its code in the package, and its chapter holds its specification. A class that only draws a piece of another stands in that other's chapter, as the words of the front stand in On Covers. Where a chapter keeps more than one piece of code, the tree shows each. The manual holds only what the library has, and the tools are named for what they do to a book, so On Organization holds On Bindings, On Moves and On Proofs."})]}),i(p,{children:[e(h,{children:"Where the Illustrations Go"}),e(t,{children:"An Abstraction is true of any book, and the manual files its illustrations in two places, Listings under On Manuals and the rest under On Designs. Two placements are drawn beside: On Abstractions and On Code Abstractions under On Designs, where nothing else moves, or a part of their own, On Illustrations, for everything a book shows beside its Page. Which should it be?"})]}),e(B,{}),e(Ne,{}),e(d,{identifier:"sketch",type:".html",children:"/inexplicable-phenomena/design/2.1-the-manuals-parts~sketch.html"}),e(d,{identifier:"abstraction",type:".txt",children:`[ Under On Designs ]
   On Books
   ├── On Designs
   │     ├── On Object Models
@@ -35524,7 +37162,7 @@ declare class $IdentityTheme extends $Theme {}
 
   nothing else moves
 
-[ A Part of Their Own ]  Where the Illustrations Go
+[ A Part of Their Own ]
   On Illustrations                 what every book shows beside its Page
   ├── On Listings                  code
   ├── On Abstractions              drawn in characters, any book
@@ -35534,7 +37172,7 @@ declare class $IdentityTheme extends $Theme {}
   └── On Figures                   an illustration held on the Page
 
   On Designs keeps the design of an interface, its versions and devices
-`})]}),"chapter$2"),ze=o(()=>i(l,{children:[e(b,{children:"On Reference Manuals"}),e(u,{children:"[The Manual's Questions](/inexplicable-phenomena/public-designs/#the-manuals-questions)"}),i(t,{children:[e(pe,{}),e($,{children:"Are the parts in alphabetical order too, or only the chapters in each?"}),e($,{children:"On Subjects and On Subject Catalogues specify one type of book from two sides, its cover and a chapter for each book it holds. Are they one chapter?"}),e($,{children:"Two classes are named $Turn: the package's annotation, and the word that turns a part in a content tree."}),e($,{children:"$Leaf and $PageLeaf say a word that is struck. The rows they draw are files."}),e($,{children:"Specification names two things: the figure a chapter opens with, and the clauses a type keeps. On Specifying takes the second."}),e($,{children:"The package's collection, identifier, reflection and html are not a writer's, and have no chapter here."}),e($,{children:"What the sign between two types means on a Type line, and what the comma means."})]})]}),"chapter$1"),Ke=o(()=>i(l,{children:[e(b,{children:"Appendix"}),i(u,{children:["[The Tools of This Book](/inexplicable-phenomena/public-designs/#the-tools-of-this-book)",e(k,{children:"Capture, Harvest and Answer"})]}),e(t,{children:"Three tools serve this book and no other. Capture reads the code with the TypeScript parser and writes the model beside each chapter of The Class Hierarchy. Harvest prints the notes kept in the review browser. Answer writes a short reply into a note, on its own line after the sentence it answers."}),e(Ae,{}),e(d,{identifier:"capture",type:".mjs",children:`import { writeFileSync } from 'node:fs';
+`})]}),"chapter$2"),Je=o(()=>i(l,{children:[e(b,{children:"On Reference Manuals"}),e(u,{children:"[The Manual's Questions](/inexplicable-phenomena/public-designs/#the-manuals-questions)"}),i(t,{children:[e(ce,{}),e($,{children:"Are the parts in alphabetical order too, or only the chapters in each?"}),e($,{children:"On Subjects and On Subject Catalogues specify one type of book from two sides, its cover and a chapter for each book it holds. Are they one chapter?"}),e($,{children:"Two classes are named $Turn: the package's annotation, and the word that turns a part in a content tree."}),e($,{children:"$Leaf and $PageLeaf say a word that is struck. The rows they draw are files."}),e($,{children:"Specification names two things: the figure a chapter opens with, and the clauses a type keeps. On Specifying takes the second."}),e($,{children:"The package's collection, identifier, reflection and html are not a writer's, and have no chapter here."}),e($,{children:"What the sign between two types means on a Type line, and what the comma means."})]})]}),"chapter$1"),Ue=o(()=>i(l,{children:[e(b,{children:"Appendix"}),i(u,{children:["[The Tools of This Book](/inexplicable-phenomena/public-designs/#the-tools-of-this-book)",e(k,{children:"Capture, Harvest and Answer"})]}),e(t,{children:"Three tools serve this book and no other. Capture reads the code with the TypeScript parser and writes the model beside each chapter of The Class Hierarchy. Harvest prints the notes kept in the review browser. Answer writes a short reply into a note, on its own line after the sentence it answers, and turns the notes on so the reply is seen."}),e(We,{}),e(d,{identifier:"capture",type:".mjs",children:`import { writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Project } from 'ts-morph';
@@ -35543,9 +37181,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const library = resolve(here, '..');
 
 const renamed = {
-    $Branch: '$Folder',
-    $Leaf: '$File',
-    $PageLeaf: '$Square',
     $Viewer: '$Sketch',
     $Design: '$DesignBook',
     $DesignAlone: '$Alone',
@@ -35699,8 +37334,14 @@ const typed = one => {
         if (at.id === 'package/$Annotation') return true;
     return false;
 };
-const glossary = { captured: model.captured, classes: classes.map(one => ({ name: one.name, where: one.where, chapter: one.chapter, typed: typed(one), planned: one.where === 'planned' || one.standing === 'planned', says: one.says[0] ?? '' })) };
-writeFileSync(resolve(here, '../reference/2.3.4-on-code-abstractions~glossary.json'), JSON.stringify(glossary, null, 1));
+const quoted = text => \`'\${text.replace(/\\\\/gu, '\\\\\\\\').replace(/'/gu, "\\\\'")}'\`;
+const booksOf = { manual: 'Public Reference Manual', package: 'Public Reference Manual', planned: 'Public Designs', identity: 'Public Identity' };
+const referenceOf = one => {
+    const chapter = one.chapter !== '' ? one.chapter : one.where === 'package' ? 'On Public' : '';
+    return chapter === '' ? '' : \`$[[ \${chapter} ]]( \${booksOf[one.where]} / \${chapter} )\`;
+};
+const entries = classes.map(one => \`    { name: \${quoted(one.name)}, where: \${quoted(one.where)}, chapter: \${quoted(one.chapter)}, typed: \${typed(one)}, planned: \${one.where === 'planned' || one.standing === 'planned'}, says: \${quoted(one.says[0] ?? '')}, reference: \${quoted(referenceOf(one))} },\`);
+writeFileSync(resolve(here, '../reference/2.3.4-on-code-abstractions~glossary.tsx'), \`import type { Entry } from './2.3.3-on-abstractions~code.tsx';\\n\\nexport const glossary: Entry[] = [\\n\${entries.join('\\n')}\\n];\\n\`);
 
 const counts = Object.fromEntries(Object.keys(order).map(where => [where, classes.filter(one => one.where === where).length]));
 console.log(\`\${classes.length} classes captured into \${chapters.length} chapters:\`, counts, \`\${classes.filter(one => one.standing === 'renamed').length} renamed, \${classes.filter(one => one.standing === 'struck').length} struck, \${classes.filter(one => one.plannedBase !== undefined).length} to be moved\`);
@@ -35799,6 +37440,7 @@ const result = await page.evaluate(given => {
         written += 1;
     }
     atom.notes = JSON.stringify(notes);
+    atom.shown = true;
     delete atom.answers;
     localStorage.setItem('$Chemistry.hydration', JSON.stringify(held));
     location.reload();
@@ -35807,4 +37449,4 @@ const result = await page.evaluate(given => {
 
 console.log(result.error ?? \`\${result.written} answers written into the notes\${result.unfound.length > 0 ? \`; not found: \${result.unfound.join(' | ')}\` : ''}\`);
 browser.disconnect();
-`})]}),"chapter"),Je=g(f),sn=o(()=>i(Je,{children:[Pe(),Oe(),Fe(),Le(),Me(),Ee(),je(),He(),qe(),_e(),Ge(),ze(),Ke()]}),"book");export{sn as book};
+`})]}),"chapter"),Qe=g(f),dn=o(()=>i(Qe,{children:[Le(),Se(),Me(),Ee(),je(),He(),qe(),_e(),Ge(),ze(),Ke(),Je(),Ue()]}),"book");export{dn as book};

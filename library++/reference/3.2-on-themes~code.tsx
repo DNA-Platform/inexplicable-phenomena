@@ -16,6 +16,8 @@ export class $Theme extends $PublicTheme {
     measure = '40rem';
     narrowWidth = '40rem';
     space = '1.25rem';
+    band = '2rem';
+    linger = '0.4s';
     // Pencil grey: a 9B pencil laid down firmly, read off pencil makers' grade charts. A No. 2 line is #a1a1a1,
     // too light to read as text, and an 8B is #484848.
     pencilGrey = '#303030';
@@ -84,28 +86,46 @@ export class $Theme extends $PublicTheme {
             @font-face { font-family: 'Figure Mono'; font-weight: 400; font-style: normal; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Regular.woff2') format('woff2'); }
             @font-face { font-family: 'Figure Mono'; font-weight: 700; font-style: normal; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Bold.woff2') format('woff2'); }
             @font-face { font-family: 'Figure Mono'; font-weight: 400; font-style: italic; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Italic.woff2') format('woff2'); }
-            .pd-abstraction { --sheet: color-mix(in oklch, var(--night) 93%, var(--glow)); }
+            .pd-abstraction { --sheet: var(--night); --well: color-mix(in oklch, var(--night) 80%, black); --line: color-mix(in oklch, var(--glow) 86%, var(--sheet)); --bright: color-mix(in oklch, var(--glow) 40%, white); }
+            .pd-book.pa-light-code .pd-abstraction { --bright: color-mix(in oklch, var(--glow) 40%, black); }
             .pd-abstraction .pd-plates { display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; padding: 14px; background: var(--night); }
-            .pd-illustrator .pd-abstraction .pd-plates { grid-row: 1 / -1; min-height: 0; overflow: auto; scrollbar-color: color-mix(in oklch, var(--glow) 28%, var(--night)) transparent; }
-            .pd-abstraction .pd-plate { position: relative; flex: none; container-type: inline-size; overflow-x: auto; padding: 16px 18px 18px; background: var(--sheet); border: 1px solid color-mix(in oklch, var(--glow) 16%, var(--sheet)); cursor: pointer; }
-            .pd-abstraction .pd-plate:hover { border-color: color-mix(in oklch, var(--glow) 32%, var(--sheet)); }
-            .pd-abstraction .pd-art { position: relative; margin: 0; font: 400 clamp(7px, calc(100cqw / (var(--columns, 62) * 0.6 + 0.6)), 14px)/1.25 'Figure Mono', 'Cascadia Mono', Consolas, monospace; white-space: pre; color: var(--glow); background: none; }
-            .pd-abstraction .pd-in { background: var(--night); }
-            .pd-abstraction .pd-l, .pd-abstraction .pd-f { color: color-mix(in oklch, var(--glow) 78%, var(--sheet)); }
+            .pd-illustrator .pd-abstraction .pd-plates { grid-row: 1 / -1; min-height: 0; overflow: auto; }
+            .pd-abstraction .pd-plate { position: relative; isolation: isolate; flex: none; container-type: inline-size; overflow-x: auto; padding: 16px 18px 18px; background: var(--sheet); border: 2px solid var(--line); cursor: pointer; }
+            .pd-abstraction .pd-plate:hover { border-color: var(--bright); }
+            .pd-abstraction :is(.pd-art, .pd-head) { font: 400 clamp(7px, calc(100cqw / (var(--columns, 62) * 0.6 + 0.6)), 14px)/1.25 'Figure Mono', 'Cascadia Mono', Consolas, monospace; color: var(--glow); }
+            .pd-abstraction .pd-art { position: relative; margin: 0; white-space: pre; background: none; }
+            .pd-abstraction .pd-head { display: flex; flex-wrap: wrap; gap: .25lh 3ch; margin: 0 0 1lh; padding-inline-start: 1ch; white-space: pre; }
+            .pd-abstraction .pd-in { position: relative; display: inline-block; vertical-align: top; height: 1lh; }
+            .pd-abstraction .pd-in::before { content: ''; position: absolute; inset: -.5lh -.5ch; z-index: -1; background: var(--well); }
+            .pd-abstraction :is(.pd-f, .pd-l) { color: var(--line); }
+            .pd-abstraction .pd-f.pa-over { color: var(--bright); }
+            .pd-abstraction :is(.pd-f, .pd-l, .pd-d, .pd-k, .pd-x):not(.pd-r) { font-weight: 700; }
             .pd-abstraction .pd-n, .pd-abstraction .pd-on { color: var(--glow); }
-            .pd-abstraction .pd-c { color: color-mix(in oklch, var(--glow) 70%, var(--sheet)); }
+            .pd-abstraction .pd-on { font-weight: 700; }
+            .pd-abstraction .pd-c { color: color-mix(in oklch, var(--glow) 52%, var(--sheet)); }
             .pd-abstraction .pd-r { color: color-mix(in oklch, var(--glow) 64%, var(--sheet)); }
-            .pd-abstraction .pd-d { color: color-mix(in oklch, var(--name) 55%, var(--glow)); }
-            .pd-abstraction .pd-k { color: color-mix(in oklch, var(--keyword) 50%, var(--glow)); }
-            .pd-abstraction .pd-t, .pd-abstraction .pd-n.pd-ty { color: color-mix(in oklch, var(--brass) 62%, var(--glow)); }
-            .pd-abstraction .pd-b { color: color-mix(in oklch, var(--glow) 45%, var(--sheet)); }
-            .pd-abstraction .pd-m { padding: 0; border: 0; background: none; font: inherit; color: color-mix(in oklch, var(--glow) 58%, var(--sheet)); cursor: pointer; }
+            .pd-abstraction .pd-d { color: var(--name); }
+            .pd-abstraction .pd-r.pd-d { color: color-mix(in oklch, var(--name) 80%, var(--sheet)); }
+            .pd-abstraction .pd-x.pd-d { color: var(--name); }
+            .pd-abstraction .pd-k { color: var(--keyword); }
+            .pd-abstraction .pd-r.pd-k { color: color-mix(in oklch, var(--keyword) 80%, var(--sheet)); }
+            .pd-abstraction .pd-x.pd-k { color: var(--keyword); }
+            .pd-abstraction .pd-t, .pd-abstraction .pd-n.pd-ty { color: color-mix(in oklch, var(--brass) 88%, var(--glow)); }
+            .pd-abstraction .pd-b { color: color-mix(in oklch, var(--glow) 34%, var(--sheet)); }
+            .pd-abstraction .pd-m { padding: 0; border: 0; background: none; font: inherit; color: color-mix(in oklch, var(--glow) 42%, var(--sheet)); cursor: pointer; }
             .pd-abstraction .pd-m:hover { color: var(--glow); text-decoration: underline; text-underline-offset: 3px; }
             .pd-abstraction .pd-p { font-style: italic; }
             .pd-abstraction a { color: inherit; text-decoration: none; }
-            .pd-abstraction a:hover { color: var(--glow); text-decoration: underline; text-underline-offset: 3px; }
+            .pd-abstraction a.pd-on:hover { text-decoration: underline; text-underline-offset: 3px; }
             .pd-abstraction .pa-noted { text-decoration: underline dotted ${({ theme }) => theme.dougsTiffanyBlue} 2px; text-underline-offset: 3px; }
             .pd-abstraction .pd-plate-note { position: absolute; inset-block-start: 8px; inset-inline-end: 10px; }
+            .pd-abstraction .pd-caption { margin: 14px 0 0; text-align: center; font: italic 400 13px/1.4 ${({ theme }) => theme.font}; color: color-mix(in oklch, var(--glow) 72%, var(--sheet)); }
+            .pd-abstraction .pd-caption .pd-label { margin-inline-end: .8em; font-style: normal; font-size: ${({ theme }) => theme.label}; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in oklch, var(--glow) 58%, var(--sheet)); }
+            .pd-drawing { display: block; box-sizing: border-box; width: fit-content; max-width: 100%; margin: ${({ theme }) => theme.space} auto; padding: 10px; background: var(--night); color: var(--glow); }
+            .pd-drawing > .pd-plate { container-type: normal; box-sizing: border-box; width: fit-content; max-width: 100%; margin-inline: auto; padding: 12px 16px 10px; cursor: auto; }
+            .pd-drawing :is(.pd-art, .pd-head) { font-size: 12px; line-height: 1.2; }
+            .pd-drawing .pd-caption { margin-block-start: 10px; }
+            .pd-book.pa-editing .pd-drawing > .pd-plate { cursor: pointer; }
             .pd-abstraction .pd-class-note { position: absolute; display: flex; align-items: center; height: 1lh; padding-inline-start: .5ch; }
             .pd-abstraction button.pd-square { color: color-mix(in oklch, var(--glow) 38%, transparent); }
             .pd-abstraction button.pd-square:hover, .pd-abstraction button.pd-square[aria-pressed='true'] { color: var(--glow); }
@@ -172,6 +192,10 @@ export class $Theme extends $PublicTheme {
             .pd-figure.pa-margin > .pd-square:hover { color: var(--glow); }
             .pa-margin:hover > .pd-square, .pa-margin > .pd-square:focus-visible, .pa-margin.pa-noted > .pd-square, .pa-margin > .pd-square[aria-pressed='true'] { opacity: 1; }
             .pa-margin.pa-noted > .pd-square { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
+            .pd-parts > .pd-notes-switch { order: 2; display: inline-flex; margin-inline-start: .7em; }
+            .pd-notes-switch > button.pd-square::after { inset: 3px 2px; border: 0; background: linear-gradient(currentColor, currentColor) top left / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) bottom left / 60% 1px no-repeat; opacity: 1; }
+            .pd-notes-switch > button.pd-square[aria-pressed='true'] { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
+            .pd-notes-switch > button.pd-square[aria-pressed='true']::after { opacity: 0; }
             .pa-margin > .pd-note { display: block; box-sizing: border-box; width: 100%; margin-block: .5em 0; padding: 4px 10px; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--note); font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: var(--glow); caret-color: var(--glow); white-space: pre-wrap; }
             .pa-margin > textarea.pd-note { field-sizing: content; min-height: 3lh; padding-block: 8px 10px; overflow: hidden; outline: 0; resize: none; }
             .pd-title.pa-margin { display: flex; flex-wrap: wrap; align-items: baseline; }
@@ -182,9 +206,9 @@ export class $Theme extends $PublicTheme {
 
     protected listing(): RuleSet {
         return css`
-            .pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator { --night: ${({ theme }) => theme.night}; --note: color-mix(in oklch, var(--night) 72%, ${({ theme }) => theme.dougsTiffanyBlue}); --dusk-top: oklch(0.414 0.026 219.3); --dusk: oklch(0.334 0.030 219.3); --bar-line: oklch(0.472 0.042 183.1); --glow: #d6e1e3; --dim: oklch(0.508 0.053 170.2); --brass: #d8c48e; --keyword: #8ad7ff; --string: #ffd48a; --name: #9be3d6; --comment: #5f8a86; --toward: 0%; }
+            .pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator, .pd-drawing { --night: ${({ theme }) => theme.night}; --note: color-mix(in oklch, var(--night) 72%, ${({ theme }) => theme.dougsTiffanyBlue}); --dusk-top: oklch(0.414 0.026 219.3); --dusk: oklch(0.334 0.030 219.3); --bar-line: oklch(0.472 0.042 183.1); --glow: #d6e1e3; --dim: oklch(0.508 0.053 170.2); --brass: #d8c48e; --keyword: #8ad7ff; --string: #ffd48a; --name: #9be3d6; --comment: #5f8a86; --toward: 0%; }
             .pd-listing { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); min-width: 0; margin-block: ${({ theme }) => theme.space}; background: var(--night); color: var(--glow); }
-            .pd-book.pa-light-code :is(.pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator) { --night: #f6f7f4; --dusk-top: oklch(0.952 0.007 90); --dusk: #eceee8; --bar-line: oklch(0.912 0.027 90); --glow: #2b363c; --dim: oklch(0.738 0.033 88.3); --brass: #5d4a16; --keyword: #5a4fa8; --string: #2f7f6e; --name: #23407a; --comment: #8a94a3; --toward: 60%; }
+            .pd-book.pa-light-code :is(.pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator, .pd-drawing) { --night: #f6f7f4; --dusk-top: oklch(0.952 0.007 90); --dusk: #eceee8; --bar-line: oklch(0.912 0.027 90); --glow: #2b363c; --dim: oklch(0.738 0.033 88.3); --brass: #5d4a16; --keyword: #5a4fa8; --string: #2f7f6e; --name: #23407a; --comment: #8a94a3; --toward: 60%; }
             .pd-book.pa-light-code .pd-listing { box-shadow: inset 0 0 0 1px color-mix(in srgb, ${({ theme }) => theme.ink} 12%, transparent); }
             .pd-listing-bar { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1px; min-width: 0; margin-block: 0; padding: 0 0 0 2px; background: linear-gradient(180deg, var(--dusk-top), var(--dusk)); border-block-end: thin solid var(--bar-line); }
             .pd-listing-bar .pd-file-tab { display: flex; align-items: center; white-space: nowrap; gap: 7px; padding: 9px 14px 8px 12px; border: 0; border-block-start: 2px solid transparent; background: none; font: 500 12px/1 ${({ theme }) => theme.codeFont}; color: color-mix(in oklch, var(--glow) 62%, var(--night)); cursor: pointer; }
@@ -205,7 +229,9 @@ export class $Theme extends $PublicTheme {
             .pd-listing-bar .pd-light-switch[aria-pressed='false'] .pd-dark, .pd-listing-bar .pd-light-switch[aria-pressed='true'] .pd-light { box-shadow: 0 0 0 2px var(--dusk), 0 0 0 3px var(--brass); }
             .pd-listing-bar .pd-modes .pd-light-switch.pd-switch[aria-pressed] { background: none; }
             .pd-listing-bar .pd-modes .pd-switch[aria-pressed='true'] { color: var(--glow); background: color-mix(in oklch, var(--glow) 10%, transparent); }
-            .pd-illustrator-bar { position: relative; flex-wrap: nowrap; overflow: visible; padding: 0 2px; }
+            .pd-illustrator-bar { position: relative; box-sizing: border-box; min-block-size: ${({ theme }) => theme.band}; flex-wrap: nowrap; overflow: visible; padding: 0 2px; }
+            .pd-illustrator :is(.pd-plates, .pd-previews, .pd-pane, .pd-illustrations) { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+            .pd-illustrator :is(.pd-plates, .pd-previews, .pd-pane, .pd-illustrations):hover { scrollbar-color: color-mix(in oklch, var(--glow) 30%, transparent) transparent; }
             .pd-illustrator-bar::after { display: none; }
             .pd-illustrator-bar .pd-modes { flex: none; order: 0; margin-inline-start: auto; padding-inline-end: 0; }
             .pd-illustrator-bar > .pd-file-tab { flex: 0 1 auto; min-width: 0; overflow: hidden; }
@@ -340,13 +366,18 @@ export class $Theme extends $PublicTheme {
 
     protected links(): RuleSet {
         return css`
-            .pa-reference { color: ${({ theme }) => theme.link}; text-decoration-color: ${({ theme }) => theme.link}; text-underline-offset: 0.15em; }
+            a.pa-reference { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; text-decoration-color: transparent; transition: text-decoration-color 0.6s ease ${({ theme }) => theme.linger}; }
+            a.pa-reference:hover { text-decoration-color: currentColor; transition: none; }
+            a.pa-reference:has(> .pa-silent) { cursor: text; text-decoration-color: transparent; }
+            a.pa-reference:has(> .pa-quiet), .pa-table-of-contents a.pa-reference, .pd-navigation a.pa-reference { text-decoration-color: transparent; }
+            a.pa-reference:has(> .pa-marked) { color: ${({ theme }) => theme.pencilGrey}; text-decoration-color: transparent; }
+            a.pa-reference:has(> .pa-cited) { color: ${({ theme }) => theme.pencilGrey}; text-decoration-color: currentColor; }
             .pa-self-reference { color: inherit; text-decoration: none; }
             .pd-heading.pa-self-reference { color: ${({ theme }) => theme.slate}; }
             a.pa-self-reference:has(> .pd-heading:not(.pd-fold)) { pointer-events: none; }
             .pa-referent { scroll-margin-block-start: ${({ theme }) => theme.space}; }
             .pd-title.pa-referent { scroll-margin-block-start: 100vh; }
-            .pa-content { color: ${({ theme }) => theme.link}; }
+            .pa-content { color: inherit; }
         `;
     }
 

@@ -1,4 +1,4 @@
-[ Book ]  The Book and Its Types
+[ Book ]
                 ┌────────┐
                 │  Book  │
                 └───┬────┘
@@ -15,7 +15,7 @@
    │ Reference Manual │ ────────▶ │    Book     │
    └──────────────────┘           └─────────────┘
 
-[ Writing ]  The Book and Its Types
+[ Writing ]
   ┌─────────────┐
   │ Book        │  ‹Theme›  ‹Paginated›
   └──────┬──────┘
@@ -56,7 +56,7 @@
   │ Front       │ ─── the Book draws its cover as a front
   └─────────────┘
 
-[ Annotation ]  What a Book Keeps
+[ Annotation ]
   ┌────────────┐
   │ Annotation │  what is said of a writing
   └──┬─────────┘
@@ -69,7 +69,7 @@
      ├── Part         said of a chapter
      └── Append       said of a chapter
 
-[ Manual ]  The Book and Its Types
+[ Manual ]
   ┌──────────────────┐  is a △   ┌──────┐
   │ Reference Manual │ ────────▶ │ Book │
   └────────┬─────────┘           └──────┘
@@ -77,9 +77,79 @@
   ┌────────┴─────────┐
   │ Chapter          │  ‹Part Cover›  ‹Part›
   └──────────────────┘
-     read in the editor: the Content Tree, the Page,
+     read in three regions: the Navigator, the Page,
      and the Illustrator with its Listings
 
-  ┌────────┐  is a △   ┌──────────────────┐
-  │ Design │ ────────▶ │ Reference Manual │
-  └────────┘           └──────────────────┘
+  ┌─────────────┐  is a △   ┌──────────────────┐
+  │ Design Book │ ────────▶ │ Reference Manual │
+  └─────────────┘           └──────────────────┘
+
+[ Navigator ]
+  ┌──────────────┐
+  │ Navigator    │  how a reader finds their way
+  └──────┬───────┘
+         │ ◆ has one
+  ┌──────┴───────┐
+  │ Content Tree │  the Contents, drawn the way a code
+  └──────┬───────┘  editor draws its file tree
+         │ ◆ holds many
+  ┌──────┴───────┐
+  │ Part         │  opens and shuts
+  └──────┬───────┘
+         │ ◆ holds many
+  ┌──────┴───────┐
+  │ Chapter      │  opens to what is appended beside it
+  └──────┬───────┘
+         │ ◆ holds many
+  ┌──────┴───────┐
+  │ Append       │  a resource: code, a drawing, a design
+  └──────────────┘
+    the file tree is the inspiration for the control,
+    and the library is what it holds
+
+[ Illustrator ]
+  ┌─────────────┐
+  │ Illustrator │  beside the Page, or slid over it
+  └──────┬──────┘
+         │ ◆ holds many
+  ┌──────┴───────┐
+  │ Illustration │  a Figure shown beside the Page
+  └──┬───────────┘
+     △
+     ├── Listing        code, and the Abstraction
+     ├── Design         a Sketch or an Object Model
+     ├── Picture        a photograph or a painting
+     └── Frontispiece   the front, beside the title
+
+  ┌─────────┐   ◆ has one   ┌─────────────┐
+  │ Drawing │ ────────────▶ │ Abstraction │  the same drawing, on the Page
+  └─────────┘               └─────────────┘
+
+  ┌────────┐   says   ┌────────┐
+  │ Switch │ ───────▶ │ Option │  what a reader pressed
+  └────────┘          └────────┘
+
+[ Theme ]
+  ┌───────┐
+  │ Theme │  said of a Book: one paper, one ink, one type
+  └──┬────┘
+     △
+     ├── Library Theme
+     └── Identity Theme
+
+  ┌───────────────┐   ◆ has one   ┌───────┐
+  │ Chapter Theme │ ────────────▶ │ Theme │  extends its Book's
+  └───────────────┘               └───────┘
+     a Format said of a Chapter, one level down
+
+[ Kept ]
+  ┌──────┐
+  │ Kept │  said of a writing, it survives a refresh
+  └──┬───┘
+     ├── of a Book      its bookmark
+     ├── of a Note      by its place
+     └── of an Option   whether it is said
+
+  ┌───────┐   ┌─────────┐
+  │ Notes │   │ Journey │  atoms today, which Kept replaces
+  └───────┘   └─────────┘

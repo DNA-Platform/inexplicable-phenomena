@@ -4,6 +4,7 @@ import { Hierarchy } from '../reference/2.3.1-on-object-models~code.tsx';
 import { Specification } from '../reference/2.4.5-on-specifications~code.tsx';
 import { Wireframe } from '../reference/2.3.2-on-wireframes~code.tsx';
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
+import { Drawing } from '../reference/2.3.3-on-abstractions~code.tsx';
 import { Viewer } from '../reference/2.3-on-designs~code.tsx';
 import { Looks } from '../reference/2.4.2-on-content-trees~code.tsx';
 
@@ -23,7 +24,9 @@ export const chapter = () => (
         </Paragraph>
         <Section>
             <Heading>The Book and Its Types</Heading>
-            <Hierarchy root="manual/$Book" />
+            <Drawing name="Book">
+                The Book, what it has one of and what it holds
+            </Drawing>
             <Paragraph>
                 The library's own Book, under the package's name as the manual rules, with one type, the <Means>$[[ Reference Manual ]]( ./The Manual )</Means>, and the <Means>$[[ Design Book ]]( ./The Design )</Means> a type of that. Every other book is a Book as it is.
             </Paragraph>

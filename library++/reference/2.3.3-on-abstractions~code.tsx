@@ -1,8 +1,9 @@
 import { CSSProperties, ElementType, Fragment, MouseEvent, ReactNode } from 'react';
-import { $ } from '@dna-platform/chemistry';
-import { html, identifier } from '@dna-platform/public';
+import { $, $Chemical, $check } from '@dna-platform/chemistry';
+import { $Figure, $Writing, FigureSpecification, Referent as referent, html, identifier, specify } from '@dna-platform/public';
 import { $Listing, ListingBar as listingBar } from './2.4.4-on-listings~code.tsx';
-import { notes } from './1.7-on-margins~code.tsx';
+import { $Editor } from './2.4.3-on-editors~code.tsx';
+import { notes, writings } from './1.7-on-margins~code.tsx';
 
 export type Tone = 'tw' | 'ty' | 'tm';
 
@@ -13,6 +14,7 @@ export interface Entry {
     typed: boolean;
     planned: boolean;
     says: string;
+    reference: string;
 }
 
 export interface Said {
@@ -25,7 +27,6 @@ export interface Said {
 
 export interface Plate {
     name: string;
-    about: string;
     art: string;
 }
 
@@ -35,13 +36,18 @@ interface Cell {
     name?: string;
     box?: boolean;
     inside?: boolean;
+    end?: number;
 }
 
 export interface Piece {
     text: string;
     mark: string;
     name?: string;
+    end?: number;
+    parts?: Piece[];
 }
+
+const width = (pieces: Piece[]): number => pieces.reduce((cells, one) => cells + [...one.text].length, 0);
 
 export class Glossary {
     protected said = new Map<string, Said>();
@@ -84,18 +90,21 @@ export class Glossary {
 export const platesOf = (text: string): Plate[] => {
     const plates: Plate[] = [];
     for (const line of text.replace(/\r\n/gu, '\n').split('\n')) {
-        const header = /^\[ (.+?) \](?: {2,}(.+?))?\s*$/u.exec(line);
+        const header = /^\[ (.+?) \]\s*$/u.exec(line);
         if (header !== null) {
-            plates.push({ name: header[1].trim(), about: header[2]?.trim() ?? '', art: '' });
+            plates.push({ name: header[1].trim(), art: '' });
             continue;
         }
-        if (plates.length === 0) plates.push({ name: '', about: '', art: '' });
+        if (plates.length === 0) plates.push({ name: '', art: '' });
         plates[plates.length - 1].art += `${line}\n`;
     }
     return plates.filter(plate => plate.art.trim() !== '');
 };
 
-export class Drawing {
+export const drawingsOf = (chapter: $Writing | undefined): $Drawing[] =>
+    chapter === undefined ? [] : writings(chapter).filter((writing): writing is $Drawing => writing instanceof $Drawing);
+
+export class Art {
     rows: Piece[][] = [];
     width = 0;
     protected cells: Cell[][];
@@ -109,7 +118,7 @@ export class Drawing {
         this.cells = lines.map(line => {
             const chars = [...line];
             while (chars.length < width) chars.push(' ');
-            return chars.map(ch => ({ ch, mark: Drawing.line(ch) || ch === '·' ? 'pd-l' : ch === ' ' ? '' : 'pd-c' }));
+            return chars.map(ch => ({ ch, mark: Art.line(ch) || ch === '·' ? 'pd-l' : ch === ' ' ? '' : 'pd-c' }));
         });
         this.box();
         this.cells.forEach((row, y) => this.read(row, y));
@@ -117,13 +126,23 @@ export class Drawing {
         this.rows = this.cells.map(row => {
             const pieces: Piece[] = [];
             for (const cell of row) {
-                const mark = cell.inside === true ? `${cell.mark} pd-in`.trim() : cell.mark;
-                const last = pieces[pieces.length - 1];
-                if (last !== undefined && last.mark === mark && last.name === cell.name) last.text += cell.ch;
-                else pieces.push({ text: cell.ch, mark, name: cell.name });
+                const box = cell.inside === true ? Art.inside(pieces) : undefined;
+                if (box !== undefined) box.text += cell.ch;
+                const into = box?.parts ?? pieces;
+                const last = into[into.length - 1];
+                if (last !== undefined && last.mark === cell.mark && last.name === cell.name && last.end === cell.end) last.text += cell.ch;
+                else into.push({ text: cell.ch, mark: cell.mark, name: cell.name, end: cell.end });
             }
             return pieces;
         });
+    }
+
+    static inside(pieces: Piece[]): Piece {
+        const last = pieces[pieces.length - 1];
+        if (last?.parts !== undefined) return last;
+        const box: Piece = { text: '', mark: 'pd-in', parts: [] };
+        pieces.push(box);
+        return box;
     }
 
     static line(ch: string): boolean {
@@ -161,6 +180,7 @@ export class Drawing {
                         const cell = cells[row][column];
                         cell.box = true;
                         cell.name = name;
+                        cell.end = right + 1;
                         if (row === y || row === bottom || column === x || column === right) cell.mark = `pd-f pd-${tone}${heavy ? ' pd-o' : ''}`;
                         else cell.inside = true;
                     }
@@ -270,9 +290,11 @@ export class Drawing {
 const unnamed = new Glossary([]);
 
 export class $Abstraction extends $Listing {
+    override $identifier = 'abstraction';
     protected drawings = ['.txt'];
     $lit = '';
     $spot = '';
+    $over = '';
     override get component(): ElementType { return Abstraction; }
     override get files() { return super.files.filter(file => this.drawings.includes(file.$type)); }
     get glossary(): Glossary { return unnamed; }
@@ -290,7 +312,7 @@ export class $Abstraction extends $Listing {
             <>
                 {this.$illustrator === undefined ? <Bar listing={this} /> : this.options()}
                 <div className="pd-plates">
-                    {plates.map((plate, index) => this.plate(plate, index, plates))}
+                    {plates.map((plate, index) => this.plate(plate, index))}
                 </div>
             </>
         );
@@ -300,83 +322,131 @@ export class $Abstraction extends $Listing {
         return null;
     }
 
-    plate(plate: Plate, index: number, plates: Plate[]): ReactNode {
-        const drawing = new Drawing(plate.art, this.glossary);
-        const menu = plates.length > 1;
+    drawingOf(plate: Plate): $Drawing | undefined {
+        const file = this.openFile;
+        return plate.name === '' ? undefined : drawingsOf(this.chapter).find(drawing => drawing.$name === plate.name && drawing.append === file);
+    }
+
+    address(plate: Plate): string {
+        return `#${this.drawingOf(plate)?.address ?? identifier.slug(this.chapter?.title?.name ?? '')}`;
+    }
+
+    lit(index: number): string {
+        const [at] = this.$spot.split(':').map(Number);
+        return this.$lit !== '' && at === index ? this.$lit : '';
+    }
+
+    plate(plate: Plate, index: number): ReactNode {
         const what = plate.name === '' ? 'this abstraction' : plate.name;
         const place = this.place(...(plate.name === '' ? [] : [`[ ${plate.name} ]`]));
-        const [at, y, x] = this.$spot.split(':').map(Number);
-        const lit = this.$lit !== '' && at === index ? this.$lit : '';
+        const lit = this.lit(index);
+        const drawing = this.drawingOf(plate);
+        const art = new Art(plate.art, this.glossary);
         return (
             <section
                 key={index}
                 className="pd-plate"
-                style={{ ['--columns']: Math.max(drawing.width, 62) } as CSSProperties}
+                data-drawing={plate.name}
+                style={this.columns(art)}
                 onClick={event => this.pressed(plate, event)}
             >
                 <span className="pd-plate-note">
                     {this.square(place, what)}
                 </span>
-                <pre className="pd-art">
-                    {menu ? this.menu(plate, plates) : null}
-                    {drawing.rows.map((row, line) => (
-                        <Fragment key={line}>
-                            {row.map((piece, column) => this.piece(piece, column, index, line + (menu ? 2 : 0), row.slice(0, column).reduce((cells, one) => cells + [...one.text].length, 0)))}
-                            {'\n'}
-                        </Fragment>
-                    ))}
-                    {lit === '' ? null : this.spot(lit, y, x)}
-                </pre>
+                {plate.name === '' ? null : this.heading(this.title(plate))}
+                {this.art(art, index)}
+                {drawing === undefined ? null : this.caption(drawing)}
                 {this.noting.includes(place) ? this.writing(place, what) : null}
                 {lit !== '' && this.noting.includes(this.place(lit)) ? this.writing(this.place(lit), lit) : null}
             </section>
         );
     }
 
-    menu(plate: Plate, plates: Plate[]): ReactNode {
+    figure(plate: Plate, drawing: $Drawing): ReactNode {
+        const index = this.plates.findIndex(one => one.name === plate.name);
+        const art = new Art(plate.art, this.glossary);
         return (
-            <>
-                {' '}
-                {plates.map((one, at) => (
-                    <Fragment key={at}>
-                        {at === 0 ? null : '   '}
-                        {one === plate ? this.title(one) : this.other(one, at)}
-                    </Fragment>
-                ))}
-                {'\n\n'}
-            </>
+            <section
+                className="pd-plate"
+                data-drawing={plate.name}
+                style={this.columns(art)}
+                onClick={event => drawing.bring(event)}
+            >
+                {this.heading(this.bracketed(plate))}
+                {this.art(art, index)}
+                {this.caption(drawing)}
+            </section>
         );
     }
 
-    about(plate: Plate): string {
-        return plate.about !== '' ? plate.about : this.chapter?.title?.name ?? '';
+    columns(art: Art): CSSProperties {
+        return { ['--columns']: Math.max(art.width, 62) } as CSSProperties;
+    }
+
+    art(art: Art, index: number): ReactNode {
+        const [, y, x] = this.$spot.split(':').map(Number);
+        const lit = this.lit(index);
+        return (
+            <pre className="pd-art">
+                {art.rows.map((row, line) => (
+                    <Fragment key={line}>
+                        {row.map((piece, column) => this.piece(piece, column, index, line, width(row.slice(0, column))))}
+                        {'\n'}
+                    </Fragment>
+                ))}
+                {lit === '' ? null : this.spot(lit, y, x)}
+            </pre>
+        );
+    }
+
+    heading(name: ReactNode): ReactNode {
+        return (
+            <p className="pd-head">
+                {name}
+            </p>
+        );
+    }
+
+    bracketed(plate: Plate): ReactNode {
+        return (
+            <span className="pd-on">
+                {`[ ${plate.name} ]`}
+            </span>
+        );
+    }
+
+    caption(drawing: $Drawing): ReactNode {
+        return (
+            <p className="pd-caption">
+                <span className="pd-label">
+                    {`Figure ${drawing.number}`}
+                </span>
+                {drawing.caption}
+            </p>
+        );
     }
 
     title(plate: Plate): ReactNode {
         return (
             <a
                 className="pd-on"
-                href={`#${identifier.slug(this.about(plate))}`}
-                onClick={event => this.turned(plate, event)}
+                href={this.address(plate)}
             >
                 {`[ ${plate.name} ]`}
             </a>
         );
     }
 
-    other(plate: Plate, at: number): ReactNode {
-        return (
-            <button
-                type="button"
-                className="pd-m"
-                onClick={event => this.show(at, event)}
-            >
-                {plate.name}
-            </button>
-        );
-    }
-
     piece(piece: Piece, key: number, plate: number, y: number, start: number): ReactNode {
+        const parts = piece.parts;
+        if (parts !== undefined) return (
+            <span
+                key={key}
+                className={piece.mark}
+            >
+                {parts.map((part, at) => this.piece(part, at, plate, y, start + width(parts.slice(0, at))))}
+            </span>
+        );
         const name = piece.name;
         if (name === undefined) return piece.mark === '' ? piece.text : (
             <span
@@ -387,15 +457,16 @@ export class $Abstraction extends $Listing {
             </span>
         );
         const said = this.glossary.find(name);
-        const noted = notes.of(this.place(name)) !== '';
-        const className = [piece.mark, name === this.$lit ? 'pa-lit' : '', noted ? 'pa-noted' : ''].filter(Boolean).join(' ');
-        const spot = `${plate}:${y}:${start + [...piece.text].length}`;
+        const noted = notes.shown && notes.of(this.place(name)) !== '';
+        const className = [piece.mark, name === this.$lit ? 'pa-lit' : '', name === this.$over ? 'pa-over' : '', noted ? 'pa-noted' : ''].filter(Boolean).join(' ');
+        const spot = `${plate}:${y}:${piece.end ?? start + [...piece.text].length}`;
         if (said?.address === undefined) return (
             <span
                 key={key}
                 className={className}
                 title={said?.says || undefined}
                 onMouseEnter={() => this.light(name, spot)}
+                onMouseLeave={() => this.dim(name)}
             >
                 {piece.text}
             </span>
@@ -409,6 +480,7 @@ export class $Abstraction extends $Listing {
                 rel="noopener"
                 title={said.says || undefined}
                 onMouseEnter={() => this.light(name, spot)}
+                onMouseLeave={() => this.dim(name)}
             >
                 {piece.text}
             </a>
@@ -430,29 +502,21 @@ export class $Abstraction extends $Listing {
     light(name: string, spot: string): void {
         if (this.$lit !== name) this.$lit = name;
         if (this.$spot !== spot) this.$spot = spot;
+        if (this.$over !== name) this.$over = name;
+    }
+
+    dim(name: string): void {
+        if (this.$over === name) this.$over = '';
     }
 
     pressed(plate: Plate, event: MouseEvent<HTMLElement>): void {
         if (event.target instanceof Element && event.target.closest('a, button, textarea') !== null) return;
-        this.turn(plate);
+        this.go(this.address(plate));
     }
 
-    turned(plate: Plate, event: MouseEvent<HTMLAnchorElement>): void {
-        event.preventDefault();
-        this.turn(plate);
-    }
-
-    turn(plate: Plate): void {
-        const page = document.querySelector('.pa-page.pa-open');
-        const about = plate.about.toLowerCase();
-        const section = about === '' ? undefined : [...(page?.querySelectorAll('.pd-heading') ?? [])].find(heading => heading.textContent?.trim().toLowerCase() === about);
-        (section ?? page?.querySelector('.pd-title'))?.scrollIntoView({ block: 'start' });
-    }
-
-    show(at: number, event: MouseEvent<HTMLButtonElement>): void {
-        const plates = event.currentTarget.closest('.pd-plates');
-        const plate = plates?.children[at];
-        if (plates instanceof HTMLElement && plate instanceof HTMLElement) plates.scrollTop += plate.getBoundingClientRect().top - plates.getBoundingClientRect().top - 14;
+    go(address: string): void {
+        if (location.hash !== address) location.assign(address);
+        else document.getElementById(address.slice(1))?.scrollIntoView();
     }
 
     protected override $Define(): void {
@@ -461,4 +525,91 @@ export class $Abstraction extends $Listing {
     }
 }
 
+export class $Drawing extends $Figure {
+    override specification = new DrawingSpecification();
+    override $identifier = 'abstraction';
+    override $type = '.txt';
+    $name = '';
+    get drawn(): Plate | undefined { return platesOf(this.contents).find(plate => plate.name === this.$name); }
+    get abstraction(): $Abstraction | undefined {
+        const append = this.append;
+        return append === undefined ? undefined : this.chapter?.text.find($Abstraction).find(abstraction => abstraction.files.includes(append));
+    }
+    get number(): number { return drawingsOf(this.chapter).indexOf(this) + 1; }
+    get address(): string { return `${identifier.slug(this.chapter?.title?.name ?? '')}--${identifier.slug(this.$name)}`; }
+    get caption(): string { return html.copy(this.text).trim(); }
+
+    $Drawing(...chemicals: $Chemical[]) {
+        this.$Writing(...chemicals);
+        this.containers.replace(this, 'span', 'div');
+    }
+
+    override write(): ReactNode {
+        const drawn = this.drawn;
+        const abstraction = this.abstraction;
+        return drawn === undefined || abstraction === undefined ? null : abstraction.figure(drawn, this);
+    }
+
+    bring(event: MouseEvent<HTMLElement>): void {
+        if (event.target instanceof Element && event.target.closest('a, button, textarea') !== null) return;
+        const editor = this.book?.annotations.expressed($Editor);
+        const append = this.append;
+        if (editor === undefined || append === undefined) return;
+        if (editor.$openFile !== append) editor.$openFile = append;
+        requestAnimationFrame(() => requestAnimationFrame(() => this.reveal()));
+    }
+
+    reveal(): void {
+        const plate = [...document.querySelectorAll<HTMLElement>('.pd-illustrator .pd-plate')].find(one => one.dataset.drawing === this.$name && one.getClientRects().length > 0);
+        const plates = plate?.closest<HTMLElement>('.pd-plates');
+        if (plate === undefined || plates === null || plates === undefined) return;
+        plates.scrollTop += plate.getBoundingClientRect().top - plates.getBoundingClientRect().top - 14;
+    }
+
+    protected override $Bound(): void {
+        const Referent = $(referent);
+        this.annotations.add(this,
+            <Referent>
+                {this.address}
+            </Referent>
+        );
+        this.annotations.define();
+        super.$Bound();
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-drawing', 'pd-abstraction');
+    }
+}
+
+export class DrawingSpecification extends FigureSpecification {
+    @specify('a drawing names one its file holds')
+    $namesOneItsFileHolds(drawing: $Drawing): void {
+        $check(drawing.drawn !== undefined,
+            `a drawing names one its file holds, and "${drawing.$name}" is not one of ${drawing.$identifier}${drawing.$type}`);
+    }
+
+    @specify('a drawing stands beside the abstraction that shows its file')
+    $besideItsAbstraction(drawing: $Drawing): void {
+        $check(drawing.abstraction !== undefined,
+            `a drawing stands beside the abstraction that shows its file, and no abstraction of this chapter shows ${drawing.$identifier}${drawing.$type}`);
+    }
+
+    @specify('a drawing stands once in its chapter')
+    $standsOnce(drawing: $Drawing): void {
+        $check(drawingsOf(drawing.chapter).filter(one => one.$name === drawing.$name).length === 1,
+            `a drawing stands once in its chapter, and "${drawing.$name}" stands more than once`);
+    }
+
+    @specify('the drawings of a chapter stand in the order of their file')
+    $inTheirOrder(drawing: $Drawing): void {
+        const placed = drawingsOf(drawing.chapter).filter(one => one.append === drawing.append).map(one => one.$name);
+        const filed = platesOf(drawing.contents).map(plate => plate.name).filter(name => placed.includes(name));
+        $check(placed.join('\n') === filed.join('\n'),
+            `the drawings of a chapter stand in the order of their file, and this chapter shows ${placed.join(', ')} where the file holds ${filed.join(', ')}`);
+    }
+}
+
 export const Abstraction = $($Abstraction);
+export const Drawing = $($Drawing);

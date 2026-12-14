@@ -4,7 +4,7 @@ import { $Annotation, $Append, $Cover, $TableOfContents, $Writing, Given, Theme 
 import { DesignTheme } from './2.3-on-designs~theme.tsx';
 import { $ReferenceManual } from './2.4-on-manuals~code.tsx';
 import { $Chapter } from './1-on-chapters~code.tsx';
-import { margins, withMargin } from './1.7-on-margins~code.tsx';
+import { margins, withMargin, withNotesSwitch } from './1.7-on-margins~code.tsx';
 import { $ContentTree, $PartNavigation, Whisper as whisper } from './2.4.2-on-content-trees~code.tsx';
 import { $Listing, $PoppedOut } from './2.4.4-on-listings~code.tsx';
 import { $Option, OfABookSpecification, Tab as tab } from './2.4.6-on-switches~code.tsx';
@@ -75,7 +75,9 @@ export class $Design extends $ReferenceManual {
             if (!chapter.is($Cover) && !chapter.is($TableOfContents)) margins(chapter, this);
         super.$Bound();
         const navigation = this.table?.annotations.expressed($ContentTree)?.text.find($PartNavigation)[0];
-        if (navigation !== undefined) withMargin(navigation, `${this.title?.name ?? ''} / Navigator / Contents`, this);
+        if (navigation === undefined) return;
+        withMargin(navigation, `${this.title?.name ?? ''} / Navigator / Contents`, this);
+        withNotesSwitch(navigation, this);
     }
 }
 

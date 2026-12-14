@@ -10,7 +10,7 @@ export const chapter = () => (
             <Subtitle>Capture, Harvest and Answer</Subtitle>
         </Title>
         <Paragraph>
-            Three tools serve this book and no other. Capture reads the code with the TypeScript parser and writes the model beside each chapter of The Class Hierarchy. Harvest prints the notes kept in the review browser. Answer writes a short reply into a note, on its own line after the sentence it answers.
+            Three tools serve this book and no other. Capture reads the code with the TypeScript parser and writes the model beside each chapter of The Class Hierarchy. Harvest prints the notes kept in the review browser. Answer writes a short reply into a note, on its own line after the sentence it answers, and turns the notes on so the reply is seen.
         </Paragraph>
         <Listing />
         <Append

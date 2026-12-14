@@ -102,6 +102,9 @@ export const chapter = () => (
                 <Content>$[[ ./On Journeys ]]</Content>
             </Paragraph>
             <Paragraph>
+                <Content>$[[ ./On References ]]</Content>
+            </Paragraph>
+            <Paragraph>
                 <Content>$[[ ./On Squares ]]</Content>
             </Paragraph>
             <Paragraph>

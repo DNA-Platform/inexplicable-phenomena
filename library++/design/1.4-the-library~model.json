@@ -3650,6 +3650,12 @@
      "scope": "public"
     },
     {
+     "kind": "field",
+     "name": "shown",
+     "signature": "shown = false",
+     "scope": "public"
+    },
+    {
      "kind": "getter",
      "name": "all",
      "signature": "get all(): Record<string, string>",
@@ -3752,6 +3758,32 @@
      "signature": "get notes(): $Note[]",
      "scope": "public",
      "planned": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$NotesSwitch",
+   "name": "$NotesSwitch",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: MouseEvent<HTMLElement>): void",
+     "scope": "public"
     }
    ]
   },
@@ -4118,6 +4150,12 @@
      "scope": "protected"
     },
     {
+     "kind": "field",
+     "name": "sizes",
+     "signature": "sizes: Record<string, [number, number]>",
+     "scope": "protected"
+    },
+    {
      "kind": "getter",
      "name": "component",
      "signature": "get component(): ElementType",
@@ -4133,8 +4171,8 @@
     },
     {
      "kind": "getter",
-     "name": "source",
-     "signature": "get source(): string",
+     "name": "address",
+     "signature": "get address(): string",
      "scope": "public"
     },
     {
@@ -4159,13 +4197,13 @@
     {
      "kind": "method",
      "name": "device",
-     "signature": "device(file: $Append, press?: () => void): ReactNode",
+     "signature": "device(file: $Append, device: string, press?: () => void): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "choose",
-     "signature": "choose(file: $Append, device: number): void",
+     "signature": "choose(file: $Append, device: string): void",
      "scope": "public"
     },
     {
@@ -4178,7 +4216,7 @@
     {
      "kind": "method",
      "name": "draw",
-     "signature": "draw(file: $Append): ReactNode",
+     "signature": "draw(file: $Append, device: string): ReactNode",
      "scope": "public"
     },
     {
@@ -4605,6 +4643,13 @@
    "members": [
     {
      "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
      "name": "drawings",
      "signature": "drawings = ['.txt']",
      "scope": "protected"
@@ -4619,6 +4664,12 @@
      "kind": "field",
      "name": "$spot",
      "signature": "$spot = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$over",
+     "signature": "$over = ''",
      "scope": "public"
     },
     {
@@ -4663,26 +4714,68 @@
     },
     {
      "kind": "method",
-     "name": "plate",
-     "signature": "plate(plate: Plate, index: number, plates: Plate[]): ReactNode",
+     "name": "drawingOf",
+     "signature": "drawingOf(plate: Plate): $Drawing | undefined",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "menu",
-     "signature": "menu(plate: Plate, plates: Plate[]): ReactNode",
+     "name": "address",
+     "signature": "address(plate: Plate): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "lit",
+     "signature": "lit(index: number): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "plate",
+     "signature": "plate(plate: Plate, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "figure",
+     "signature": "figure(plate: Plate, drawing: $Drawing): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "columns",
+     "signature": "columns(art: Art): CSSProperties",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "art",
+     "signature": "art(art: Art, index: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "heading",
+     "signature": "heading(name: ReactNode): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "bracketed",
+     "signature": "bracketed(plate: Plate): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "caption",
+     "signature": "caption(drawing: $Drawing): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "title",
      "signature": "title(plate: Plate): ReactNode",
-     "scope": "public"
-    },
-    {
-     "kind": "method",
-     "name": "other",
-     "signature": "other(plate: Plate, at: number): ReactNode",
      "scope": "public"
     },
     {
@@ -4705,27 +4798,128 @@
     },
     {
      "kind": "method",
+     "name": "dim",
+     "signature": "dim(name: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "pressed",
      "signature": "pressed(plate: Plate, event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turned",
-     "signature": "turned(plate: Plate, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "go",
+     "signature": "go(address: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Drawing",
+   "name": "$Drawing",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "manual",
+   "file": "reference/2.3.3-on-abstractions~code.tsx",
+   "chapter": "On Abstractions",
+   "standing": "standing",
+   "says": [
+    "a drawing names one its file holds",
+    "a drawing stands beside the abstraction that shows its file",
+    "a drawing stands once in its chapter",
+    "the drawings of a chapter stand in the order of their file"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'abstraction'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = '.txt'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$name",
+     "signature": "$name = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "drawn",
+     "signature": "get drawn(): Plate | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "abstraction",
+     "signature": "get abstraction(): $Abstraction | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "number",
+     "signature": "get number(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "address",
+     "signature": "get address(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "caption",
+     "signature": "get caption(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Drawing",
+     "signature": "$Drawing(...chemicals: $Chemical[])",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "turn",
-     "signature": "turn(plate: Plate): void",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "bring",
+     "signature": "bring(event: MouseEvent<HTMLElement>): void",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "show",
-     "signature": "show(at: number, event: MouseEvent<HTMLAnchorElement>): void",
+     "name": "reveal",
+     "signature": "reveal(): void",
      "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
     },
     {
      "kind": "constructor",
@@ -4828,15 +5022,14 @@
    ]
   },
   {
-   "id": "manual/$File",
-   "name": "$File",
+   "id": "manual/$Leaf",
+   "name": "$Leaf",
    "base": "$Word",
    "baseId": "package/$Word",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Leaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -4893,15 +5086,14 @@
    ]
   },
   {
-   "id": "manual/$Square",
-   "name": "$Square",
-   "base": "$File",
-   "baseId": "manual/$File",
+   "id": "manual/$PageLeaf",
+   "name": "$PageLeaf",
+   "base": "$Leaf",
+   "baseId": "manual/$Leaf",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$PageLeaf",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -4928,15 +5120,14 @@
    ]
   },
   {
-   "id": "manual/$Folder",
-   "name": "$Folder",
+   "id": "manual/$Branch",
+   "name": "$Branch",
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "manual",
    "file": "reference/2.4.2-on-content-trees~code.tsx",
    "chapter": "On Content Trees",
-   "standing": "renamed",
-   "was": "$Branch",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -6488,6 +6679,18 @@
     },
     {
      "kind": "field",
+     "name": "band",
+     "signature": "band = '2rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "linger",
+     "signature": "linger = '0.4s'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "pencilGrey",
      "signature": "pencilGrey = '#303030'",
      "scope": "public"
@@ -6781,6 +6984,141 @@
    ]
   },
   {
+   "id": "manual/$Salience",
+   "name": "$Salience",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [
+    "a salience is said of a reference"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = ''",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Silent",
+   "name": "$Silent",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'silent'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Quiet",
+   "name": "$Quiet",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'quiet'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Glossed",
+   "name": "$Glossed",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'glossed'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Marked",
+   "name": "$Marked",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'marked'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Cited",
+   "name": "$Cited",
+   "base": "$Salience",
+   "baseId": "manual/$Salience",
+   "where": "manual",
+   "file": "reference/3.5-on-references~code.tsx",
+   "chapter": "On References",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "salience",
+     "signature": "salience = 'cited'",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
    "id": "identity/$Signature",
    "name": "$Signature",
    "base": "$Word",
@@ -6923,26 +7261,6 @@
      "kind": "getter",
      "name": "nearest",
      "signature": "get nearest(): $Figure | undefined",
-     "scope": "public",
-     "planned": true
-    }
-   ]
-  },
-  {
-   "id": "planned/$Formal",
-   "name": "$Formal",
-   "base": "$Illustration",
-   "baseId": "planned/$Illustration",
-   "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
-   "standing": "planned",
-   "says": [],
-   "members": [
-    {
-     "kind": "getter",
-     "name": "markdown",
-     "signature": "get markdown(): string",
      "scope": "public",
      "planned": true
     }
