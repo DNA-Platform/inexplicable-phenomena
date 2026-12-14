@@ -217,7 +217,7 @@ export class Art {
                 from = to;
             }
         }
-        for (const match of text.matchAll(/holds many|has one|is a(?! type)|is a type of|stands in it/gu)) {
+        for (const match of text.matchAll(/\b(?:holds many|has one|is a type of|is a|stands in it)\b/gu)) {
             const start = at(match.index ?? 0);
             if (row[start].name !== undefined) continue;
             const relation = this.near(y, start);

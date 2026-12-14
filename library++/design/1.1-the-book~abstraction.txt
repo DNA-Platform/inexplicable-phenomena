@@ -15,6 +15,21 @@
    │ Reference Manual │ ────────▶ │    Book     │
    └──────────────────┘           └─────────────┘
 
+[ Manual ]
+  ┌──────────────────┐  is a △   ┌──────┐
+  │ Reference Manual │ ────────▶ │ Book │
+  └────────┬─────────┘           └──────┘
+           │ ◆ holds many
+  ┌────────┴─────────┐
+  │ Chapter          │  ‹Part Cover›  ‹Part›
+  └──────────────────┘
+     read in three regions: the Navigator, the Page,
+     and the Illustrator with its Listings
+
+  ┌─────────────┐  is a △   ┌──────────────────┐
+  │ Design Book │ ────────▶ │ Reference Manual │
+  └─────────────┘           └──────────────────┘
+
 [ Writing ]
   ┌─────────────┐
   │ Book        │  ‹Theme›  ‹Paginated›
@@ -69,21 +84,6 @@
      ├── Part         said of a chapter
      └── Append       said of a chapter
 
-[ Manual ]
-  ┌──────────────────┐  is a △   ┌──────┐
-  │ Reference Manual │ ────────▶ │ Book │
-  └────────┬─────────┘           └──────┘
-           │ ◆ holds many
-  ┌────────┴─────────┐
-  │ Chapter          │  ‹Part Cover›  ‹Part›
-  └──────────────────┘
-     read in three regions: the Navigator, the Page,
-     and the Illustrator with its Listings
-
-  ┌─────────────┐  is a △   ┌──────────────────┐
-  │ Design Book │ ────────▶ │ Reference Manual │
-  └─────────────┘           └──────────────────┘
-
 [ Navigator ]
   ┌──────────────┐
   │ Navigator    │  how a reader finds their way
@@ -129,6 +129,18 @@
   │ Switch │ ───────▶ │ Option │  what a reader pressed
   └────────┘          └────────┘
 
+[ Test ]
+  asked of each kind in order; the first yes decides
+
+  Margin        any   said of a title, a heading, a figure   a type
+  Kept          any   said of a book, a note, an option      a type
+  Part Cover    many  covers a part and stands in another    a type
+  Content Tree  late  said by the Book at bind               a type
+  Option        late  said when a Switch is pressed          a type
+  Navigator     is    writes the tree and the turns          a class
+  Illustration  is    writes what it shows                   a class
+  Drawing       is    writes one drawing, captioned          a class
+
 [ Theme ]
   ┌───────┐
   │ Theme │  said of a Book: one paper, one ink, one type
@@ -153,3 +165,15 @@
   ┌───────┐   ┌─────────┐
   │ Notes │   │ Journey │  atoms today, which Kept replaces
   └───────┘   └─────────┘
+
+[ Names ]
+  a name says what a thing is, in a word anyone uses
+
+  viewer           Illustrator    holds what a chapter illustrates
+  sidebar          Navigator      what it is, not where it stands
+  folder · file    Part · Chapter · Append
+                                  the file tree lends the look only
+  diagram          Abstraction    an illustration drawn in characters
+  plate            Drawing        the figure of one drawing
+  reader           Kept           what a reader leaves behind
+  page · editor    Option         what a reader chose, never a mode

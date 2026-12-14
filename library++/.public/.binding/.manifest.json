@@ -15,12 +15,12 @@
   ],
   "rendered": [
     "public/index.html",
-    "public-library/index.html",
     "chemistry/index.html",
     "public-designs/index.html",
+    "public-reference-manual/index.html",
+    "public-library/index.html",
     "public-identity/index.html",
     "public-project/index.html",
-    "public-reference-manual/index.html",
     "index.html"
   ],
   "bundled": [
@@ -90,16 +90,16 @@
     "assets/books/.synopsis-DWRqbcBD.js",
     "assets/books/.synopsis-TRE58Fyu.js",
     "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
-    "assets/books/2.3.2-on-wireframes~code-DnyPswhy.js",
-    "assets/books/2.3.4-on-code-abstractions~code-BmvqqMAL.js",
-    "assets/books/chemistry-BKpQETpH.js",
-    "assets/books/design-CZY3HS0c.js",
+    "assets/books/2.3.1-on-object-models~code-CjUWKtEm.js",
+    "assets/books/2.3.4-on-code-abstractions~code-jUcA6-kG.js",
+    "assets/books/chemistry-DaaU5XLz.js",
+    "assets/books/design-BZARh36y.js",
     "assets/books/identity-subject-CbIZdGo1.js",
     "assets/books/project-DRsv4l5G.js",
-    "assets/books/public-qDqqsNBB.js",
-    "assets/books/reference-Zk7hLQ2K.js",
+    "assets/books/public-C8e6J310.js",
+    "assets/books/reference-7VfT3x0q.js",
     "assets/books/subject-D2pb7hmv.js",
-    "assets/index-Bvq2L1wt.js",
+    "assets/index-BN85d6iZ.js",
     "assets/index-CaH6IAI_.css",
     "assets/shared/_commonjsHelpers-CV2jkJYL.js",
     "assets/shared/_shared_react-DVCk5qLh.js",
@@ -116,8 +116,8 @@
     "assets/shared/styled-components-CJkYcT8q.js"
   ],
   "placed": [
-    "sheets/baaa55924f1f.css",
     "sheets/d146510b0526.css",
+    "sheets/baaa55924f1f.css",
     "sheets/381dfd2e3baa.css",
     "sheets/11e12f35cd23.css",
     "design/1.1-the-book~page.html",
@@ -126,14 +126,6 @@
     "identity/.subject/5-my-sense-of-aesthetics~the-book.png"
   ],
   "pages": {
-    "/public": {
-      "folder": ".public",
-      "digest": "d28853ffe9367e3e",
-      "references": "9a6082f7d5ad4a3c",
-      "binder": "ae3228eb43afd5da",
-      "sheet": "sheets/baaa55924f1f.css",
-      "markup": ".pages/public.html"
-    },
     "/public-library": {
       "folder": ".subject",
       "digest": "251b157ff632ecb2",
@@ -141,22 +133,6 @@
       "binder": "ae3228eb43afd5da",
       "sheet": "sheets/d146510b0526.css",
       "markup": ".pages/public-library.html"
-    },
-    "/chemistry": {
-      "folder": "chemistry",
-      "digest": "0bd42e067214ebca",
-      "references": "a8ac59beb1f54e64",
-      "binder": "ae3228eb43afd5da",
-      "sheet": "sheets/381dfd2e3baa.css",
-      "markup": ".pages/chemistry.html"
-    },
-    "/public-designs": {
-      "folder": "design",
-      "digest": "be2457cb19986fa2",
-      "references": "afe96469f611f8f4",
-      "binder": "ae3228eb43afd5da",
-      "sheet": "sheets/11e12f35cd23.css",
-      "markup": ".pages/public-designs.html"
     },
     "/public-identity": {
       "folder": "identity/.subject",
@@ -174,9 +150,33 @@
       "sheet": "sheets/d146510b0526.css",
       "markup": ".pages/public-project.html"
     },
+    "/public": {
+      "folder": ".public",
+      "digest": "5a241c8852bc9e82",
+      "references": "9a6082f7d5ad4a3c",
+      "binder": "ae3228eb43afd5da",
+      "sheet": "sheets/baaa55924f1f.css",
+      "markup": ".pages/public.html"
+    },
+    "/chemistry": {
+      "folder": "chemistry",
+      "digest": "64c0d3a60c84bfb9",
+      "references": "a8ac59beb1f54e64",
+      "binder": "ae3228eb43afd5da",
+      "sheet": "sheets/381dfd2e3baa.css",
+      "markup": ".pages/chemistry.html"
+    },
+    "/public-designs": {
+      "folder": "design",
+      "digest": "ed766be7cd73e469",
+      "references": "2328fd2d93ec4797",
+      "binder": "ae3228eb43afd5da",
+      "sheet": "sheets/11e12f35cd23.css",
+      "markup": ".pages/public-designs.html"
+    },
     "/public-reference-manual": {
       "folder": "reference",
-      "digest": "13f1b1748b616a07",
+      "digest": "85384fa74557d632",
       "references": "801b2ecb3b4080d4",
       "binder": "ae3228eb43afd5da",
       "sheet": "sheets/381dfd2e3baa.css",
@@ -184,88 +184,6 @@
     }
   },
   "chunks": {
-    ".public": {
-      "digest": "0ae158a86567f41b",
-      "entry": "assets/books/public-qDqqsNBB.js",
-      "files": [
-        "assets/books/.synopsis-BZLm_RBq.js",
-        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
-        "assets/books/2.3.4-on-code-abstractions~code-BmvqqMAL.js",
-        "assets/books/public-qDqqsNBB.js"
-      ],
-      "bindings": {
-        "@dna-platform/chemistry": [
-          "$",
-          "$Atom",
-          "$check",
-          "next",
-          "selection"
-        ],
-        "@dna-platform/public": [
-          "$Annotation",
-          "$Append",
-          "$Book",
-          "$Chapter",
-          "$Code",
-          "$Content",
-          "$Cover",
-          "$Figure",
-          "$Format",
-          "$Heading",
-          "$Paragraph",
-          "$Part",
-          "$Referent",
-          "$Section",
-          "$Synopsis",
-          "$TableOfContents",
-          "$Theme",
-          "$Title",
-          "$Word",
-          "$Writing",
-          "AnnotationSpecification",
-          "Append",
-          "Author",
-          "BookSpecification",
-          "Code",
-          "Content",
-          "FigureSpecification",
-          "Line",
-          "List",
-          "Means",
-          "Paginated",
-          "Paragraph",
-          "Parenthetical",
-          "Part",
-          "Reference",
-          "Referent",
-          "Section",
-          "Self",
-          "Subject",
-          "Theme",
-          "Title",
-          "Word",
-          "binder",
-          "highlighting",
-          "html",
-          "identifier",
-          "specify"
-        ],
-        "highlight.js": [
-          "default"
-        ],
-        "react": [
-          "Fragment"
-        ],
-        "react/jsx-runtime": [
-          "Fragment",
-          "jsx",
-          "jsxs"
-        ],
-        "styled-components": [
-          "css"
-        ]
-      }
-    },
     ".subject": {
       "digest": "69c1bf00dacaa4a1",
       "entry": "assets/books/subject-D2pb7hmv.js",
@@ -332,171 +250,6 @@
         ],
         "highlight.js": [
           "default"
-        ],
-        "react/jsx-runtime": [
-          "Fragment",
-          "jsx",
-          "jsxs"
-        ],
-        "styled-components": [
-          "css"
-        ]
-      }
-    },
-    "chemistry": {
-      "digest": "92e0c1c70c560a9c",
-      "entry": "assets/books/chemistry-BKpQETpH.js",
-      "files": [
-        "assets/books/.synopsis-DWRqbcBD.js",
-        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
-        "assets/books/2.3.4-on-code-abstractions~code-BmvqqMAL.js",
-        "assets/books/chemistry-BKpQETpH.js"
-      ],
-      "bindings": {
-        "@dna-platform/chemistry": [
-          "$",
-          "$Atom",
-          "$check",
-          "next",
-          "selection"
-        ],
-        "@dna-platform/public": [
-          "$Annotation",
-          "$Append",
-          "$Book",
-          "$Chapter",
-          "$Code",
-          "$Content",
-          "$Cover",
-          "$Figure",
-          "$Format",
-          "$Heading",
-          "$Paragraph",
-          "$Part",
-          "$Referent",
-          "$Section",
-          "$Synopsis",
-          "$TableOfContents",
-          "$Theme",
-          "$Title",
-          "$Word",
-          "$Writing",
-          "AnnotationSpecification",
-          "Append",
-          "Author",
-          "BookSpecification",
-          "Code",
-          "Content",
-          "FigureSpecification",
-          "Means",
-          "Paginated",
-          "Paragraph",
-          "Parenthetical",
-          "Part",
-          "Reference",
-          "Referent",
-          "Section",
-          "Self",
-          "Subject",
-          "Theme",
-          "Title",
-          "Word",
-          "binder",
-          "highlighting",
-          "html",
-          "identifier",
-          "specify"
-        ],
-        "highlight.js": [
-          "default"
-        ],
-        "react": [
-          "Fragment"
-        ],
-        "react/jsx-runtime": [
-          "Fragment",
-          "jsx",
-          "jsxs"
-        ],
-        "styled-components": [
-          "css"
-        ]
-      }
-    },
-    "design": {
-      "digest": "0bd5cc643df2a6de",
-      "entry": "assets/books/design-CZY3HS0c.js",
-      "files": [
-        "assets/books/.synopsis-TRE58Fyu.js",
-        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
-        "assets/books/2.3.2-on-wireframes~code-DnyPswhy.js",
-        "assets/books/2.3.4-on-code-abstractions~code-BmvqqMAL.js",
-        "assets/books/design-CZY3HS0c.js"
-      ],
-      "bindings": {
-        "@dna-platform/chemistry": [
-          "$",
-          "$Atom",
-          "$check",
-          "next",
-          "selection"
-        ],
-        "@dna-platform/public": [
-          "$Annotation",
-          "$Append",
-          "$Book",
-          "$Chapter",
-          "$Code",
-          "$Content",
-          "$Cover",
-          "$Figure",
-          "$Format",
-          "$Heading",
-          "$Paragraph",
-          "$Part",
-          "$Referent",
-          "$Section",
-          "$Synopsis",
-          "$TableOfContents",
-          "$Theme",
-          "$Title",
-          "$Word",
-          "$Writing",
-          "AnnotationSpecification",
-          "Append",
-          "Author",
-          "BookSpecification",
-          "Code",
-          "Content",
-          "FigureSpecification",
-          "Heading",
-          "Line",
-          "List",
-          "Means",
-          "Paginated",
-          "Paragraph",
-          "Parenthetical",
-          "Part",
-          "Reference",
-          "Referent",
-          "Section",
-          "Self",
-          "Subject",
-          "Svg",
-          "Theme",
-          "Title",
-          "Word",
-          "binder",
-          "highlighting",
-          "html",
-          "identifier",
-          "specify"
-        ],
-        "highlight.js": [
-          "default"
-        ],
-        "react": [
-          "Fragment"
         ],
         "react/jsx-runtime": [
           "Fragment",
@@ -654,15 +407,255 @@
         ]
       }
     },
-    "reference": {
-      "digest": "f11326de1ad83486",
-      "entry": "assets/books/reference-Zk7hLQ2K.js",
+    ".public": {
+      "digest": "d8328ec491df3a0f",
+      "entry": "assets/books/public-C8e6J310.js",
       "files": [
-        "assets/books/.synopsis-CjTAdOw6.js",
-        "assets/books/1.1-on-contents~code-Cm5RYS2Z.js",
-        "assets/books/2.3.2-on-wireframes~code-DnyPswhy.js",
-        "assets/books/2.3.4-on-code-abstractions~code-BmvqqMAL.js",
-        "assets/books/reference-Zk7hLQ2K.js"
+        "assets/books/2.3.4-on-code-abstractions~code-jUcA6-kG.js",
+        "assets/books/public-C8e6J310.js"
+      ],
+      "bindings": {
+        "@dna-platform/chemistry": [
+          "$",
+          "$Atom",
+          "$check",
+          "next",
+          "selection"
+        ],
+        "@dna-platform/public": [
+          "$Annotation",
+          "$Append",
+          "$Book",
+          "$Chapter",
+          "$Code",
+          "$Content",
+          "$Cover",
+          "$Figure",
+          "$Format",
+          "$Heading",
+          "$Paragraph",
+          "$Part",
+          "$Referent",
+          "$Section",
+          "$Synopsis",
+          "$TableOfContents",
+          "$Theme",
+          "$Title",
+          "$Word",
+          "$Writing",
+          "AnnotationSpecification",
+          "Append",
+          "Author",
+          "BookSpecification",
+          "Code",
+          "Content",
+          "FigureSpecification",
+          "Line",
+          "List",
+          "Means",
+          "Paginated",
+          "Paragraph",
+          "Parenthetical",
+          "Part",
+          "Reference",
+          "Referent",
+          "Section",
+          "Self",
+          "Subject",
+          "Theme",
+          "Title",
+          "Word",
+          "binder",
+          "highlighting",
+          "html",
+          "identifier",
+          "specify"
+        ],
+        "highlight.js": [
+          "default"
+        ],
+        "react": [
+          "Fragment"
+        ],
+        "react/jsx-runtime": [
+          "Fragment",
+          "jsx",
+          "jsxs"
+        ],
+        "styled-components": [
+          "css"
+        ]
+      }
+    },
+    "chemistry": {
+      "digest": "198a19b337fff154",
+      "entry": "assets/books/chemistry-DaaU5XLz.js",
+      "files": [
+        "assets/books/2.3.4-on-code-abstractions~code-jUcA6-kG.js",
+        "assets/books/chemistry-DaaU5XLz.js"
+      ],
+      "bindings": {
+        "@dna-platform/chemistry": [
+          "$",
+          "$Atom",
+          "$check",
+          "next",
+          "selection"
+        ],
+        "@dna-platform/public": [
+          "$Annotation",
+          "$Append",
+          "$Book",
+          "$Chapter",
+          "$Code",
+          "$Content",
+          "$Cover",
+          "$Figure",
+          "$Format",
+          "$Heading",
+          "$Paragraph",
+          "$Part",
+          "$Referent",
+          "$Section",
+          "$Synopsis",
+          "$TableOfContents",
+          "$Theme",
+          "$Title",
+          "$Word",
+          "$Writing",
+          "AnnotationSpecification",
+          "Append",
+          "Author",
+          "BookSpecification",
+          "Code",
+          "Content",
+          "FigureSpecification",
+          "Means",
+          "Paginated",
+          "Paragraph",
+          "Parenthetical",
+          "Part",
+          "Reference",
+          "Referent",
+          "Section",
+          "Self",
+          "Subject",
+          "Theme",
+          "Title",
+          "Word",
+          "binder",
+          "highlighting",
+          "html",
+          "identifier",
+          "specify"
+        ],
+        "highlight.js": [
+          "default"
+        ],
+        "react": [
+          "Fragment"
+        ],
+        "react/jsx-runtime": [
+          "Fragment",
+          "jsx",
+          "jsxs"
+        ],
+        "styled-components": [
+          "css"
+        ]
+      }
+    },
+    "design": {
+      "digest": "c5acc8b42468ae54",
+      "entry": "assets/books/design-BZARh36y.js",
+      "files": [
+        "assets/books/2.3.1-on-object-models~code-CjUWKtEm.js",
+        "assets/books/2.3.4-on-code-abstractions~code-jUcA6-kG.js",
+        "assets/books/design-BZARh36y.js"
+      ],
+      "bindings": {
+        "@dna-platform/chemistry": [
+          "$",
+          "$Atom",
+          "$check",
+          "next",
+          "selection"
+        ],
+        "@dna-platform/public": [
+          "$Annotation",
+          "$Append",
+          "$Book",
+          "$Chapter",
+          "$Code",
+          "$Content",
+          "$Cover",
+          "$Figure",
+          "$Format",
+          "$Heading",
+          "$Paragraph",
+          "$Part",
+          "$Reference",
+          "$Referent",
+          "$Section",
+          "$Synopsis",
+          "$TableOfContents",
+          "$Theme",
+          "$Title",
+          "$Word",
+          "$Writing",
+          "AnnotationSpecification",
+          "Append",
+          "Author",
+          "BookSpecification",
+          "Code",
+          "Content",
+          "FigureSpecification",
+          "Heading",
+          "Line",
+          "List",
+          "Means",
+          "Paginated",
+          "Paragraph",
+          "Parenthetical",
+          "Part",
+          "Reference",
+          "Referent",
+          "Section",
+          "Self",
+          "Subject",
+          "Svg",
+          "Theme",
+          "Title",
+          "Word",
+          "binder",
+          "highlighting",
+          "html",
+          "identifier",
+          "specify"
+        ],
+        "highlight.js": [
+          "default"
+        ],
+        "react": [
+          "Fragment"
+        ],
+        "react/jsx-runtime": [
+          "Fragment",
+          "jsx",
+          "jsxs"
+        ],
+        "styled-components": [
+          "css"
+        ]
+      }
+    },
+    "reference": {
+      "digest": "975271e3c72e6650",
+      "entry": "assets/books/reference-7VfT3x0q.js",
+      "files": [
+        "assets/books/2.3.1-on-object-models~code-CjUWKtEm.js",
+        "assets/books/2.3.4-on-code-abstractions~code-jUcA6-kG.js",
+        "assets/books/reference-7VfT3x0q.js"
       ],
       "bindings": {
         "@dna-platform/chemistry": [
@@ -767,7 +760,7 @@
     ]
   },
   "app": {
-    "digest": "e2b319f81deef115",
+    "digest": "7425642a0b491414",
     "files": [
       "assets/KaTeX_AMS-Regular-BQhdFMY1.woff2",
       "assets/KaTeX_AMS-Regular-DMm9YOAa.woff",
@@ -828,7 +821,7 @@
       "assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff",
       "assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2",
       "assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf",
-      "assets/index-Bvq2L1wt.js",
+      "assets/index-BN85d6iZ.js",
       "assets/index-CaH6IAI_.css"
     ],
     "bindings": {
@@ -849,7 +842,7 @@
         "hydrateRoot"
       ]
     },
-    "shell": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Inexplicable Phenomena</title>\n    <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23faf8f4'/%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%2323262a' stroke-width='2'/%3E%3C/svg%3E\" />\n    <script type=\"module\" crossorigin src=\"/inexplicable-phenomena/assets/index-Bvq2L1wt.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/inexplicable-phenomena/assets/index-CaH6IAI_.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
+    "shell": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Inexplicable Phenomena</title>\n    <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23faf8f4'/%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%2323262a' stroke-width='2'/%3E%3C/svg%3E\" />\n    <script type=\"module\" crossorigin src=\"/inexplicable-phenomena/assets/index-BN85d6iZ.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/inexplicable-phenomena/assets/index-CaH6IAI_.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
   },
   "face": ".public/.public"
 }

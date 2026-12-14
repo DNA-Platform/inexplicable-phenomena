@@ -1,12 +1,11 @@
 import { Append, Heading, Means, Paragraph, Part, Section, Title } from '@dna-platform/public';
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
-import { Hierarchy } from '../reference/2.3.1-on-object-models~code.tsx';
-import { Specification } from '../reference/2.4.5-on-specifications~code.tsx';
 import { Wireframe } from '../reference/2.3.2-on-wireframes~code.tsx';
-import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
 import { Drawing } from '../reference/2.3.3-on-abstractions~code.tsx';
+import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
 import { Viewer } from '../reference/2.3-on-designs~code.tsx';
 import { Looks } from '../reference/2.4.2-on-content-trees~code.tsx';
+import { Quiet } from '../reference/3.5-on-references~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -20,7 +19,19 @@ export const chapter = () => (
             type=".json"
         />
         <Paragraph>
-            A Book is read through three regions: the Navigator, the Page and the Illustrator. The Theme lays them out, three columns on a desktop and one on a phone, so there is no mode: what a reader chooses is an annotation of the Book. The whole model stands beside this chapter, every class with its members and a square for a note, captured off the code by a tool in the <Means>$[[ appendix ]]( ./The Tools of This Book )</Means>; what is planned is read off the design file beside it, which is where a class is added, moved or renamed. Each figure below starts at one class of the model, and a press on a name opens its members. Every title and paragraph of this book has a square of its own at its right, under the pointer.
+            Every book in this library is read the same way, through three regions, and this chapter is about the book that makes that true. The Navigator stands at the left, the Page in the middle and the Illustrator at the right, and the <Means><Quiet />$[[ Theme ]]( Public Reference Manual / On Themes )</Means> lays them out, three columns on a desktop and one on a phone. Nothing switches a book from one view to another, because there is no other view to switch to. A book is layout, and its chapters are its logical parts, which is the whole idea of the framework in a sentence.
+        </Paragraph>
+        <Paragraph>
+            Each region is something the library already had a word for. The Navigator is the book's table of contents, placed where a reader can use it. The Page is the open chapter, read as a document with nothing of the interface in it. The Illustrator holds what the chapter has to show, the files appended beside it and the illustrations made of them. Whatever else is on the screen belongs to the reader, where a book was left open, the path taken through the library, a note in a margin, a switch pressed, and the last part of this chapter is about how those are kept. A design that needed a fourth kind of thing would have to turn the library into something else first, which is a good reason to distrust it.
+        </Paragraph>
+        <Paragraph>
+            The Illustrator beside this chapter holds the two halves of the design. The first is the default design itself, the whole page as a reader meets it, sketched in its own HTML, which the code is built to match, and shown at a desktop, a tablet and a phone, where a press on a device opens it at that size. The second is the abstraction that makes it work: the classes behind every region, drawn in characters, one drawing to a plate. The regions above are a third kind of illustration again, a wireframe that answers a press by saying what was pressed. A design chapter wants all three, since a page can only be judged as a page, a structure can only be judged once its parts are named and connected, and a reader needs a map before either.
+        </Paragraph>
+        <Paragraph>
+            Each drawing also stands in this chapter as a figure, set where the text discusses it, numbered and captioned, and the same number and caption stand at the foot of its plate. So the plates are the chapter's illustrated contents. A press on one brings the Page to the passage that discusses it, and a press on a figure brings its plate up beside it, which is what lets a chapter this long stay easy to move through. The names in the drawings are the names in the text, and a press on any of them opens the chapter of the manual that documents the class, in a tab of its own.
+        </Paragraph>
+        <Paragraph>
+            Nothing in a drawing is remembered. A tool in the <Means>$[[ appendix ]]( ./The Tools of This Book )</Means> captures every class off the code, and every class still planned off the design file beside this chapter, which is where a class is added, moved or renamed. A name that neither holds is drawn plain, and that is exactly how a drawing catches a part of a design that still needs a name.
         </Paragraph>
         <Section>
             <Heading>The Book and Its Types</Heading>
@@ -28,63 +39,149 @@ export const chapter = () => (
                 The Book, what it has one of and what it holds
             </Drawing>
             <Paragraph>
-                The library's own Book, under the package's name as the manual rules, with one type, the <Means>$[[ Reference Manual ]]( ./The Manual )</Means>, and the <Means>$[[ Design Book ]]( ./The Design )</Means> a type of that. Every other book is a Book as it is.
+                A Book has one <Means><Quiet />$[[ Cover ]]( Public Reference Manual / On Covers )</Means>, one <Means><Quiet />$[[ Synopsis ]]( Public Reference Manual / On Synopses )</Means>, one table of <Means><Quiet />$[[ Contents ]]( Public Reference Manual / On Contents )</Means> and one Theme, and it holds its <Means><Quiet />$[[ Chapters ]]( Public Reference Manual / On Chapters )</Means>, each with an illustration of its own. Those are the parts anyone would name if asked what a book is, and that is the reason for choosing them. The words of a book arrive with their own completeness check, and <Means>$[[ the right abstraction affords the discovery of its own missing pieces ]]( Public Identity / My Semantics )</Means>, so a book without one of them looks unfinished to anyone who has ever held a book. On the screen the Cover is drawn as a front, and the book's name stands in the running head above every chapter.
+            </Paragraph>
+            <Drawing name="Manual">
+                The types of book, each a class
+            </Drawing>
+            <Paragraph>
+                A <Means><Quiet />$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a Book with parts. It opens at its first part, every numbered chapter stands in one, and its illustrations are listings of the code kept beside each chapter. A <Means><Quiet />$[[ Design Book ]]( Public Reference Manual / On Designs )</Means> is a Reference Manual whose illustrations are designs, and this is one. Each is a class, because a type of book needs what only a class can give it, defaults of its own, a theme registered on it and a specification of what its chapters must hold, and because the sentences hold when read aloud: a reference manual is a book, and a design book is a reference manual.
+            </Paragraph>
+            <Paragraph>
+                So the library's Book is <Means>$[[ subclassed once, at the base ]]( Public / Subclass Once, at the Base )</Means>, and every type of book is a class beneath it. A subject that wants a textbook, a project or a blog <Means>$[[ adds one box under Book ]]( Public / Three Subjects, Worked )</Means> and draws no new kind of line. <Means>$[[ The Library ]]( ./The Library )</Means> and <Means>$[[ The Biography ]]( ./The Biography )</Means> use The Book exactly as it is, which is what makes it the default rather than one design among several. The Book was never the hard part. The chapter is, because a chapter has kinds.
+            </Paragraph>
+        </Section>
+        <Section>
+            <Heading>The Chapter and Its Kinds</Heading>
+            <Drawing name="Writing">
+                Writings, each holding the next
+            </Drawing>
+            <Paragraph>
+                Everything a book draws is a writing, and each writing holds the next: a Book its Chapters, a Chapter its Sections, a Section its Paragraphs under one Heading, and on through the Sentence and the Word to the Letter. That anatomy belongs to the package and is left exactly as it is. What varies from book to book is said of a writing, a Theme of a Book or a Cover of a Chapter, and is never made into a second kind of writing.
+            </Paragraph>
+            <Drawing name="Chapter">
+                A Chapter, its Title, and the kinds said of it
+            </Drawing>
+            <Paragraph>
+                A Chapter has one Title, which may carry a Subtitle, and it holds Sections, Paragraphs and Figures, with a Next and a Previous to turn it. Its kinds are types said of it: a Cover, a Synopsis and the Contents, each <Means>$[[ a type said of one Chapter ]]( Public Reference Manual / a type said of one Chapter )</Means>, then a <Means><Quiet />$[[ Part ]]( Public Reference Manual / On Parts )</Means>, an Append, a Part Cover and <Means><Quiet />$[[ Navigated ]]( Public Reference Manual / On Navigations )</Means>. Any chapter carries any of them with no line written, the sprint, the entry and the post that nobody has written yet included.
+            </Paragraph>
+            <Paragraph>
+                Had the kinds been subclasses, every library that wanted a chapter of its own would have had to write its own Cover, Synopsis and Contents beneath it, once for every kind and again in every library, with an adapter wherever the package had made one of its own. That is the parallel hierarchy, and the expression problem is its general form. Family polymorphism would override the whole family at once, in a language TypeScript is not, and a subclass factory keeps super but must still be applied once for every kind. The package had already answered the question with composition. Its base classes are kept free for whoever extends them, its kinds are types said of a writing, and its annotations behave like a genome, each conferring one trait, so the library <Means>$[[ subclasses Chapter once ]]( Public / Subclassing and Composition )</Means> and every kind follows.
+            </Paragraph>
+            <Drawing name="Cover">
+                The Cover, and the Front the Book draws for it
+            </Drawing>
+            <Paragraph>
+                The Book decides where a thing is drawn and the type says what it is: <Means>$[[ the layout reads types ]]( Public / The Layout Reads Types )</Means>. So a Cover is said of the chapter a book opens on, with an Author, a Subject and a Tagline said of it too, and the Book draws a Front for it. Here a type first runs out of reach. It can wrap its writing, mark it and note on it, and it can never replace what its writing writes, so the front is drawn by the Book <Means>$[[ in place of what the cover writes ]]( Public Reference Manual / in place of what the cover writes )</Means>. The same limit returns with the Drawing, which answers it the other way.
+            </Paragraph>
+        </Section>
+        <Section>
+            <Heading>What Is Said of a Writing</Heading>
+            <Drawing name="Annotation">
+                What is said of a writing, sorted by what it does
+            </Drawing>
+            <Paragraph>
+                So much is said of a writing that it has to be sorted by what it does. An Annotation is anything said of a writing, and it confers one property, the one its class is named for. A Format lends its writing a layer and a look, as a Cover, a Synopsis, the Contents, a Theme and a <Means><Quiet />$[[ Margin ]]( Public Reference Manual / On Margins )</Means> do. A Note holds what was noted of its writing and draws it, so the Note belongs at the head of every annotation that visibly represents something, with the Thought, the Subtitle and the Tagline beneath it. The package's Note draws nothing yet, so seating it there is a change to the package, pitched and not made.
+            </Paragraph>
+            <Paragraph>
+                An annotation has four powers and no others. It weighs in when the binder checks the writing it is said of, it acts on that writing at every draw, it takes back whatever it did before acting again, and it <Means>$[[ draws through a layer or its note ]]( Public / A Type Draws Through a Layer or Its Note )</Means>, never in place of its writing. Genetics gives the mechanism its structure and writing gives it its meaning, and a part earns its place only where the two agree, which is the test that struck a pair of members from the package in the week they were written.
             </Paragraph>
         </Section>
         <Section>
             <Heading>The Navigator</Heading>
-            <Looks />
-            <Hierarchy root="planned/$Navigator manual/$ContentTree manual/$Folder manual/$File" />
+            <Drawing name="Navigator">
+                The Contents, as a reader moves through them
+            </Drawing>
             <Paragraph>
-                The instrument a reader finds their way with. The <Means>$[[ Content Tree ]]( Public Reference Manual / On Content Trees )</Means> is its first component, reading the table's parts, chapters and files and never the written table. Branch, Leaf and Page Leaf become Folder, File and Square, because a name says what it draws.
+                The package supplies the anatomy and the annotations, and what this library adds are the two instruments either side of the Page. The Navigator is the one a reader finds their way with, and it holds the <Means><Quiet />$[[ Content Tree ]]( Public Reference Manual / On Content Trees )</Means>, which is the book's Contents seen as a tree: its Parts, the Chapters in each, and whatever is appended beside a chapter. The tree is designed to read all of that off the model rather than off the written table, which stays a chapter of its own with more to say than a tree can; today it still reads the table's sections and folds, and the model lacks only which part stands inside which. Only the part being read stays open, so the tree says where a reader is and keeps politely quiet about everything else.
+            </Paragraph>
+            <Paragraph>
+                The tree is drawn almost exactly as a code editor draws its file tree, arrows that open and squares at the left, because anyone who has written code already knows how to read one, and <Means>$[[ an affordance a reader already knows is one they never have to learn ]]( Public Identity / My Sense of Organization )</Means>. A library has no files and no folders, though. The file tree is the inspiration for the control and never its semantics, so what the tree holds keeps the library's own words, a part, a chapter and an append, and the names of its rows are still being found.
+            </Paragraph>
+            <Looks />
+            <Paragraph>
+                Its look is an Option of the Book, one of a family of five said <Means>$[[ one at a time ]]( Public Reference Manual / one at a time )</Means>, each taking the others out of expression, so all five can be tried above before one is chosen. Whisper is the one in use.
             </Paragraph>
         </Section>
         <Section>
             <Heading>The Illustrator</Heading>
-            <Hierarchy root="planned/$Illustrator planned/$Illustration" />
+            <Drawing name="Illustrator">
+                One Illustrator, composed of its Illustrations
+            </Drawing>
             <Paragraph>
-                The instrument a Chapter illustrates its point with. One class, composed with Illustrations, which are Figures shown beside the Page instead of in it: a <Means>$[[ Listing ]]( Public Reference Manual / On Listings )</Means> shows code, a <Means>$[[ Design ]]( ./The Design )</Means> the design of an interface, a Picture a photograph or a painting, the Formal the Chapter as its formal text. A generic would type the pane and nothing more, and a subclass per Book would double the hierarchy.
+                The Illustrator is the instrument a chapter illustrates its point with, in the sense in which a speaker illustrates a point. It holds Illustrations, each a figure shown beside the Page instead of in it. A <Means><Quiet />$[[ Listing ]]( Public Reference Manual / On Listings )</Means> shows code, and an <Means><Quiet />$[[ Abstraction ]]( Public Reference Manual / On Abstractions )</Means> is a listing drawn in characters. A Design shows the design of an interface, a Sketch of a page or an <Means><Quiet />$[[ Object Model ]]( Public Reference Manual / On Object Models )</Means> of a codebase. A Picture shows a photograph or a painting, and a Frontispiece shows a book's front beside its title.
             </Paragraph>
-            <Hierarchy root="manual/$Switch manual/$Option" />
             <Paragraph>
-                What a reader presses is a <Means>$[[ Switch ]]( Public Reference Manual / On Switches )</Means>, and a Switch says an Option of the Book, each costing one paint. The arrow at the right of the bar says Words Away: the Illustrator slides over the Page, and the arrow turns to bring it back. Alone gives the illustration the window.
+                There were three ways to give every book one. A generic would have typed the pane and nothing more, and a subclass for each kind of book would have doubled the hierarchy, a manual's Illustrator beside a design book's beside a biography's, which is the parallel hierarchy again, one level up. So there is one Illustrator, composed of whatever illustrations the open chapter has, and a new kind of book brings a new Illustration and leaves the Illustrator alone. Each Illustration is a class, since each writes what no other can, and each names the file it shows the way a figure does.
+            </Paragraph>
+            <Paragraph>
+                On the screen the Illustrator is a container. Each file of the open chapter's illustrations is a tab, at most three in front with a square counting the rest, and a tab can pop out into a browser tab of its own. With more than one tab, Left and Right move through them while Up and Down move the Page, which is how a programmer's hands already like to move. The arrow at the right of its bar slides it over the Page, and turns to bring the Page back.
+            </Paragraph>
+            <Paragraph>
+                What a reader presses there is a <Means><Quiet />$[[ Switch ]]( Public Reference Manual / On Switches )</Means>, and a Switch says an Option of the Book. A press <Means>$[[ assigns a fresh value ]]( Chemistry / A Press Assigns a Fresh Value )</Means>: it adds or takes back an annotation, the annotation puts a class on the Book, and the rules that read the class were always in the sheet, so a press costs one paint and remounts nothing. No hook holds state anywhere in the instrument. What lasts is a field, and hover belongs to the stylesheet.
+            </Paragraph>
+            <Paragraph>
+                A <Means><Quiet />$[[ Drawing ]]( Public Reference Manual / On Abstractions )</Means> is the figure this design adds to every book. It sets one drawing of the chapter's Abstraction in the passage that discusses it, while the same drawing stands on its plate in the Illustrator. <Means>$[[ The Illustrator is the immersive place for an illustration ]]( Public Identity / My Sense of Aesthetics )</Means>, and a figure is the same illustration held in the line of reading, so a good page often has both. A Drawing draws through the chapter's own Abstraction, so its boxes, names and links are the plate's, and when the book is bound it says a Referent of itself, which makes it a place the book can turn to. A press on its plate is then an ordinary link, and the book's own bookmark and <Means><Quiet />$[[ journey ]]( Public Reference Manual / On Journeys )</Means> do the rest, back and refresh included. Nothing new was needed to get there.
+            </Paragraph>
+        </Section>
+        <Section>
+            <Heading>Class or Type</Heading>
+            <Drawing name="Test">
+                The test, asked of this chapter's kinds
+            </Drawing>
+            <Paragraph>
+                Every kind in this chapter answers to <Means>$[[ the same test ]]( Public / The Test )</Means>, asked in order, where the first yes decides. Could it stand on more than one class of writing? Then it is a type, which is why a Margin is one, said of a title, a heading, a paragraph or a figure, and why Kept is, said of a book, a note and an option. Could a writing be it and something else of the same rank at once, as a Part Cover covers one part while standing in another? A type again. Is it said after the writing is made, by a reader or by the book when it is bound? Still a type, and an Option, said the moment its Switch is pressed, is the plainest case of all. Only a kind that needs what a class alone gives, a member or a way of writing of its own, becomes a class, and since the test never asks how many books use a kind today, no verdict changes as subjects arrive.
+            </Paragraph>
+            <Paragraph>
+                The Drawing is that kind. A Figure writes the whole of the file it names, and a Drawing writes one drawing of it with a number and a caption, which a type said of a Figure could wrap, mark and annotate but <Means>$[[ never write ]]( Public / A Type Cannot Change What Its Writing Writes )</Means>. So it is a class, and the sentence a subclass has to make true is true: a drawing is a figure. It is also exactly the extension the package's Figure was made for, a class under Figure that changes what it writes, and it keeps a specification of its own. A drawing names one its file holds, stands beside the abstraction that shows that file and stands once in its chapter, and the drawings of a chapter stand in the order of their file. The Cover met the same limit and the Book drew around it. The Drawing meets it with a class, because what it changes is precisely what a type cannot reach.
             </Paragraph>
         </Section>
         <Section>
             <Heading>The Theme</Heading>
-            <Hierarchy root="manual/$Theme planned/$ChapterTheme" />
+            <Drawing name="Theme">
+                One paper, one ink and one type, and a book's accents
+            </Drawing>
             <Paragraph>
-                One paper, one ink and one type; a Book changes its accents, as atlas.love does for each photograph, every colour named and sampled from something real. A Chapter weighs in one level down through a Format whose <Means>$[[ Theme ]]( Public Reference Manual / On Themes )</Means> extends the Book's, because themes nest.
+                A theme is not a kind of writing. It is a set of values said of a Book, one paper, one ink and one type, and a book changes only its accents, the way atlas.love changes its colors for each photograph. Every color is named and sampled from something real, with a line beside it saying where it came from. The theme of a type of book is <Means>$[[ registered once ]]( Chemistry / A Stand-In Is Registered Once, Before Anything Draws )</Means> on that type, which is how this book wears its own and why a Library Theme and an Identity Theme are planned beside the manual's, and every rule <Means>$[[ reaches its values through the theme that provides them ]]( Chemistry / A Theme Reaches Every Rule Through the Chemical That Provides It )</Means>.
+            </Paragraph>
+            <Paragraph>
+                Dark and light carry meaning here rather than decoration. <Means>$[[ Light is the Page and dark is the illustration ]]( Public Identity / My Sense of Aesthetics )</Means>, the place a reader reads beside the place a reader looks, so the default book is a stripe of one against the other. A Chapter weighs in one level down through a Chapter Theme, a Format whose theme extends its Book's, because themes nest and the nearer one provides, and the Book's values and the Chapter's both stay within reach.
             </Paragraph>
         </Section>
         <Section>
             <Heading>What a Book Keeps</Heading>
-            <Hierarchy root="planned/$Kept package/$Note manual/$Margin planned/$Reviewing manual/$Notes manual/$Journey" />
+            <Drawing name="Kept">
+                What survives a refresh, said of a writing
+            </Drawing>
             <Paragraph>
-                A browser keeps four things of a library between visits: where each book was left open, the path taken through the library in a day, what the reader pressed, and what the reader wrote. The first name offered for the thing that holds them was a reader. A reader is a person, and a person is not in the library; the package says as much, naming its reader once, in the clause that a reaction holds how its writing struck its reader. What is in the library is what the person leaves behind.
+                A browser keeps four things of a library between visits: where each book was left open, the path taken through the library in a day, what the reader pressed, and what the reader wrote. The first name offered for whatever holds them was a reader. A reader is a person, and a person is not in the library; the package says as much, naming its reader once, in the clause that a reaction holds how its writing struck its reader. What is in the library is what the person leaves behind.
             </Paragraph>
             <Paragraph>
-                The library's own words already hold three of the four. A bookmark is where a book was left open, and the package's Book keeps one. A journey is the path taken, and <Means>$[[ On Journeys ]]( Public Reference Manual / On Journeys )</Means> says it is kept in the browser and starts again each morning. A note holds what was noted of its writing. The fourth, what was pressed, is an Option, said of the Book. None of them wants a holder; each of them wants to be kept. Reading, the dual of Writing, was weighed and set aside, since a reading is of one book and the keeping is of the library; Copy, the library's physical word, collides with the verb.
+                The library's own words already hold three of the four. A bookmark is where a book was left open, and the package's Book keeps one. A journey is the path taken, and <Means>$[[ On Journeys ]]( Public Reference Manual / On Journeys )</Means> says it is kept in the browser and starts again each morning. A note holds what was noted of its writing. The fourth, what was pressed, is an Option, said of the Book. None of them wants a holder; each of them wants to be kept. Reading, the dual of Writing, was weighed and set aside, since a reading is of one book and the keeping is of the library, and Copy, the library's physical word, collides with the verb.
             </Paragraph>
             <Paragraph>
-                So the statefulness of the library is one word, said of a writing: kept. Kept is said of a Book, and its bookmark survives a refresh. Kept is said of a Note, and the note survives, by its place. Kept is said of an Option, and whether it is said survives. Kept is the library's one reach into chemistry, where an atom's fields survive by the same means; nothing else in a library persists, and no book's code reaches past the package for it again. Journey and Notes, which reach past it today, are the two classes this replaces.
+                So the statefulness of the library is one word, said of a writing: kept. Kept is said of a Book, and its bookmark survives a refresh. Kept is said of a Note, and the note survives, by its place. Kept is said of an Option, and whether it is said survives. Kept is the library's one reach into chemistry, where <Means>$[[ an atom's fields survive ]]( Chemistry / State Shared Across a Page Is an Atom Made Once )</Means> by the same means, and a bookmark, a note and a yes or a no are <Means>$[[ all an atom can keep ]]( Chemistry / An Atom Keeps Only Strings, Numbers, Booleans and Null )</Means>, so Kept asks nothing of chemistry that chemistry does not already give. Journey and Notes, which reach past the package today, are the two classes it replaces.
             </Paragraph>
             <Paragraph>
                 A kept note is kept by its place: the book, the chapter, the writing's position in the chapter and its first words. The position survives a rewording, and the words say which paragraph it was when the chapter is reordered. Every writing can say its place.
             </Paragraph>
             <Paragraph>
-                A <Means>$[[ Margin ]]( Public Reference Manual / On Margins )</Means> is said of a title, a heading or a paragraph: the square at the writing's right under the pointer, then the note under the writing. Reviewing is the Option that says a Margin of every writing in the book, always there and off until asked. This book says it of every chapter already, which is why every paragraph here has a square. Notes, the atom beside the Margin, keeps the notes until Kept is built, and goes when it is.
+                A <Means><Quiet />$[[ Margin ]]( Public Reference Manual / On Margins )</Means> is said of a title, a heading, a paragraph or a figure: a square after the writing, shown under the pointer, and the note beneath it. Reviewing is the Option that says a Margin of every writing in the book, always there and off until asked. A design book <Means>$[[ says a margin of every writing ]]( Public Reference Manual / says a margin of every writing )</Means> already, and the square at the head of its Navigator is Reviewing's switch: two short lines in a square while the notes are hidden, the slightest sense of a note, and a plain square in the margin's blue while they show. The Notes atom keeps the notes, and whether that square is pressed, until Kept is built, and goes when it is.
             </Paragraph>
             <Paragraph>
-                A chapter is read as a document: a title, headings, paragraphs and figures, with nothing of the interface in it until the reader asks. A square exists only under the pointer, a note is drawn in the margin's colour under its writing, and a book that is not reviewing holds nothing but the writing.
+                A chapter is read as a document, a title, headings, paragraphs and figures, with nothing of the interface in it until the reader asks for it, and a book that is not reviewing holds nothing but its writing.
             </Paragraph>
-            <Specification />
         </Section>
         <Section>
-            <Heading>What Goes</Heading>
-            <Hierarchy root="manual/$Mode" />
+            <Heading>The Names</Heading>
+            <Drawing name="Names">
+                The first name, and the name of the thing
+            </Drawing>
             <Paragraph>
-                A Book has no pages and no modes, so nothing is named for one.
+                A name says what a thing is, in a word anyone already uses, and most of the first names here were names of the screen. A viewer became the Illustrator once it was clear that what it holds is not files but a point being illustrated. A sidebar became the Navigator, since a name says what a thing is and where it stands is the Theme's to decide. A diagram became an Abstraction, an illustration drawn in characters that any book may have, and the plate a drawing stands on in the Illustrator kept its name while the figure that sets it in the text became a Drawing. The reader became what a reader leaves behind, which the language of books had named centuries ago, and the modes went altogether, since what a reader chooses is an Option.
+            </Paragraph>
+            <Paragraph>
+                A subclass is a sentence that has to be true, and every class here reads as one: a Reference Manual is a Book, a Design Book is a Reference Manual, a Drawing is a Figure. True is not enough on its own, though. A cover is a chapter, in English, and the Cover is still a type, because a class would have had every other kind of chapter written again beneath it. Where two things wanted one name, one of them took a longer one, as the book of designs became the Design Book and left Design to the illustration. The rows of the content tree are the names still being found.
             </Paragraph>
         </Section>
         <Viewer />
@@ -118,12 +215,6 @@ export const chapter = () => (
             type=".ts"
         >
             ![[ design.ts ]]
-        </Append>
-        <Append
-            identifier="specification"
-            type=".md"
-        >
-            ![[ specification.md ]]
         </Append>
     </Chapter>
 );
