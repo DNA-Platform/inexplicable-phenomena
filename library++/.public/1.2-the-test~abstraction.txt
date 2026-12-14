@@ -1,0 +1,8 @@
+  a kind K, said of a writing W, asked in order; the first yes decides
+
+    1  any     could K stand on writings of more than one class?    a type
+    2  many    can W be K and another kind of its rank at once?     a type
+    3  late    is K said or taken back after W is made?             a type
+    4  of      is K a relation of W to something else?              a type
+    5  is      does K need a member, a write() or a specification?  a class
+    6  check   is "a K is a Chapter" false, or one annotation?      a type

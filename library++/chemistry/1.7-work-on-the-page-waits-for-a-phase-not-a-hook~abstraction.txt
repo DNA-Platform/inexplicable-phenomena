@@ -1,0 +1,13 @@
+  ┌─────────────┐
+  │ Book        │  $Book(...chemicals)
+  └─────────────┘    void this[next]('mount').then(() => this.listen())
+
+                   listen()
+                     addEventListener('keydown', key)
+                     void this[next]('unmount').then(() => {
+                         removeEventListener('keydown', key)
+                     })
+
+    no hook and no await: the bond constructor stays synchronous;
+    the keys are heard once the Book is on the page, and let go
+    when it leaves

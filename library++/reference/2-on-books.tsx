@@ -1,0 +1,44 @@
+import { Append, Code, Means, Mention, Paragraph, Part, Title } from '@dna-platform/public';
+import { Chapter, Subtitle } from './1-on-chapters~code.tsx';
+import { PartCover } from './1.4-on-parts~code.tsx';
+import { Listing } from './2.4.4-on-listings~code.tsx';
+
+export const chapter = () => (
+    <Chapter>
+        <PartCover />
+        <Part>On Books</Part>
+        <Title>
+            [[ On Books ]]
+            <Subtitle>Which Are Made of Chapters</Subtitle>
+        </Title>
+        <Code
+            identifier="book"
+            type=".tsx"
+        />
+        <Paragraph>
+            A <Means>$[[ Book ]]( ./On Books )</Means> is a composition of different types of <Means>$[[ Chapters ]]( ./On Chapters )</Means>, and it is a Book by the one line above, which names its class. Book and Chapter are <Mention>[[[ subclassed once, at the base ]]]</Mention>, and every kind of chapter follows.
+        </Paragraph>
+        <Paragraph>
+            A Book hears its reader's keys and presses <Mention>[[[ once it is on the page ]]]</Mention>, and lets them go when it leaves.
+        </Paragraph>
+        <Paragraph>
+            A Book may be of a type: an <Means>$[[ Autobiography ]]( ./On Autobiographies )</Means>, a <Means>$[[ Biography ]]( ./On Biographies )</Means>, a <Means>$[[ Design ]]( ./On Designs )</Means>, a <Means>$[[ Reference Manual ]]( ./On Manuals )</Means>, a <Means>$[[ Subject Catalogue ]]( ./On Subject Catalogues )</Means> or a <Means>$[[ Subject ]]( ./On Subjects )</Means>. Every other Book is normal.
+        </Paragraph>
+        <Paragraph>
+            Each Book has an aesthetic of its own, to complement its meaning. A Book has a purpose in the library, and the way it presents knowledge, in all its forms, should reflect that purpose.
+        </Paragraph>
+        <Listing identifier="code" />
+        <Append
+            identifier="book"
+            type=".tsx"
+        >
+            ![[ book.tsx ]]
+        </Append>
+        <Append
+            identifier="code"
+            type=".tsx"
+        >
+            ![[ code.tsx ]]
+        </Append>
+    </Chapter>
+);

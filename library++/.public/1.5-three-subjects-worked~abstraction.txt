@@ -1,0 +1,10 @@
+  ┌─────────────┐                        ┌─────────────┐
+  │ Book        │                        │ Chapter     │
+  └──────┬──────┘                        └──────┬──────┘
+         △ is a                                 △ is a
+         ├── Textbook   mathematics' manual     ├── Entry
+         ├── Project    the library's manual    ├── Sprint
+         └── Blog       the library's manual    └── Post
+
+  ‹Cover›¹  ‹Part›  ‹Appendix›  ‹Biography›  ‹Result›  ‹Formalism›
+  the types they carry, as they are: none of them writes its own

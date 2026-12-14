@@ -1,0 +1,78 @@
+import { Append, Code, Means, Paragraph, Part, Title } from '@dna-platform/public';
+import { Chapter, Subtitle } from './1-on-chapters~code.tsx';
+import { Specification } from './2.4.5-on-specifications~code.tsx';
+import { Listing } from './2.4.4-on-listings~code.tsx';
+
+export const chapter = () => (
+    <Chapter>
+        <Part>On Languages</Part>
+        <Title>
+            [[ On .Public ]]( On Public )
+            <Subtitle>The Language of Writings</Subtitle>
+        </Title>
+        <Specification identifier="folder" />
+        <Paragraph>
+            Everything a library draws is a Writing: a <Means>$[[ Book ]]( ./On Books )</Means>, a <Means>$[[ Chapter ]]( ./On Chapters )</Means>, a section, a paragraph, a sentence, a word, a letter. A Writing holds its text, and it holds what is said of it, its annotations.
+        </Paragraph>
+        <Paragraph>
+            A Book is a folder, and a Chapter is a file in it, in the order of its number. Beside a Chapter stand its files, named for it.
+        </Paragraph>
+        <Paragraph>
+            What a Chapter refers to is written in the library's notation. A name in double brackets is a place, and a reader can go there.
+        </Paragraph>
+        <Specification identifier="notation" />
+        <Paragraph>
+            An annotation says what a Writing is. A Chapter is a <Means>$[[ Cover ]]( ./On Covers )</Means> because it carries the Cover annotation, and a Book is an <Means>$[[ Autobiography ]]( ./On Autobiographies )</Means> because its Cover says so.
+        </Paragraph>
+        <Code
+            identifier="cover"
+            type=".tsx"
+        />
+        <Paragraph>
+            So a type is an annotation, and a type of a type extends it, as an Autobiography extends <Means>$[[ Biography ]]( ./On Biographies )</Means>. An annotation can put a class on its Writing, take another annotation out of force, draw a note, and say what the binder must refuse.
+        </Paragraph>
+        <Paragraph>
+            Book is layout. Chapters are logical parts. A Chapter says what it is, and its Book decides where it goes. How it looks is a <Means>$[[ Theme ]]( ./On Themes )</Means>, which reads the classes the Writings wear.
+        </Paragraph>
+        <Paragraph>
+            The binder is the library's compiler. It reads the files and the notation, gives every name an address, and refuses a library that does not hold together. A Writing is a <Means>$[[ Chemical ]]( ./On Chemistry )</Means>.
+        </Paragraph>
+        <Paragraph>
+            The folder is this manual's own, the cover is the one <Means>$[[ On Autobiographies ]]( ./On Autobiographies )</Means> specifies, and the chapter is written for this manual. The annotation is the package's own file, src/libraries/Biography.tsx, copied on 10 December 2026 with its imports written as a library writes them.
+        </Paragraph>
+        <Paragraph>
+            .public has a book of its own, <Means>$[[ Inexplicable .Publication ]]( Public )</Means>, which keeps the strategy it is designed by, the conventions it is used by and the gaps where a type cannot yet do what a subclass would.
+        </Paragraph>
+        <Listing />
+        <Append
+            identifier="folder"
+            type=".md"
+        >
+            ![[ folder.md ]]
+        </Append>
+        <Append
+            identifier="notation"
+            type=".md"
+        >
+            ![[ notation.md ]]
+        </Append>
+        <Append
+            identifier="cover"
+            type=".tsx"
+        >
+            ![[ cover.tsx ]]
+        </Append>
+        <Append
+            identifier="chapter"
+            type=".tsx"
+        >
+            ![[ chapter.tsx ]]
+        </Append>
+        <Append
+            identifier="annotation"
+            type=".tsx"
+        >
+            ![[ annotation.tsx ]]
+        </Append>
+    </Chapter>
+);

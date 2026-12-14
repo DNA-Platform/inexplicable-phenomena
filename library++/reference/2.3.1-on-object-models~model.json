@@ -1,0 +1,61 @@
+{
+ "captured": "2026-12-13",
+ "classes": [
+  {
+   "id": "package/$Figure",
+   "name": "$Figure",
+   "base": "$Letter",
+   "baseId": "package/$Letter",
+   "where": "package",
+   "file": ".public/package/src/figures/Figure.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a figure names an append its chapter holds"
+   ],
+   "members": [
+    { "kind": "field", "name": "$identifier", "signature": "$identifier = ''", "scope": "public" },
+    { "kind": "field", "name": "$type", "signature": "$type = ''", "scope": "public" },
+    { "kind": "getter", "name": "append", "signature": "get append(): $Append | undefined", "scope": "public" },
+    { "kind": "getter", "name": "contents", "signature": "get contents(): string", "scope": "public" }
+   ]
+  },
+  {
+   "id": "manual/$Hierarchy",
+   "name": "$Hierarchy",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "manual",
+   "file": "reference/2.3.1-on-object-models~code.tsx",
+   "chapter": "On Object Models",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    { "kind": "field", "name": "$root", "signature": "$root = ''", "scope": "public" },
+    { "kind": "field", "name": "$depth", "signature": "$depth = 0", "scope": "public" },
+    { "kind": "field", "name": "$margin", "signature": "$margin = false", "scope": "public" },
+    { "kind": "getter", "name": "classes", "signature": "get classes(): Class[]", "scope": "public" },
+    { "kind": "getter", "name": "roots", "signature": "get roots(): Class[]", "scope": "public" },
+    { "kind": "method", "name": "card", "signature": "card(of: Class, level: number): ReactNode", "scope": "public" },
+    { "kind": "method", "name": "fold", "signature": "fold(id: string): void", "scope": "public" },
+    { "kind": "method", "name": "show", "signature": "show(id: string): void", "scope": "public" },
+    { "kind": "method", "name": "note", "signature": "note(id: string): void", "scope": "public" }
+   ]
+  },
+  {
+   "id": "planned/$Illustration",
+   "name": "$Illustration",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": [
+    { "kind": "getter", "name": "follows", "signature": "get follows(): boolean", "scope": "public", "planned": true },
+    { "kind": "getter", "name": "switches", "signature": "get switches(): Given<$Annotation>[]", "scope": "public", "planned": true }
+   ]
+  }
+ ]
+}

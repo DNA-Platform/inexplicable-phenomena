@@ -6,6 +6,7 @@ import { rendering, type Rendering } from '../rendering/configuration';
 import { specification, type Specification } from '../specification/configuration';
 import { manifest, type Manifest } from '../manifest/configuration';
 import { bundling, type Bundling } from '../bundling/configuration';
+import { compilation, type Compilation } from './compilation';
 
 export type Slice<T> = {
     fields: (keyof T & string)[];
@@ -20,9 +21,10 @@ export type Configuration = {
     specification: Specification;
     manifest: Manifest;
     bundling: Bundling;
+    compilation: Compilation;
 };
 
-const slices: { [K in keyof Configuration]: Slice<Configuration[K]> } = { inventory, resolution, rendering, specification, manifest, bundling };
+const slices: { [K in keyof Configuration]: Slice<Configuration[K]> } = { inventory, resolution, rendering, specification, manifest, bundling, compilation };
 
 export const configure = (binding: string): Configuration => {
     const at = join(binding, '.pubconfig');

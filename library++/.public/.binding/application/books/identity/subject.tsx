@@ -4,7 +4,11 @@ import $Book from '../../../../../identity/.subject/.book';
 import { chapter as Cover } from '../../../../../identity/.subject/.cover';
 import { chapter as Synopsis } from '../../../../../identity/.subject/.synopsis';
 import { chapter as Table } from '../../../../../identity/.subject/.table';
-import { chapter as TheSignature1 } from '../../../../../identity/.subject/1-the-signature';
+import { chapter as MySignature1 } from '../../../../../identity/.subject/1-my-signature';
+import { chapter as MyVoice2 } from '../../../../../identity/.subject/2-my-voice';
+import { chapter as MySenseOfOrganization3 } from '../../../../../identity/.subject/3-my-sense-of-organization';
+import { chapter as MySemantics4 } from '../../../../../identity/.subject/4-my-semantics';
+import { chapter as MySenseOfAesthetics5 } from '../../../../../identity/.subject/5-my-sense-of-aesthetics';
 
 const Book = $($Book);
 
@@ -13,7 +17,11 @@ export const book = () => (
         {Cover()}
         {Synopsis()}
         {Table()}
-        {TheSignature1()}
+        {MySignature1()}
+        {MyVoice2()}
+        {MySenseOfOrganization3()}
+        {MySemantics4()}
+        {MySenseOfAesthetics5()}
     </Book>
 );
 

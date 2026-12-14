@@ -99,12 +99,12 @@ export const assembled = (book: Book, from = relative(dirname(book.module), book
 // WRITTEN ONLY WHEN IT CHANGED. A thousand books rewritten identically every build is a thousand
 // writes vite must then decide are new, and the digest that keeps a book from being read again
 // has the book's module among its inputs.
-export const assemble = (face: string, book: Book): string => {
+export const assemble = (host: string, book: Book): string => {
     const written = assembled(book);
     if (!existsSync(book.module) || readFileSync(book.module, 'utf8') !== written) {
         mkdirSync(dirname(book.module), { recursive: true });
         writeFileSync(book.module, written, 'utf8');
     }
 
-    return relative(face, book.module).split(sep).join('/');
+    return relative(host, book.module).split(sep).join('/');
 };

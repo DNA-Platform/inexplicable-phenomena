@@ -1,5 +1,6 @@
-import { Author, Chapter, Subject, Title } from '@dna-platform/public';
-import { Cover, Tagline, TitleLine } from './9-the-faces~code.tsx';
+import { Author, Subject, Title } from '@dna-platform/public';
+import { Chapter } from './1-on-chapters~code.tsx';
+import { Cover, Tagline, TitleLine } from './1.2-on-covers~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -13,6 +14,6 @@ export const chapter = () => (
         </Title>
         <Author>*[[ Doug ]]( Public Identity )</Author>
         <Subject>**[[ Inexplicable Phenomena ]]</Subject>
-        <Tagline>The least a library needs to bind.</Tagline>
+        <Tagline>This library is closed under books.</Tagline>
     </Chapter>
 );

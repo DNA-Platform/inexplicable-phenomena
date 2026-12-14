@@ -1,0 +1,7 @@
+  ┌─────────────┐
+  │ Switch      │  press()
+  └─────────────┘    book.$is = [chosen, ...annotations]
+
+    a new list, never the old one changed in place; a value equal
+    to the last draws nothing, and all one press writes is drawn
+    once, when it returns

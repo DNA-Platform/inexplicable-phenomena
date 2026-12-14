@@ -1,5 +1,6 @@
-import { Chapter, Paragraph, Parenthetical, Title } from '@dna-platform/public';
-import { Synopsis } from '../../reference/9-the-faces~code.tsx';
+import { Paragraph, Parenthetical, Title } from '@dna-platform/public';
+import { Chapter } from '../../reference/1-on-chapters~code.tsx';
+import { Synopsis } from '../../reference/1.6-on-synopses~code.tsx';
 
 export const chapter = () => (
     <Chapter>

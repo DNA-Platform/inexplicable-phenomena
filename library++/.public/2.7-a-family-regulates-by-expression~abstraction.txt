@@ -1,0 +1,7 @@
+  ┌─────────────────┐
+  │ Device          │  one at a time
+  └────────┬────────┘
+           △
+           ├── Phone Device
+           ├── Tablet Device
+           └── Desktop Device

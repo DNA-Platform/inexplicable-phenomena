@@ -1,0 +1,10 @@
+  ┌─────────────┐
+  │ Book        │  provides its Theme to everything it draws
+  └──────┬──────┘
+         │ ◆ has one
+  ┌──────┴──────┐
+  │ Theme       │  ink   paper   link   pencilGrey   ...
+  └─────────────┘    a class whose fields are its values
+
+    each rule reads a value through it:  ${({ theme }) => theme.ink}
+    and a field written repaints every rule that read it

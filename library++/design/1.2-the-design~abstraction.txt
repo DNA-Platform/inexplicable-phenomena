@@ -1,0 +1,29 @@
+[ Abstraction ]
+  ┌──────────────┐
+  │ Illustration │  planned: what the Illustrator shows
+  └──────┬───────┘
+         △ is a
+  ┌──────┴───────────┐
+  │ Abstraction      │  drawn in characters, light on dark, any book
+  └──────┬───────────┘
+         △ is a
+  ┌──────┴───────────┐
+  │ Code Abstraction │  of code, in a design book
+  └──────────────────┘
+    a drawing goes to its section; a box opens its page
+
+[ Figure ]
+  ┌─────────────┐   ◆ has one   ┌──────────────┐
+  │ Figure      │ ────────────▶ │ Illustration │
+  └─────────────┘               └──────────────┘
+    on the Page, with its caption and its controls;
+    the same illustration stands in the Illustrator
+
+[ Design ]
+  as a class                         as a type said of it
+  ┌─────────────┐                    ┌──────────────────┐
+  │ Design      │                    │ Sketch           │  ‹Design›
+  └──────┬──────┘                    └──────────────────┘
+         △ is a                      ┌──────────────────┐
+         ├── Sketch                  │ Code Abstraction │  ‹Design›
+         └── Code Abstraction ?      └──────────────────┘

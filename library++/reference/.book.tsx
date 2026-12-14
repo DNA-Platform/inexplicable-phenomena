@@ -1,1 +1,1 @@
-export { $TheManual as default } from './13-the-form~code.tsx';
+export { $ReferenceManual as default } from './2.4-on-manuals~code.tsx';

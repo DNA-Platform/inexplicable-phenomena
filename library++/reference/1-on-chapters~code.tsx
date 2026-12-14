@@ -1,0 +1,63 @@
+import { CSSProperties, ReactNode } from 'react';
+import { $, $check, selection } from '@dna-platform/chemistry';
+import { $Annotation, $Chapter as $PublicChapter, $Cover, $Title, $Writing, AnnotationSpecification, ContainerProps, html, specify } from '@dna-platform/public';
+import { Navigated as navigated } from './1.3-on-navigations~code.tsx';
+
+export class $Chapter extends $PublicChapter {
+    get numbered(): boolean { return [...this.classes].includes('pd-canonical'); }
+    get index(): number {
+        const numbered = this.book?.text.find($Chapter).filter(chapter => chapter.numbered) ?? [];
+        return numbered.indexOf(this) + 1;
+    }
+
+    override container(props: ContainerProps): ReactNode {
+        const style = { '--index': this.index } as CSSProperties;
+        return super.container({ style, ...props });
+    }
+
+    protected override $Bound(): void {
+        if (!this.is($Cover)) {
+            const Navigated = $(navigated);
+            this.annotations.add(this,
+                <Navigated />
+            );
+            this.annotations.define();
+        }
+        super.$Bound();
+    }
+}
+
+export class $Subtitle extends $Annotation {
+    specification = new SubtitleSpecification();
+    span = selection.span.attrs({ className: 'pa-subtitle' })``;
+    get line(): string { return html.copy(this.text).trim(); }
+
+    override note(): ReactNode {
+        const Span = this.span;
+        return <Span>{this.line}</Span>;
+    }
+
+    override defines(writing: $Writing): void {
+        writing.classes.add(this, 'pa-subtitled');
+    }
+
+    override erase(writing: $Writing): void {
+        writing.classes.revert(this);
+    }
+}
+
+export class SubtitleSpecification extends AnnotationSpecification {
+    @specify('a subtitle is said of a title')
+    $saidOfATitle(writing: $Writing): void {
+        $check(writing instanceof $Title, 'a subtitle is said of a title, and this is not one');
+    }
+
+    @specify('a subtitle holds its line')
+    $holdsItsLine(writing: $Writing): void {
+        $check(writing.annotations.find($Subtitle).every(subtitle => subtitle.line !== ''),
+            'a subtitle holds its line, and this one holds nothing');
+    }
+}
+
+export const Chapter = $($Chapter);
+export const Subtitle = $($Subtitle);

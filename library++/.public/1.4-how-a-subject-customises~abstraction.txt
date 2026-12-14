@@ -1,0 +1,9 @@
+  ┌─────────────┐
+  │ a subject   │  writes classes only for its own types of book and chapter
+  └──────┬──────┘
+         ├── a type of book       a subclass of the library's Book
+         ├── a type of chapter    a leaf of the one Chapter
+         ├── inside a chapter     the writing it is, or a type for a role
+         ├── an abstract type     a face, or a type of the type
+         ├── a look               a theme, a face, accents as data
+         └── an option            an Option, pressed by a Switch

@@ -1,0 +1,10 @@
+  ┌─────────────┐
+  │ Book        │  write()
+  └─────────────┘    const RunningHead = $(runningHead)
+
+                   pages()
+                     const Chemical = $(chemical)
+
+    asked as it draws, so what stands in for a running head here,
+    or in what holds the Book, is what draws; a chapter it holds
+    is drawn as itself, and not made again

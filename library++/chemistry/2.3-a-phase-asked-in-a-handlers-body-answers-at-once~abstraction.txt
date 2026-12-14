@@ -1,0 +1,8 @@
+  ┌─────────────┐
+  │ Tab         │  press()
+  └─────────────┘    book.$is = [own, ...annotations]
+                     requestAnimationFrame(() =>
+                         requestAnimationFrame(() => this.follow()))
+
+    this[next]('layout') asked in the press answers at once, before
+    the draw; asked after one yield, it answers after it

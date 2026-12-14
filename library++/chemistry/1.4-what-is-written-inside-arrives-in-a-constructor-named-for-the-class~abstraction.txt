@@ -1,0 +1,10 @@
+  ┌─────────────┐
+  │ $Chandelier │  $Chandelier(...lamps)
+  └──────┬──────┘    this.lamps = lamps
+         │ ◆ holds many
+  ┌──────┴──────┐
+  │ $Lamp       │  written inside it, arriving as lamps
+  └─────────────┘
+
+    in a subclass, the parent's first: super.$Book(...chemicals)
+    a value written beside a field is made once, and shared by all

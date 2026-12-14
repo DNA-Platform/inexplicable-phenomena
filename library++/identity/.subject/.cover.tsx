@@ -1,5 +1,6 @@
-import { About, Author, Autobiography, Chapter, Subject, Title } from '@dna-platform/public';
-import { Cover, Tagline } from '../../reference/9-the-faces~code.tsx';
+import { About, Author, Autobiography, Subject, Title } from '@dna-platform/public';
+import { Chapter } from '../../reference/1-on-chapters~code.tsx';
+import { Cover, Tagline } from '../../reference/1.2-on-covers~code.tsx';
 
 export const chapter = () => (
     <Chapter>

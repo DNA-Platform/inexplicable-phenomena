@@ -1,0 +1,22 @@
+[ Under On Designs ]  Where the Illustrations Go
+  On Books
+  ├── On Designs
+  │     ├── On Object Models
+  │     ├── On Wireframes
+  │     ├── On Abstractions        drawn in characters, any book
+  │     └── On Code Abstractions   of code, in a design book
+  └── On Manuals
+        └── On Listings            code, beside the Page
+
+  nothing else moves
+
+[ A Part of Their Own ]  Where the Illustrations Go
+  On Illustrations                 what every book shows beside its Page
+  ├── On Listings                  code
+  ├── On Abstractions              drawn in characters, any book
+  │     └── On Code Abstractions   of code, in a design book
+  ├── On Object Models
+  ├── On Wireframes
+  └── On Figures                   an illustration held on the Page
+
+  On Designs keeps the design of an interface, its versions and devices

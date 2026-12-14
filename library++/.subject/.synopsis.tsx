@@ -1,5 +1,6 @@
-import { Chapter, Paragraph, Parenthetical, Title } from '@dna-platform/public';
-import { Synopsis } from '../reference/9-the-faces~code.tsx';
+import { Paragraph, Parenthetical, Title } from '@dna-platform/public';
+import { Chapter } from '../reference/1-on-chapters~code.tsx';
+import { Synopsis } from '../reference/1.6-on-synopses~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -10,8 +11,7 @@ export const chapter = () => (
             [[ Synopsis ]]
         </Title>
         <Paragraph>
-            The catalogue of the library, whose subject is what it is about, which is itself: everything here has
-            it as its subject, directly or through another book.
+            The catalogue of this library. Its subject is the library itself, so it sits in its own catalogue, and everything else here is filed under it, either directly or by way of another book.
         </Paragraph>
     </Chapter>
 );

@@ -1,5 +1,6 @@
-import { Chapter, Content, Heading, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
-import { TableOfContents } from '../reference/9-the-faces~code.tsx';
+import { Content, Heading, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
+import { Chapter } from '../reference/1-on-chapters~code.tsx';
+import { TableOfContents } from '../reference/1.1-on-contents~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -10,7 +11,10 @@ export const chapter = () => (
         <Section>
             <Heading>Contents</Heading>
             <Paragraph>
-                <Content>$[[ The Specification ]]( ./Sprint 134 )</Content>
+                <Content>$[[ ./The Work Ahead ]]</Content>
+            </Paragraph>
+            <Paragraph>
+                <Content>$[[ The Illustrated Book ]]( ./Sprint 1 )</Content>
             </Paragraph>
             <Paragraph>
                 <Parenthetical />

@@ -1,0 +1,9 @@
+  ┌─────────────┐
+  │ Journey     │  export const journey = new $Journey()
+  └─────────────┘    one, made in its module, kept in the browser
+
+  ┌─────────────┐
+  │ Book        │  journey.arrive(this.$bookmark)   through its methods
+  └─────────────┘  journey.opening = ''              or a write to a field
+
+    a chemical that read it while drawing is drawn again when it changes

@@ -1,6 +1,7 @@
-import { Chapter, Content, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
-import { TableOfContents } from './9-the-faces~code.tsx';
-import { Fold } from './4-the-parts~code.tsx';
+import { Content, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
+import { Chapter } from './1-on-chapters~code.tsx';
+import { TableOfContents } from './1.1-on-contents~code.tsx';
+import { Fold } from './1.4-on-parts~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -9,45 +10,27 @@ export const chapter = () => (
             [[ Table of Contents ]]
         </Title>
         <Section>
-            <Fold>$[[ ./On Books ]]</Fold>
+            <Fold>$[[ ./On Chapters ]]</Fold>
             <Paragraph>
-                <Content>$[[ ./The Chapter ]]</Content>
+                <Content>$[[ ./On Contents ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./The Special Chapters ]]</Content>
+                <Content>$[[ ./On Covers ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./The Parts ]]</Content>
-            </Paragraph>
-        </Section>
-        <Section>
-            <Fold>$[[ ./The Tools ]]</Fold>
-            <Paragraph>
-                <Content>$[[ ./The Book ]]</Content>
+                <Content>$[[ ./On Margins ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./The Theme ]]</Content>
+                <Content>$[[ ./On Navigations ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./The Running Head and the Byline ]]</Content>
+                <Content>$[[ ./On Parts ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./The Faces ]]</Content>
+                <Content>$[[ ./On Running Heads ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./Developing the Library ]]</Content>
-            </Paragraph>
-            <Paragraph>
-                <Content>$[[ ./The Paper ]]</Content>
-            </Paragraph>
-            <Paragraph>
-                <Content>$[[ ./The Reference Manual ]]</Content>
-            </Paragraph>
-            <Paragraph>
-                <Content>$[[ ./The Form ]]</Content>
-            </Paragraph>
-            <Paragraph>
-                <Content>$[[ ./The Books ]]</Content>
+                <Content>$[[ ./On Synopses ]]</Content>
             </Paragraph>
             <Paragraph>
                 <Parenthetical />
@@ -60,6 +43,81 @@ export const chapter = () => (
                 <Word>
                     <Content>$[[ ./Table of Contents ]]</Content>
                 </Word>
+            </Paragraph>
+        </Section>
+        <Section>
+            <Fold>$[[ ./On Books ]]</Fold>
+            <Paragraph>
+                <Content>$[[ ./On Autobiographies ]]</Content>
+            </Paragraph>
+            <Paragraph>
+                <Content>$[[ ./On Biographies ]]</Content>
+            </Paragraph>
+            <Section>
+                <Fold>$[[ ./On Designs ]]</Fold>
+                <Paragraph>
+                    <Content>$[[ ./On Object Models ]]</Content>
+                </Paragraph>
+                <Paragraph>
+                    <Content>$[[ ./On Wireframes ]]</Content>
+                </Paragraph>
+                <Paragraph>
+                    <Content>$[[ ./On Abstractions ]]</Content>
+                </Paragraph>
+                <Paragraph>
+                    <Content>$[[ ./On Code Abstractions ]]</Content>
+                </Paragraph>
+            </Section>
+            <Section>
+                <Fold>$[[ ./On Manuals ]]</Fold>
+                <Paragraph>
+                    <Content>$[[ ./On Appendices ]]</Content>
+                </Paragraph>
+                <Paragraph>
+                    <Content>$[[ ./On Content Trees ]]</Content>
+                </Paragraph>
+                <Paragraph>
+                    <Content>$[[ ./On Editors ]]</Content>
+                </Paragraph>
+                <Paragraph>
+                    <Content>$[[ ./On Listings ]]</Content>
+                </Paragraph>
+                <Paragraph>
+                    <Content>$[[ ./On Specifications ]]</Content>
+                </Paragraph>
+                <Paragraph>
+                    <Content>$[[ ./On Switches ]]</Content>
+                </Paragraph>
+            </Section>
+            <Paragraph>
+                <Content>$[[ ./On Subject Catalogues ]]</Content>
+            </Paragraph>
+            <Paragraph>
+                <Content>$[[ ./On Subjects ]]</Content>
+            </Paragraph>
+        </Section>
+        <Section>
+            <Fold>$[[ ./On Libraries ]]</Fold>
+            <Paragraph>
+                <Content>$[[ ./On Journeys ]]</Content>
+            </Paragraph>
+            <Paragraph>
+                <Content>$[[ ./On Squares ]]</Content>
+            </Paragraph>
+            <Paragraph>
+                <Content>$[[ ./On Themes ]]</Content>
+            </Paragraph>
+            <Paragraph>
+                <Content>$[[ ./On Workbenches ]]</Content>
+            </Paragraph>
+        </Section>
+        <Section>
+            <Fold>$[[ ./On Languages ]]</Fold>
+            <Paragraph>
+                <Content>$[[ On $Chemistry ]]( ./On Chemistry )</Content>
+            </Paragraph>
+            <Paragraph>
+                <Content>$[[ On .Public ]]( ./On Public )</Content>
             </Paragraph>
         </Section>
     </Chapter>

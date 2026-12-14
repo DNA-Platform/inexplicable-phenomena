@@ -1,9 +1,0 @@
-<Section>
-    <Fold>On Books</Fold>
-    <Paragraph>
-        <Content>$[[ ./The Chapter ]]</Content>
-    </Paragraph>
-    <Paragraph>
-        <Content>$[[ ./The Special Chapters ]]</Content>
-    </Paragraph>
-</Section>

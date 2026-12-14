@@ -1,0 +1,7 @@
+  ┌─────────────┐
+  │ Chapter     │  the package's: no registration reaches it
+  └──────┬──────┘  when a chapter writes it
+         △ is a
+  ┌──────┴──────┐
+  │ Chapter     │  the library's: export const Chapter = $($Chapter)
+  └─────────────┘    imported by every chapter from the library's code

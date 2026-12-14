@@ -1,0 +1,8 @@
+  ┌─────────────┐
+  │ $Lamp       │  class $Lamp extends $Chemical
+  └─────────────┘    its fields are its state, and its view draws them
+
+  ┌─────────────┐
+  │ Lamp        │  export const Lamp = $($Lamp)
+  └─────────────┘    what a page writes; each Lamp written is a lamp
+                     of its own, made from the class

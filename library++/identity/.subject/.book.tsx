@@ -1,1 +1,1 @@
-export { $TheLibrary as default } from '../../reference/6-the-book~code.tsx';
+export { $Book as default } from '../../reference/2-on-books~code.tsx';

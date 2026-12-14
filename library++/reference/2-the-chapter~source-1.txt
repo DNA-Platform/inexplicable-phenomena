@@ -1,4 +1,0 @@
-<Chapter>
-    <Title>[[ The Signature ]]</Title>
-    <Paragraph>Doug writes the library.</Paragraph>
-</Chapter>

@@ -1,0 +1,16 @@
+{
+ "id": "manual/$Hierarchy",
+ "name": "$Hierarchy",
+ "base": "$Figure",
+ "baseId": "package/$Figure",
+ "where": "manual",
+ "file": "reference/2.3.1-on-object-models~code.tsx",
+ "chapter": "On Object Models",
+ "standing": "standing",
+ "says": [],
+ "members": [
+  { "kind": "field", "name": "$root", "signature": "$root = ''", "scope": "public" },
+  { "kind": "field", "name": "$margin", "signature": "$margin = false", "scope": "public" },
+  { "kind": "method", "name": "card", "signature": "card(of: Class, level: number): ReactNode", "scope": "public" }
+ ]
+}

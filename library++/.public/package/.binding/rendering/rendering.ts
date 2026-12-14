@@ -2,6 +2,7 @@ import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Configuration } from '../configuration/configuration';
 import type { Page } from '../manifest/manifest';
+import { around } from '../inventory/library';
 import { atOnce, lastLine, opened } from '../children';
 
 // A TEMPLATE IS AN INPUT AND A PAGE IS AN OUTPUT, AND THEY WERE THE SAME FILE. The bundle wrote the
@@ -110,7 +111,7 @@ export const rendering = async (
     root?: { address: string; name: string },
 ): Promise<Rendered> => {
     const entry = join(binding, 'rendering', 'render.mjs');
-    const face = join(binding, '..');
+    const { face } = around(binding);
 
     // THE KEPT PAGES RIDE WITH THE FIRST CHILD, or with a child of their own when nothing is drawn.
     const batches = batched(stale, chosen.rendering.budget * 1048576);
@@ -137,5 +138,6 @@ export const rendering = async (
     return { pages, drawn: drawnPages, batches: batches.length, atOnce: Math.min(chosen.rendering.parallel, orders.length), peak: Math.max(0, ...answered.map(one => one.peak)), heaviest };
 };
 
-// WHETHER A KEPT PAGE CAN STILL BE WRITTEN FROM WHAT WAS KEPT: its markup must still stand.
-export const keepable = (binding: string, kept: Page): boolean => existsSync(join(binding, kept.markup));
+// WHETHER A KEPT PAGE CAN STILL BE WRITTEN FROM WHAT WAS KEPT: its markup must still stand, and the
+// sheet it links must stand in the face, which a face moved by `.pubconfig` does not yet hold.
+export const keepable = (binding: string, face: string, kept: Page): boolean => existsSync(join(binding, kept.markup)) && existsSync(join(face, kept.sheet));

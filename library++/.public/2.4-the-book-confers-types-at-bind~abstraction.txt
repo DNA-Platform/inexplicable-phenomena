@@ -1,0 +1,7 @@
+  ┌─────────────┐
+  │ Book        │  says, when it is bound
+  └──────┬──────┘
+         │ ◆ holds many
+  ┌──────┴──────┐
+  │ Chapter     │  ‹Navigated›  ‹Margin›
+  └─────────────┘  ‹Content Tree› of its table

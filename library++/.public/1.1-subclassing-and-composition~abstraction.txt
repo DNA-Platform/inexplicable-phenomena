@@ -1,0 +1,20 @@
+  subclass, for what a writing is made as    compose, for what is said of it
+
+  ┌─────────────┐                            ┌─────────────┐
+  │ Book        │  the library's, once       │ Chapter     │  ‹Cover›¹  ‹Synopsis›¹
+  └──────┬──────┘                            └─────────────┘  ‹Contents›¹  ‹Part›
+         △ is a                                               ‹Part Cover›  ‹Index›¹
+  ┌──────┴───────────┐
+  │ Reference Manual │  a type of book       ┌─────────────┐
+  └──────┬───────────┘                       │ Sprint      │  the same types, with
+         △ is a                              └─────────────┘  no line written
+  ┌──────┴──────┐
+  │ Design      │  a type of that            ‹Appendix›  said of a part of the
+  └─────────────┘                                        table of contents
+  ┌─────────────┐
+  │ Chapter     │  the library's, once
+  └──────┬──────┘
+         △ is a
+         ├── Entry     in a textbook
+         ├── Sprint    in a project
+         └── Post      in a blog: leaves, which no class extends

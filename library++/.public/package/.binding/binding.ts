@@ -1,14 +1,14 @@
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { byAddress } from './inventory/filenames';
-import { dirname, resolve } from 'node:path';
+import { apparatus, byAddress } from './inventory/filenames';
+import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { configuration } from './vite.config';
 import { configure, type Configuration } from './configuration/configuration';
 import { walk } from './inventory/walk';
 import { misaccounted } from './inventory/accounting';
-import { around, problem, type Library } from './inventory/library';
+import { around, keyOf, problem, type Library } from './inventory/library';
 import { catalogue, type Catalogue } from './catalogue/catalogue';
 import { holds } from './catalogue/holds';
 import type { Table } from './resolution/addresses';
@@ -23,7 +23,7 @@ import { proof } from './specification/proof';
 import { graph, type Graph } from './manifest/graph';
 import { keepable, rendering, type Drawing, type Drawn, type Kept } from './rendering/rendering';
 import { manifest, type Manifest, type Page } from './manifest/manifest';
-import { removal } from './manifest/removal';
+import { departed, removal } from './manifest/removal';
 import { bundling } from './bundling/bundling';
 import type { App, Chunk, Shared } from './manifest/manifest';
 
@@ -45,6 +45,7 @@ import type { App, Chunk, Shared } from './manifest/manifest';
 
 type State = {
     binding: string;
+    host: string;
     face: string;
     library: string;
     scope: string[];
@@ -59,6 +60,8 @@ type State = {
     written: string[];
     bundled: string[];
     rendered: string[];
+    placed: string[];
+    departed: boolean;
     drawn: Drawn[];
     pages: Record<string, Page>;
     chunks: Record<string, Chunk>;
@@ -84,7 +87,9 @@ export const tasks: Task[] = [
     { name: 'configure', run: state => { state.chosen = configure(state.binding); return `${plural(Object.keys(state.chosen).length, 'section')} read from .pubconfig`; } },
     { name: 'inventory', run: state => {
         const chosen = need(state.chosen, 'inventory');
-        state.found = walk(state.library, chosen);
+        const walked = walk(state.library, chosen);
+        const left = departure(state, walked);
+        state.found = left === undefined || left === 0 ? walked : walk(state.library, chosen);
         if (state.found.books.length === 0) throw new Error(`${state.library} holds no book — a folder carrying a .book.tsx`);
         const wrong = misaccounted(state.found, chosen);
         if (wrong.length) {
@@ -92,7 +97,7 @@ export const tasks: Task[] = [
             throw new Error(`${plural(wrong.length, 'file')} not accounted for`);
         }
 
-        return `${plural(state.found.books.length, 'book')}: ${state.found.books.map(book => book.folder).join(', ')}`;
+        return `${plural(state.found.books.length, 'book')}: ${state.found.books.map(book => book.folder).join(', ')}${left === undefined ? '' : ` · the last site, ${plural(left, 'file')}, removed from ${left === 0 ? 'a face that held none of it' : 'the face it was written to'}`}`;
     } },
     // THE LIBRARY HELD TO ITS OWN SPECIFICATION, BEFORE A LINE OF IT IS BUILT. Doug, 2026-09-18:
     // "I want compiled validation on library integrity." So it is a phase and not a probe, and it
@@ -124,7 +129,7 @@ export const tasks: Task[] = [
     { name: 'assemble', run: state => {
         const found = need(state.found, 'assemble');
         state.previous = state.fresh ? manifest.empty() : manifest.read(state.binding);
-        state.assembled = found.books.map(book => assemble(state.face, book));
+        state.assembled = found.books.map(book => assemble(state.host, book));
         state.written = [books(state.binding, found), stylesheets(state.binding, need(state.chosen, 'assemble'))];
         return `${plural(state.assembled.length, 'book module')}, the index, the stylesheets`;
     } },
@@ -219,7 +224,7 @@ export const tasks: Task[] = [
             const digest = digests.get(route.folder) ?? '';
             const before = previous.pages[route.address];
             const holds = before !== undefined && before.folder === route.folder && before.digest === digest
-                && before.references === references(route.folder) && before.binder === binder && keepable(state.binding, before);
+                && before.references === references(route.folder) && before.binder === binder && keepable(state.binding, state.face, before);
             if (holds) {
                 kept.push({ address: route.address, kept: before });
                 pages[route.address] = before;
@@ -237,10 +242,11 @@ export const tasks: Task[] = [
         // AND EVERY PICTURE OR DOCUMENT ACCOMPANYING A CHAPTER PLACED IN THE FACE beside its book's
         // pages, at the address its Append names, `/<folder>/<file>` — copied, never bundled, so the
         // address is a page's and not a dev server's. Sprint 89; documents since Sprint 125.
-        const face = join(state.binding, '..');
+        const face = state.face;
         const placed = found.books.flatMap(book => [...book.resources.values()].flat()
             .filter(one => byAddress(one.type))
             .map(one => { mkdirSync(join(face, book.folder), { recursive: true }); copyFileSync(join(book.path, one.file), join(face, book.folder, one.file)); return `${book.folder}/${one.file}`; }));
+        state.placed = [...new Set([...Object.values(pages).map(page => page.sheet), ...placed])];
         return `${plural(rendered.drawn.length, 'page')} drawn in ${children(rendered.batches)}${atOnce(rendered.atOnce)} · ${kept.length} kept · ${plural(placed.length, 'resource')} placed${peaked(rendered.peak, rendered.heaviest)}`;
     } },
     { name: 'proof', run: state => {
@@ -272,12 +278,34 @@ export const tasks: Task[] = [
 // exactly what the manifest names. The record's own, and the proof's for the pages that passed when one did not.
 const recorded = (state: State, pages: Record<string, Page>, rendered: string[]): string => {
     const previous = need(state.previous, 'record');
-    const current = manifest.write(state.binding, { assembled: state.assembled, written: state.written, rendered, bundled: state.bundled, pages, chunks: state.chunks, shared: state.shared, app: state.app });
-    const gone = removal(state.face, previous, current);
+    const current = manifest.write(state.binding, { assembled: state.assembled, written: state.written, rendered, bundled: state.bundled, placed: state.placed, pages, chunks: state.chunks, shared: state.shared, app: state.app, face: facing(state) });
+    const gone = removal(state.host, state.face, state.departed ? { ...previous, rendered: [], bundled: [], placed: [], pages: {}, app: undefined } : previous, current);
     const named = new Set(Object.values(pages).map(one => one.markup));
     const orphaned = Object.values(previous.pages).map(one => one.markup).filter(markup => !named.has(markup));
     for (const markup of orphaned) rmSync(join(state.binding, markup), { force: true });
     return `manifest written${gone.length ? ` · removed ${plural(gone.length, 'file')} the source no longer writes` : ''}`;
+};
+
+// THE FACE AS A RECORD SAYS IT, from the library's root and separated by /.
+const facing = (state: State): string => relative(state.library, state.face).split(sep).join('/');
+
+// WHETHER THE LAST BIND WROTE TO ANOTHER FACE, and if so its site removed from there before the walk, whatever
+// the bind keeps, since those pages are the binder's own and nothing else will ever name them again.
+const departure = (state: State, found: Library): number | undefined => {
+    const previous = manifest.read(state.binding);
+    const was = writtenTo(state, previous);
+    if (keyOf(was) === keyOf(state.face)) return undefined;
+    state.departed = true;
+    const held = new Set(found.books.flatMap(book => [...apparatus, ...book.files, ...[...book.resources.values()].flat().map(one => one.file)].map(file => keyOf(join(book.path, file)))));
+    return departed(was, previous, path => held.has(keyOf(join(was, path)))).length;
+};
+
+// WHERE A RECORD'S SITE WAS WRITTEN: the face it names, and for a record written before faces were named, the
+// face its pages stand in, which is the host unless they stand only in this bind's face.
+const writtenTo = (state: State, previous: Manifest): string => {
+    if (previous.face !== undefined) return resolve(state.library, previous.face);
+    const stands = (face: string): boolean => previous.rendered.some(page => existsSync(join(face, page)));
+    return stands(state.face) && !stands(state.host) ? state.face : state.host;
 };
 
 // WHAT OF THE BINDER ITSELF A PAGE IS DRAWN WITH, as bytes: the draw, the page's template with its
@@ -294,8 +322,8 @@ const binderDigest = (binding: string): string => {
 };
 
 export const bind = async (binding: string, only: string[] = [], scope: string[] = [], fresh = false): Promise<State> => {
-    const { face, library } = around(binding);
-    const state: State = { binding, face, library, scope, fresh, assembled: [], written: [], bundled: [], rendered: [], drawn: [], pages: {}, chunks: {} };
+    const { host, face, library } = around(binding);
+    const state: State = { binding, host, face, library, scope, fresh, assembled: [], written: [], bundled: [], rendered: [], placed: [], departed: false, drawn: [], pages: {}, chunks: {} };
     const unknown = only.filter(name => !tasks.some(task => task.name === name));
     if (unknown.length) throw new Error(`no such task: ${unknown.join(', ')} — the tasks are ${tasks.map(task => task.name).join(', ')}`);
     const chosen = only.length ? tasks.filter(task => only.includes(task.name)) : tasks;

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import type { Configuration } from '../configuration/configuration';
 import { around, type Library } from './library';
-import { walk } from './walk';
+import { reads, walk } from './walk';
 import { catalogue, directory, type Catalogue, type Directory, type Places } from '../catalogue/catalogue';
 
 // WHAT THE LIBRARY IS RIGHT NOW, for a compiler that stays open while somebody is writing. ONE
@@ -56,10 +56,12 @@ export const handed = (binding: string, chosen: Configuration, file: string): In
 
 // AND THE WATCHER THAT KEEPS IT TRUE. Vite watches its root and the root is the binding; the
 // library stands above it, and a new chapter is invisible to an unextended watcher, so the library
-// is added. The face is excluded: it is where pages are written, and a watcher that retook the
-// inventory on every page written would retake it forever.
-export const retakes = (binding: string, held: Inventory): Plugin => {
-    const { face, library } = around(binding);
+// is added. It answers only for what the walk reads: the face and the binding are where pages and
+// modules are written, and a watcher that retook the inventory on every file written would retake it
+// forever.
+export const retakes = (binding: string, chosen: Configuration, held: Inventory): Plugin => {
+    const { library } = around(binding);
+    const read = reads(library, chosen);
 
     return {
         name: 'binding:inventory',
@@ -68,7 +70,7 @@ export const retakes = (binding: string, held: Inventory): Plugin => {
             server.watcher.add(library);
             for (const event of ['add', 'unlink', 'change', 'addDir', 'unlinkDir'] as const)
                 server.watcher.on(event, (path: string) => {
-                    if (path.startsWith(face)) return;
+                    if (!read(path)) return;
                     held.again();
                 });
         },

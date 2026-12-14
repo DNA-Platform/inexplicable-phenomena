@@ -1,0 +1,7 @@
+  ┌─────────────┐  is a △   ┌─────────────┐
+  │ Book        │ ────────▶ │ Book        │  the package's
+  └─────────────┘           └─────────────┘
+  ┌─────────────┐  is a △   ┌─────────────┐
+  │ Chapter     │ ────────▶ │ Chapter     │  the package's
+  └─────────────┘           └─────────────┘
+     ‹Cover›¹  ‹Synopsis›¹  ‹Contents›¹  follow it

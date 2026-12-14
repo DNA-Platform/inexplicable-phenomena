@@ -17,5 +17,8 @@
   "specification": {
     "batch": 4,
     "parallel": 2
+  },
+  "compilation": {
+    "folder": ".public/.public"
   }
 }

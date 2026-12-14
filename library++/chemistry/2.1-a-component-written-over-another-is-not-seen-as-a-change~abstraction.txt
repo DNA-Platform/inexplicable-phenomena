@@ -1,0 +1,7 @@
+  ┌─────────────┐
+  │ Design      │  ‹Phone Device›  written over by  ‹Tablet Device›
+  └─────────────┘    the same arrow to $Chemistry, so no change is seen
+
+                   show(device)
+                     this.$is = others
+                     this.$is = [device, ...others]

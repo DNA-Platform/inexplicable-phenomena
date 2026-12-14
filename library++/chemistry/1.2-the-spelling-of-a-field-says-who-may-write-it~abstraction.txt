@@ -1,0 +1,7 @@
+  ┌─────────────┐
+  │ $Lamp       │  $lit = false      the page may write it, as lit
+  └─────────────┘  warmth = 0        its own, and as live
+                   _presses = 0      inert: a write draws nothing
+
+    $shut: boolean | undefined = undefined    held, so watched
+    $shut?: boolean                           never held, never watched

@@ -4,7 +4,8 @@ import $Book from '../../../../project/.book';
 import { chapter as Cover } from '../../../../project/.cover';
 import { chapter as Synopsis } from '../../../../project/.synopsis';
 import { chapter as Table } from '../../../../project/.table';
-import { chapter as TheSpecification1 } from '../../../../project/1-the-specification';
+import { chapter as TheWorkAhead1 } from '../../../../project/1-the-work-ahead';
+import { chapter as TheIllustratedBook2 } from '../../../../project/2-the-illustrated-book';
 
 const Book = $($Book);
 
@@ -13,7 +14,8 @@ export const book = () => (
         {Cover()}
         {Synopsis()}
         {Table()}
-        {TheSpecification1()}
+        {TheWorkAhead1()}
+        {TheIllustratedBook2()}
     </Book>
 );
 

@@ -1,0 +1,7040 @@
+{
+ "captured": "2026-12-15",
+ "classes": [
+  {
+   "id": "package/$Annotation",
+   "name": "$Annotation",
+   "base": "$Writing",
+   "baseId": "package/$Writing",
+   "where": "package",
+   "file": ".public/package/src/annotations/Annotation.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Annotation",
+     "signature": "$Annotation(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "view",
+     "signature": "view(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "specifies",
+     "signature": "specifies(writing: $Writing, code?: string): string[]",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "package/$Archive",
+   "name": "$Archive",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Archive.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "an archive holds a direction its writing took that the work left behind"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Blank",
+   "name": "$Blank",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Blank.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Comment",
+   "name": "$Comment",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Comment.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a comment holds what was said about its writing"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Correction",
+   "name": "$Correction",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Correction.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a correction holds what was wrong before its writing and what is right"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Description",
+   "name": "$Description",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Description.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a description holds what its writing is"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Formalism",
+   "name": "$Formalism",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Formalism.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a formalism holds the definition, notation or construction its writing introduces"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Idea",
+   "name": "$Idea",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Idea.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "an idea holds what might be made of its writing"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Importance",
+   "name": "$Importance",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Importance.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "an importance holds why its writing matters to its author"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Matter",
+   "name": "$Matter",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Matter.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a matter holds what its writing is about"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Narrative",
+   "name": "$Narrative",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Narrative.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Note",
+   "name": "$Note",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Note.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a note holds what was noted of its writing"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Parenthetical",
+   "name": "$Parenthetical",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Parenthetical.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "_element",
+     "signature": "_element: ElementType",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_unwritten",
+     "signature": "_unwritten: ElementType",
+     "scope": "protected"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Parenthetical",
+     "signature": "$Parenthetical(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Question",
+   "name": "$Question",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Question.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a question holds what its writing leaves open"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Reaction",
+   "name": "$Reaction",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Reaction.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a reaction holds how its writing struck its reader"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Remark",
+   "name": "$Remark",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Remark.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a remark holds what is asserted of its writing"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Reminder",
+   "name": "$Reminder",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Reminder.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a reminder holds what to carry forward from its writing"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Result",
+   "name": "$Result",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Result.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a result holds what its writing states, reaches or circles"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Revision",
+   "name": "$Revision",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Revision.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a revision holds what its writing replaces or changes, and where the earlier form stands"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Summary",
+   "name": "$Summary",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Summary.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a summary holds what its writing comes to"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Thought",
+   "name": "$Thought",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Thought.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a thought holds what its writing prompted"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ],
+   "plannedBase": "$Note",
+   "plannedBaseId": "package/$Note"
+  },
+  {
+   "id": "package/$Turn",
+   "name": "$Turn",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/annotations/Turn.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a turn holds what the subject turns to at its writing"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Code",
+   "name": "$Code",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "package",
+   "file": ".public/package/src/figures/Code.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$language",
+     "signature": "$language = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$numbered",
+     "signature": "$numbered = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$highlighter",
+     "signature": "$highlighter: Highlighter",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "language",
+     "signature": "get language(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "listing",
+     "signature": "get listing(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Code",
+     "signature": "$Code(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Document",
+   "name": "$Document",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "package",
+   "file": ".public/package/src/figures/Document.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Figure",
+   "name": "$Figure",
+   "base": "$Letter",
+   "baseId": "package/$Letter",
+   "where": "package",
+   "file": ".public/package/src/figures/Figure.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a figure names an append its chapter holds"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "names",
+     "signature": "get names(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "append",
+     "signature": "get append(): $Append | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "contents",
+     "signature": "get contents(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Image",
+   "name": "$Image",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "package",
+   "file": ".public/package/src/figures/Image.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Svg",
+   "name": "$Svg",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "package",
+   "file": ".public/package/src/figures/Svg.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Biography",
+   "name": "$Biography",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/libraries/Biography.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Autobiography",
+   "name": "$Autobiography",
+   "base": "$Biography",
+   "baseId": "package/$Biography",
+   "where": "package",
+   "file": ".public/package/src/libraries/Biography.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "an autobiography is by what it is about"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Book",
+   "name": "$Book",
+   "base": "$Composition",
+   "baseId": "package/$Composition",
+   "where": "package",
+   "file": ".public/package/src/libraries/Book.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a book has one cover",
+    "a book has one synopsis of itself",
+    "a book has one table of contents",
+    "a book has one theme"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "_bookmark",
+     "signature": "_bookmark: string",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "$bookmark",
+     "signature": "get $bookmark(): string | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "cover",
+     "signature": "get cover(): $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "table",
+     "signature": "get table(): $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "title",
+     "signature": "get title(): $Title | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "author",
+     "signature": "get author(): $Author | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "subject",
+     "signature": "get subject(): $Subject | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "about",
+     "signature": "get about(): $About | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "synopsis",
+     "signature": "get synopsis(): $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "bookmark",
+     "signature": "get bookmark(): $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "theme",
+     "signature": "get theme(): $Theme",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "book",
+     "signature": "get book(): $Book",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "canonical",
+     "signature": "get canonical(): $Chapter | undefined",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "setter",
+     "name": "$bookmark",
+     "signature": "set $bookmark(value: string | undefined)",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Book",
+     "signature": "$Book(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "turn",
+     "signature": "turn(): void",
+     "scope": "protected"
+    }
+   ]
+  },
+  {
+   "id": "package/$Chapter",
+   "name": "$Chapter",
+   "base": "$Composition",
+   "baseId": "package/$Composition",
+   "where": "package",
+   "file": ".public/package/src/libraries/Chapter.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a chapter has one title"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "title",
+     "signature": "get title(): $Title | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "mention",
+     "signature": "get mention(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "part",
+     "signature": "get part(): $Part | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "next",
+     "signature": "get next(): $Chapter",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "previous",
+     "signature": "get previous(): $Chapter",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "chapter",
+     "signature": "get chapter(): $Chapter",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "book",
+     "signature": "get book(): $Book | undefined",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "canonical",
+     "signature": "get canonical(): $Title | undefined",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Cover",
+   "name": "$Cover",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "package",
+   "file": ".public/package/src/libraries/Cover.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a cover is said of a chapter",
+    "a cover carries its author",
+    "a cover carries its subject"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style = selection.header``",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Author",
+   "name": "$Author",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/libraries/Cover.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "an author is said of a cover"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Subject",
+   "name": "$Subject",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/libraries/Cover.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a subject is said of a cover"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Topic",
+   "name": "$Topic",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/libraries/Cover.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a topic is said of a cover"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$About",
+   "name": "$About",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/libraries/Cover.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "about is said of a cover",
+    "about names its own book"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Next",
+   "name": "$Next",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "package",
+   "file": ".public/package/src/libraries/Next.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a next stands in a chapter",
+    "a next means the chapter after its own"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Paginated",
+   "name": "$Paginated",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "package",
+   "file": ".public/package/src/libraries/Paginated.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "paginated is said of a book"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style = selection.div` .pa-page:not(.pa-open) {…",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "pages",
+     "signature": "get pages(): $Chapter[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "open",
+     "signature": "get open(): $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Part",
+   "name": "$Part",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/libraries/Part.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a part is said of a chapter",
+    "a part has a name"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "chapters",
+     "signature": "get chapters(): $Chapter[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Previous",
+   "name": "$Previous",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "package",
+   "file": ".public/package/src/libraries/Previous.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a previous stands in a chapter",
+    "a previous means the chapter before its own"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Synopsis",
+   "name": "$Synopsis",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "package",
+   "file": ".public/package/src/libraries/Synopsis.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a synopsis is said of a chapter",
+    "a synopsis means the book it is a synopsis of"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "_synopsis",
+     "signature": "_synopsis: $Chapter",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Synopsis",
+     "signature": "$Synopsis(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$TableOfContents",
+   "name": "$TableOfContents",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "package",
+   "file": ".public/package/src/libraries/TableOfContents.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a table of contents is said of a chapter"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style = selection.nav``",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "contents",
+     "signature": "get contents(): $Reference[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "parts",
+     "signature": "get parts(): $Part[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Content",
+   "name": "$Content",
+   "base": "$Reference",
+   "baseId": "package/$Reference",
+   "where": "package",
+   "file": ".public/package/src/libraries/TableOfContents.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "span",
+     "signature": "span = selection.span.attrs({ className: 'pa-c…",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "identifier",
+     "signature": "get identifier(): string",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Title",
+   "name": "$Title",
+   "base": "$Sentence",
+   "baseId": "package/$Sentence",
+   "where": "package",
+   "file": ".public/package/src/libraries/Title.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a title is in a chapter",
+    "a title holds the link the compiler gives it"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Append",
+   "name": "$Append",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Append.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "an append is said of a chapter"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Bold",
+   "name": "$Bold",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "package",
+   "file": ".public/package/src/writing/Bold.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style: ElementType",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "package/$Break",
+   "name": "$Break",
+   "base": "$Letter",
+   "baseId": "package/$Letter",
+   "where": "package",
+   "file": ".public/package/src/writing/Break.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Composition",
+   "name": "$Composition",
+   "base": "$Writing",
+   "baseId": "package/$Writing",
+   "where": "package",
+   "file": ".public/package/src/writing/Composition.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "level",
+     "signature": "get level(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "composition",
+     "signature": "get composition(): $Composition | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "depth",
+     "signature": "get depth(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "canonical",
+     "signature": "get canonical(): $Composition | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "parts",
+     "signature": "get parts(): $Composition[]",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "package/$Level",
+   "name": "$Level",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Composition.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a level is said of a composition",
+    "a level is a number"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "level",
+     "signature": "get level(): number",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "package/$Strict",
+   "name": "$Strict",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Composition.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a strict composition holds parts at its level or one below"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Permissive",
+   "name": "$Permissive",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Composition.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a permissive composition holds parts at or below its level"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Open",
+   "name": "$Open",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Composition.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "open is said of a composition"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Closed",
+   "name": "$Closed",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Composition.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a closed composition holds only writing"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Inline",
+   "name": "$Inline",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Composition.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "inline is said of a composition"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Block",
+   "name": "$Block",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Composition.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "block is said of a composition"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Date",
+   "name": "$Date",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "package",
+   "file": ".public/package/src/writing/Date.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a date names a day the machine can read"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "date",
+     "signature": "get date(): string | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Date",
+     "signature": "$Date(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Emphasis",
+   "name": "$Emphasis",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "package",
+   "file": ".public/package/src/writing/Emphasis.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style: ElementType",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "package/$Equation",
+   "name": "$Equation",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "package",
+   "file": ".public/package/src/writing/Equation.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$typesetter",
+     "signature": "$typesetter: Typesetter",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "tex",
+     "signature": "get tex(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Format",
+   "name": "$Format",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Format.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "themeProvider",
+     "signature": "themeProvider = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style: ElementType",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "_provider",
+     "signature": "_provider: ElementType",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "theme",
+     "signature": "get theme(): $Theme",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Format",
+     "signature": "$Format(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Provider",
+   "name": "$Provider",
+   "base": "$Chemical",
+   "baseId": "chemistry/$Chemical",
+   "where": "package",
+   "file": ".public/package/src/writing/Format.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$format",
+     "signature": "$format: $Format",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$className",
+     "signature": "$className: string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "[theme]",
+     "signature": "get [theme](): $Theme",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "view",
+     "signature": "view(): ReactNode",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "package/$Heading",
+   "name": "$Heading",
+   "base": "$Sentence",
+   "baseId": "package/$Sentence",
+   "where": "package",
+   "file": ".public/package/src/writing/Heading.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a heading is in a section"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "section",
+     "signature": "get section(): $Section | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Letter",
+   "name": "$Letter",
+   "base": "$Composition",
+   "baseId": "package/$Composition",
+   "where": "package",
+   "file": ".public/package/src/writing/Letter.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a letter holds no composition"
+   ],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Line",
+   "name": "$Line",
+   "base": "$Sentence",
+   "baseId": "package/$Sentence",
+   "where": "package",
+   "file": ".public/package/src/writing/Line.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$List",
+   "name": "$List",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "package",
+   "file": ".public/package/src/writing/List.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a list is said of a composition with parts"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$ordered",
+     "signature": "$ordered = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style = selection.div` .pa-list { counter-reset…",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "composition",
+     "signature": "get composition(): $Composition | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "items",
+     "signature": "get items(): $Composition[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Math",
+   "name": "$Math",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "package",
+   "file": ".public/package/src/writing/Math.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$typesetter",
+     "signature": "$typesetter: Typesetter",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "tex",
+     "signature": "get tex(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Means",
+   "name": "$Means",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "package",
+   "file": ".public/package/src/writing/Means.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a means says what it means"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "means",
+     "signature": "get means(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Mention",
+   "name": "$Mention",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "package",
+   "file": ".public/package/src/writing/Mention.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a mention says what it mentions"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Paragraph",
+   "name": "$Paragraph",
+   "base": "$Composition",
+   "baseId": "package/$Composition",
+   "where": "package",
+   "file": ".public/package/src/writing/Paragraph.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Reference",
+   "name": "$Reference",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Reference.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a reference holds the address its writing means"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "anchor",
+     "signature": "anchor: ElementType",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "_anchor",
+     "signature": "_anchor: ElementType",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "identifier",
+     "signature": "get identifier(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Reference",
+     "signature": "$Reference(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$SelfReference",
+   "name": "$SelfReference",
+   "base": "$Reference",
+   "baseId": "package/$Reference",
+   "where": "package",
+   "file": ".public/package/src/writing/Reference.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "anchor",
+     "signature": "anchor: ElementType",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Referent",
+   "name": "$Referent",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "package",
+   "file": ".public/package/src/writing/Referent.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a referent holds the id its writing answers to",
+    "a writing is mentioned once"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "identifier",
+     "signature": "get identifier(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Section",
+   "name": "$Section",
+   "base": "$Composition",
+   "baseId": "package/$Composition",
+   "where": "package",
+   "file": ".public/package/src/writing/Section.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a section has a heading"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "mention",
+     "signature": "get mention(): $Reference | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "canonical",
+     "signature": "get canonical(): $Heading | undefined",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Sentence",
+   "name": "$Sentence",
+   "base": "$Composition",
+   "baseId": "package/$Composition",
+   "where": "package",
+   "file": ".public/package/src/writing/Sentence.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Space",
+   "name": "$Space",
+   "base": "$Letter",
+   "baseId": "package/$Letter",
+   "where": "package",
+   "file": ".public/package/src/writing/Space.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$length",
+     "signature": "$length = 1",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Table",
+   "name": "$Table",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "package",
+   "file": ".public/package/src/writing/Table.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a table is said of a composition",
+    "a table has the rows it says",
+    "a table has the columns it says"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$start",
+     "signature": "$start: number",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$rows",
+     "signature": "$rows: number",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$columns",
+     "signature": "$columns: number",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style = selection.div` .pa-table { display: gri…",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "composition",
+     "signature": "get composition(): $Composition | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "start",
+     "signature": "get start(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "rows",
+     "signature": "get rows(): $Composition[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "columns",
+     "signature": "get columns(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Theme",
+   "name": "$Theme",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "package",
+   "file": ".public/package/src/writing/Theme.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [
+    "a theme is said of a book"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "themeProvider",
+     "signature": "themeProvider = true",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "theme",
+     "signature": "get theme(): $Theme",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Underline",
+   "name": "$Underline",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "package",
+   "file": ".public/package/src/writing/Underline.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style: ElementType",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "package/$Word",
+   "name": "$Word",
+   "base": "$Composition",
+   "baseId": "package/$Composition",
+   "where": "package",
+   "file": ".public/package/src/writing/Word.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "package/$Writing",
+   "name": "$Writing",
+   "base": "$Chemical",
+   "baseId": "chemistry/$Chemical",
+   "where": "package",
+   "file": ".public/package/src/writing/Writing.tsx",
+   "chapter": "",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "_text",
+     "signature": "_text: Text",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_annotations",
+     "signature": "_annotations: Annotations",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "id",
+     "signature": "id: Compilation<string>",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "classes",
+     "signature": "classes: Collection<string>",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "containers",
+     "signature": "containers: Collection<ElementType>",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$chapter",
+     "signature": "$chapter: $Chapter",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "$is",
+     "signature": "get $is(): Given<$Annotation> | Given<$Annotation>[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "chapter",
+     "signature": "get chapter(): $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "book",
+     "signature": "get book(): $Book | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "text",
+     "signature": "get text(): Text",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "annotations",
+     "signature": "get annotations(): Annotations",
+     "scope": "public"
+    },
+    {
+     "kind": "setter",
+     "name": "$is",
+     "signature": "set $is(given: Given<$Annotation> | Given<$Annotation>[])",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Writing",
+     "signature": "$Writing(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "view",
+     "signature": "view(): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "specify",
+     "signature": "specify(code = this.specification.code(this)): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "is",
+     "signature": "is(given: Given<$Annotation>): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "annotate",
+     "signature": "annotate(annotations: $Annotation[]): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "place",
+     "signature": "get place(): string",
+     "scope": "public",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Chapter",
+   "name": "$Chapter",
+   "base": "$Chapter",
+   "baseId": "package/$Chapter",
+   "where": "manual",
+   "file": "reference/1-on-chapters~code.tsx",
+   "chapter": "On Chapters",
+   "standing": "standing",
+   "says": [
+    "a chapter has one title"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "numbered",
+     "signature": "get numbered(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "index",
+     "signature": "get index(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Subtitle",
+   "name": "$Subtitle",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1-on-chapters~code.tsx",
+   "chapter": "On Chapters",
+   "standing": "standing",
+   "says": [
+    "a subtitle is said of a title",
+    "a subtitle holds its line"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "span",
+     "signature": "span = selection.span.attrs({ className: 'pa-s…",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "line",
+     "signature": "get line(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ],
+   "plannedBase": "$Note",
+   "plannedBaseId": "package/$Note"
+  },
+  {
+   "id": "manual/$TableOfContents",
+   "name": "$TableOfContents",
+   "base": "$TableOfContents",
+   "baseId": "package/$TableOfContents",
+   "where": "manual",
+   "file": "reference/1.1-on-contents~code.tsx",
+   "chapter": "On Contents",
+   "standing": "standing",
+   "says": [
+    "a table of contents is said of a chapter"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style = selection.nav` .pa-table-of-contents .p…",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Cover",
+   "name": "$Cover",
+   "base": "$Cover",
+   "baseId": "package/$Cover",
+   "where": "manual",
+   "file": "reference/1.2-on-covers~code.tsx",
+   "chapter": "On Covers",
+   "standing": "standing",
+   "says": [
+    "a cover is said of a chapter",
+    "a cover carries its author",
+    "a cover carries its subject"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style = selection.header` .pd-chapter.pa-cover …",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Tagline",
+   "name": "$Tagline",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.2-on-covers~code.tsx",
+   "chapter": "On Covers",
+   "standing": "standing",
+   "says": [
+    "a tagline is said of a cover"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "line",
+     "signature": "get line(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    }
+   ],
+   "plannedBase": "$Note",
+   "plannedBaseId": "package/$Note"
+  },
+  {
+   "id": "manual/$TitleLine",
+   "name": "$TitleLine",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.2-on-covers~code.tsx",
+   "chapter": "On Covers",
+   "standing": "standing",
+   "says": [
+    "a title line is said of a title",
+    "the lines of a title say the title\\'s own name"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "line",
+     "signature": "get line(): string",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "manual/$FrontName",
+   "name": "$FrontName",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/1.2-on-covers~code.tsx",
+   "chapter": "On Covers",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$FrontLine",
+   "name": "$FrontLine",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/1.2-on-covers~code.tsx",
+   "chapter": "On Covers",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$FrontAuthor",
+   "name": "$FrontAuthor",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/1.2-on-covers~code.tsx",
+   "chapter": "On Covers",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$FrontTagline",
+   "name": "$FrontTagline",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/1.2-on-covers~code.tsx",
+   "chapter": "On Covers",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$FrontImprint",
+   "name": "$FrontImprint",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/1.2-on-covers~code.tsx",
+   "chapter": "On Covers",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$label",
+     "signature": "$label = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Front",
+   "name": "$Front",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/1.2-on-covers~code.tsx",
+   "chapter": "On Covers",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$start",
+     "signature": "$start: $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "lines",
+     "signature": "get lines(): $TitleLine[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Navigation",
+   "name": "$Navigation",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/1.3-on-navigations~code.tsx",
+   "chapter": "On Navigations",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Navigated",
+   "name": "$Navigated",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "manual",
+   "file": "reference/1.3-on-navigations~code.tsx",
+   "chapter": "On Navigations",
+   "standing": "standing",
+   "says": [
+    "navigated is said of a chapter"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style = selection.div` &:not(:has(.pa-page.pa-o…",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "_layer",
+     "signature": "_layer: ElementType",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "layer",
+     "signature": "get layer(): ElementType",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Anonymous",
+   "name": "$Anonymous",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.4-on-parts~code.tsx",
+   "chapter": "On Parts",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Toggle",
+   "name": "$Toggle",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/1.4-on-parts~code.tsx",
+   "chapter": "On Parts",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$folder",
+     "signature": "$folder: Folder | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "open",
+     "signature": "get open(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: SyntheticEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "key",
+     "signature": "key(event: KeyboardEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Fold",
+   "name": "$Fold",
+   "base": "$Heading",
+   "baseId": "package/$Heading",
+   "where": "manual",
+   "file": "reference/1.4-on-parts~code.tsx",
+   "chapter": "On Parts",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$shut",
+     "signature": "$shut: boolean | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "_toggle",
+     "signature": "_toggle: ElementType",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "standing",
+     "signature": "get standing(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: SyntheticEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$PartCover",
+   "name": "$PartCover",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "manual",
+   "file": "reference/1.4-on-parts~code.tsx",
+   "chapter": "On Parts",
+   "standing": "standing",
+   "says": [
+    "a part cover is said of a chapter",
+    "a part cover names the part it covers",
+    "a part cover is titled as its part is named"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$RunningHead",
+   "name": "$RunningHead",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/1.5-on-running-heads~code.tsx",
+   "chapter": "On Running Heads",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$start",
+     "signature": "$start: $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Label",
+   "name": "$Label",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/1.5-on-running-heads~code.tsx",
+   "chapter": "On Running Heads",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Synopsis",
+   "name": "$Synopsis",
+   "base": "$Synopsis",
+   "baseId": "package/$Synopsis",
+   "where": "manual",
+   "file": "reference/1.6-on-synopses~code.tsx",
+   "chapter": "On Synopses",
+   "standing": "standing",
+   "says": [
+    "a synopsis is said of a chapter",
+    "a synopsis means the book it is a synopsis of"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style = selection.div` .pa-synopsis .pd-title::…",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Notes",
+   "name": "$Notes",
+   "base": "$Atom",
+   "baseId": "chemistry/$Atom",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "struck",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "notes",
+     "signature": "notes = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "all",
+     "signature": "get all(): Record<string, string>",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "of",
+     "signature": "of(place: string): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(place: string, text: string): void",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "manual/$Margin",
+   "name": "$Margin",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [
+    "a margin is said of a title, a heading, a paragraph or a figure",
+    "a margin knows its place"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$place",
+     "signature": "$place = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$noting",
+     "signature": "$noting = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "draft",
+     "signature": "draft: string",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "noted",
+     "signature": "get noted(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: MouseEvent<HTMLElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "wrote",
+     "signature": "wrote(text: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "key",
+     "signature": "key(event: KeyboardEvent<HTMLTextAreaElemen…): void",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "notes",
+     "signature": "get notes(): $Note[]",
+     "scope": "public",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Book",
+   "name": "$Book",
+   "base": "$Book",
+   "baseId": "package/$Book",
+   "where": "manual",
+   "file": "reference/2-on-books~code.tsx",
+   "chapter": "On Books",
+   "standing": "standing",
+   "says": [
+    "a book has one cover",
+    "a book has one synopsis of itself",
+    "a book has one table of contents",
+    "a book has one theme"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "_held",
+     "signature": "_held: [string, $PublicChapter | undefined]",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "start",
+     "signature": "get start(): ",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "editing",
+     "signature": "get editing(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "appendix",
+     "signature": "get appendix(): ",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "sections",
+     "signature": "get sections(): $Section[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "spot",
+     "signature": "get spot(): string | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "bookmark",
+     "signature": "get bookmark(): $PublicChapter | undefined",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Book",
+     "signature": "$Book(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "pages",
+     "signature": "pages(): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "back",
+     "signature": "back(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "forward",
+     "signature": "forward(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: MouseEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "key",
+     "signature": "key(event: KeyboardEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "moveTab",
+     "signature": "moveTab(step: number): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "popOut",
+     "signature": "popOut(name: string, ...kept: string[]): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "typing",
+     "signature": "typing(event: KeyboardEvent): boolean",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "go",
+     "signature": "go(place: string | undefined): void",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "listen",
+     "signature": "listen(): void",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "reopen",
+     "signature": "reopen(kept: string[]): void",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "turn",
+     "signature": "turn(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$DesignBook",
+   "name": "$DesignBook",
+   "base": "$ReferenceManual",
+   "baseId": "manual/$ReferenceManual",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~code.tsx",
+   "chapter": "On Designs",
+   "standing": "renamed",
+   "was": "$Design",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "devices",
+     "signature": "get devices(): Given<$Annotation>[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "device",
+     "signature": "get device(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "key",
+     "signature": "key(event: KeyboardEvent): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "show",
+     "signature": "show(device: Given<$Annotation>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "toggle",
+     "signature": "toggle(option: Given<$Annotation>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "popOut",
+     "signature": "popOut(name: string, device = String(this.device)): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "reopen",
+     "signature": "reopen(kept: string[]): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Device",
+   "name": "$Device",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~code.tsx",
+   "chapter": "On Designs",
+   "standing": "standing",
+   "says": [
+    "this is said of a book"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$PhoneDevice",
+   "name": "$PhoneDevice",
+   "base": "$Device",
+   "baseId": "manual/$Device",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~code.tsx",
+   "chapter": "On Designs",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$TabletDevice",
+   "name": "$TabletDevice",
+   "base": "$Device",
+   "baseId": "manual/$Device",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~code.tsx",
+   "chapter": "On Designs",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$DesktopDevice",
+   "name": "$DesktopDevice",
+   "base": "$Device",
+   "baseId": "manual/$Device",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~code.tsx",
+   "chapter": "On Designs",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Alone",
+   "name": "$Alone",
+   "base": "$Option",
+   "baseId": "manual/$Option",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~code.tsx",
+   "chapter": "On Designs",
+   "standing": "renamed",
+   "was": "$DesignAlone",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Sketch",
+   "name": "$Sketch",
+   "base": "$Listing",
+   "baseId": "manual/$Listing",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~code.tsx",
+   "chapter": "On Designs",
+   "standing": "renamed",
+   "was": "$Viewer",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "designs",
+     "signature": "designs = ['.html', '.png', '.jpg']",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "component",
+     "signature": "get component(): ElementType",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "files",
+     "signature": "get files(): $Append[]",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "source",
+     "signature": "get source(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "designBook",
+     "signature": "get designBook(): $Design | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "alone",
+     "signature": "get alone(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "device",
+     "signature": "device(file: $Append, press?: () => void): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "choose",
+     "signature": "choose(file: $Append, device: number): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "options",
+     "signature": "options(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "draw",
+     "signature": "draw(file: $Append): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "loaded",
+     "signature": "loaded(event: SyntheticEvent<HTMLIFrameElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "walk",
+     "signature": "walk(step: number): void",
+     "scope": "public",
+     "planned": true
+    }
+   ],
+   "plannedBase": "$Design",
+   "plannedBaseId": "planned/$Design"
+  },
+  {
+   "id": "manual/$DesignTheme",
+   "name": "$DesignTheme",
+   "base": "$Theme",
+   "baseId": "manual/$Theme",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~theme.tsx",
+   "chapter": "On Designs",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "parts",
+     "signature": "parts(): RuleSet[]",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "viewer",
+     "signature": "viewer(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "hierarchy",
+     "signature": "hierarchy(): RuleSet",
+     "scope": "protected"
+    }
+   ]
+  },
+  {
+   "id": "manual/$Detailed",
+   "name": "$Detailed",
+   "base": "$Option",
+   "baseId": "manual/$Option",
+   "where": "manual",
+   "file": "reference/2.3.1-on-object-models~code.tsx",
+   "chapter": "On Object Models",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Hierarchy",
+   "name": "$Hierarchy",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "manual",
+   "file": "reference/2.3.1-on-object-models~code.tsx",
+   "chapter": "On Object Models",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'model'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = '.json'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$root",
+     "signature": "$root = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$depth",
+     "signature": "$depth = 0",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$margin",
+     "signature": "$margin = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$folded",
+     "signature": "$folded = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$shown",
+     "signature": "$shown = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$noting",
+     "signature": "$noting = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "drafts",
+     "signature": "drafts: Record<string, string>",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "model",
+     "signature": "get model(): Class[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "folded",
+     "signature": "get folded(): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "shown",
+     "signature": "get shown(): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "noting",
+     "signature": "get noting(): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Hierarchy",
+     "signature": "$Hierarchy(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "under",
+     "signature": "under(of: Class): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "roots",
+     "signature": "roots(model: Class[]): Class[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "children",
+     "signature": "children(of: Class, model: Class[]): Class[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "card",
+     "signature": "card(of: Class, level: number, model: Class[]): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "base",
+     "signature": "base(of: Class): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "place",
+     "signature": "place(of: Class): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "standing",
+     "signature": "standing(of: Class): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "square",
+     "signature": "square(of: Class): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "writing",
+     "signature": "writing(of: Class, note: string): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "fold",
+     "signature": "fold(id: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "show",
+     "signature": "show(id: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(id: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "wrote",
+     "signature": "wrote(id: string, text: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "key",
+     "signature": "key(event: KeyboardEvent<HTMLTextAreaElemen…, id: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$ObjectModel",
+   "name": "$ObjectModel",
+   "base": "$Listing",
+   "baseId": "manual/$Listing",
+   "where": "manual",
+   "file": "reference/2.3.1-on-object-models~code.tsx",
+   "chapter": "On Object Models",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = 'model'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = '.json'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "component",
+     "signature": "get component(): ElementType",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "options",
+     "signature": "options(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ],
+   "plannedBase": "$Design",
+   "plannedBaseId": "planned/$Design"
+  },
+  {
+   "id": "manual/$Wireframe",
+   "name": "$Wireframe",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "manual",
+   "file": "reference/2.3.2-on-wireframes~code.tsx",
+   "chapter": "On Wireframes",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$device",
+     "signature": "$device = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$chosen",
+     "signature": "$chosen = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$slid",
+     "signature": "$slid = false",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "plan",
+     "signature": "get plan(): Plan",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Wireframe",
+     "signature": "$Wireframe(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "region",
+     "signature": "region(region: Region, device: string, chosen: Region | undefined): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "lines",
+     "signature": "lines(count: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "show",
+     "signature": "show(device: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(region: Region, device: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Abstraction",
+   "name": "$Abstraction",
+   "base": "$Listing",
+   "baseId": "manual/$Listing",
+   "where": "manual",
+   "file": "reference/2.3.3-on-abstractions~code.tsx",
+   "chapter": "On Abstractions",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "drawings",
+     "signature": "drawings = ['.txt']",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "$lit",
+     "signature": "$lit = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$spot",
+     "signature": "$spot = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "component",
+     "signature": "get component(): ElementType",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "files",
+     "signature": "get files(): ",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "glossary",
+     "signature": "get glossary(): Glossary",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "plates",
+     "signature": "get plates(): Plate[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "options",
+     "signature": "options(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "plate",
+     "signature": "plate(plate: Plate, index: number, plates: Plate[]): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "menu",
+     "signature": "menu(plate: Plate, plates: Plate[]): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "title",
+     "signature": "title(plate: Plate): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "other",
+     "signature": "other(plate: Plate, at: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "piece",
+     "signature": "piece(piece: Piece, key: number, plate: number, y: number, start: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "spot",
+     "signature": "spot(name: string, y: number, x: number): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "light",
+     "signature": "light(name: string, spot: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "pressed",
+     "signature": "pressed(plate: Plate, event: MouseEvent<HTMLElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "turned",
+     "signature": "turned(plate: Plate, event: MouseEvent<HTMLAnchorElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "turn",
+     "signature": "turn(plate: Plate): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "show",
+     "signature": "show(at: number, event: MouseEvent<HTMLAnchorElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$CodeAbstraction",
+   "name": "$CodeAbstraction",
+   "base": "$Abstraction",
+   "baseId": "manual/$Abstraction",
+   "where": "manual",
+   "file": "reference/2.3.4-on-code-abstractions~code.tsx",
+   "chapter": "On Code Abstractions",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "component",
+     "signature": "get component(): ElementType",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "glossary",
+     "signature": "get glossary(): Glossary",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$ReferenceManual",
+   "name": "$ReferenceManual",
+   "base": "$Book",
+   "baseId": "manual/$Book",
+   "where": "manual",
+   "file": "reference/2.4-on-manuals~code.tsx",
+   "chapter": "On Manuals",
+   "standing": "standing",
+   "says": [
+    "every chapter of a reference manual stands in a part"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "start",
+     "signature": "get start(): ",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Appendix",
+   "name": "$Appendix",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/2.4.1-on-appendices~code.tsx",
+   "chapter": "On Appendices",
+   "standing": "standing",
+   "says": [
+    "an appendix is said of a part of a table of contents"
+   ],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "chapters",
+     "signature": "get chapters(): $Chapter[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$File",
+   "name": "$File",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "renamed",
+   "was": "$Leaf",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$branch",
+     "signature": "$branch: $Branch | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$file",
+     "signature": "$file: $Append | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "on",
+     "signature": "get on(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Leaf",
+     "signature": "$Leaf(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Square",
+   "name": "$Square",
+   "base": "$File",
+   "baseId": "manual/$File",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "renamed",
+   "was": "$PageLeaf",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "on",
+     "signature": "get on(): boolean",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Folder",
+   "name": "$Folder",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "renamed",
+   "was": "$Branch",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$shut",
+     "signature": "$shut: boolean | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "standing",
+     "signature": "get standing(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "editor",
+     "signature": "get editor(): $Editor | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "meant",
+     "signature": "get meant(): $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "files",
+     "signature": "get files(): $Append[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "open",
+     "signature": "get open(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "openFile",
+     "signature": "get openFile(): $Append | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Branch",
+     "signature": "$Branch(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(file: $Append | undefined): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Turn",
+   "name": "$Turn",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "standing",
+   "says": [
+    "a turn holds what the subject turns to at its writing"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$cover",
+     "signature": "$cover: $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Turn",
+     "signature": "$Turn(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$PartNavigation",
+   "name": "$PartNavigation",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "covers",
+     "signature": "get covers(): $Chapter[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "at",
+     "signature": "get at(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$ContentTree",
+   "name": "$ContentTree",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "standing",
+   "says": [
+    "a content tree is said of a table of contents"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style = selection.div` & > .pd-parts, .pd-files…",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "_layer",
+     "signature": "_layer: ElementType",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "parts",
+     "signature": "get parts(): $Section[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "section",
+     "signature": "get section(): $Section | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "layer",
+     "signature": "get layer(): ElementType",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$NavigatorLook",
+   "name": "$NavigatorLook",
+   "base": "$Option",
+   "baseId": "manual/$Option",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Whisper",
+   "name": "$Whisper",
+   "base": "$NavigatorLook",
+   "baseId": "manual/$NavigatorLook",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Paper",
+   "name": "$Paper",
+   "base": "$NavigatorLook",
+   "baseId": "manual/$NavigatorLook",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Band",
+   "name": "$Band",
+   "base": "$NavigatorLook",
+   "baseId": "manual/$NavigatorLook",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Rule",
+   "name": "$Rule",
+   "base": "$NavigatorLook",
+   "baseId": "manual/$NavigatorLook",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Wash",
+   "name": "$Wash",
+   "base": "$NavigatorLook",
+   "baseId": "manual/$NavigatorLook",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Looks",
+   "name": "$Looks",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-trees~code.tsx",
+   "chapter": "On Content Trees",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Mode",
+   "name": "$Mode",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/2.4.3-on-editors~code.tsx",
+   "chapter": "On Editors",
+   "standing": "struck",
+   "says": [
+    "this is said of a book"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$PageMode",
+   "name": "$PageMode",
+   "base": "$Mode",
+   "baseId": "manual/$Mode",
+   "where": "manual",
+   "file": "reference/2.4.3-on-editors~code.tsx",
+   "chapter": "On Editors",
+   "standing": "struck",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$EditorMode",
+   "name": "$EditorMode",
+   "base": "$Mode",
+   "baseId": "manual/$Mode",
+   "where": "manual",
+   "file": "reference/2.4.3-on-editors~code.tsx",
+   "chapter": "On Editors",
+   "standing": "struck",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$WordsAway",
+   "name": "$WordsAway",
+   "base": "$Option",
+   "baseId": "manual/$Option",
+   "where": "manual",
+   "file": "reference/2.4.3-on-editors~code.tsx",
+   "chapter": "On Editors",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Slide",
+   "name": "$Slide",
+   "base": "$Switch",
+   "baseId": "manual/$Switch",
+   "where": "manual",
+   "file": "reference/2.4.3-on-editors~code.tsx",
+   "chapter": "On Editors",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$annotation",
+     "signature": "$annotation: Given<$Annotation> | undefined",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Editor",
+   "name": "$Editor",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "manual",
+   "file": "reference/2.4.3-on-editors~code.tsx",
+   "chapter": "On Editors",
+   "standing": "standing",
+   "says": [
+    "this is said of a book"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "stylesheet",
+     "signature": "stylesheet = 'https://fonts.googleapis.com/css2?fami…",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$openFile",
+     "signature": "$openFile: $Append | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style: ElementType",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "editing",
+     "signature": "get editing(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$LightCode",
+   "name": "$LightCode",
+   "base": "$Option",
+   "baseId": "manual/$Option",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$LightSwitch",
+   "name": "$LightSwitch",
+   "base": "$Switch",
+   "baseId": "manual/$Switch",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$annotation",
+     "signature": "$annotation = LightCode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$WrappedCode",
+   "name": "$WrappedCode",
+   "base": "$Option",
+   "baseId": "manual/$Option",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$WrapSwitch",
+   "name": "$WrapSwitch",
+   "base": "$Switch",
+   "baseId": "manual/$Switch",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$annotation",
+     "signature": "$annotation = WrappedCode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$UnnumberedCode",
+   "name": "$UnnumberedCode",
+   "base": "$Option",
+   "baseId": "manual/$Option",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$NumbersSwitch",
+   "name": "$NumbersSwitch",
+   "base": "$Switch",
+   "baseId": "manual/$Switch",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$annotation",
+     "signature": "$annotation = UnnumberedCode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "field",
+     "name": "$inverse",
+     "signature": "$inverse = true",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$PoppedOut",
+   "name": "$PoppedOut",
+   "base": "$Option",
+   "baseId": "manual/$Option",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Listing",
+   "name": "$Listing",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$identifier",
+     "signature": "$identifier = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$type",
+     "signature": "$type = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$illustrator",
+     "signature": "$illustrator: $Illustrator | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$noting",
+     "signature": "$noting = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "_drafts",
+     "signature": "_drafts: Record<string, string>",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "languages",
+     "signature": "languages: Record<string, string>",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "editor",
+     "signature": "get editor(): $Editor | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "files",
+     "signature": "get files(): $Append[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "figures",
+     "signature": "get figures(): $Figure[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "openFile",
+     "signature": "get openFile(): $Append | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "language",
+     "signature": "get language(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "component",
+     "signature": "get component(): ElementType",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "hidden",
+     "signature": "get hidden(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "noting",
+     "signature": "get noting(): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "drafts",
+     "signature": "get drafts(): Record<string, string>",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Listing",
+     "signature": "$Listing(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "options",
+     "signature": "options(): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "place",
+     "signature": "place(...names: string[]): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "square",
+     "signature": "square(place: string, what: string): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "writing",
+     "signature": "writing(place: string, what: string): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(place: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "wrote",
+     "signature": "wrote(place: string, text: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "closing",
+     "signature": "closing(event: KeyboardEvent<HTMLTextAreaElemen…, place: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ],
+   "plannedBase": "$Illustration",
+   "plannedBaseId": "planned/$Illustration"
+  },
+  {
+   "id": "manual/$ListingBar",
+   "name": "$ListingBar",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$listing",
+     "signature": "$listing: $Listing | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$ListingBar",
+     "signature": "$ListingBar(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$FileTab",
+   "name": "$FileTab",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$listing",
+     "signature": "$listing: $Listing | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$illustrator",
+     "signature": "$illustrator: $Illustrator | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$file",
+     "signature": "$file: $Append | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "holder",
+     "signature": "get holder(): $Listing | $Illustrator | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "on",
+     "signature": "get on(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$FileTab",
+     "signature": "$FileTab(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Illustrator",
+   "name": "$Illustrator",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$popOut",
+     "signature": "$popOut: ((name: string) => void) | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$expanded",
+     "signature": "$expanded = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "shown",
+     "signature": "shown = 3",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "editor",
+     "signature": "get editor(): $Editor | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "open",
+     "signature": "get open(): $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "illustrations",
+     "signature": "get illustrations(): $Listing[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "tabs",
+     "signature": "get tabs(): $Append[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "openFile",
+     "signature": "get openFile(): $Append | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "front",
+     "signature": "get front(): $Append[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "rest",
+     "signature": "get rest(): $Append[]",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Illustrator",
+     "signature": "$Illustrator(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$IllustratorBar",
+   "name": "$IllustratorBar",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$illustrator",
+     "signature": "$illustrator: $Illustrator | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$IllustratorBar",
+     "signature": "$IllustratorBar(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$TabCount",
+   "name": "$TabCount",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$illustrator",
+     "signature": "$illustrator: $Illustrator | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "count",
+     "signature": "get count(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$TabCount",
+     "signature": "$TabCount(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$PopOut",
+   "name": "$PopOut",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/2.4.4-on-listings~code.tsx",
+   "chapter": "On Listings",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$illustrator",
+     "signature": "$illustrator: $Illustrator | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$PopOut",
+     "signature": "$PopOut(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Option",
+   "name": "$Option",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/2.4.6-on-switches~code.tsx",
+   "chapter": "On Switches",
+   "standing": "standing",
+   "says": [
+    "this is said of a book"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Switch",
+   "name": "$Switch",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/2.4.6-on-switches~code.tsx",
+   "chapter": "On Switches",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$annotation",
+     "signature": "$annotation: Given<$Annotation> | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$inverse",
+     "signature": "$inverse = false",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "on",
+     "signature": "get on(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Switch",
+     "signature": "$Switch(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Tab",
+   "name": "$Tab",
+   "base": "$Switch",
+   "baseId": "manual/$Switch",
+   "where": "manual",
+   "file": "reference/2.4.6-on-switches~code.tsx",
+   "chapter": "On Switches",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$family",
+     "signature": "$family: Given<$Annotation>[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "on",
+     "signature": "get on(): boolean",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "follow",
+     "signature": "follow(): void",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "manual/$Journey",
+   "name": "$Journey",
+   "base": "$Atom",
+   "baseId": "chemistry/$Atom",
+   "where": "manual",
+   "file": "reference/3.1-on-journeys~code.tsx",
+   "chapter": "On Journeys",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "path",
+     "signature": "path = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "at",
+     "signature": "at = 0",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "day",
+     "signature": "day = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "opening",
+     "signature": "opening = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "places",
+     "signature": "get places(): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "arrive",
+     "signature": "arrive(place: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "back",
+     "signature": "back(): string | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "forward",
+     "signature": "forward(): string | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "step",
+     "signature": "step(by: number): string | undefined",
+     "scope": "protected"
+    }
+   ]
+  },
+  {
+   "id": "manual/$Theme",
+   "name": "$Theme",
+   "base": "$Theme",
+   "baseId": "package/$Theme",
+   "where": "manual",
+   "file": "reference/3.2-on-themes~code.tsx",
+   "chapter": "On Themes",
+   "standing": "standing",
+   "says": [
+    "a theme is said of a book"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "font",
+     "signature": "font = \"Georgia, 'Times New Roman', serif\"",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "codeFont",
+     "signature": "codeFont = \"'JetBrains Mono', ui-monospace, monosp…",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "size",
+     "signature": "size = '0.9375rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "label",
+     "signature": "label = '0.8125rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "leading",
+     "signature": "leading = '1.5'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "measure",
+     "signature": "measure = '40rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "narrowWidth",
+     "signature": "narrowWidth = '40rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "space",
+     "signature": "space = '1.25rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "pencilGrey",
+     "signature": "pencilGrey = '#303030'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "hofstadtersBlack",
+     "signature": "hofstadtersBlack = '#060709'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsTiffanyBlue",
+     "signature": "dougsTiffanyBlue = '#81d8d0'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsOpalescentTurquoise",
+     "signature": "dougsOpalescentTurquoise = '#64d2d2'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsOpalescentIce",
+     "signature": "dougsOpalescentIce = '#c8f4fb'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsOpalescentSeafoam",
+     "signature": "dougsOpalescentSeafoam = '#b8eee8'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsOpalescentMint",
+     "signature": "dougsOpalescentMint = '#c1f5e8'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsOpalescentMist",
+     "signature": "dougsOpalescentMist = '#d0f0f0'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsOpalescentSky",
+     "signature": "dougsOpalescentSky = '#d4eef8'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsOpalescentLilac",
+     "signature": "dougsOpalescentLilac = '#e2d7fd'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsOpalescentRose",
+     "signature": "dougsOpalescentRose = '#f2d4f0'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsOpalescentHoney",
+     "signature": "dougsOpalescentHoney = '#feefc9'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "ink",
+     "signature": "ink = `color-mix(in oklch, ${this.pencilGrey}…",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "slate",
+     "signature": "slate = '#3b4a55'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "paper",
+     "signature": "paper = '#ffffff'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "link",
+     "signature": "link = '#1f4e79'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "night",
+     "signature": "night = 'oklch(0.294 0.028 222.6)'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "writingInk",
+     "signature": "writingInk = '#23407a'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "typeInk",
+     "signature": "typeInk = '#8a5a0b'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "manualInk",
+     "signature": "manualInk = '#8e3f7f'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "holdingInk",
+     "signature": "holdingInk = '#1f8a80'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "kindInk",
+     "signature": "kindInk = '#5a4fa8'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "style",
+     "signature": "style: ElementType",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "parts",
+     "signature": "parts(): RuleSet[]",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "squares",
+     "signature": "squares(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "abstractions",
+     "signature": "abstractions(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "looks",
+     "signature": "looks(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "wireframes",
+     "signature": "wireframes(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "margins",
+     "signature": "margins(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "listing",
+     "signature": "listing(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "navigation",
+     "signature": "navigation(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "front",
+     "signature": "front(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "page",
+     "signature": "page(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "levels",
+     "signature": "levels(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "labels",
+     "signature": "labels(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "links",
+     "signature": "links(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "apparatus",
+     "signature": "apparatus(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "figures",
+     "signature": "figures(): RuleSet",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "insets",
+     "signature": "insets(): RuleSet",
+     "scope": "protected"
+    }
+   ]
+  },
+  {
+   "id": "manual/$Square",
+   "name": "$Square",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "manual",
+   "file": "reference/3.4-on-squares~code.tsx",
+   "chapter": "On Squares",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$pressed",
+     "signature": "$pressed = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$label",
+     "signature": "$label = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$press",
+     "signature": "$press: ((event: MouseEvent<HTMLElement>) => void) | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Square",
+     "signature": "$Square(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "identity/$Signature",
+   "name": "$Signature",
+   "base": "$Word",
+   "baseId": "package/$Word",
+   "where": "identity",
+   "file": "identity/.subject/1-my-signature~code.tsx",
+   "chapter": "My Signature",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "planned/$Navigator",
+   "name": "$Navigator",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "tree",
+     "signature": "get tree(): $ContentTree | undefined",
+     "scope": "public",
+     "planned": true
+    },
+    {
+     "kind": "getter",
+     "name": "chapters",
+     "signature": "get chapters(): $Chapter[]",
+     "scope": "public",
+     "planned": true
+    },
+    {
+     "kind": "method",
+     "name": "walk",
+     "signature": "walk(step: number): void",
+     "scope": "public",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "planned/$Illustration",
+   "name": "$Illustration",
+   "base": "$Figure",
+   "baseId": "package/$Figure",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "follows",
+     "signature": "get follows(): boolean",
+     "scope": "public",
+     "planned": true
+    },
+    {
+     "kind": "getter",
+     "name": "switches",
+     "signature": "get switches(): Given<$Annotation>[]",
+     "scope": "public",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "planned/$Design",
+   "name": "$Design",
+   "base": "$Illustration",
+   "baseId": "planned/$Illustration",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "designBook",
+     "signature": "get designBook(): $DesignBook | undefined",
+     "scope": "public",
+     "planned": true
+    },
+    {
+     "kind": "method",
+     "name": "browse",
+     "signature": "browse(): void",
+     "scope": "public",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "planned/$Picture",
+   "name": "$Picture",
+   "base": "$Illustration",
+   "baseId": "planned/$Illustration",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "follows",
+     "signature": "get follows(): true",
+     "scope": "public",
+     "planned": true
+    },
+    {
+     "kind": "getter",
+     "name": "nearest",
+     "signature": "get nearest(): $Figure | undefined",
+     "scope": "public",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "planned/$Formal",
+   "name": "$Formal",
+   "base": "$Illustration",
+   "baseId": "planned/$Illustration",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "markdown",
+     "signature": "get markdown(): string",
+     "scope": "public",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "planned/$Frontispiece",
+   "name": "$Frontispiece",
+   "base": "$Illustration",
+   "baseId": "planned/$Illustration",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "front",
+     "signature": "get front(): $Chapter | undefined",
+     "scope": "public",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "planned/$Reviewing",
+   "name": "$Reviewing",
+   "base": "$Option",
+   "baseId": "manual/$Option",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": []
+  },
+  {
+   "id": "planned/$Kept",
+   "name": "$Kept",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": []
+  },
+  {
+   "id": "planned/$ChapterTheme",
+   "name": "$ChapterTheme",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "theme",
+     "signature": "get theme(): $Theme",
+     "scope": "public",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "planned/$LibraryTheme",
+   "name": "$LibraryTheme",
+   "base": "$Theme",
+   "baseId": "manual/$Theme",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": []
+  },
+  {
+   "id": "planned/$IdentityTheme",
+   "name": "$IdentityTheme",
+   "base": "$Theme",
+   "baseId": "manual/$Theme",
+   "where": "planned",
+   "file": "design/1.1-the-book~design.ts",
+   "chapter": "The Book",
+   "standing": "planned",
+   "says": [],
+   "members": []
+  }
+ ]
+}

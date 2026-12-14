@@ -1,0 +1,85 @@
+[ Book ]  The Book and Its Types
+                ┌────────┐
+                │  Book  │
+                └───┬────┘
+      has one ◆─────┼─────────────┬────────────┐
+   ┌───────┐  ┌──────────┐  ┌──────────┐  ┌───────┐
+   │ Cover │  │ Synopsis │  │ Contents │  │ Theme │
+   └───────┘  └──────────┘  └──────────┘  └───────┘
+                    │ holds many ◆
+               ┌──────────┐
+               │ Chapter  │ ─── its own illustration
+               └──────────┘
+
+   ┌──────────────────┐  is a △   ┌─────────────┐
+   │ Reference Manual │ ────────▶ │    Book     │
+   └──────────────────┘           └─────────────┘
+
+[ Writing ]  The Book and Its Types
+  ┌─────────────┐
+  │ Book        │  ‹Theme›  ‹Paginated›
+  └──────┬──────┘
+         │ ◆ holds many
+  ┌──────┴──────┐
+  │ Chapter     │  ‹Cover›  ‹Synopsis›  ‹Contents›
+  └──────┬──────┘  ‹Part›  ‹Append›
+         │ ◆ holds many
+  ┌──────┴──────┐
+  │ Section     │ ◆ has one ── Heading
+  └──────┬──────┘
+         │ ◆
+     Paragraph ◆ Sentence ◆ Word ◆ Letter
+
+[ Chapter ]
+  ┌─────────────┐   ◆ has one   ┌───────┐
+  │ Chapter     │ ────────────▶ │ Title │  ‹Subtitle›
+  └──────┬──────┘               └───────┘
+         │  ‹Cover›¹  ‹Synopsis›¹  ‹Contents›¹  ‹Part›  ‹Append›
+         │  ‹Part Cover›  ‹Navigated›
+         │ ◆ holds many
+  ┌──────┴──────┐
+  │ Section     │ ◆ has one ── Heading
+  └──────┬──────┘
+         │ ◆ holds many
+     Paragraph  ‹Margin›     Figure     Next · Previous
+
+[ Cover ]
+  ┌─────────────┐
+  │ Chapter     │  ‹Cover›¹  ‹Author›  ‹Subject›  ‹Tagline›
+  └──────┬──────┘
+         │ ◆ has one
+  ┌──────┴──────┐
+  │ Title       │  ‹Title Line›  ‹Subtitle›
+  └─────────────┘
+
+  ┌─────────────┐
+  │ Front       │ ─── the Book draws its cover as a front
+  └─────────────┘
+
+[ Annotation ]  What a Book Keeps
+  ┌────────────┐
+  │ Annotation │  what is said of a writing
+  └──┬─────────┘
+     △
+     ├── Format       lends its writing a layer and a look
+     │     △── Cover · Synopsis · Contents · Theme · Margin
+     ├── Note         holds what was noted of its writing
+     │     △── Thought · Subtitle · Tagline
+     ├── Biography  △── Autobiography
+     ├── Part         said of a chapter
+     └── Append       said of a chapter
+
+[ Manual ]  The Book and Its Types
+  ┌──────────────────┐  is a △   ┌──────┐
+  │ Reference Manual │ ────────▶ │ Book │
+  └────────┬─────────┘           └──────┘
+           │ ◆ holds many
+  ┌────────┴─────────┐
+  │ Chapter          │  ‹Part Cover›  ‹Part›
+  └──────────────────┘
+     read in the editor: the Content Tree, the Page,
+     and the Illustrator with its Listings
+
+  ┌────────┐  is a △   ┌──────────────────┐
+  │ Design │ ────────▶ │ Reference Manual │
+  └────────┘           └──────────────────┘

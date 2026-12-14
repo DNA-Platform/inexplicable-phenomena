@@ -1,0 +1,7 @@
+  ┌─────────────┐
+  │ Book        │  says where
+  └──────┬──────┘
+         │ ◆ holds many
+  ┌──────┴──────┐
+  │ Chapter     │  ‹Cover›¹  says what
+  └─────────────┘

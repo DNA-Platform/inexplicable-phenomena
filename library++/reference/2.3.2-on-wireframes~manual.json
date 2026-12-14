@@ -1,0 +1,31 @@
+{
+    "title": "A Chapter of the Manual",
+    "devices": {
+        "desktop": { "caption": "A desktop: the contents, the chapter and its code. Press a region.", "ratio": 1.75 },
+        "phone": { "caption": "A phone: the same three, one above the other.", "ratio": 0.5 }
+    },
+    "regions": [
+        {
+            "name": "Contents",
+            "kind": "navigator",
+            "lines": 7,
+            "says": "The contents: every part and chapter, the open one marked.",
+            "boxes": { "desktop": [3, 5, 17, 90], "phone": [5, 4, 90, 12] }
+        },
+        {
+            "name": "Chapter",
+            "kind": "page",
+            "lines": 9,
+            "covered": true,
+            "says": "The chapter: a title, a block of code and a few paragraphs.",
+            "boxes": { "desktop": [22, 5, 44, 90], "phone": [5, 18, 90, 48] }
+        },
+        {
+            "name": "Code",
+            "kind": "illustrator",
+            "lines": 10,
+            "says": "The chapter's code, beside it. Press again to bring the chapter back.",
+            "boxes": { "desktop": [68, 5, 29, 90], "phone": [5, 68, 90, 28], "desktop slid": [22, 5, 75, 90] }
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+  ┌─────────────┐
+  │ Notes       │  notes = ''      every note, in one JSON string
+  └─────────────┘    get all()     JSON.parse(this.notes || '{}')
+
+  ┌─────────────┐
+  │ Journey     │  path = ''       its places, one to a line
+  └─────────────┘    get places()  this.path.split('\n')
+
+    a string, a number, a boolean or null is kept;
+    anything else is let go without a word
