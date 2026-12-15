@@ -45,7 +45,6 @@ export class $Hierarchy extends $Figure {
     $margin = false;
     $folded = '';
     $shown = '';
-    $noting = '';
     protected drafts: Record<string, string> = {};
     get model(): Class[] {
         try {
@@ -56,7 +55,7 @@ export class $Hierarchy extends $Figure {
     }
     get folded(): string[] { return this.$folded === '' ? [] : this.$folded.split('\n'); }
     get shown(): string[] { return this.$shown === '' ? [] : this.$shown.split('\n'); }
-    get noting(): string[] { return !notes.shown || this.$noting === '' ? [] : this.$noting.split('\n'); }
+    get noting(): string[] { return notes.shown ? notes.open : []; }
 
     $Hierarchy(...chemicals: $Chemical[]) {
         this.$Writing(...chemicals);
@@ -217,7 +216,7 @@ export class $Hierarchy extends $Figure {
     note(id: string): void {
         const noting = this.noting;
         if (noting.includes(id) && this.drafts[id] !== undefined) this.wrote(id, this.drafts[id]);
-        this.$noting = (noting.includes(id) ? noting.filter(one => one !== id) : [...noting, id]).join('\n');
+        notes.expand(id, !noting.includes(id));
     }
 
     wrote(id: string, text: string): void {
@@ -228,7 +227,7 @@ export class $Hierarchy extends $Figure {
     key(event: KeyboardEvent<HTMLTextAreaElement>, id: string): void {
         if (event.key !== 'Escape') return;
         event.currentTarget.blur();
-        this.$noting = this.noting.filter(one => one !== id).join('\n');
+        notes.expand(id, false);
     }
 
     protected override $Define(): void {

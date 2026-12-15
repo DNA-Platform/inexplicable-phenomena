@@ -20,8 +20,7 @@ export class $DesignTheme extends $Theme {
             .pd-viewer .pd-preview { display: flex; flex-direction: column; align-items: center; gap: 10px; }
             .pd-viewer .pd-caption { font: 400 11px/1 ${({ theme }) => theme.font}; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in oklch, var(--glow) 62%, transparent); }
             .pd-viewer .pd-preview:hover .pd-caption { color: var(--glow); }
-            .pd-viewer .pd-caption button.pd-square { margin-inline-start: 10px; vertical-align: -1px; color: color-mix(in oklch, var(--glow) 38%, transparent); }
-            .pd-viewer .pd-caption button.pd-square:hover, .pd-viewer .pd-caption button.pd-square[aria-pressed='true'] { color: var(--glow); }
+            .pd-viewer .pd-caption button.pd-square { margin-inline-start: 10px; vertical-align: -1px; color: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-viewer .pd-note { display: block; box-sizing: border-box; width: 100%; margin: 10px 0 0; padding: 8px 10px 10px; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--note); font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: var(--glow); caret-color: var(--glow); white-space: pre-wrap; resize: vertical; }
             .pd-viewer .pd-frame { position: relative; flex: none; width: calc(var(--drawn-width) * var(--k) * 1px); height: calc(var(--drawn-height) * var(--k) * 1px); }
             .pd-viewer .pd-device { display: flex; flex-direction: column; align-items: center; width: calc(var(--drawn-width) * 1px); height: calc(var(--drawn-height) * 1px); }
@@ -73,9 +72,8 @@ export class $DesignTheme extends $Theme {
             .pd-hierarchy .pd-says { display: block; font: italic 12px/18px ${({ theme }) => theme.font}; color: var(--card-said); }
             .pd-hierarchy .pd-children { margin-inline-start: 7px; padding-inline-start: 11px; border-inline-start: 1px solid var(--card-rule); }
             .pd-hierarchy .pd-card.pd-folded > .pd-children { display: none; }
-            .pd-hierarchy .pd-square { flex: none; margin-inline-start: 4px; color: var(--card-dim); opacity: 0; transition: opacity .15s ease; }
+            .pd-hierarchy .pd-square { flex: none; margin-inline-start: 4px; color: ${({ theme }) => theme.dougsTiffanyBlue}; opacity: 0; transition: opacity .15s ease; }
             .pd-hierarchy .pd-card-head:hover > .pd-square, .pd-hierarchy .pd-square:focus-visible, .pd-hierarchy .pd-card.pd-noted > .pd-card-head > .pd-square, .pd-hierarchy .pd-square[aria-pressed='true'] { opacity: 1; }
-            .pd-hierarchy .pd-square:hover { color: var(--card-ink); }
             .pd-hierarchy .pd-card.pd-noted > .pd-card-head > .pd-square { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-hierarchy .pd-note { display: block; box-sizing: border-box; width: calc(100% - 18px); margin: 2px 0 6px 18px; padding: 4px 10px; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--card-note); font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: var(--card-ink); white-space: pre-wrap; }
             .pd-hierarchy textarea.pd-note { field-sizing: content; min-height: 3lh; overflow: hidden; outline: 0; resize: none; }

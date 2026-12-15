@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-15",
+ "captured": "2026-12-16",
  "classes": [
   {
    "id": "package/$Annotation",
@@ -3656,6 +3656,18 @@
      "scope": "public"
     },
     {
+     "kind": "field",
+     "name": "expanded",
+     "signature": "expanded = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "open",
+     "signature": "get open(): string[]",
+     "scope": "public"
+    },
+    {
      "kind": "getter",
      "name": "all",
      "signature": "get all(): Record<string, string>",
@@ -3671,6 +3683,18 @@
      "kind": "method",
      "name": "write",
      "signature": "write(place: string, text: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "expands",
+     "signature": "expands(place: string): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "expand",
+     "signature": "expand(place: string, expanded: boolean): void",
      "scope": "public"
     }
    ]
@@ -3697,12 +3721,6 @@
     },
     {
      "kind": "field",
-     "name": "$noting",
-     "signature": "$noting = false",
-     "scope": "public"
-    },
-    {
-     "kind": "field",
      "name": "draft",
      "signature": "draft: string",
      "scope": "protected"
@@ -3711,6 +3729,12 @@
      "kind": "getter",
      "name": "noted",
      "signature": "get noted(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "noting",
+     "signature": "get noting(): boolean",
      "scope": "public"
     },
     {
@@ -3897,6 +3921,12 @@
     },
     {
      "kind": "method",
+     "name": "focusOpenTab",
+     "signature": "focusOpenTab(): void",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
      "name": "popOut",
      "signature": "popOut(name: string, ...kept: string[]): void",
      "scope": "public"
@@ -4019,7 +4049,9 @@
      "scope": "protected",
      "override": true
     }
-   ]
+   ],
+   "plannedBase": "$Book",
+   "plannedBaseId": "manual/$Book"
   },
   {
    "id": "manual/$Device",
@@ -4348,12 +4380,6 @@
      "kind": "field",
      "name": "$shown",
      "signature": "$shown = ''",
-     "scope": "public"
-    },
-    {
-     "kind": "field",
-     "name": "$noting",
-     "signature": "$noting = ''",
      "scope": "public"
     },
     {
@@ -4774,6 +4800,12 @@
     },
     {
      "kind": "method",
+     "name": "foot",
+     "signature": "foot(plate: Plate, drawing: $Drawing): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "title",
      "signature": "title(plate: Plate): ReactNode",
      "scope": "public"
@@ -4806,6 +4838,24 @@
      "kind": "method",
      "name": "pressed",
      "signature": "pressed(plate: Plate, event: MouseEvent<HTMLElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "turn",
+     "signature": "turn(plate: Plate): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "goOnceSettled",
+     "signature": "goOnceSettled(address: string, frames: number): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "moving",
+     "signature": "moving(place: Element): boolean",
      "scope": "public"
     },
     {
@@ -5631,14 +5681,15 @@
    ]
   },
   {
-   "id": "manual/$Editor",
-   "name": "$Editor",
+   "id": "manual/$Layout",
+   "name": "$Layout",
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "manual",
    "file": "reference/2.4.3-on-editors~code.tsx",
    "chapter": "On Editors",
-   "standing": "standing",
+   "standing": "renamed",
+   "was": "$Editor",
    "says": [
     "this is said of a book"
    ],
@@ -5928,12 +5979,6 @@
      "kind": "field",
      "name": "$illustrator",
      "signature": "$illustrator: $Illustrator | undefined",
-     "scope": "public"
-    },
-    {
-     "kind": "field",
-     "name": "$noting",
-     "signature": "$noting = ''",
      "scope": "public"
     },
     {
@@ -6763,6 +6808,12 @@
     },
     {
      "kind": "field",
+     "name": "tinge",
+     "signature": "tinge = '7%'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "ink",
      "signature": "ink = `color-mix(in oklch, ${this.pencilGrey}…",
      "scope": "public"
@@ -6777,6 +6828,24 @@
      "kind": "field",
      "name": "paper",
      "signature": "paper = '#ffffff'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "tint",
+     "signature": "tint = `color-mix(in oklch, ${this.paper}, ${t…",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "paleTint",
+     "signature": "paleTint = `color-mix(in oklch, ${this.paper}, ${t…",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "hairline",
+     "signature": "hairline = `color-mix(in srgb, ${this.ink} 30%, ${…",
      "scope": "public"
     },
     {
@@ -7157,8 +7226,8 @@
    "base": "$Paragraph",
    "baseId": "package/$Paragraph",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
+   "file": "design/1.1-books~design.ts",
+   "chapter": "Books",
    "standing": "planned",
    "says": [],
    "members": [
@@ -7191,8 +7260,8 @@
    "base": "$Figure",
    "baseId": "package/$Figure",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
+   "file": "design/1.1-books~design.ts",
+   "chapter": "Books",
    "standing": "planned",
    "says": [],
    "members": [
@@ -7218,8 +7287,8 @@
    "base": "$Illustration",
    "baseId": "planned/$Illustration",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
+   "file": "design/1.1-books~design.ts",
+   "chapter": "Books",
    "standing": "planned",
    "says": [],
    "members": [
@@ -7245,8 +7314,8 @@
    "base": "$Illustration",
    "baseId": "planned/$Illustration",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
+   "file": "design/1.1-books~design.ts",
+   "chapter": "Books",
    "standing": "planned",
    "says": [],
    "members": [
@@ -7272,8 +7341,8 @@
    "base": "$Illustration",
    "baseId": "planned/$Illustration",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
+   "file": "design/1.1-books~design.ts",
+   "chapter": "Books",
    "standing": "planned",
    "says": [],
    "members": [
@@ -7292,8 +7361,8 @@
    "base": "$Option",
    "baseId": "manual/$Option",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
+   "file": "design/1.1-books~design.ts",
+   "chapter": "Books",
    "standing": "planned",
    "says": [],
    "members": []
@@ -7304,8 +7373,8 @@
    "base": "$Annotation",
    "baseId": "package/$Annotation",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
+   "file": "design/1.1-books~design.ts",
+   "chapter": "Books",
    "standing": "planned",
    "says": [],
    "members": []
@@ -7316,8 +7385,8 @@
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
+   "file": "design/1.1-books~design.ts",
+   "chapter": "Books",
    "standing": "planned",
    "says": [],
    "members": [
@@ -7336,8 +7405,8 @@
    "base": "$Theme",
    "baseId": "manual/$Theme",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
+   "file": "design/1.1-books~design.ts",
+   "chapter": "Books",
    "standing": "planned",
    "says": [],
    "members": []
@@ -7348,8 +7417,8 @@
    "base": "$Theme",
    "baseId": "manual/$Theme",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
-   "chapter": "The Book",
+   "file": "design/1.1-books~design.ts",
+   "chapter": "Books",
    "standing": "planned",
    "says": [],
    "members": []

@@ -6,12 +6,12 @@ export const chapter = () => (
     <Chapter>
         <Part>The Class Hierarchy</Part>
         <Title>
-            [[ The Manual ]]
+            [[ Manuals ]]
             <Subtitle>Parts, Specifications and Code</Subtitle>
         </Title>
         <Hierarchy root="manual/$ReferenceManual" />
         <Paragraph>
-            A <Means>$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a <Means>$[[ Book ]]( ./The Book )</Means> with Parts. It opens at its first Part, every numbered Chapter stands in one, each Chapter opens with a <Means>$[[ Specification ]]( Public Reference Manual / On Specifications )</Means>, and its Illustrations are Listings, one for every text file beside a Chapter. It keeps everything that reads today and changes only what draws it.
+            A <Means>$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a <Means>$[[ Book ]]( ./Books )</Means> with Parts. It opens at its first Part, every numbered Chapter stands in one, each Chapter opens with a <Means>$[[ Specification ]]( Public Reference Manual / On Specifications )</Means>, and its Illustrations are Listings, one for every text file beside a Chapter. It keeps everything that reads today and changes only what draws it.
         </Paragraph>
         <Hierarchy root="manual/$PartCover manual/$Fold manual/$Appendix manual/$Specification manual/$Listing" />
         <Paragraph>

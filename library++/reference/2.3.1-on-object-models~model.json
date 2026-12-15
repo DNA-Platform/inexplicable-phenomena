@@ -48,7 +48,7 @@
    "base": "$Figure",
    "baseId": "package/$Figure",
    "where": "planned",
-   "file": "design/1.1-the-book~design.ts",
+   "file": "design/1.1-books~design.ts",
    "chapter": "The Book",
    "standing": "planned",
    "says": [],

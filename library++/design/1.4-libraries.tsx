@@ -6,12 +6,12 @@ export const chapter = () => (
     <Chapter>
         <Part>The Class Hierarchy</Part>
         <Title>
-            [[ The Library ]]
+            [[ Libraries ]]
             <Subtitle>The Catalogue, on the Base</Subtitle>
         </Title>
         <Hierarchy root="planned/$Frontispiece planned/$LibraryTheme" />
         <Paragraph>
-            <Means>$[[ The library's own book ]]( Public Library )</Means> is a <Means>$[[ Subject ]]( Public Reference Manual / On Subjects )</Means>, a Book that catalogues the other Books, one chapter each with that Book's synopsis in it, and it uses <Means>$[[ The Book ]]( ./The Book )</Means> as it is. Its Illustrator shows each Book's front, the board the cover draws with the title set over its lines, so the catalogue reads as a shelf and a press on the front opens the Book. Frontispiece or Book Front, and the accents, are open.
+            <Means>$[[ The library's own book ]]( Public Library )</Means> is a <Means>$[[ Subject ]]( Public Reference Manual / On Subjects )</Means>, a Book that catalogues the other Books, one chapter each with that Book's synopsis in it, and it uses <Means>$[[ the Book ]]( ./Books )</Means> as it is. Its Illustrator shows each Book's front, the board the cover draws with the title set over its lines, so the catalogue reads as a shelf and a press on the front opens the Book. Frontispiece or Book Front, and the accents, are open.
         </Paragraph>
         <ObjectModel />
         <Append

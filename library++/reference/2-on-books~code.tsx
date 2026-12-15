@@ -111,8 +111,14 @@ export class $Book extends $PublicBook {
         const editor = this.annotations.expressed($Editor);
         if (tabs.length < 2 || editor === undefined) return false;
         const at = Math.max(0, editor.$openFile === undefined ? 0 : tabs.indexOf(editor.$openFile));
+        const following = document.activeElement?.classList.contains('pd-file-tab') === true;
         editor.$openFile = tabs[(at + step + tabs.length) % tabs.length];
+        if (following) requestAnimationFrame(() => requestAnimationFrame(() => this.focusOpenTab()));
         return true;
+    }
+
+    protected focusOpenTab(): void {
+        document.querySelector<HTMLElement>('.pd-illustrator-bar > .pd-file-tab[aria-pressed="true"]')?.focus();
     }
 
     popOut(name: string, ...kept: string[]): void {

@@ -4,7 +4,7 @@ import { $Append, $Chapter, $Figure, $Paragraph, $Section, $Word, $Writing, Code
 import { specifying } from './2.4.5-on-specifications~code.tsx';
 import { $Option, $Switch } from './2.4.6-on-switches~code.tsx';
 import { $Editor, Slide as slide } from './2.4.3-on-editors~code.tsx';
-import { notes } from './1.7-on-margins~code.tsx';
+import { Margin as margin, notes } from './1.7-on-margins~code.tsx';
 import { Square as square } from './3.4-on-squares~code.tsx';
 
 export class $LightCode extends $Option {
@@ -92,7 +92,6 @@ export class $Listing extends $Paragraph {
     $identifier = '';
     $type = '';
     $illustrator: $Illustrator | undefined = undefined;
-    $noting = '';
     protected _drafts?: Record<string, string>;
     protected languages: Record<string, string> = { tsx: 'typescript', ts: 'typescript', mjs: 'javascript', js: 'javascript', css: 'css', html: 'xml', svg: 'xml', json: 'json', md: 'markdown' };
     get editor(): $Editor | undefined { return this.book?.annotations.expressed($Editor); }
@@ -116,7 +115,7 @@ export class $Listing extends $Paragraph {
     get language(): string { return this.languages[this.openFile?.$type.replace(/^\./u, '') ?? ''] ?? ''; }
     get component(): ElementType { return listing; }
     get hidden(): boolean { return this.$illustrator === undefined && this.parent instanceof $Chapter && this.editor?.editing === true; }
-    get noting(): string[] { return !notes.shown || this.$noting === '' ? [] : this.$noting.split('\n'); }
+    get noting(): string[] { return notes.shown ? notes.open : []; }
     get drafts(): Record<string, string> { return this._drafts ??= {}; }
 
     $Listing(...chemicals: $Chemical[]) {
@@ -192,7 +191,7 @@ export class $Listing extends $Paragraph {
     note(place: string): void {
         const noting = this.noting;
         if (noting.includes(place) && this.drafts[place] !== undefined) this.wrote(place, this.drafts[place]);
-        this.$noting = (noting.includes(place) ? noting.filter(one => one !== place) : [...noting, place]).join('\n');
+        notes.expand(place, !noting.includes(place));
     }
 
     wrote(place: string, text: string): void {
@@ -203,7 +202,7 @@ export class $Listing extends $Paragraph {
     closing(event: KeyboardEvent<HTMLTextAreaElement>, place: string): void {
         if (event.key !== 'Escape') return;
         event.currentTarget.blur();
-        this.$noting = this.noting.filter(one => one !== place).join('\n');
+        notes.expand(place, false);
     }
 
     protected override $Define(): void {
@@ -329,9 +328,12 @@ export class $Illustrator extends $Paragraph {
         const file = this.openFile;
         if (open === undefined || file === undefined) return null;
         const Bar = $(illustratorBar);
+        const Margin = $(margin);
         return (
             <>
-                <Bar illustrator={this} />
+                <Bar illustrator={this}>
+                    <Margin place={`${this.book?.title?.name ?? ''} / Illustrator`} />
+                </Bar>
                 <div className="pd-illustrations">
                     {this.illustrations.filter(illustration => illustration.files.includes(file)).map((illustration, index) => {
                         const Shown = illustration.component;

@@ -2,7 +2,7 @@ import { CSSProperties, ElementType, Fragment, MouseEvent, ReactNode } from 'rea
 import { $, $Chemical, $check } from '@dna-platform/chemistry';
 import { $Figure, $Writing, FigureSpecification, Referent as referent, html, identifier, specify } from '@dna-platform/public';
 import { $Listing, ListingBar as listingBar } from './2.4.4-on-listings~code.tsx';
-import { $Editor } from './2.4.3-on-editors~code.tsx';
+import { $Editor, WordsAway } from './2.4.3-on-editors~code.tsx';
 import { notes, writings } from './1.7-on-margins~code.tsx';
 
 export type Tone = 'tw' | 'ty' | 'tm';
@@ -355,7 +355,7 @@ export class $Abstraction extends $Listing {
                 </span>
                 {plate.name === '' ? null : this.heading(this.title(plate))}
                 {this.art(art, index)}
-                {drawing === undefined ? null : this.caption(drawing)}
+                {drawing === undefined ? null : this.foot(plate, drawing)}
                 {this.noting.includes(place) ? this.writing(place, what) : null}
                 {lit !== '' && this.noting.includes(this.place(lit)) ? this.writing(this.place(lit), lit) : null}
             </section>
@@ -423,6 +423,20 @@ export class $Abstraction extends $Listing {
                 </span>
                 {drawing.caption}
             </p>
+        );
+    }
+
+    foot(plate: Plate, drawing: $Drawing): ReactNode {
+        return (
+            <>
+                <button
+                    type="button"
+                    className="pd-to-figure"
+                    aria-label={`Figure ${drawing.number} in the chapter`}
+                    onClick={() => this.turn(plate)}
+                />
+                {this.caption(drawing)}
+            </>
         );
     }
 
@@ -512,6 +526,27 @@ export class $Abstraction extends $Listing {
     pressed(plate: Plate, event: MouseEvent<HTMLElement>): void {
         if (event.target instanceof Element && event.target.closest('a, button, textarea') !== null) return;
         this.go(this.address(plate));
+    }
+
+    turn(plate: Plate): void {
+        const book = this.book;
+        const address = this.address(plate);
+        const said = book === undefined ? [] : [book.$is].flat();
+        if (book !== undefined && said.includes(WordsAway)) book.$is = said.filter(annotation => annotation !== WordsAway);
+        this.goOnceSettled(address, 60);
+    }
+
+    goOnceSettled(address: string, frames: number): void {
+        const place = document.getElementById(address.slice(1));
+        const settled = place !== null && place.getClientRects().length > 0 && !this.moving(place);
+        if (settled || frames === 0) this.go(address);
+        else requestAnimationFrame(() => this.goOnceSettled(address, frames - 1));
+    }
+
+    moving(place: Element): boolean {
+        return document.getAnimations().some(animation => animation.effect instanceof KeyframeEffect
+            && animation.effect.target?.contains(place) === true
+            && !(animation instanceof CSSTransition && animation.transitionProperty === 'opacity'));
     }
 
     go(address: string): void {

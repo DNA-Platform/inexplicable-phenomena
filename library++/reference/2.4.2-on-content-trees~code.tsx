@@ -202,7 +202,7 @@ export class $ContentTree extends $Format {
     override style = selection.div`
         & > .pd-parts, .pd-files, a.pd-square, .pd-toggle { display: none; }
         .pd-book.pa-editing & { font: 400 13px/22px ${({ theme }) => theme.font}; color: color-mix(in srgb, ${({ theme }) => theme.ink} 78%, ${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & > .pd-parts:not(:empty) { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; min-height: 33px; margin: 0; padding: 0 10px 0 1.5rem; background: color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 4%, ${({ theme }) => theme.paper}); box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & > .pd-parts:not(:empty) { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; min-height: 33px; margin: 0; padding: 0 10px 0 1.5rem; background: ${({ theme }) => theme.tint}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-paper & > .pd-parts:not(:empty) { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 8%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-band & > .pd-parts:not(:empty) { box-shadow: none; }
         .pd-book.pa-editing.pa-rule & > .pd-parts:not(:empty) { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 70%, ${({ theme }) => theme.paper}); }

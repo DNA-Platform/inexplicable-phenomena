@@ -6,6 +6,8 @@ const puppeteer = require('puppeteer');
 const at = process.argv.indexOf('--port');
 const port = at === -1 ? 9333 : Number(process.argv[at + 1]);
 const clearing = process.argv.includes('--clear');
+const only = process.argv.filter((word, index) => process.argv[index - 1] === '--place');
+const moves = process.argv.flatMap((word, index) => word === '--move' ? [[process.argv[index + 1], process.argv[index + 2]]] : []);
 
 const browser = await puppeteer.connect({ browserURL: `http://localhost:${port}`, defaultViewport: null });
 const pages = await browser.pages();
@@ -16,26 +18,68 @@ if (page === undefined) {
     process.exit(1);
 }
 
+const tabs = pages.filter(one => one.url().includes('localhost:5173'));
+for (const one of tabs)
+    await one.evaluate(() => {
+        for (const box of document.querySelectorAll('textarea.pd-note')) box.blur();
+    });
+await new Promise(resolve => setTimeout(resolve, 600));
+
 const kept = await page.evaluate(() => {
     const held = JSON.parse(localStorage.getItem('$Chemistry.hydration') ?? '{}');
     const atom = Object.values(held).find(one => typeof one?.notes === 'string');
     return atom?.notes || '{}';
 });
 const notes = JSON.parse(kept);
-const names = Object.keys(notes);
+const names = Object.keys(notes).filter(name => only.length === 0 || only.includes(name));
 
-console.log(`# Notes harvested ${new Date().toLocaleDateString('en-CA')} from ${page.url()}\n`);
+console.log(`# Notes harvested ${new Date().toLocaleDateString('en-CA')} from ${page.url()}, ${tabs.length} tabs of the library open\n`);
+for (const one of tabs) console.log(`- ${one.url()}`);
+console.log('');
 if (names.length === 0) console.log('no notes');
 for (const name of names) console.log(`## ${name}\n\n${notes[name]}\n`);
 
 if (clearing && names.length > 0) {
-    await page.evaluate(() => {
+    const cleared = await page.evaluate(only => {
         const held = JSON.parse(localStorage.getItem('$Chemistry.hydration') ?? '{}');
-        for (const one of Object.values(held)) if (typeof one?.notes === 'string') one.notes = '{}';
+        let count = 0;
+        let left = 0;
+        for (const one of Object.values(held)) if (typeof one?.notes === 'string') {
+            const notes = JSON.parse(one.notes || '{}');
+            const going = only.length === 0 ? Object.keys(notes) : only.filter(place => place in notes);
+            for (const place of going) delete notes[place];
+            count += going.length;
+            left += Object.keys(notes).length;
+            one.notes = JSON.stringify(notes);
+            one.expanded = JSON.stringify(JSON.parse(one.expanded || '[]').filter(place => !going.includes(place)));
+        }
         localStorage.setItem('$Chemistry.hydration', JSON.stringify(held));
-        location.reload();
-    });
-    console.log(`${names.length} notes cleared`);
+        return { count, left };
+    }, only);
+    await Promise.all(tabs.map(one => one.reload({ waitUntil: 'domcontentloaded' }).catch(() => undefined)));
+    console.log(`${cleared.count} notes cleared, ${cleared.left} kept, ${tabs.length} tabs of the library reloaded`);
+}
+
+if (moves.length > 0) {
+    const moved = await page.evaluate(moves => {
+        const held = JSON.parse(localStorage.getItem('$Chemistry.hydration') ?? '{}');
+        const into = place => moves.reduce((now, [from, to]) => now.startsWith(from) ? `${to}${now.slice(from.length)}` : now, place);
+        let count = 0;
+        for (const one of Object.values(held)) if (typeof one?.notes === 'string') {
+            const notes = {};
+            for (const [place, text] of Object.entries(JSON.parse(one.notes || '{}'))) {
+                const now = into(place);
+                if (now !== place) count += 1;
+                notes[now] = notes[now] === undefined ? text : `${notes[now]}\n${text}`;
+            }
+            one.notes = JSON.stringify(notes);
+            one.expanded = JSON.stringify(JSON.parse(one.expanded || '[]').map(into));
+        }
+        localStorage.setItem('$Chemistry.hydration', JSON.stringify(held));
+        return count;
+    }, moves);
+    await Promise.all(tabs.map(one => one.reload({ waitUntil: 'domcontentloaded' }).catch(() => undefined)));
+    console.log(`${moved} notes moved, ${tabs.length} tabs of the library reloaded`);
 }
 
 browser.disconnect();

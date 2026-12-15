@@ -4,6 +4,7 @@ import $Book from '../../../../../identity/.subject/.book';
 import { chapter as Cover } from '../../../../../identity/.subject/.cover';
 import { chapter as Synopsis } from '../../../../../identity/.subject/.synopsis';
 import { chapter as Table } from '../../../../../identity/.subject/.table';
+import { chapter as MyDedication0 } from '../../../../../identity/.subject/0-my-dedication';
 import { chapter as MySignature1 } from '../../../../../identity/.subject/1-my-signature';
 import { chapter as MyVoice2 } from '../../../../../identity/.subject/2-my-voice';
 import { chapter as MySenseOfOrganization3 } from '../../../../../identity/.subject/3-my-sense-of-organization';
@@ -17,6 +18,7 @@ export const book = () => (
         {Cover()}
         {Synopsis()}
         {Table()}
+        {MyDedication0()}
         {MySignature1()}
         {MyVoice2()}
         {MySenseOfOrganization3()}

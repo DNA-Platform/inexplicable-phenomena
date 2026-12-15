@@ -10,6 +10,7 @@ const renamed = {
     $Viewer: '$Sketch',
     $Design: '$DesignBook',
     $DesignAlone: '$Alone',
+    $Editor: '$Layout',
 };
 
 const struck = ['$Mode', '$PageMode', '$EditorMode', '$FilePage', '$Notes'];
@@ -19,10 +20,10 @@ const sources = [
     { where: 'manual', files: 'reference/*~code.tsx' },
     { where: 'manual', files: 'reference/*~theme.tsx' },
     { where: 'identity', files: 'identity/.subject/*~code.tsx' },
-    { where: 'planned', files: 'design/1.1-the-book~design.ts' },
+    { where: 'planned', files: 'design/1.1-books~design.ts' },
 ];
 
-const chapters = ['1.1-the-book', '1.2-the-design', '1.3-the-manual', '1.4-the-library', '1.5-the-biography'];
+const chapters = ['1.1-books', '1.2-designs', '1.3-manuals', '1.4-libraries', '1.5-biographies'];
 
 const titled = file => {
     const named = /^[\d.]+-([a-z-]+)~/u.exec(file.split('/').pop() ?? '');
@@ -139,7 +140,7 @@ for (const design of planned.values()) {
     const baseId = found(design.base);
     const one = classes.find(one => one.id === id);
     if (one === undefined) {
-        classes.push({ id, name: design.name, base: design.base, baseId, where: 'planned', file: design.file, chapter: 'The Book', standing: 'planned', says: [], members: design.members.map(one => ({ ...one, planned: true })) });
+        classes.push({ id, name: design.name, base: design.base, baseId, where: 'planned', file: design.file, chapter: 'Books', standing: 'planned', says: [], members: design.members.map(one => ({ ...one, planned: true })) });
         continue;
     }
     const own = new Set(one.members.map(one => one.name));

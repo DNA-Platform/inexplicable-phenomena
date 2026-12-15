@@ -76,7 +76,7 @@ export class $Design extends $ReferenceManual {
         super.$Bound();
         const navigation = this.table?.annotations.expressed($ContentTree)?.text.find($PartNavigation)[0];
         if (navigation === undefined) return;
-        withMargin(navigation, `${this.title?.name ?? ''} / Navigator / Contents`, this);
+        withMargin(navigation, `${this.title?.name ?? ''} / Navigator`, this);
         withNotesSwitch(navigation, this);
     }
 }

@@ -7,12 +7,12 @@ export const chapter = () => (
     <Chapter>
         <Part>The Class Hierarchy</Part>
         <Title>
-            [[ The Design ]]
+            [[ Designs ]]
             <Subtitle>A Type of Illustration, of Two Interfaces</Subtitle>
         </Title>
         <Hierarchy root="manual/$DesignBook manual/$Device" />
         <Paragraph>
-            The book of designs reads as a <Means>$[[ Reference Manual ]]( ./The Manual )</Means> does, with Designs where the Manual has Listings, so it takes another name, Design Book, and frees Design for the illustration. A Device is said of the Book, one at a time.
+            The book of designs reads as a <Means>$[[ Reference Manual ]]( ./Manuals )</Means> does, with Designs where the Manual has Listings, so it takes another name, Design Book, and frees Design for the illustration. A Device is said of the Book, one at a time.
         </Paragraph>
         <Hierarchy root="planned/$Design" />
         <Paragraph>

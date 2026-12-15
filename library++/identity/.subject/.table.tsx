@@ -11,6 +11,9 @@ export const chapter = () => (
         <Section>
             <Heading>Contents</Heading>
             <Paragraph>
+                <Content>$[[ ./My Dedication ]]</Content>
+            </Paragraph>
+            <Paragraph>
                 <Content>$[[ ./My Signature ]]</Content>
             </Paragraph>
             <Paragraph>

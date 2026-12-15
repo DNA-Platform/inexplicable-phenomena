@@ -1,3 +1,13 @@
+[ Regions ]
+  ┌──────┐
+  │ Book │  ‹Layout›  three regions, side by side
+  └──┬───┘
+     ├── ◆ has one ── Navigator     shows the Contents
+     ├── ◆ has one ── Page          shows the open Chapter
+     └── ◆ has one ── Illustrator   shows what that chapter illustrates
+     a chapter is viewed on the Page, scrolled and never turned;
+     a Cover, a Synopsis and the Contents are shown across all three
+
 [ Book ]
   ┌──────────┐
   │ Book     │  ‹Theme›¹  one paper, one ink, one type
@@ -16,12 +26,8 @@
   ┌────────┴─────────┐
   │ Chapter          │  ‹Part Cover›  ‹Part›
   └──────────────────┘
-     read in three regions: the Navigator, the Page,
-     and the Illustrator with its Listings
-
-  ┌─────────────┐  is a △   ┌──────────────────┐
-  │ Design Book │ ────────▶ │ Reference Manual │
-  └─────────────┘           └──────────────────┘
+     every chapter stands in a part,
+     and the book opens at its first
 
 [ Writing ]
   ┌─────────────┐
@@ -79,8 +85,8 @@
 
 [ Navigator ]
   ┌──────────────┐
-  │ Navigator    │  how a reader finds their way
-  └──────┬───────┘
+  │ Navigator    │  how a reader finds their way; it is to
+  └──────┬───────┘  open out into the Contents, a catalogue
          │ ◆ has one
   ┌──────┴───────┐
   │ Content Tree │  the Contents, drawn the way a code
@@ -110,7 +116,7 @@
   └──┬───────────┘
      △
      ├── Listing        code, and the Abstraction
-     ├── Design         a Sketch or an Object Model
+     ├── Design         a Sketch or an Object Model, a design book's
      ├── Picture        a photograph or a painting
      └── Frontispiece   the front, beside the title
 
@@ -169,4 +175,4 @@
   diagram          Abstraction    an illustration drawn in characters
   figure           Drawing        one drawing of a plate, in the text
   reader           Kept           what a reader leaves behind
-  page · editor    Option         what a reader chose, never a mode
+  page · editor    three regions  one way to read, so no mode

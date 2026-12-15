@@ -11,7 +11,7 @@ export const chapter = () => (
     <Chapter>
         <Part>The Class Hierarchy</Part>
         <Title>
-            [[ The Book ]]
+            [[ Books ]]
             <Subtitle>Everything Every Book Is Made Of</Subtitle>
         </Title>
         <Wireframe
@@ -21,8 +21,11 @@ export const chapter = () => (
         <Paragraph>
             Every book in this library is to be read the same way, through three regions, and this chapter is about the book that will make that true. The Navigator stands at the left, the Page in the middle and the Illustrator at the right, and the Book lays them out through its <Means><Quiet />$[[ Editor ]]( Public Reference Manual / On Editors )</Means>, three columns on a desktop and one on a phone. Today the manuals and this book read so, with book view a square away in the running head; when every book does, there will be no other view to switch to. A book is layout, and its chapters are its logical parts, which is the whole idea of the framework in a sentence.
         </Paragraph>
+        <Drawing name="Regions">
+            The Book, laid out in three regions
+        </Drawing>
         <Paragraph>
-            Each region is something the library already had a word for. The Navigator holds the book's table of contents, placed where a reader can use it. The Page is the open chapter, read as a document with nothing of the interface in it but for the row of looks this chapter tries. The Illustrator holds what the chapter has to show, its illustrations and the files they show. Everything else is what a reader leaves behind: where a book was left open, the path taken through the library, a note in a margin, a switch pressed. A design that needed a fourth kind of thing would have to turn the library into something else first, which is a good reason to distrust it.
+            Each region is something the library already had a word for. The Navigator holds the book's table of contents, placed where a reader can use it. The Page is part of the layout, named for what it looks like. The open chapter is viewed on it and scrolled rather than turned, so a chapter is shown on a page without being one, and it reads as a document with nothing of the interface in it but for the row of looks this chapter tries. The Illustrator holds what the chapter has to show, its illustrations and the files they show. Everything else is what a reader leaves behind: where a book was left open, the path taken through the library, a note in a margin, a switch pressed. A design that needed a fourth kind of thing would have to turn the library into something else first, which is a good reason to distrust it.
         </Paragraph>
         <Paragraph>
             The Illustrator beside this chapter holds the two halves of the design. The first is the default design itself, the whole page as a reader meets it, sketched in its own HTML, which the code is built to match, and shown at a desktop, a tablet and a phone, where a press on a device opens it at that size. The second is the abstraction that makes it work: the classes behind every region, drawn in characters, one drawing to a plate. The regions above are a third kind of illustration again, a wireframe that answers a press by saying what was pressed. A design chapter wants all three, since a page can only be judged as a page, a structure can only be judged once its parts are named and connected, and a reader needs a map before either.
@@ -42,13 +45,13 @@ export const chapter = () => (
                 A Book has one <Means><Quiet />$[[ Cover ]]( Public Reference Manual / On Covers )</Means>, one <Means><Quiet />$[[ Synopsis ]]( Public Reference Manual / On Synopses )</Means>, one table of <Means><Quiet />$[[ Contents ]]( Public Reference Manual / On Contents )</Means> and one Theme, and it holds its <Means><Quiet />$[[ Chapters ]]( Public Reference Manual / On Chapters )</Means>, each with an illustration of its own. The Cover, the Synopsis and the Contents are chapters that carry a type, marked in the drawing the way every type said of a writing is, with a sign that a book has one of each. Those are the parts anyone would name if asked what a book is, and that is the reason for choosing them. The words of a book arrive with their own completeness check, and <Means>$[[ the right abstraction affords the discovery of its own missing pieces ]]( Public Identity / My Semantics )</Means>, so a book without one of them looks unfinished to anyone who has ever held a book. On the screen the Cover is drawn as a front, and the book's name stands in the running head above every chapter.
             </Paragraph>
             <Drawing name="Manual">
-                The types of book, each a class
+                A type of book, a class beneath the Book
             </Drawing>
             <Paragraph>
-                A <Means><Quiet />$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a Book with parts. It opens at its first part, every numbered chapter stands in one, and its illustrations are listings of the code kept beside each chapter. A <Means><Quiet />$[[ Design Book ]]( Public Reference Manual / On Designs )</Means> is a Reference Manual whose illustrations are designs, and this is one, though in the code its class is still called Design. Each is a class, because a type of book needs what only a class can give it, defaults of its own, a theme registered on it and a specification of what its chapters must hold, and because the sentences hold when read aloud: a reference manual is a book, and a design book is a reference manual.
+                A <Means><Quiet />$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a Book with parts: every numbered chapter stands in one, and it opens at the first. That is all a manual adds, since the three regions are every book's. It is a class, because a type of book needs what only a class can give it, defaults of its own, a theme registered on it and a specification of what its chapters must hold, and because the sentence holds when read aloud: a reference manual is a book. Every type of book is designed in a chapter of its own, the design book in <Means>$[[ Designs ]]( ./Designs )</Means>.
             </Paragraph>
             <Paragraph>
-                So the library's Book is <Means>$[[ subclassed once, at the base ]]( Public / Subclass Once, at the Base )</Means>, and every type of book is a class beneath it. A subject that wants a textbook, a project or a blog <Means>$[[ adds one box under Book and one under Chapter ]]( Public / Three Subjects, Worked )</Means> and draws no new kind of line. <Means>$[[ The Library ]]( ./The Library )</Means> and <Means>$[[ The Biography ]]( ./The Biography )</Means> use The Book as it is, which is what makes it the default rather than one design among several; how each is to wear a theme of its own without dressing every other book is open, since a theme registered on The Book would dress them all. The Book was never the hard part. The chapter is, because a chapter has kinds.
+                So the library's Book is <Means>$[[ subclassed once, at the base ]]( Public / Subclass Once, at the Base )</Means>, and every type of book is a class beneath it. A subject that wants a textbook, a project or a blog <Means>$[[ adds one box under Book and one under Chapter ]]( Public / Three Subjects, Worked )</Means> and draws no new kind of line. <Means>$[[ Libraries ]]( ./Libraries )</Means> and <Means>$[[ Biographies ]]( ./Biographies )</Means> use the Book as it is, which is what makes it the default rather than one design among several; how each is to wear a theme of its own without dressing every other book is open, since a theme registered on the Book would dress them all. The Book was never the hard part. The chapter is, because a chapter has kinds.
             </Paragraph>
         </Section>
         <Section>
@@ -175,10 +178,16 @@ export const chapter = () => (
                 The first name, and the name of the thing
             </Drawing>
             <Paragraph>
-                A name says what a thing is, in a word anyone already uses, and most of the first names here were names of the screen. A viewer became the Illustrator once it was clear that what it holds is whatever illustrates a point, files among them, and the Viewer that shows a design on its devices is to become a Sketch, or a Screen. A sidebar became the Content Tree, since it is a table of contents, and the tree then took its place inside a Navigator, because where a thing stands is the Book's to decide. A diagram became an Abstraction, an illustration drawn in characters that any book may have, and a figure of one of its drawings became a Drawing, while the plate it stands on in the Illustrator kept its name. The reader became what a reader leaves behind, which the language of books had named centuries ago, and the modes are to go, since what a reader chooses is an Option; they are struck in the model and stand in the code until book view goes with them.
+                A name says what a thing is, in a word anyone already uses, and most of the first names here were names of the screen. A viewer became the Illustrator once it was clear that what it holds is whatever illustrates a point, files among them, and the Viewer that shows a design on its devices is to become a Sketch, or a Screen. A sidebar became the Content Tree, since it is a table of contents, and the tree then took its place inside a Navigator, because where a thing stands is the Book's to decide. A diagram became an Abstraction, an illustration drawn in characters that any book may have, and a figure of one of its drawings became a Drawing, while the plate it stands on in the Illustrator kept its name. The reader became what a reader leaves behind, which the language of books had named centuries ago, and the modes are to go with book view, since every book is read one way, in its three regions; they are struck in the model and stand in the code until then.
             </Paragraph>
             <Paragraph>
                 A subclass is a sentence that has to be true, and true is not enough on its own: a cover is a chapter, in English, and the Cover is still a type, because a class would have had every other kind of chapter written again beneath it. Where two things wanted one name, one of them is to take a longer one, as the book of designs is to become the Design Book and leave Design to the illustration. Drawing or Plate, Design Book or Sketchbook, Sketch or Screen, Object Model or Class Hierarchy, Frontispiece and Picture are open, as are the names of the tree's rows.
+            </Paragraph>
+        </Section>
+        <Section>
+            <Heading>A Digital Native</Heading>
+            <Paragraph>
+                A book in this library is to live up to the nature of its subject, so every book here is a digital native. None of them was digitized, none has an analogue equivalent and none is to have an analogue copy, since a figure whose state changes the text that tells it, a note kept by its place and a chapter that holds its own design would not survive being printed. The library is <Means><Quiet />$[[ dedicated to Douglas Hofstadter ]]( Public Identity / My Dedication )</Means>, and its fixed points, this chapter among them, are an homage to Gödel, Escher, Bach, a book that has never been digitized, reflected here in the mirror of metaphorical media.
             </Paragraph>
         </Section>
         <Viewer />
@@ -188,6 +197,12 @@ export const chapter = () => (
             type=".html"
         >
             ![[ page.html ]]
+        </Append>
+        <Append
+            identifier="legends"
+            type=".html"
+        >
+            ![[ legends.html ]]
         </Append>
         <Append
             identifier="regions"

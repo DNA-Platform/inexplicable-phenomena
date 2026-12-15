@@ -10,7 +10,7 @@ export const chapter = () => (
             <Subtitle>Capture, Harvest and Answer</Subtitle>
         </Title>
         <Paragraph>
-            Three tools serve this book and no other. Capture reads the code with the TypeScript parser and writes the model beside each chapter of The Class Hierarchy. Harvest prints the notes kept in the review browser. Answer writes a short reply into a note, on its own line after the sentence it answers, and turns the notes on so the reply is seen.
+            Three tools serve this book and no other. Capture reads the code with the TypeScript parser and writes the model beside each chapter of The Class Hierarchy. Harvest prints the notes kept in the review browser, every note or those at the places it is given, with the tabs of the library open in it, and clears them, or moves them to the new name of a renamed chapter. Both tools first keep a note still being written, which a reload would throw away, and reload every tab of the library after they write, since each tab keeps its own copy of the notes and saves the whole of it whenever it writes. Answer writes a short reply into a note, on its own line after the sentence it answers, or asks a question where there is no note yet, and turns the notes on with every note it wrote expanded, so either is read without a press.
         </Paragraph>
         <Listing />
         <Append

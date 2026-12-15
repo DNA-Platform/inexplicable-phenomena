@@ -7,6 +7,14 @@ import { Square as square } from './3.4-on-squares~code.tsx';
 export class $Notes extends $Atom {
     notes = '';
     shown = false;
+    expanded = '';
+    get open(): string[] {
+        try {
+            return JSON.parse(this.expanded || '[]');
+        } catch {
+            return [];
+        }
+    }
     get all(): Record<string, string> {
         try {
             return JSON.parse(this.notes || '{}');
@@ -25,6 +33,15 @@ export class $Notes extends $Atom {
         else all[place] = text;
         this.notes = JSON.stringify(all);
     }
+
+    expands(place: string): boolean {
+        return this.shown && this.open.includes(place);
+    }
+
+    expand(place: string, expanded: boolean): void {
+        const open = this.open.filter(one => one !== place);
+        this.expanded = JSON.stringify(expanded ? [...open, place] : open);
+    }
 }
 
 export const notes = new $Notes();
@@ -32,9 +49,9 @@ export const notes = new $Notes();
 export class $Margin extends $Format {
     specification = new MarginSpecification();
     $place = '';
-    $noting = false;
     protected draft?: string;
     get noted(): string { return notes.of(this.$place); }
+    get noting(): boolean { return notes.expands(this.$place); }
 
     override note(): ReactNode {
         if (!notes.shown) return null;
@@ -43,11 +60,11 @@ export class $Margin extends $Format {
         return (
             <>
                 <Square
-                    pressed={this.$noting}
+                    pressed={this.noting}
                     label={`a note on ${this.$place}`}
                     press={event => this.press(event)}
                 />
-                {this.$noting ? (
+                {this.noting ? (
                     <textarea
                         className="pd-note"
                         aria-label={`the note on ${this.$place}`}
@@ -76,8 +93,9 @@ export class $Margin extends $Format {
 
     press(event: MouseEvent<HTMLElement>): void {
         event.preventDefault();
-        if (this.$noting && this.draft !== undefined) this.wrote(this.draft);
-        this.$noting = !this.$noting;
+        const noting = this.noting;
+        if (noting && this.draft !== undefined) this.wrote(this.draft);
+        notes.expand(this.$place, !noting);
     }
 
     wrote(text: string): void {
@@ -88,7 +106,7 @@ export class $Margin extends $Format {
     key(event: KeyboardEvent<HTMLTextAreaElement>): void {
         if (event.key !== 'Escape') return;
         event.currentTarget.blur();
-        this.$noting = false;
+        notes.expand(this.$place, false);
     }
 }
 

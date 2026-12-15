@@ -13,19 +13,19 @@ export const chapter = () => (
         <Section>
             <Fold>$[[ ./The Class Hierarchy ]]</Fold>
             <Paragraph>
-                <Content>$[[ ./The Book ]]</Content>
+                <Content>$[[ ./Books ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./The Design ]]</Content>
+                <Content>$[[ ./Designs ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./The Manual ]]</Content>
+                <Content>$[[ ./Manuals ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./The Library ]]</Content>
+                <Content>$[[ ./Libraries ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./The Biography ]]</Content>
+                <Content>$[[ ./Biographies ]]</Content>
             </Paragraph>
         </Section>
         <Section>

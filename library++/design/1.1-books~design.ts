@@ -56,7 +56,7 @@ declare class $ChapterTheme extends $Format {
     get theme(): $Theme;
 }
 
-declare class $DesignBook extends $ReferenceManual {}
+declare class $DesignBook extends $Book {}
 
 declare class $LibraryTheme extends $Theme {}
 

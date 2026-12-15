@@ -44,13 +44,21 @@ export class $Theme extends $PublicTheme {
     dougsOpalescentRose = '#f2d4f0';
     // Doug's opalescent honey: the one warm stop of the shimmer.
     dougsOpalescentHoney = '#feefc9';
-    // The ink: the text. Pencil grey with the least Tiffany blue that can be seen.
-    ink = `color-mix(in oklch, ${this.pencilGrey} 93%, ${this.dougsTiffanyBlue})`;
+    // The tinge: how much of Doug's Tiffany blue the ink carries, and the measure the Navigator's tints are halved from.
+    tinge = '7%';
+    // The ink: the text. Pencil grey with the least Tiffany blue that can be seen, the tinge of it.
+    ink = `color-mix(in oklch, ${this.pencilGrey}, ${this.dougsTiffanyBlue} ${this.tinge})`;
     // The slate: the headings. A little short of the ink and a little bluer, so size and colour mark a heading
     // and weight never does.
     slate = '#3b4a55';
     // The paper: the page. White, with no shading.
     paper = '#ffffff';
+    // The tint: the head of the Navigator and the Navigator a figure draws, white with half the ink's tinge of Doug's Tiffany blue.
+    tint = `color-mix(in oklch, ${this.paper}, ${this.dougsTiffanyBlue} ${Number.parseFloat(this.tinge) / 2}%)`;
+    // The pale tint: the Navigator's paper below its head, white with a quarter of the tint's Tiffany blue.
+    paleTint = `color-mix(in oklch, ${this.paper}, ${this.dougsTiffanyBlue} ${Number.parseFloat(this.tinge) / 8}%)`;
+    // The hairline: the rule under the running head and the outline of the Navigator, the ink at 30 parts in 100.
+    hairline = `color-mix(in srgb, ${this.ink} 30%, ${this.paper})`;
     // The link: the one accent on a page of text.
     link = '#1f4e79';
     // The night: the ground of every illustration while the illustrations are dark. A slate with a little blue in it.
@@ -119,6 +127,11 @@ export class $Theme extends $PublicTheme {
             .pd-abstraction a.pd-on:hover { text-decoration: underline; text-underline-offset: 3px; }
             .pd-abstraction .pa-noted { text-decoration: underline dotted ${({ theme }) => theme.dougsTiffanyBlue} 2px; text-underline-offset: 3px; }
             .pd-abstraction .pd-plate-note { position: absolute; inset-block-start: 8px; inset-inline-end: 10px; }
+            .pd-abstraction .pd-to-figure { position: absolute; inset-block-end: 8px; inset-inline-start: 10px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--dim); cursor: pointer; }
+            .pd-abstraction .pd-to-figure::before { content: ''; position: absolute; inset: 4px 6px; box-sizing: border-box; border: 1px solid currentColor; border-radius: 1px; }
+            .pd-abstraction .pd-to-figure::after { content: ''; position: absolute; inset: 9px 8px; background: currentColor; }
+            .pd-abstraction .pd-to-figure:hover { color: var(--glow); background: color-mix(in oklch, var(--glow) 10%, transparent); }
+            .pd-abstraction .pd-plates > .pd-plate > .pd-caption { padding-inline: 28px; }
             .pd-abstraction .pd-caption { margin: 14px 0 0; text-align: center; font: italic 400 13px/1.4 ${({ theme }) => theme.font}; color: color-mix(in oklch, var(--glow) 72%, var(--sheet)); }
             .pd-abstraction .pd-caption .pd-label { margin-inline-end: .8em; font-style: normal; font-size: ${({ theme }) => theme.label}; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in oklch, var(--glow) 58%, var(--sheet)); }
             .pd-drawing { display: block; box-sizing: border-box; width: fit-content; max-width: 100%; margin: ${({ theme }) => theme.space} auto; padding: 10px; background: var(--night); color: var(--glow); }
@@ -127,8 +140,7 @@ export class $Theme extends $PublicTheme {
             .pd-drawing .pd-caption { margin-block-start: 10px; }
             .pd-book.pa-editing .pd-drawing > .pd-plate { cursor: pointer; }
             .pd-abstraction .pd-class-note { position: absolute; display: flex; align-items: center; height: 1lh; padding-inline-start: .5ch; }
-            .pd-abstraction button.pd-square { color: color-mix(in oklch, var(--glow) 38%, transparent); }
-            .pd-abstraction button.pd-square:hover, .pd-abstraction button.pd-square[aria-pressed='true'] { color: var(--glow); }
+            .pd-abstraction button.pd-square, .pd-abstraction button.pd-square:hover { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-abstraction .pd-note { display: block; box-sizing: border-box; width: 100%; margin: 12px 0 2px; padding: 8px 10px 10px; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--note); font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: var(--glow); caret-color: var(--glow); white-space: pre-wrap; resize: vertical; }
         `;
     }
@@ -164,7 +176,7 @@ export class $Theme extends $PublicTheme {
             .pd-wireframe .pd-line:nth-child(3n) { width: 52%; }
             .pd-wireframe .pd-line:nth-child(4n + 1) { width: 84%; }
             .pd-wireframe .pd-line:nth-child(5n + 2) { width: 61%; }
-            .pd-wireframe .pd-region-navigator { background: color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 6%, ${({ theme }) => theme.paper}); color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
+            .pd-wireframe .pd-region-navigator { background: ${({ theme }) => theme.tint}; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
             .pd-wireframe .pd-region-navigator .pd-line { width: 58%; background: color-mix(in srgb, ${({ theme }) => theme.ink} 22%, ${({ theme }) => theme.paper}); }
             .pd-wireframe .pd-region-navigator .pd-line:nth-child(n + 4) { margin-inline-start: 10px; }
             .pd-wireframe .pd-region-navigator .pd-line:nth-child(5) { background: ${({ theme }) => theme.link}; }
@@ -188,10 +200,9 @@ export class $Theme extends $PublicTheme {
         return css`
             .pa-margin > .pd-square { vertical-align: -.1em; margin-inline-start: .4em; opacity: 0; transition: opacity .15s ease; }
             .pd-figure.pa-margin { position: relative; }
-            .pd-figure.pa-margin > .pd-square { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; margin: 0; color: color-mix(in oklch, var(--glow) 60%, transparent); }
-            .pd-figure.pa-margin > .pd-square:hover { color: var(--glow); }
+            .pd-figure.pa-margin > .pd-square { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; margin: 0; }
             .pa-margin:hover > .pd-square, .pa-margin > .pd-square:focus-visible, .pa-margin.pa-noted > .pd-square, .pa-margin > .pd-square[aria-pressed='true'] { opacity: 1; }
-            .pa-margin.pa-noted > .pd-square { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
+            .pa-margin > .pd-square, .pa-margin > .pd-square:hover { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-parts > .pd-notes-switch { order: 2; display: inline-flex; margin-inline-start: .7em; }
             .pd-notes-switch > button.pd-square::after { inset: 3px 2px; border: 0; background: linear-gradient(currentColor, currentColor) top left / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) bottom left / 60% 1px no-repeat; opacity: 1; }
             .pd-notes-switch > button.pd-square[aria-pressed='true'] { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
@@ -233,7 +244,9 @@ export class $Theme extends $PublicTheme {
             .pd-illustrator :is(.pd-plates, .pd-previews, .pd-pane, .pd-illustrations) { scrollbar-width: thin; scrollbar-color: transparent transparent; }
             .pd-illustrator :is(.pd-plates, .pd-previews, .pd-pane, .pd-illustrations):hover { scrollbar-color: color-mix(in oklch, var(--glow) 30%, transparent) transparent; }
             .pd-illustrator-bar::after { display: none; }
-            .pd-illustrator-bar .pd-modes { flex: none; order: 0; margin-inline-start: auto; padding-inline-end: 0; }
+            .pd-illustrator-bar .pd-modes { flex: none; order: 1; margin-inline-start: auto; padding-inline-end: 0; }
+            .pd-illustrator-bar.pa-margin > .pd-square { flex: none; align-self: center; margin-inline: 10px 6px; }
+            .pd-illustrator-bar.pa-margin > .pd-note { position: absolute; inset-block-start: 100%; inset-inline: 0; z-index: 4; width: auto; margin: 0; }
             .pd-illustrator-bar > .pd-file-tab { flex: 0 1 auto; min-width: 0; overflow: hidden; }
             .pd-tab-count { flex: none; align-self: center; box-sizing: border-box; inline-size: 22px; block-size: 22px; margin-inline-start: 6px; padding: 0; border: 1px solid color-mix(in oklch, var(--glow) 32%, transparent); border-radius: 3px; background: none; font: 500 11px/20px ${({ theme }) => theme.codeFont}; color: color-mix(in oklch, var(--glow) 72%, var(--night)); text-align: center; cursor: pointer; }
             .pd-tab-count:hover, .pd-tab-count[aria-expanded='true'] { border-color: color-mix(in oklch, var(--glow) 62%, transparent); color: var(--glow); }
@@ -391,7 +404,7 @@ export class $Theme extends $PublicTheme {
                 align-items: baseline;
                 margin-block: 0 calc(${({ theme }) => theme.space} / 2);
                 padding-block-end: calc(${({ theme }) => theme.space} / 4);
-                border-block-end: 1px solid color-mix(in srgb, ${({ theme }) => theme.ink} 30%, ${({ theme }) => theme.paper});
+                border-block-end: 1px solid ${({ theme }) => theme.hairline};
             }
             .pd-running-head a, .pd-running-head .pa-reference { text-decoration: none; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
             .pd-running-head a:hover, .pd-running-head a:hover .pa-reference { color: ${({ theme }) => theme.ink}; }
