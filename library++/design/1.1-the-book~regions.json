@@ -1,8 +1,14 @@
 {
     "title": "The Three Regions",
     "devices": {
-        "desktop": { "caption": "A desktop: three columns, laid out by the Theme. Press a region.", "ratio": 1.75 },
-        "phone": { "caption": "A phone: one column, the same three regions stacked.", "ratio": 0.5 }
+        "desktop": {
+            "caption": "A desktop: three columns, laid out by the Book. Press a region.",
+            "ratio": 1.75
+        },
+        "phone": {
+            "caption": "A phone: one column, the Page and then the Illustrator, as drawn today; the phone is still to be designed.",
+            "ratio": 0.5
+        }
     },
     "regions": [
         {
@@ -10,7 +16,20 @@
             "kind": "navigator",
             "lines": 7,
             "says": "The Navigator: the book's parts and chapters, and where you are among them.",
-            "boxes": { "desktop": [3, 5, 17, 90], "phone": [5, 4, 90, 12] }
+            "boxes": {
+                "desktop": [
+                    3,
+                    5,
+                    17,
+                    90
+                ],
+                "phone": [
+                    5,
+                    4,
+                    90,
+                    12
+                ]
+            }
         },
         {
             "name": "Page",
@@ -18,15 +37,51 @@
             "lines": 14,
             "covered": true,
             "says": "The Page: the chapter, read as a document, with nothing of the interface in it.",
-            "boxes": { "desktop": [22, 5, 44, 90], "phone": [5, 18, 90, 48] }
+            "boxes": {
+                "desktop": [
+                    22,
+                    5,
+                    44,
+                    90
+                ],
+                "phone": [
+                    5,
+                    18,
+                    90,
+                    48
+                ]
+            }
         },
         {
             "name": "Illustrator",
             "kind": "illustrator",
             "lines": 10,
-            "plates": [4, 3, 3],
+            "plates": [
+                4,
+                3,
+                3
+            ],
             "says": "The Illustrator slides over the Page, as its arrow does. Press it again to bring the Page back.",
-            "boxes": { "desktop": [68, 5, 29, 90], "phone": [5, 68, 90, 28], "desktop slid": [22, 5, 75, 90] }
+            "boxes": {
+                "desktop": [
+                    68,
+                    5,
+                    29,
+                    90
+                ],
+                "phone": [
+                    5,
+                    68,
+                    90,
+                    28
+                ],
+                "desktop slid": [
+                    22,
+                    5,
+                    75,
+                    90
+                ]
+            }
         }
     ]
 }

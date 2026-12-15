@@ -1,19 +1,12 @@
 [ Book ]
-                ┌────────┐
-                │  Book  │
-                └───┬────┘
-      has one ◆─────┼─────────────┬────────────┐
-   ┌───────┐  ┌──────────┐  ┌──────────┐  ┌───────┐
-   │ Cover │  │ Synopsis │  │ Contents │  │ Theme │
-   └───────┘  └──────────┘  └──────────┘  └───────┘
-                    │ holds many ◆
-               ┌──────────┐
-               │ Chapter  │ ─── its own illustration
-               └──────────┘
-
-   ┌──────────────────┐  is a △   ┌─────────────┐
-   │ Reference Manual │ ────────▶ │    Book     │
-   └──────────────────┘           └─────────────┘
+  ┌──────────┐
+  │ Book     │  ‹Theme›¹  one paper, one ink, one type
+  └────┬─────┘
+       │ ◆ holds many
+  ┌────┴─────┐
+  │ Chapter  │  ‹Cover›¹  ‹Synopsis›¹  ‹Contents›¹
+  └──────────┘  each with an illustration of its own
+     ¹ one of each in a book
 
 [ Manual ]
   ┌──────────────────┐  is a △   ┌──────┐
@@ -50,13 +43,13 @@
   │ Chapter     │ ────────────▶ │ Title │  ‹Subtitle›
   └──────┬──────┘               └───────┘
          │  ‹Cover›¹  ‹Synopsis›¹  ‹Contents›¹  ‹Part›  ‹Append›
-         │  ‹Part Cover›  ‹Navigated›
+         │  ‹Part Cover›  ‹Navigated›   turns by Next · Previous
          │ ◆ holds many
   ┌──────┴──────┐
   │ Section     │ ◆ has one ── Heading
   └──────┬──────┘
          │ ◆ holds many
-     Paragraph  ‹Margin›     Figure     Next · Previous
+     Paragraph  ‹Margin›     Figure
 
 [ Cover ]
   ┌─────────────┐
@@ -98,7 +91,7 @@
   └──────┬───────┘
          │ ◆ holds many
   ┌──────┴───────┐
-  │ Chapter      │  opens to what is appended beside it
+  │ Chapter      │  opens to the files its listing shows
   └──────┬───────┘
          │ ◆ holds many
   ┌──────┴───────┐
@@ -113,7 +106,7 @@
   └──────┬──────┘
          │ ◆ holds many
   ┌──────┴───────┐
-  │ Illustration │  a Figure shown beside the Page
+  │ Illustration │  what the Illustrator shows
   └──┬───────────┘
      △
      ├── Listing        code, and the Abstraction
@@ -122,24 +115,24 @@
      └── Frontispiece   the front, beside the title
 
   ┌─────────┐   ◆ has one   ┌─────────────┐
-  │ Drawing │ ────────────▶ │ Abstraction │  the same drawing, on the Page
+  │ Drawing │ ────────────▶ │ Abstraction │  its plate, in the Illustrator
   └─────────┘               └─────────────┘
 
-  ┌────────┐   says   ┌────────┐
-  │ Switch │ ───────▶ │ Option │  what a reader pressed
-  └────────┘          └────────┘
+  ┌────────┐
+  │ Switch │  says an annotation of its Book, an ‹Option›
+  └────────┘  when the choice is the reader's alone
 
 [ Test ]
   asked of each kind in order; the first yes decides
 
-  Margin        any   said of a title, a heading, a figure   a type
-  Kept          any   said of a book, a note, an option      a type
-  Part Cover    many  covers a part and stands in another    a type
-  Content Tree  late  said by the Book at bind               a type
-  Option        late  said when a Switch is pressed          a type
-  Navigator     is    writes the tree and the turns          a class
-  Illustration  is    writes what it shows                   a class
-  Drawing       is    writes one drawing, captioned          a class
+  Margin        any   a title, a heading, a paragraph, a figure   a type
+  Kept          any   a book, a note, an option                   a type
+  Part Cover    many  covers a part and stands in one             a type
+  Content Tree  late  said by the Book at bind                    a type
+  Option        late  said when a Switch is pressed               a type
+  Navigator     is    writes the tree and the turns               a class
+  Illustration  is    writes what it shows                        a class
+  Drawing       is    writes one drawing, captioned               a class
 
 [ Theme ]
   ┌───────┐
@@ -157,23 +150,23 @@
 [ Kept ]
   ┌──────┐
   │ Kept │  said of a writing, it survives a refresh
-  └──┬───┘
-     ├── of a Book      its bookmark
-     ├── of a Note      by its place
-     └── of an Option   whether it is said
+  └──────┘
+  Book    ‹Kept›   its bookmark
+  Note    ‹Kept›   by its place
+  Option  ‹Kept›   whether it is said
 
   ┌───────┐   ┌─────────┐
-  │ Notes │   │ Journey │  atoms today, which Kept replaces
+  │ Notes │   │ Journey │  atoms today; Kept replaces Notes
   └───────┘   └─────────┘
 
 [ Names ]
   a name says what a thing is, in a word anyone uses
 
-  viewer           Illustrator    holds what a chapter illustrates
-  sidebar          Navigator      what it is, not where it stands
+  viewer           Illustrator    holds whatever illustrates a point
+  sidebar          Content Tree   a table of contents, not a place
   folder · file    Part · Chapter · Append
                                   the file tree lends the look only
   diagram          Abstraction    an illustration drawn in characters
-  plate            Drawing        the figure of one drawing
+  figure           Drawing        one drawing of a plate, in the text
   reader           Kept           what a reader leaves behind
   page · editor    Option         what a reader chose, never a mode
