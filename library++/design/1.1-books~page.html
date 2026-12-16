@@ -730,13 +730,13 @@ body[data-figure="key"] .pd-key { display: block; flex: 1 1 190px; min-width: 19
 .pd-key-row.pa-lit-key { background: color-mix(in oklch, #d8c48e 22%, transparent); }
 .pd-plate .pa-lit-key { color: #fff !important; text-shadow: 0 0 6px #d8c48e; }
 html.pa-staged, html.pa-staged body { height: 100%; }
-html.pa-staged body { display: grid; grid-template-columns: minmax(0, 1fr) 310px; grid-template-rows: 54px minmax(0, 1fr); margin: 0; overflow: hidden; background: color-mix(in oklch, oklch(0.294 0.028 222.6) 80%, black); transition: grid-template-columns .3s ease, grid-template-rows .3s ease; }
+html.pa-staged body { display: grid; grid-template-columns: minmax(0, 1fr) 310px; grid-template-rows: 54px minmax(0, 1fr); margin: 0; overflow: hidden; background: oklch(0.414 0.026 219.3); transition: grid-template-columns .3s ease, grid-template-rows .3s ease; }
 html.pa-staged body > *:not(.pd-stage-bar):not(.pd-stage):not(.pd-adjust):not(.pd-escape) { display: none !important; }
 html.pa-staged.pa-previewing body { grid-template-columns: minmax(0, 1fr) 0; grid-template-rows: 0 minmax(0, 1fr); }
 .pd-stage-bar { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; min-width: 0; overflow: hidden; padding: 0 24px; font: 400 12.5px/1 system-ui, sans-serif; color: #d6e1e3; }
 .pd-stage-name { justify-self: start; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: oklch(0.65 0.04 180); white-space: nowrap; }
 .pd-devices-bar { display: flex; gap: 6px; justify-self: center; }
-.pd-devices-bar .pd-device { position: relative; width: 40px; height: 34px; padding: 0; border: 0; border-radius: 5px; background: none; color: oklch(0.508 0.053 170.2); cursor: pointer; transition: color .2s ease, background .2s ease; }
+.pd-devices-bar .pd-device { position: relative; width: 40px; height: 34px; padding: 0; border: 0; border-radius: 5px; background: none; color: color-mix(in oklch, #d6e1e3 55%, transparent); cursor: pointer; transition: color .2s ease, background .2s ease; }
 .pd-devices-bar .pd-device::before { content: ''; position: absolute; box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 2px; }
 .pd-devices-bar .pd-desktop::before { inset: 9px 7px 11px; }
 .pd-devices-bar .pd-desktop::after { content: ''; position: absolute; left: 15px; right: 15px; bottom: 7px; height: 1.5px; background: currentColor; }
