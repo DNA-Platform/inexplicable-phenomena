@@ -80,10 +80,10 @@ export const chapter = () => (
             ![[ model.json ]]
         </Append>
         <Append
-            identifier="sketch"
+            identifier="design"
             type=".html"
         >
-            ![[ sketch.html ]]
+            ![[ design.html ]]
         </Append>
         <Append
             identifier="abstraction"

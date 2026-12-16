@@ -192,10 +192,10 @@ export const chapter = () => (
         <Viewer />
         <CodeAbstraction />
         <Append
-            identifier="page"
+            identifier="design"
             type=".html"
         >
-            ![[ page.html ]]
+            ![[ design.html ]]
         </Append>
         <Append
             identifier="regions"
