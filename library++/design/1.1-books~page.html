@@ -730,23 +730,30 @@ body[data-figure="key"] .pd-key { display: block; flex: 1 1 190px; min-width: 19
 .pd-key-row.pa-lit-key { background: color-mix(in oklch, #d8c48e 22%, transparent); }
 .pd-plate .pa-lit-key { color: #fff !important; text-shadow: 0 0 6px #d8c48e; }
 html.pa-staged, html.pa-staged body { height: 100%; }
-html.pa-staged body { display: grid; grid-template-columns: minmax(0, 1fr) 310px; grid-template-rows: 54px minmax(0, 1fr); margin: 0; overflow: hidden; background: #e3e9eb; transition: grid-template-columns .3s ease, grid-template-rows .3s ease; }
+html.pa-staged body { display: grid; grid-template-columns: minmax(0, 1fr) 310px; grid-template-rows: 54px minmax(0, 1fr); margin: 0; overflow: hidden; background: color-mix(in oklch, oklch(0.294 0.028 222.6) 80%, black); transition: grid-template-columns .3s ease, grid-template-rows .3s ease; }
 html.pa-staged body > *:not(.pd-stage-bar):not(.pd-stage):not(.pd-adjust):not(.pd-escape) { display: none !important; }
 html.pa-staged.pa-previewing body { grid-template-columns: minmax(0, 1fr) 0; grid-template-rows: 0 minmax(0, 1fr); }
-.pd-stage-bar { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; padding: 0 24px; font: 400 12.5px/1 system-ui, sans-serif; color: #33434a; }
-.pd-stage-name { margin-right: auto; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6b7d84; white-space: nowrap; }
-.pd-stage-bar button { padding: 7px 13px; border: 1px solid #c3cfd3; border-radius: 5px; background: #f5f8f9; font: inherit; color: inherit; cursor: pointer; }
-.pd-stage-bar button:hover { border-color: #8fa3ab; }
-.pd-stage-bar button[aria-pressed="true"] { border-color: #33434a; background: #33434a; color: #fff; }
-.pd-stage-bar .pd-preview-button { margin-left: 16px; border-color: #1f8a80; background: #1f8a80; color: #fff; }
+.pd-stage-bar { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; min-width: 0; overflow: hidden; padding: 0 24px; font: 400 12.5px/1 system-ui, sans-serif; color: #d6e1e3; }
+.pd-stage-name { justify-self: start; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: oklch(0.65 0.04 180); white-space: nowrap; }
+.pd-devices-bar { display: flex; gap: 6px; justify-self: center; }
+.pd-devices-bar .pd-device { position: relative; width: 40px; height: 34px; padding: 0; border: 0; border-radius: 5px; background: none; color: oklch(0.508 0.053 170.2); cursor: pointer; transition: color .2s ease, background .2s ease; }
+.pd-devices-bar .pd-device::before { content: ''; position: absolute; box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 2px; }
+.pd-devices-bar .pd-desktop::before { inset: 9px 7px 11px; }
+.pd-devices-bar .pd-desktop::after { content: ''; position: absolute; left: 15px; right: 15px; bottom: 7px; height: 1.5px; background: currentColor; }
+.pd-devices-bar .pd-tablet::before { inset: 7px 11px; border-radius: 3px; }
+.pd-devices-bar .pd-phone::before { inset: 7px 14px; border-radius: 3px; }
+.pd-devices-bar .pd-device:hover, .pd-devices-bar .pd-device[aria-pressed="true"] { color: #d6e1e3; }
+.pd-devices-bar .pd-device[aria-pressed="true"] { background: color-mix(in oklch, #d6e1e3 12%, transparent); }
+.pd-stage-bar .pd-preview-button { justify-self: end; padding: 7px 14px; border: 1px solid color-mix(in oklch, #81d8d0 55%, transparent); border-radius: 5px; background: none; font: inherit; color: #81d8d0; cursor: pointer; transition: background .2s ease; }
+.pd-stage-bar .pd-preview-button:hover { background: color-mix(in oklch, #81d8d0 14%, transparent); }
 .pd-stage { grid-column: 1; grid-row: 2; position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.pd-stage iframe { position: absolute; left: 50%; top: 50%; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 0 0 9px #1b2328, 0 26px 50px -18px rgb(0 0 0 / .45); transform-origin: center; transition: box-shadow .3s ease, border-radius .3s ease; }
-html.pa-phone .pd-stage iframe, html.pa-tablet .pd-stage iframe { border-radius: 26px; box-shadow: 0 0 0 13px #1b2328, 0 26px 50px -18px rgb(0 0 0 / .45); }
+.pd-stage iframe { position: absolute; left: 50%; top: 50%; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 0 0 9px oklch(0.294 0.028 222.6), 0 0 0 10px color-mix(in oklch, #d6e1e3 18%, transparent), 0 30px 60px -20px rgb(0 0 0 / .6); transform-origin: center; transition: box-shadow .3s ease, border-radius .3s ease; }
+html.pa-phone .pd-stage iframe, html.pa-tablet .pd-stage iframe { border-radius: 26px; box-shadow: 0 0 0 13px oklch(0.294 0.028 222.6), 0 0 0 14px color-mix(in oklch, #d6e1e3 18%, transparent), 0 30px 60px -20px rgb(0 0 0 / .6); }
 html.pa-previewing.pa-desktop .pd-stage iframe { border-radius: 0; box-shadow: none; }
 html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hidden; }
 .pd-escape { position: fixed; z-index: 10; top: 16px; left: 50%; transform: translateX(-50%); padding: 7px 14px; border-radius: 16px; background: rgb(20 28 32 / .84); color: #fff; font: 400 12px/1 system-ui, sans-serif; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
 .pd-escape.pa-shown { opacity: 1; }
-.pd-adjust { grid-column: 2; grid-row: 1 / span 2; box-sizing: border-box; min-height: 0; overflow: auto; padding: 16px 16px 20px; background: oklch(0.27 0.02 219); font: 400 12.5px/1.35 system-ui, sans-serif; color: #d6e1e3; scrollbar-width: thin; }
+.pd-adjust { grid-column: 2; grid-row: 1 / span 2; box-sizing: border-box; min-height: 0; overflow: auto; padding: 16px 16px 20px; background: oklch(0.294 0.028 222.6); font: 400 12.5px/1.35 system-ui, sans-serif; color: #d6e1e3; scrollbar-width: thin; }
 .pd-adjust-title { margin: 2px 0 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: oklch(0.82 0.02 200); }
 .pd-adjust button, .pd-adjust select { font: inherit; color: inherit; }
 .pd-adjust h4 { margin: 14px 0 6px; font-size: 10px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: oklch(0.65 0.04 180); }
@@ -756,7 +763,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
 .pd-adjust-options button[aria-pressed="true"] { border-color: #d8c48e; background: color-mix(in oklch, #d8c48e 12%, transparent); color: #fff; }
 .pd-adjust-options small { display: block; margin-top: 2px; font-size: 11px; color: oklch(0.72 0.03 190); }
 .pd-adjust-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; margin: 0 0 7px; }
-.pd-adjust-control select { max-width: 170px; padding: 3px 4px; border: 1px solid rgb(214 225 227 / .2); border-radius: 4px; background: oklch(0.22 0.02 219); }
+.pd-adjust-control select { max-width: 170px; padding: 3px 4px; border: 1px solid rgb(214 225 227 / .2); border-radius: 4px; background: color-mix(in oklch, oklch(0.294 0.028 222.6) 80%, black); }
 .pd-adjust-control input { width: 16px; height: 16px; accent-color: #d8c48e; }
 .pd-adjust-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
 .pd-adjust-actions button { flex: 1; padding: 5px 6px; border: 1px solid rgb(214 225 227 / .18); border-radius: 4px; background: none; cursor: pointer; }
@@ -1393,6 +1400,8 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
     document.documentElement.classList.add('pa-staged', 'pa-' + current);
     const bar = make('div', 'pd-stage-bar');
     bar.append(make('span', 'pd-stage-name', 'Books, a design'));
+    const deviceGroup = make('span', 'pd-devices-bar');
+    bar.append(deviceGroup);
     const stage = make('div', 'pd-stage');
     const inner = make('iframe');
     inner.title = 'the design';
@@ -1410,8 +1419,10 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
     };
     const deviceButtons = [];
     for (const name of ['desktop', 'tablet', 'phone']) {
-        const button = make('button', '', name[0].toUpperCase() + name.slice(1));
+        const button = make('button', 'pd-device pd-' + name);
         button.type = 'button';
+        button.setAttribute('aria-label', name);
+        button.title = name[0].toUpperCase() + name.slice(1);
         button.setAttribute('aria-pressed', String(name === current));
         button.addEventListener('click', () => {
             document.documentElement.classList.remove('pa-' + current);
@@ -1424,7 +1435,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
             fit();
         });
         deviceButtons.push(button);
-        bar.append(button);
+        deviceGroup.append(button);
     }
     let hiding;
     const preview = on => {
