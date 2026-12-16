@@ -34,7 +34,20 @@ const notes = JSON.parse(kept);
 const names = Object.keys(notes).filter(name => only.length === 0 || only.includes(name));
 
 console.log(`# Notes harvested ${new Date().toLocaleDateString('en-CA')} from ${page.url()}, ${tabs.length} tabs of the library open\n`);
-for (const one of tabs) console.log(`- ${one.url()}`);
+for (const one of tabs) {
+    await one.waitForSelector('.pd-book', { timeout: 15000 }).catch(() => undefined);
+    const state = await one.evaluate(() => {
+        const shown = [...document.querySelectorAll('.pd-chapter')].find(chapter => !chapter.classList.contains('pa-table-of-contents') && chapter.getClientRects().length > 0);
+        return {
+            chapter: shown?.querySelector('.pd-title')?.firstChild?.textContent?.trim() ?? 'none',
+            notes: document.querySelector('.pd-notes-switch button')?.getAttribute('aria-pressed') === 'true' ? 'on' : 'off',
+            open: document.querySelectorAll('textarea.pd-note').length,
+            places: [...document.querySelectorAll('textarea.pd-note')].map(box => `${(box.getAttribute('aria-label') ?? '').replace('the note on ', '')}${box.value.trim() === '' ? ' (empty)' : ''}`),
+        };
+    }).catch(() => ({ chapter: 'unread', notes: 'unread', open: 0 }));
+    console.log(`- ${one.url()}: the page shows ${state.chapter}, notes ${state.notes}, ${state.open} open`);
+    if (process.argv.includes('--open-notes')) for (const place of state.places ?? []) console.log(`    ${place}`);
+}
 console.log('');
 if (names.length === 0) console.log('no notes');
 for (const name of names) console.log(`## ${name}\n\n${notes[name]}\n`);

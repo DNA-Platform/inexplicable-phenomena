@@ -3981,8 +3981,8 @@
   {
    "id": "manual/$DesignBook",
    "name": "$DesignBook",
-   "base": "$ReferenceManual",
-   "baseId": "manual/$ReferenceManual",
+   "base": "$Book",
+   "baseId": "manual/$Book",
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
@@ -4049,9 +4049,7 @@
      "scope": "protected",
      "override": true
     }
-   ],
-   "plannedBase": "$Book",
-   "plannedBaseId": "manual/$Book"
+   ]
   },
   {
    "id": "manual/$Device",

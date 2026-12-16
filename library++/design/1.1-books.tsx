@@ -1,4 +1,4 @@
-import { Append, Heading, Means, Paragraph, Part, Section, Title } from '@dna-platform/public';
+import { Append, Heading, Means, Paragraph, Section, Title } from '@dna-platform/public';
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Wireframe } from '../reference/2.3.2-on-wireframes~code.tsx';
 import { Drawing } from '../reference/2.3.3-on-abstractions~code.tsx';
@@ -9,7 +9,6 @@ import { Quiet } from '../reference/3.5-on-references~code.tsx';
 
 export const chapter = () => (
     <Chapter>
-        <Part>The Class Hierarchy</Part>
         <Title>
             [[ Books ]]
             <Subtitle>Everything Every Book Is Made Of</Subtitle>
@@ -203,6 +202,24 @@ export const chapter = () => (
             type=".html"
         >
             ![[ legends.html ]]
+        </Append>
+        <Append
+            identifier="reading"
+            type=".html"
+        >
+            ![[ reading.html ]]
+        </Append>
+        <Append
+            identifier="figures"
+            type=".html"
+        >
+            ![[ figures.html ]]
+        </Append>
+        <Append
+            identifier="stations"
+            type=".html"
+        >
+            ![[ stations.html ]]
         </Append>
         <Append
             identifier="regions"

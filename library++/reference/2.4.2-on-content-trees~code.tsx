@@ -1,6 +1,7 @@
 import { ElementType, ReactNode } from 'react';
 import { $, $check, $Chemical, selection } from '@dna-platform/chemistry';
-import { $Append, $Chapter, $Content, $Format, $Paragraph, $Part, $Section, $TableOfContents, $Word, $Writing, AnnotationSpecification, ContainerProps, specify } from '@dna-platform/public';
+import { $Append, $Content, $Format, $Paragraph, $Part, $Section, $TableOfContents, $Word, $Writing, AnnotationSpecification, ContainerProps, specify } from '@dna-platform/public';
+import { $Chapter } from './1-on-chapters~code.tsx';
 import { $Fold, $PartCover, Folder, Toggle as toggle } from './1.4-on-parts~code.tsx';
 import { Label as label } from './1.5-on-running-heads~code.tsx';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
@@ -142,7 +143,7 @@ export class $Branch extends $Format implements Folder {
 }
 
 export class $Turn extends $Word {
-    $cover: $Chapter | undefined = undefined;
+    $chapter: $Chapter | undefined = undefined;
 
     $Turn(...chemicals: $Chemical[]) {
         this.$Writing(...chemicals);
@@ -150,7 +151,7 @@ export class $Turn extends $Word {
     }
 
     override container(props: ContainerProps): ReactNode {
-        return super.container({ href: this.$cover?.mention?.identifier, ...props });
+        return super.container({ href: this.$chapter?.mention?.identifier, ...props });
     }
 
     protected override $Define(): void {
@@ -163,14 +164,24 @@ export class $PartNavigation extends $Paragraph {
     get covers(): $Chapter[] {
         return this.book?.text.find($Chapter).filter(chapter => chapter.annotations.expressed($PartCover) !== undefined) ?? [];
     }
+    get chapters(): $Chapter[] {
+        return this.book?.text.find($Chapter).filter(chapter => chapter.numbered) ?? [];
+    }
+    get places(): $Chapter[] {
+        const covers = this.covers;
+        return covers.length > 0 ? covers : this.chapters;
+    }
     get at(): number {
+        if (this.covers.length === 0) {
+            const open = this.book?.bookmark;
+            return this.chapters.findIndex(chapter => chapter === open);
+        }
         const name = this.chapter?.annotations.expressed($ContentTree)?.name ?? '';
         return name === '' ? -1 : this.covers.findIndex(cover => cover.annotations.expressed($Part)?.name === name);
     }
 
     override write(): ReactNode {
-        const covers = this.covers;
-        if (covers.length === 0) return null;
+        const places = this.places;
         const at = this.at;
         const Label = $(label);
         const Turn = $(turn);
@@ -179,14 +190,16 @@ export class $PartNavigation extends $Paragraph {
                 <Label>
                     contents
                 </Label>
-                <span className="pd-turns">
-                    <Turn cover={at < 1 ? undefined : covers[at - 1]}>
-                        ◁
-                    </Turn>
-                    <Turn cover={at < 0 ? undefined : covers[at + 1]}>
-                        ▷
-                    </Turn>
-                </span>
+                {places.length === 0 ? null : (
+                    <span className="pd-turns">
+                        <Turn chapter={at < 1 ? undefined : places[at - 1]}>
+                            ◁
+                        </Turn>
+                        <Turn chapter={places[at + 1]}>
+                            ▷
+                        </Turn>
+                    </span>
+                )}
             </>
         );
     }

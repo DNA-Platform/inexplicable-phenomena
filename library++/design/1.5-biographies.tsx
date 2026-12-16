@@ -1,10 +1,9 @@
-import { Append, Means, Paragraph, Part, Title } from '@dna-platform/public';
+import { Append, Means, Paragraph, Title } from '@dna-platform/public';
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Hierarchy, ObjectModel } from '../reference/2.3.1-on-object-models~code.tsx';
 
 export const chapter = () => (
     <Chapter>
-        <Part>The Class Hierarchy</Part>
         <Title>
             [[ Biographies ]]
             <Subtitle>A Book of One Person, on the Base</Subtitle>

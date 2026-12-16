@@ -358,7 +358,7 @@ export class $Theme extends $PublicTheme {
             .pd-title .pa-subtitle { display: block; font-size: ${({ theme }) => theme.size}; font-weight: 400; font-style: italic; line-height: 1.4; margin-block-start: calc(${({ theme }) => theme.space} / 3); color: color-mix(in srgb, ${({ theme }) => theme.slate} 82%, ${({ theme }) => theme.paper}); }
             .pd-heading { font-weight: normal; font-size: calc(1.15 * ${({ theme }) => theme.size}); margin-block: ${({ theme }) => theme.space} 0; color: ${({ theme }) => theme.slate}; }
             .pd-section > .pd-heading { margin-block-start: 0; }
-            .pd-section:not(:has(.pd-paragraph:not(.pa-parenthetical))):not(:has(.pd-figure)) { display: none; }
+            .pd-section:not(:has(.pd-paragraph:not(.pa-parenthetical))):not(:has(.pd-figure)):not(:has(> .pa-reference:not(.pa-self-reference))) { display: none; }
             .pd-line { white-space: pre-wrap; }
             .pd-word { overflow-wrap: break-word; }
             .pd-canonical.pd-chapter { counter-set: chapter var(--index); }

@@ -22,7 +22,7 @@ export const chapter = () => (
             A Book is a Design by the one line above, which says its class.
         </Paragraph>
         <Paragraph>
-            A chapter of a Design is written as any <Means>$[[ Chapter ]]( ./On Chapters )</Means> is. It has a Viewer where a Reference Manual has a <Means>$[[ Listing ]]( ./On Listings )</Means>, and its versions are the files appended beside it. The first Design is <Means>$[[ The .Public Designs ]]( Public Designs )</Means>, and its first designs are of this manual, in <Means>$[[ The Manual's Parts ]]( Public Designs / The Manual's Parts )</Means>.
+            A chapter of a Design is written as any <Means>$[[ Chapter ]]( ./On Chapters )</Means> is. It has a Viewer where a Reference Manual has a <Means>$[[ Listing ]]( ./On Listings )</Means>, and its versions are the files appended beside it. The first Design is <Means>$[[ The .Public Designs ]]( Public Designs )</Means>, and its first designs are of this manual, in <Means>$[[ Manuals ]]( Public Designs / Manuals )</Means>.
         </Paragraph>
         <Code
             identifier="chapter"

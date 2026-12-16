@@ -26,6 +26,9 @@ export const chapter = () => (
             The library has to read on a phone. The Navigator and the Illustrator have to agree about a small screen before anything about it is built, and the place they agree is <Means>$[[ the design book ]]( Public Designs )</Means>.
         </Paragraph>
         <Paragraph>
+            The canonical dedication of every book in this library is to Douglas Hofstadter, which is how <Means>$[[ my autobiography ]]( Public Identity / My Dedication )</Means> already opens. A dedication is a special chapter, the way a synopsis is, and I intend to have fun with it: perhaps every book here has to have one, and perhaps it is reached from the cover rather than from anywhere else. It gets a sprint of its own, after this one.
+        </Paragraph>
+        <Paragraph>
             And when this version is ready it takes the first one's place, with $Chemistry's own books beside it.
         </Paragraph>
     </Chapter>

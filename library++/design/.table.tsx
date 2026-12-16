@@ -1,4 +1,4 @@
-import { Content, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
+import { Content, Heading, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
 import { Chapter } from '../reference/1-on-chapters~code.tsx';
 import { TableOfContents } from '../reference/1.1-on-contents~code.tsx';
 import { Fold } from '../reference/1.4-on-parts~code.tsx';
@@ -11,7 +11,23 @@ export const chapter = () => (
             [[ Table of Contents ]]
         </Title>
         <Section>
-            <Fold>$[[ ./The Class Hierarchy ]]</Fold>
+            <Heading>
+                <Content>$[[ Cover ]]( Public Designs )</Content>
+            </Heading>
+            <Paragraph>
+                <Parenthetical />
+                <Word>
+                    <Content>$[[ ./Synopsis ]]</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ Contents ]]( ./Table of Contents )</Content>
+                </Word>
+            </Paragraph>
+        </Section>
+        <Section>
+            <Heading>
+                <Content>$[[ Chapters ]]( ./Books )</Content>
+            </Heading>
             <Paragraph>
                 <Content>$[[ ./Books ]]</Content>
             </Paragraph>
@@ -26,27 +42,6 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <Content>$[[ ./Biographies ]]</Content>
-            </Paragraph>
-        </Section>
-        <Section>
-            <Fold>$[[ ./On Reference Manuals ]]</Fold>
-            <Paragraph>
-                <Content>$[[ ./The Manual's Parts ]]</Content>
-            </Paragraph>
-            <Paragraph>
-                <Content>$[[ ./The Manual's Questions ]]</Content>
-            </Paragraph>
-            <Paragraph>
-                <Parenthetical />
-                <Word>
-                    <Content>$[[ Public Designs ]]</Content>
-                </Word>
-                <Word>
-                    <Content>$[[ ./Synopsis ]]</Content>
-                </Word>
-                <Word>
-                    <Content>$[[ ./Table of Contents ]]</Content>
-                </Word>
             </Paragraph>
         </Section>
         <Section>

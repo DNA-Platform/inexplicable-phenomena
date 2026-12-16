@@ -8,7 +8,7 @@ const at = process.argv.indexOf('--port');
 const port = at === -1 ? 9333 : Number(process.argv[at + 1]);
 const file = process.argv.slice(2).find(argument => argument.endsWith('.json'));
 if (file === undefined) {
-    console.log('give the answers as a json file: [{ "place": "...", "after": "the words answered", "by": "...", "text": "..." }], an empty "after" asking at a place with no note');
+    console.log('give the answers as a json file: [{ "place": "...", "after": "the words answered", "by": "...", "text": "..." }], an empty "after" asking at a place with no note; a "set" writes the whole of what remains in a note, and an empty one removes it; --open <address> opens the page there');
     process.exit(1);
 }
 const given = JSON.parse(readFileSync(file, 'utf8'));
@@ -23,6 +23,8 @@ if (page === undefined) {
 }
 
 const tabs = pages.filter(one => one.url().includes('localhost:5173'));
+const opened = process.argv.indexOf('--open');
+const opening = opened === -1 ? undefined : process.argv[opened + 1];
 for (const one of tabs)
     await one.evaluate(() => {
         for (const box of document.querySelectorAll('textarea.pd-note')) box.blur();
@@ -38,6 +40,17 @@ const result = await page.evaluate(given => {
     const unfound = [];
     let written = 0;
     for (const answer of given) {
+        if (typeof answer.set === 'string') {
+            if (answer.set === '') {
+                delete notes[answer.place];
+                open.delete(answer.place);
+            } else {
+                notes[answer.place] = answer.set;
+                open.add(answer.place);
+            }
+            written += 1;
+            continue;
+        }
         const note = notes[answer.place];
         const line = `[${answer.by}: ${answer.text}]`;
         if (note?.includes(line)) {
@@ -66,13 +79,16 @@ const result = await page.evaluate(given => {
         written += 1;
     }
     atom.notes = JSON.stringify(notes);
-    atom.expanded = JSON.stringify([...open]);
+    atom.expanded = JSON.stringify([...open].filter(place => place in notes));
     atom.shown = true;
     delete atom.answers;
     localStorage.setItem('$Chemistry.hydration', JSON.stringify(held));
     return { written, unfound };
 }, given);
-await Promise.all(tabs.map(one => one.reload({ waitUntil: 'domcontentloaded' }).catch(() => undefined)));
+await Promise.all(tabs.map(async one => {
+    if (one === page && opening !== undefined && one.url() !== opening) await one.goto(opening, { waitUntil: 'domcontentloaded' }).catch(() => undefined);
+    await one.reload({ waitUntil: 'domcontentloaded' }).catch(() => undefined);
+}));
 
 console.log(result.error ?? `${result.written} answers written into the notes${result.unfound.length > 0 ? `; not found: ${result.unfound.join(' | ')}` : ''}`);
 browser.disconnect();

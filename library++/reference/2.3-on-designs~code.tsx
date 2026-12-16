@@ -2,14 +2,15 @@ import { ElementType, ReactNode, SyntheticEvent } from 'react';
 import { $ } from '@dna-platform/chemistry';
 import { $Annotation, $Append, $Cover, $TableOfContents, $Writing, Given, Theme as PublicTheme, html } from '@dna-platform/public';
 import { DesignTheme } from './2.3-on-designs~theme.tsx';
-import { $ReferenceManual } from './2.4-on-manuals~code.tsx';
+import { $Book } from './2-on-books~code.tsx';
+import { EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 import { $Chapter } from './1-on-chapters~code.tsx';
 import { margins, withMargin, withNotesSwitch } from './1.7-on-margins~code.tsx';
 import { $ContentTree, $PartNavigation, Whisper as whisper } from './2.4.2-on-content-trees~code.tsx';
 import { $Listing, $PoppedOut } from './2.4.4-on-listings~code.tsx';
 import { $Option, OfABookSpecification, Tab as tab } from './2.4.6-on-switches~code.tsx';
 
-export class $Design extends $ReferenceManual {
+export class $Design extends $Book {
     get devices(): Given<$Annotation>[] { return [PhoneDevice, TabletDevice, DesktopDevice]; }
     get device(): number { return this.devices.findIndex(device => this.annotations.expressed(device) !== undefined); }
 
@@ -64,7 +65,9 @@ export class $Design extends $ReferenceManual {
         this.classes.add(this, 'pd-design');
         const DesktopDevice = $(desktopDevice);
         const Whisper = $(whisper);
+        const EditorMode = $(editorMode);
         this.annotations.add(this,
+            <EditorMode />,
             <DesktopDevice />,
             <Whisper />
         );
