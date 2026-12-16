@@ -720,6 +720,20 @@ body[data-place="on"] .pd-prose.pa-read { box-shadow: -14px 0 0 -12px #b7c6cc; }
 body[data-place="on"] .pd-here { display: block; }
 body:is([data-figure="band"], [data-figure="key"]) .pd-drawing { width: auto !important; max-width: none !important; display: flex !important; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 22px 28px; padding: 18px 20px 16px !important; }
 body:is([data-figure="band"], [data-figure="key"]) .pd-drawing > .pd-plate { flex: none; margin: 0 !important; }
+body[data-core="on"] .pd-prose.pa-has-core, .pd-prose.pa-core-only { color: color-mix(in srgb, #3d4645 32%, white); transition: color .3s ease; }
+body[data-core="on"] .pd-prose.pa-has-core a, .pd-prose.pa-core-only a { color: inherit; }
+body[data-core="on"] .pd-prose .pd-core, .pd-prose.pa-core-only .pd-core { color: #3d4645; }
+body[data-core="on"] .pd-prose .pd-accent, .pd-prose.pa-core-only .pd-accent { color: #060709; text-decoration: underline 2px color-mix(in oklch, #81d8d0 70%, white); text-underline-offset: 4px; }
+.pd-highlight { background: color-mix(in oklch, #81d8d0 34%, white); border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; }
+.pd-tools { position: absolute; z-index: 20; display: flex; gap: 3px; padding: 2px; border-radius: 4px; background: rgb(255 255 255 / .92); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.pd-tools.pa-shown { opacity: 1; pointer-events: auto; }
+body:not([data-tools="on"]) .pd-tools { display: none; }
+.pd-tool { position: relative; box-sizing: border-box; width: 16px; height: 16px; padding: 0; border: 1px solid color-mix(in srgb, #3d4645 40%, transparent); border-radius: 1px; background: none; cursor: pointer; }
+.pd-tool:hover { border-color: #3d4645; }
+.pd-tool-highlight::before { content: ''; position: absolute; inset: 3px; background: #81d8d0; }
+.pd-tool-highlight.pa-armed { border-color: #1f8a80; box-shadow: 0 0 0 2px color-mix(in oklch, #81d8d0 45%, transparent); }
+.pd-tool-core::before { content: ''; position: absolute; left: 3px; right: 3px; top: 6px; height: 2px; background: #3d4645; box-shadow: 0 -3px 0 color-mix(in srgb, #3d4645 30%, white), 0 3px 0 color-mix(in srgb, #3d4645 30%, white); }
+.pd-tool-reset::before { content: '↺'; position: absolute; inset: 0; font: 11px/14px system-ui, sans-serif; text-align: center; color: #3d4645; }
 .pd-key { display: none; }
 body[data-figure="key"] .pd-drawing { justify-content: flex-start; }
 body[data-figure="key"] .pd-key { display: block; flex: 1 1 190px; min-width: 190px; max-width: 360px; margin: 0; padding: 4px 0 0; font: 400 12px/1.45 Georgia, serif; color: color-mix(in oklch, var(--glow) 80%, var(--night)); }
@@ -922,7 +936,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
   <span class="pd-c">figure</span>           <a class="pd-n pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-abstractions" target="_blank" rel="noopener" title="A drawing names one its file holds.">Drawing</a>        <span class="pd-c">one</span> <span class="pd-c">drawing</span> <span class="pd-c">of</span> <span class="pd-c">a</span> <span class="pd-c">plate,</span> <span class="pd-c">in</span> <span class="pd-c">the</span> <span class="pd-c">text</span>
   <span class="pd-c">reader</span>           <a class="pd-n pd-ty pd-p" href="/inexplicable-phenomena/public-designs/#books" target="_blank" rel="noopener">Kept</a>           <span class="pd-c">what</span> <span class="pd-c">a</span> <span class="pd-c">reader</span> <span class="pd-c">leaves</span> <span class="pd-c">behind</span>        
   <span class="pd-c">page</span> <span class="pd-l">·</span> <span class="pd-c">editor</span>    <span class="pd-c">three</span> <span class="pd-c">regions</span>  <span class="pd-c">one</span> <span class="pd-c">way</span> <span class="pd-c">to</span> <span class="pd-c">read,</span> <span class="pd-c">so</span> <span class="pd-c">no</span> <span class="pd-c">mode</span>        
-</pre><p class="pd-caption"><span class="pd-label">Figure 13</span>The first name, and the name of the thing</p></section></div><div class="pd-paragraph pa-margin">A name says what a thing is, in a word anyone already uses, and most of the first names here were names of the screen. A viewer became the Illustrator once it was clear that what it holds is whatever illustrates a point, files among them, and the Viewer that shows a design on its devices is to become a Sketch, or a Screen. A sidebar became the Content Tree, since it is a table of contents, and the tree then took its place inside a Navigator, because where a thing stands is the Book's to decide. A diagram became an Abstraction, an illustration drawn in characters that any book may have, and a figure of one of its drawings became a Drawing, while the plate it stands on in the Illustrator kept its name. The reader became what a reader leaves behind, which the language of books had named centuries ago, and the modes are to go with book view, since every book is read one way, in its three regions; they are struck in the model and stand in the code until then.</div><div class="pd-paragraph pa-margin">A subclass is a sentence that has to be true, and true is not enough on its own: a cover is a chapter, in English, and the Cover is still a type, because a class would have had every other kind of chapter written again beneath it. Where two things wanted one name, one of them is to take a longer one, as the book of designs is to become the Design Book and leave Design to the illustration. Drawing or Plate, Design Book or Sketchbook, Sketch or Screen, Object Model or Class Hierarchy, Frontispiece and Picture are open, as are the names of the tree's rows.</div></div><div class="pd-section"><a href="#a-digital-native" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="a-digital-native" class="pd-sentence pd-heading pa-referent pa-reference pa-self-reference pa-margin">A Digital Native</div></a><div class="pd-paragraph pa-margin">A book in this library is to live up to the nature of its subject, so every book here is a digital native. None of them was digitized, none has an analogue equivalent and none is to have an analogue copy, since a figure whose state changes the text that tells it, a note kept by its place and a chapter that holds its own design would not survive being printed. The library is <a href="/inexplicable-phenomena/public-identity/#my-dedication" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-quiet pa-reference">dedicated to Douglas Hofstadter</span></a>, and its fixed points, this chapter among them, are an homage to Gödel, Escher, Bach, a book that has never been digitized, reflected here in the mirror of metaphorical media.</div></div><div class="pd-paragraph pd-listing pd-viewer pd-illustration"></div><div class="pd-paragraph pd-listing pd-abstraction pd-illustration"></div></div><div class="pd-paragraph pd-navigation"><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">◁</span></a><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">☐</span></a><a href="/inexplicable-phenomena/public-designs/#designs" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">▷</span></a></div></div><div class="pd-paragraph pd-illustrator"><div class="pd-paragraph pd-listing-bar pd-illustrator-bar pa-margin"><button type="button" aria-pressed="false" class="pd-word pd-file-tab"><span class="pd-mark">‹›</span>page.html</button><button type="button" aria-pressed="true" class="pd-word pd-file-tab"><span class="pd-mark">‹›</span>abstraction.txt</button><span class="pd-modes"><button type="button" aria-pressed="false" aria-label="light illustrations" class="pd-word pd-switch pd-light-switch"><span class="pd-dark"></span><span class="pd-light"></span></button><button type="button" aria-label="open this tab in a browser tab of its own" class="pd-word pd-pop-out"></button><button type="button" aria-pressed="false" aria-label="slide the illustrator over the words" class="pd-word pd-switch pd-slide"></button></span></div><div class="pd-illustrations"><div class="pd-paragraph pd-listing pd-abstraction pd-illustration"><div class="pd-plates"><section class="pd-plate" data-drawing="Regions" style="--columns: 71;"><span class="pd-plate-note"></span><p class="pd-head"><a class="pd-on" href="#books--regions">[ Regions ]</a></p><pre class="pd-art">  <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">┌──────┐</a>                                                             
+</pre><p class="pd-caption"><span class="pd-label">Figure 13</span>The first name, and the name of the thing</p></section></div><div class="pd-paragraph pa-margin">A name says what a thing is, in a word anyone already uses, and most of the first names here were names of the screen. A viewer became the Illustrator once it was clear that what it holds is whatever illustrates a point, files among them, and the Viewer that shows a design on its devices is to become a Sketch, or a Screen. A sidebar became the Content Tree, since it is a table of contents, and the tree then took its place inside a Navigator, because where a thing stands is the Book's to decide. A diagram became an Abstraction, an illustration drawn in characters that any book may have, and a figure of one of its drawings became a Drawing, while the plate it stands on in the Illustrator kept its name. The reader became what a reader leaves behind, which the language of books had named centuries ago, and the modes are to go with book view, since every book is read one way, in its three regions; they are struck in the model and stand in the code until then.</div><div class="pd-paragraph pa-margin">A subclass is a sentence that has to be true, and true is not enough on its own: a cover is a chapter, in English, and the Cover is still a type, because a class would have had every other kind of chapter written again beneath it. Where two things wanted one name, one of them is to take a longer one, as the book of designs is to become the Design Book and leave Design to the illustration. Drawing or Plate, Design Book or Sketchbook, Sketch or Screen, Object Model or Class Hierarchy, Frontispiece and Picture are open, as are the names of the tree's rows.</div></div><div class="pd-section"><a href="#a-digital-native" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="a-digital-native" class="pd-sentence pd-heading pa-referent pa-reference pa-self-reference pa-margin">A Digital Native</div></a><div class="pd-paragraph pa-margin">A book in this library is to live up to the nature of its subject, so every book here is a digital native. None of them was digitized, none has an analogue equivalent and none is to have an analogue copy, since a figure whose state changes the text that tells it, a note kept by its place and a chapter that holds its own design would not survive being printed. The library is <a href="/inexplicable-phenomena/public-identity/#my-dedication" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-quiet pa-reference">dedicated to Douglas Hofstadter</span></a>, and its fixed points, this chapter among them, are an homage to Gödel, Escher, Bach, a book that has never been digitized, reflected here in the mirror of metaphorical media.</div></div><div class="pd-paragraph pd-listing pd-viewer pd-illustration"></div><div class="pd-paragraph pd-listing pd-abstraction pd-illustration"></div></div><div class="pd-paragraph pd-navigation"><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">◁</span></a><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">☐</span></a><a href="/inexplicable-phenomena/public-designs/#designs" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">▷</span></a></div></div><div class="pd-paragraph pd-illustrator"><div class="pd-paragraph pd-listing-bar pd-illustrator-bar pa-margin"><button type="button" aria-pressed="false" class="pd-word pd-file-tab"><span class="pd-mark">‹›</span>design.html</button><button type="button" aria-pressed="true" class="pd-word pd-file-tab"><span class="pd-mark">‹›</span>abstraction.txt</button><span class="pd-modes"><button type="button" aria-pressed="false" aria-label="light illustrations" class="pd-word pd-switch pd-light-switch"><span class="pd-dark"></span><span class="pd-light"></span></button><button type="button" aria-label="open this tab in a browser tab of its own" class="pd-word pd-pop-out"></button><button type="button" aria-pressed="false" aria-label="slide the illustrator over the words" class="pd-word pd-switch pd-slide"></button></span></div><div class="pd-illustrations"><div class="pd-paragraph pd-listing pd-abstraction pd-illustration"><div class="pd-plates"><section class="pd-plate" data-drawing="Regions" style="--columns: 71;"><span class="pd-plate-note"></span><p class="pd-head"><a class="pd-on" href="#books--regions">[ Regions ]</a></p><pre class="pd-art">  <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">┌──────┐</a>                                                             
   <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">│</a><span class="pd-in"><a class="" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover."> </a><a class="pd-n pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">Book</a><a class="" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover."> </a></span><a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">│</a>  <a class="pd-b pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-editors" target="_blank" rel="noopener" title="This is said of a book.">‹</a><a class="pd-t pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-editors" target="_blank" rel="noopener" title="This is said of a book.">Layout</a><a class="pd-b pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-editors" target="_blank" rel="noopener" title="This is said of a book.">›</a>  <span class="pd-c">three</span> <span class="pd-c">regions,</span> <span class="pd-c">side</span> <span class="pd-c">by</span> <span class="pd-c">side</span>                      
   <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">└──┬───┘</a>                                                             
      <span class="pd-l">├──</span> <span class="pd-x pd-d">◆</span> <span class="pd-r pd-d">has</span> <span class="pd-r pd-d">one</span> <span class="pd-d">──</span> <a class="pd-n pd-tw pd-p" href="/inexplicable-phenomena/public-designs/#books" target="_blank" rel="noopener">Navigator</a>     <span class="pd-c">shows</span> <span class="pd-c">the</span> <a class="pd-n pd-ty" href="/inexplicable-phenomena/public-reference-manual/#on-contents" target="_blank" rel="noopener" title="A table of contents is said of a chapter.">Contents</a>                 
@@ -1079,7 +1093,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
     
   
 
-<script type="application/json" id="design-knobs">{"options":[{"id":"as-it-stands","label":"Books as it stands","note":"The chapter as the library draws it today.","set":{}},{"id":"the-gist","label":"The gist first","note":"Each paragraph’s first sentence, its sections in the Navigator, names lit across words and figures, and every figure with its key.","set":{"depth":"glance","index":true,"lighting":true,"figure":"key","legend":"changing"}},{"id":"follow","label":"Follow one idea","note":"Press a name in the words or a figure, and only what speaks of it stays.","set":{"thread":true,"lighting":true,"depth":"glance"}},{"id":"outline","label":"Only the outline","note":"Headings and figures, no words at all.","set":{"depth":"outline","index":true}},{"id":"described","label":"Descriptions that change","note":"The regions figure’s description stands below it and changes as you press it.","set":{"legend":"changing"}},{"id":"highlighted","label":"Descriptions highlighted","note":"All its descriptions stand below it, and the one for what you pressed is highlighted.","set":{"legend":"highlighted","accent":"underline"}},{"id":"full-width","label":"Full-width figures","note":"Every figure as a band the width of the page.","set":{"figure":"band"}},{"id":"with-keys","label":"Figures with their keys","note":"Every name a figure shows, with its meaning, lit together as you point.","set":{"figure":"key"}},{"id":"keeping-place","label":"Keeping your place","note":"What you have read is marked, the sections fill as you read, and the page remembers where you were.","set":{"place":true,"index":true}}],"controls":[{"id":"legend","label":"Description","type":"select","value":"caption","choices":[["caption","In the figure, as today"],["changing","Below, changing with the figure"],["highlighted","Below, highlighted as it changes"]]},{"id":"marker","label":"Indicator","type":"select","value":"line","choices":[["line","A line beside it"],["mark","A small page beside it"],["none","None"]]},{"id":"accent","label":"Highlight","type":"select","value":"darker","choices":[["darker","Darker"],["underline","Underlined"],["shaded","Shaded"]]},{"id":"depth","label":"Depth","type":"select","value":"read","choices":[["read","Read: everything"],["glance","Glance: first sentences"],["outline","Outline: headings and figures"]]},{"id":"figure","label":"Figures","type":"select","value":"today","choices":[["today","As today"],["band","Full width"],["key","Full width, with their keys"]]},{"id":"index","label":"Sections in the Navigator","type":"toggle","value":false},{"id":"lighting","label":"Lighting: a name lights in the figures","type":"toggle","value":false},{"id":"thread","label":"Thread: press a name to follow it","type":"toggle","value":false},{"id":"place","label":"Place: what you have read","type":"toggle","value":false}]}</script>
+<script type="application/json" id="design-knobs">{"options":[{"id":"as-it-stands","label":"Books as it stands","note":"The chapter as the library draws it today.","set":{}},{"id":"the-gist","label":"The gist first","note":"Each paragraph’s first sentence, its sections in the Navigator, names lit across words and figures, and every figure with its key.","set":{"depth":"glance","index":true,"lighting":true,"figure":"key","legend":"changing"}},{"id":"follow","label":"Follow one idea","note":"Press a name in the words or a figure, and only what speaks of it stays.","set":{"thread":true,"lighting":true,"depth":"glance"}},{"id":"outline","label":"Only the outline","note":"Headings and figures, no words at all.","set":{"depth":"outline","index":true}},{"id":"described","label":"Descriptions that change","note":"The regions figure’s description stands below it and changes as you press it.","set":{"legend":"changing"}},{"id":"highlighted","label":"Descriptions highlighted","note":"All its descriptions stand below it, and the one for what you pressed is highlighted.","set":{"legend":"highlighted","accent":"underline"}},{"id":"full-width","label":"Full-width figures","note":"Every figure as a band the width of the page.","set":{"figure":"band"}},{"id":"with-keys","label":"Figures with their keys","note":"Every name a figure shows, with its meaning, lit together as you point.","set":{"figure":"key"}},{"id":"core","label":"Core sentences","note":"The simpler sentence inside each paragraph stands out, a few words accented, the rest dimmed. Ana’s idea.","set":{"core":true}},{"id":"paragraph-tools","label":"Tools at a paragraph’s end","note":"Point at a paragraph: a highlighter, its core alone, and reset, off the end of its last line. Select words, then the highlighter.","set":{"tools":true}},{"id":"keeping-place","label":"Keeping your place","note":"What you have read is marked, the sections fill as you read, and the page remembers where you were.","set":{"place":true,"index":true}}],"controls":[{"id":"legend","label":"Description","type":"select","value":"caption","choices":[["caption","In the figure, as today"],["changing","Below, changing with the figure"],["highlighted","Below, highlighted as it changes"]]},{"id":"marker","label":"Indicator","type":"select","value":"line","choices":[["line","A line beside it"],["mark","A small page beside it"],["none","None"]]},{"id":"accent","label":"Highlight","type":"select","value":"darker","choices":[["darker","Darker"],["underline","Underlined"],["shaded","Shaded"]]},{"id":"depth","label":"Depth","type":"select","value":"read","choices":[["read","Read: everything"],["glance","Glance: first sentences"],["outline","Outline: headings and figures"]]},{"id":"figure","label":"Figures","type":"select","value":"today","choices":[["today","As today"],["band","Full width"],["key","Full width, with their keys"]]},{"id":"index","label":"Sections in the Navigator","type":"toggle","value":false},{"id":"lighting","label":"Lighting: a name lights in the figures","type":"toggle","value":false},{"id":"thread","label":"Thread: press a name to follow it","type":"toggle","value":false},{"id":"place","label":"Place: what you have read","type":"toggle","value":false},{"id":"core","label":"Core sentences","type":"toggle","value":false},{"id":"tools","label":"Tools at a paragraph’s end","type":"toggle","value":false}]}</script>
 <script>
 (() => {
     const knobs = JSON.parse(document.getElementById('design-knobs').textContent);
@@ -1190,6 +1204,150 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
             mark.classList.add('pa-absent');
             paragraph.append(mark, detail);
         }
+
+        const wrap = (root, start, end, className) => {
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const pieces = [];
+            let at = 0;
+            for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+                const length = node.textContent.length;
+                const from = Math.max(start, at);
+                const to = Math.min(end, at + length);
+                if (from < to) pieces.push([node, from - at, to - at]);
+                at += length;
+                if (at >= end) break;
+            }
+            const made = [];
+            for (const [node, from, to] of pieces) {
+                let target = node;
+                if (from > 0) target = target.splitText(from);
+                if (to - from < target.textContent.length) target.splitText(to - from);
+                const span = make('span', className);
+                target.parentNode.insertBefore(span, target);
+                span.append(target);
+                made.push(span);
+            }
+            return made;
+        };
+        const unwrap = spans => {
+            for (const span of spans) {
+                const parent = span.parentNode;
+                if (parent === null) continue;
+                while (span.firstChild) parent.insertBefore(span.firstChild, span);
+                span.remove();
+                parent.normalize();
+            }
+        };
+        const keyOf = paragraph => paragraph.textContent.replace(/\s+/gu, ' ').trim().slice(0, 48);
+        const cores = [[["Every book in this library is to be read the same way, through three regions","A book is layout, and its chapters are its logical parts"],["three regions","logical parts"]],[["Each region is something the library already had a word for.","Everything else is what a reader leaves behind"],["already had a word for","leaves behind"]],[["The Illustrator beside this chapter holds the two halves of the design.","A design chapter wants all three"],["two halves","all three"]],[["Each drawing also stands in this chapter as a figure","So the plates are the chapter's illustrated contents"],["illustrated contents"]],[["Nothing a drawing links to is remembered.","only the names are checked."],["remembered","only the names"]],[["A Book has one Cover, one Synopsis, one table of Contents and one Theme, and it holds its Chapters","Those are the parts anyone would name if asked what a book is"],["anyone would name"]],[["A Reference Manual is a Book with parts","a reference manual is a book."],["with parts"]],[["the library's Book is subclassed once, at the base","The chapter is, because a chapter has kinds."],["subclassed once","has kinds"]],[["Everything a book draws is a writing, and each writing holds the next","What varies from book to book is said of a writing"],["holds the next","said of a writing"]],[["A Chapter has one Title","Its kinds are types said of it","Any chapter carries any of them with no line written"],["types said of it"]],[["Had the kinds been subclasses","That is the parallel hierarchy","The package had already answered the question with composition."],["parallel hierarchy","composition"]],[["The Book decides where a thing is drawn and the type says what it is","it can never replace what its writing writes"],["never replace"]],[["An Annotation is anything said of a writing, and it confers one property, the one its class is named for."],["one property"]],[["An annotation has four powers and no others."],["four powers"]],[["The Navigator is the one a reader finds their way with","the tree says where a reader is"],["finds their way","where a reader is"]],[["The tree is drawn almost exactly as a code editor draws its file tree","The file tree is the inspiration for the control and never its semantics"],["inspiration for the control"]],[["Its look is an Option of the Book","Whisper is the one in use."],["Whisper"]],[["The Illustrator is the instrument a chapter illustrates its point with"],["illustrates its point"]],[["So there is one Illustrator, composed of whatever illustrations the open chapter has"],["one Illustrator"]],[["On the screen the Illustrator is a container.","Left and Right move through them while Up and Down move the Page"],["a container"]],[["No hook holds state anywhere in the instrument.","a press costs one paint and remounts nothing."],["one paint"]],[["A Drawing is the figure this design adds to every book.","a good page often has both."],["often has both"]],[["Every kind in this chapter answers to the same test","Only a kind that needs what a class alone gives","becomes a class"],["the same test"]],[["The Drawing is that kind.","a drawing is a figure."],["is a figure"]],[["A theme is not a kind of writing.","Every color the theme dedicates is named for something real"],["something real"]],[["Light is the Page and dark is the illustration"],["Light","dark"]],[["A library has four things worth keeping between visits","What is in the library is what the person leaves behind."],["four things","leaves behind"]],[["The library's own words already hold three of the four.","each of them wants to be kept."],["wants to be kept"]],[["So the statefulness of the library is to be one word, said of a writing: kept."],["one word"]],[["A kept note is to be kept by its place"],["by its place"]],[["A Margin is said of a title, a heading, a paragraph or a figure","Reviewing is to be the Option that says a Margin of every writing in the book"],["Reviewing"]],[["A name says what a thing is, in a word anyone already uses","most of the first names here were names of the screen."],["anyone already uses","names of the screen"]],[["A subclass is a sentence that has to be true"],["has to be true"]],[["every book here is a digital native.","The library is dedicated to Douglas Hofstadter"],["digital native"]]];
+        for (const paragraph of prose) {
+            const text = paragraph.textContent;
+            const found = cores.find(([core]) => core.every(one => text.includes(one)));
+            if (found === undefined) continue;
+            for (const one of found[0]) { const start = text.indexOf(one); wrap(paragraph, start, start + one.length, 'pd-core'); }
+            for (const one of found[1]) { const start = text.indexOf(one); wrap(paragraph, start, start + one.length, 'pd-accent'); }
+            paragraph.classList.add('pa-has-core');
+        }
+
+        const stored = () => { try { return JSON.parse(localStorage.getItem('design-highlights') ?? '{}'); } catch { return {}; } };
+        const marks = new Map();
+        const keys = new Map(prose.map(one => [one, keyOf(one)]));
+        const offsetOf = (root, node, offset) => { const range = document.createRange(); range.setStart(root, 0); range.setEnd(node, offset); return range.toString().length; };
+        const clear = paragraph => { unwrap(marks.get(paragraph) ?? []); marks.delete(paragraph); };
+        const highlight = (paragraph, start, end) => {
+            clear(paragraph);
+            const all = stored();
+            if (start === undefined) delete all[keys.get(paragraph)];
+            else {
+                const spans = wrap(paragraph, start, end, 'pd-highlight');
+                for (const span of spans) span.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); highlight(paragraph); });
+                marks.set(paragraph, spans);
+                all[keys.get(paragraph)] = [start, end];
+            }
+            localStorage.setItem('design-highlights', JSON.stringify(all));
+        };
+        const saved = stored();
+        for (const paragraph of prose) {
+            const range = saved[keys.get(paragraph)];
+            if (range !== undefined) highlight(paragraph, range[0], range[1]);
+        }
+
+        const tools = make('div', 'pd-tools');
+        let toolsOn;
+        let armed;
+        const tool = (name, label, run) => {
+            const button = make('button', 'pd-tool pd-tool-' + name);
+            button.type = 'button';
+            button.title = label;
+            button.setAttribute('aria-label', label);
+            button.addEventListener('mousedown', event => event.preventDefault());
+            button.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); run(button); });
+            tools.append(button);
+            return button;
+        };
+        const selected = paragraph => {
+            const selection = getSelection();
+            if (selection === null || selection.isCollapsed || selection.rangeCount === 0) return undefined;
+            const range = selection.getRangeAt(0);
+            if (!paragraph.contains(range.startContainer) || !paragraph.contains(range.endContainer)) return undefined;
+            return [offsetOf(paragraph, range.startContainer, range.startOffset), offsetOf(paragraph, range.endContainer, range.endOffset)];
+        };
+        const apply = (paragraph, range) => {
+            const now = stored()[keys.get(paragraph)];
+            if (now !== undefined && now[0] === range[0] && now[1] === range[1]) highlight(paragraph);
+            else highlight(paragraph, range[0], range[1]);
+            getSelection()?.removeAllRanges();
+        };
+        const pen = tool('highlight', 'highlight what you selected in this paragraph', button => {
+            const range = selected(toolsOn);
+            if (range !== undefined) { apply(toolsOn, range); armed = undefined; button.classList.remove('pa-armed'); return; }
+            armed = armed === toolsOn ? undefined : toolsOn;
+            button.classList.toggle('pa-armed', armed !== undefined);
+        });
+        tool('core', 'only this paragraph’s core', () => toolsOn?.classList.toggle('pa-core-only'));
+        tool('reset', 'reset this paragraph', () => {
+            if (toolsOn === undefined) return;
+            highlight(toolsOn);
+            toolsOn.classList.remove('pa-core-only', 'pa-opened');
+            toolsOn.querySelector('.pd-signifier')?.classList.add('pa-absent');
+        });
+        document.body.append(tools);
+        document.addEventListener('mouseup', () => {
+            if (armed === undefined) return;
+            const range = selected(armed);
+            if (range === undefined) return;
+            apply(armed, range);
+            armed = undefined;
+            pen.classList.remove('pa-armed');
+        });
+        let hiding;
+        const placeTools = paragraph => {
+            const range = document.createRange();
+            range.selectNodeContents(paragraph);
+            const lines = [...range.getClientRects()].filter(one => one.width > 0);
+            const last = lines[lines.length - 1];
+            const box = paragraph.getBoundingClientRect();
+            const width = tools.offsetWidth;
+            const inline = last !== undefined && last.right + 10 + width <= box.right + 44;
+            tools.style.left = (inline ? last.right + 10 : box.right - width) + scrollX + 'px';
+            tools.style.top = (inline ? last.top + (last.height - tools.offsetHeight) / 2 : box.bottom + 2) + scrollY + 'px';
+        };
+        const show = paragraph => {
+            if (document.body.dataset.tools !== 'on') return;
+            clearTimeout(hiding);
+            if (toolsOn !== paragraph && armed !== undefined) { armed = undefined; pen.classList.remove('pa-armed'); }
+            toolsOn = paragraph;
+            tools.classList.add('pa-shown');
+            placeTools(paragraph);
+        };
+        const hide = delay => { clearTimeout(hiding); hiding = setTimeout(() => { if (armed === undefined) tools.classList.remove('pa-shown'); }, delay); };
+        for (const paragraph of prose) {
+            paragraph.addEventListener('mouseenter', () => show(paragraph));
+            paragraph.addEventListener('mouseleave', () => hide(700));
+        }
+        tools.addEventListener('mouseenter', () => clearTimeout(hiding));
+        tools.addEventListener('mouseleave', () => hide(400));
+        addEventListener('scroll', () => { if (tools.classList.contains('pa-shown') && toolsOn !== undefined) placeTools(toolsOn); }, { passive: true });
 
         const sections = [...chapter.querySelectorAll('.pd-section')].filter(section => section.querySelector('.pd-heading') !== null && !inFigure(section));
         const tree = document.querySelector('.pd-book > .pd-container:has(.pa-table-of-contents)');
