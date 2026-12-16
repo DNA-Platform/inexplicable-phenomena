@@ -31,6 +31,7 @@ const kept = await page.evaluate(() => {
     return atom?.notes || '{}';
 });
 const notes = JSON.parse(kept);
+Object.assign(notes, JSON.parse(await page.evaluate(() => localStorage.getItem('design-notes') || '{}')));
 const names = Object.keys(notes).filter(name => only.length === 0 || only.includes(name));
 
 console.log(`# Notes harvested ${new Date().toLocaleDateString('en-CA')} from ${page.url()}, ${tabs.length} tabs of the library open\n`);
@@ -67,6 +68,12 @@ if (clearing && names.length > 0) {
             one.expanded = JSON.stringify(JSON.parse(one.expanded || '[]').filter(place => !going.includes(place)));
         }
         localStorage.setItem('$Chemistry.hydration', JSON.stringify(held));
+        const designs = JSON.parse(localStorage.getItem('design-notes') ?? '{}');
+        const leaving = only.length === 0 ? Object.keys(designs) : only.filter(place => place in designs);
+        for (const place of leaving) delete designs[place];
+        count += leaving.length;
+        left += Object.keys(designs).length;
+        localStorage.setItem('design-notes', JSON.stringify(designs));
         return { count, left };
     }, only);
     await Promise.all(tabs.map(one => one.reload({ waitUntil: 'domcontentloaded' }).catch(() => undefined)));

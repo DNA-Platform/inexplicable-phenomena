@@ -34,31 +34,32 @@ await new Promise(resolve => setTimeout(resolve, 600));
 const result = await page.evaluate(given => {
     const held = JSON.parse(localStorage.getItem('$Chemistry.hydration') ?? '{}');
     const atom = Object.values(held).find(one => typeof one?.notes === 'string');
-    if (atom === undefined) return { error: 'no notes are kept in this browser' };
-    const notes = JSON.parse(atom.notes || '{}');
-    const open = new Set(JSON.parse(atom.expanded || '[]'));
+    const notes = JSON.parse(atom?.notes || '{}');
+    const designs = JSON.parse(localStorage.getItem('design-notes') ?? '{}');
+    const open = new Set(JSON.parse(atom?.expanded || '[]'));
     const unfound = [];
     let written = 0;
     for (const answer of given) {
+        const store = answer.place.split(' / ')[0].endsWith(' design') ? designs : notes;
         if (typeof answer.set === 'string') {
             if (answer.set === '') {
-                delete notes[answer.place];
+                delete store[answer.place];
                 open.delete(answer.place);
             } else {
-                notes[answer.place] = answer.set;
+                store[answer.place] = answer.set;
                 open.add(answer.place);
             }
             written += 1;
             continue;
         }
-        const note = notes[answer.place];
+        const note = store[answer.place];
         const line = `[${answer.by}: ${answer.text}]`;
         if (note?.includes(line)) {
             open.add(answer.place);
             continue;
         }
         if (answer.after === '') {
-            notes[answer.place] = note === undefined || note === '' ? line : `${note}\n${line}`;
+            store[answer.place] = note === undefined || note === '' ? line : `${note}\n${line}`;
             open.add(answer.place);
             written += 1;
             continue;
@@ -74,14 +75,17 @@ const result = await page.evaluate(given => {
         }
         const end = found + answer.after.length;
         const rest = note.slice(end).replace(/^[ \t]+/u, '');
-        notes[answer.place] = `${note.slice(0, end)}\n${line}${rest.startsWith('\n') || rest === '' ? '' : '\n'}${rest}`;
+        store[answer.place] = `${note.slice(0, end)}\n${line}${rest.startsWith('\n') || rest === '' ? '' : '\n'}${rest}`;
         open.add(answer.place);
         written += 1;
     }
-    atom.notes = JSON.stringify(notes);
-    atom.expanded = JSON.stringify([...open].filter(place => place in notes));
-    atom.shown = true;
-    delete atom.answers;
+    localStorage.setItem('design-notes', JSON.stringify(designs));
+    if (atom !== undefined) {
+        atom.notes = JSON.stringify(notes);
+        atom.expanded = JSON.stringify([...open].filter(place => place in notes));
+        atom.shown = true;
+        delete atom.answers;
+    }
     localStorage.setItem('$Chemistry.hydration', JSON.stringify(held));
     return { written, unfound };
 }, given);

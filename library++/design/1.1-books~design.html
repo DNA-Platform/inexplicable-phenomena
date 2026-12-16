@@ -734,6 +734,30 @@ body:not([data-tools="on"]) .pd-tools { display: none; }
 .pd-tool-highlight.pa-armed { border-color: #1f8a80; box-shadow: 0 0 0 2px color-mix(in oklch, #81d8d0 45%, transparent); }
 .pd-tool-core::before { content: ''; position: absolute; left: 3px; right: 3px; top: 6px; height: 2px; background: #3d4645; box-shadow: 0 -3px 0 color-mix(in srgb, #3d4645 30%, white), 0 3px 0 color-mix(in srgb, #3d4645 30%, white); }
 .pd-tool-reset::before { content: '↺'; position: absolute; inset: 0; font: 11px/14px system-ui, sans-serif; text-align: center; color: #3d4645; }
+.pd-noteable { position: relative; }
+.pd-design-square { position: absolute; z-index: 5; top: 4px; right: -24px; box-sizing: border-box; width: 13px; height: 13px; padding: 0; border: 1.5px solid #81d8d0; border-radius: 1px; background: none; cursor: pointer; opacity: 0; transition: opacity .15s ease; }
+.pd-noteable:hover > .pd-design-square, .pd-design-square.pa-noted, .pd-design-square:focus-visible { opacity: 1; }
+.pd-design-square.pa-noted { background: #81d8d0; }
+.pd-design-note { display: block; box-sizing: border-box; width: 100%; min-height: 54px; margin: 6px 0 12px; padding: 8px 10px; border: 1px solid #81d8d0; border-radius: 3px; background: color-mix(in oklch, #81d8d0 8%, white); font: 13px/1.45 Georgia, serif; color: #3d4645; resize: none; overflow: hidden; }
+.pd-design-note[hidden] { display: none; }
+.pd-adjust .pd-design-square { top: 7px; right: 6px; }
+.pd-adjust .pd-design-note { margin: 2px 0 8px; background: oklch(0.235 0.022 222.6); color: #d6e1e3; font: 12px/1.4 system-ui, sans-serif; }
+.pd-adjust-whole { margin: 0 0 6px; padding: 6px 24px 6px 8px; border: 1px dashed rgb(214 225 227 / .25); border-radius: 4px; font-size: 11.5px; color: oklch(0.78 0.03 190); }
+.pd-option-row { position: relative; }
+.pd-option-row > button[data-option] { padding-right: 24px !important; }
+.pd-adjust-options .pd-design-square { display: block; width: 13px; height: 13px; padding: 0; border: 1.5px solid #81d8d0; border-radius: 1px; background: none; }
+.pd-adjust-options .pd-design-square.pa-noted { background: #81d8d0; }
+.pd-adjust-options .pd-design-square:hover { background: color-mix(in oklch, #81d8d0 40%, transparent); }
+body[data-focus="on"] .pd-prose.pa-focusing .pd-sentence-part:not(.pa-focus) { color: color-mix(in srgb, #3d4645 40%, white); }
+body[data-focus="on"] .pd-prose.pa-focusing a { color: inherit; }
+body[data-focus="on"] .pd-prose.pa-focusing .pa-focus { color: #3d4645; }
+body[data-focus="on"] .pd-prose.pa-focusing .pa-focus a { color: #1f4e79; }
+body[data-define="on"] .pd-prose a.pd-defined { text-decoration: underline dotted color-mix(in oklch, #81d8d0 80%, #3d4645) 1.5px; text-underline-offset: 4px; }
+.pd-definition { position: absolute; z-index: 30; max-width: 320px; padding: 7px 10px; border-left: 2px solid #81d8d0; border-radius: 2px; background: #fbfdfd; box-shadow: 0 8px 22px -10px rgb(0 0 0 / .35); font: 13px/1.4 Georgia, serif; color: #3d4645; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.pd-definition b { font-weight: normal; color: #060709; }
+.pd-definition.pa-shown { opacity: 1; }
+.pd-adjust-options h4 { margin: 12px 0 4px; }
+.pd-adjust-options h4:first-child { margin-top: 4px; }
 .pd-key { display: none; }
 body[data-figure="key"] .pd-drawing { justify-content: flex-start; }
 body[data-figure="key"] .pd-key { display: block; flex: 1 1 190px; min-width: 190px; max-width: 360px; margin: 0; padding: 4px 0 0; font: 400 12px/1.45 Georgia, serif; color: color-mix(in oklch, var(--glow) 80%, var(--night)); }
@@ -1093,7 +1117,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
     
   
 
-<script type="application/json" id="design-knobs">{"options":[{"id":"as-it-stands","label":"Books as it stands","note":"The chapter as the library draws it today.","set":{}},{"id":"the-gist","label":"The gist first","note":"Each paragraph’s first sentence, its sections in the Navigator, names lit across words and figures, and every figure with its key.","set":{"depth":"glance","index":true,"lighting":true,"figure":"key","legend":"changing"}},{"id":"follow","label":"Follow one idea","note":"Press a name in the words or a figure, and only what speaks of it stays.","set":{"thread":true,"lighting":true,"depth":"glance"}},{"id":"outline","label":"Only the outline","note":"Headings and figures, no words at all.","set":{"depth":"outline","index":true}},{"id":"described","label":"Descriptions that change","note":"The regions figure’s description stands below it and changes as you press it.","set":{"legend":"changing"}},{"id":"highlighted","label":"Descriptions highlighted","note":"All its descriptions stand below it, and the one for what you pressed is highlighted.","set":{"legend":"highlighted","accent":"underline"}},{"id":"full-width","label":"Full-width figures","note":"Every figure as a band the width of the page.","set":{"figure":"band"}},{"id":"with-keys","label":"Figures with their keys","note":"Every name a figure shows, with its meaning, lit together as you point.","set":{"figure":"key"}},{"id":"core","label":"Core sentences","note":"The simpler sentence inside each paragraph stands out, a few words accented, the rest dimmed. Ana’s idea.","set":{"core":true}},{"id":"paragraph-tools","label":"Tools at a paragraph’s end","note":"Point at a paragraph: a highlighter, its core alone, and reset, off the end of its last line. Select words, then the highlighter.","set":{"tools":true}},{"id":"keeping-place","label":"Keeping your place","note":"What you have read is marked, the sections fill as you read, and the page remembers where you were.","set":{"place":true,"index":true}}],"controls":[{"id":"legend","label":"Description","type":"select","value":"caption","choices":[["caption","In the figure, as today"],["changing","Below, changing with the figure"],["highlighted","Below, highlighted as it changes"]]},{"id":"marker","label":"Indicator","type":"select","value":"line","choices":[["line","A line beside it"],["mark","A small page beside it"],["none","None"]]},{"id":"accent","label":"Highlight","type":"select","value":"darker","choices":[["darker","Darker"],["underline","Underlined"],["shaded","Shaded"]]},{"id":"depth","label":"Depth","type":"select","value":"read","choices":[["read","Read: everything"],["glance","Glance: first sentences"],["outline","Outline: headings and figures"]]},{"id":"figure","label":"Figures","type":"select","value":"today","choices":[["today","As today"],["band","Full width"],["key","Full width, with their keys"]]},{"id":"index","label":"Sections in the Navigator","type":"toggle","value":false},{"id":"lighting","label":"Lighting: a name lights in the figures","type":"toggle","value":false},{"id":"thread","label":"Thread: press a name to follow it","type":"toggle","value":false},{"id":"place","label":"Place: what you have read","type":"toggle","value":false},{"id":"core","label":"Core sentences","type":"toggle","value":false},{"id":"tools","label":"Tools at a paragraph’s end","type":"toggle","value":false}]}</script>
+<script type="application/json" id="design-knobs">{"options":[{"id":"as-it-stands","group":"The page","label":"Books as it stands","note":"The chapter as the library draws it today.","set":{}},{"id":"described","group":"The page","label":"Descriptions that change","note":"The regions figure’s description stands below it and changes as you press it.","set":{"legend":"changing"}},{"id":"highlighted","group":"The page","label":"Descriptions highlighted","note":"All its descriptions stand below it, and the one for what you pressed is highlighted.","set":{"legend":"highlighted","accent":"underline"}},{"id":"full-width","group":"The page","label":"Full-width figures","note":"Every figure as a band the width of the page.","set":{"figure":"band"}},{"id":"with-keys","group":"The page","label":"Figures with their keys","note":"Every name a figure shows, with its meaning, lit together as you point.","set":{"figure":"key"}},{"id":"the-gist","group":"Interactive Reading","label":"The gist first","note":"Each paragraph’s first sentence, its sections in the Navigator, names lit across words and figures, and every figure with its key.","set":{"depth":"glance","index":true,"lighting":true,"figure":"key","legend":"changing"}},{"id":"core","group":"Interactive Reading","label":"Core sentences","note":"The simpler sentence inside each paragraph stands out, a few key words accented, the rest dimmed. Ana’s idea.","set":{"core":true}},{"id":"focus","group":"Interactive Reading","label":"A sentence in focus","note":"The sentence under the pointer stays in the ink and the rest of its paragraph steps back.","set":{"focus":true}},{"id":"definitions","group":"Interactive Reading","label":"Definitions on a term","note":"Point at a term the figures name, and its meaning appears beneath it.","set":{"define":true}},{"id":"paragraph-tools","group":"Interactive Reading","label":"Tools at a paragraph’s end","note":"Point at a paragraph: a highlighter, its core alone, and reset, off the end of its last line. Select words, then the highlighter.","set":{"tools":true}},{"id":"follow","group":"Interactive Reading","label":"Follow one idea","note":"Press a name in the words or a figure, and only what speaks of it stays.","set":{"thread":true,"lighting":true,"depth":"glance"}},{"id":"outline","group":"Interactive Reading","label":"Only the outline","note":"Headings and figures, no words at all.","set":{"depth":"outline","index":true}},{"id":"keeping-place","group":"Interactive Reading","label":"Keeping your place","note":"What you have read is marked, the sections fill as you read, and the page remembers where you were.","set":{"place":true,"index":true}},{"id":"everything","group":"Interactive Reading","label":"All of Interactive Reading","note":"Core sentences, a sentence in focus, definitions, the tools at a paragraph’s end, lighting and your place, together.","set":{"core":true,"focus":true,"define":true,"tools":true,"lighting":true,"place":true,"index":true}}],"controls":[{"id":"legend","label":"Description","type":"select","value":"caption","choices":[["caption","In the figure, as today"],["changing","Below, changing with the figure"],["highlighted","Below, highlighted as it changes"]]},{"id":"marker","label":"Indicator","type":"select","value":"line","choices":[["line","A line beside it"],["mark","A small page beside it"],["none","None"]]},{"id":"accent","label":"Highlight","type":"select","value":"darker","choices":[["darker","Darker"],["underline","Underlined"],["shaded","Shaded"]]},{"id":"figure","label":"Figures","type":"select","value":"today","choices":[["today","As today"],["band","Full width"],["key","Full width, with their keys"]]},{"id":"depth","label":"Depth","type":"select","value":"read","choices":[["read","Read: everything"],["glance","Glance: first sentences"],["outline","Outline: headings and figures"]]},{"id":"core","label":"Core sentences","type":"toggle","value":false},{"id":"focus","label":"A sentence in focus","type":"toggle","value":false},{"id":"define","label":"Definitions on a term","type":"toggle","value":false},{"id":"tools","label":"Tools at a paragraph’s end","type":"toggle","value":false},{"id":"index","label":"Sections in the Navigator","type":"toggle","value":false},{"id":"lighting","label":"Lighting: a name lights in the figures","type":"toggle","value":false},{"id":"thread","label":"Thread: press a name to follow it","type":"toggle","value":false},{"id":"place","label":"Place: what you have read","type":"toggle","value":false}]}</script>
 <script>
 (() => {
     const knobs = JSON.parse(document.getElementById('design-knobs').textContent);
@@ -1109,6 +1133,44 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
         if (className) element.className = className;
         if (text !== undefined) element.textContent = text;
         return element;
+    };
+
+    const designName = 'Books design';
+    const designNotes = {
+        all: () => { try { return JSON.parse(localStorage.getItem('design-notes') ?? '{}'); } catch { return {}; } },
+        write: (place, text) => {
+            const all = designNotes.all();
+            if (text.trim() === '') delete all[place];
+            else all[place] = text;
+            localStorage.setItem('design-notes', JSON.stringify(all));
+        },
+    };
+    const noteable = (element, place, holder = element, after = element) => {
+        const square = make('button', 'pd-design-square');
+        square.type = 'button';
+        square.title = 'a note';
+        square.setAttribute('aria-label', 'a note on ' + place);
+        const card = make('textarea', 'pd-note pd-design-note');
+        card.setAttribute('aria-label', 'the note on ' + place);
+        card.value = designNotes.all()[place] ?? '';
+        card.hidden = card.value.trim() === '';
+        const size = () => { card.style.height = 'auto'; card.style.height = card.scrollHeight + 2 + 'px'; };
+        const sync = () => square.classList.toggle('pa-noted', card.value.trim() !== '');
+        card.addEventListener('input', () => { designNotes.write(place, card.value); sync(); size(); });
+        card.addEventListener('blur', () => designNotes.write(place, card.value));
+        card.addEventListener('keydown', event => { if (event.key === 'Escape') { event.stopPropagation(); card.blur(); card.hidden = card.value.trim() === ''; } });
+        square.addEventListener('mousedown', event => event.preventDefault());
+        square.addEventListener('click', event => {
+            event.preventDefault();
+            event.stopPropagation();
+            card.hidden = !card.hidden;
+            if (!card.hidden) { size(); card.focus(); }
+        });
+        element.classList.add('pd-noteable');
+        holder.append(square);
+        after.after(card);
+        sync();
+        if (!card.hidden) requestAnimationFrame(size);
     };
 
     const setup = () => {
@@ -1247,6 +1309,54 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
             for (const one of found[0]) { const start = text.indexOf(one); wrap(paragraph, start, start + one.length, 'pd-core'); }
             for (const one of found[1]) { const start = text.indexOf(one); wrap(paragraph, start, start + one.length, 'pd-accent'); }
             paragraph.classList.add('pa-has-core');
+        }
+
+        const boundary = /[.!?](?=\s+[A-Z\u201c"(])/gu;
+        prose.forEach(paragraph => {
+            const text = paragraph.textContent;
+            const ends = [...text.matchAll(boundary)].map(found => found.index + 1);
+            let start = 0;
+            [...ends, text.length].forEach((end, at) => {
+                if (end <= start) return;
+                for (const span of wrap(paragraph, start, end, 'pd-sentence-part')) span.dataset.sentence = String(at);
+                start = end;
+            });
+            paragraph.addEventListener('mouseover', event => {
+                if (document.body.dataset.focus !== 'on') return;
+                const part = event.target instanceof Element ? event.target.closest('.pd-sentence-part') : null;
+                if (part === null) return;
+                paragraph.classList.add('pa-focusing');
+                for (const one of paragraph.querySelectorAll('.pd-sentence-part')) one.classList.toggle('pa-focus', one.dataset.sentence === part.dataset.sentence);
+            });
+            paragraph.addEventListener('mouseleave', () => {
+                paragraph.classList.remove('pa-focusing');
+                for (const one of paragraph.querySelectorAll('.pa-focus')) one.classList.remove('pa-focus');
+            });
+        });
+
+        const meanings = new Map();
+        const meaningKey = word => word.toLowerCase().replace(/[^a-z ]/gu, '').trim().replace(/s$/u, '');
+        for (const one of chapter.querySelectorAll('.pd-drawing .pd-art [title]')) {
+            const name = one.textContent.replace(/[\u2039\u203a\u00b9]/gu, '').trim();
+            if (name === '' || /^[\u2500-\u257f\s]+$/u.test(name)) continue;
+            if (!meanings.has(meaningKey(name))) meanings.set(meaningKey(name), [name, one.getAttribute('title')]);
+        }
+        const card = make('div', 'pd-definition');
+        document.body.append(card);
+        for (const link of chapter.querySelectorAll('.pd-prose a')) {
+            const found = meanings.get(meaningKey(link.textContent));
+            if (found === undefined) continue;
+            link.classList.add('pd-defined');
+            link.addEventListener('mouseenter', () => {
+                if (document.body.dataset.define !== 'on') return;
+                card.textContent = '';
+                card.append(make('b', '', found[0]), ' ' + found[1]);
+                const box = link.getBoundingClientRect();
+                card.style.left = box.left + scrollX + 'px';
+                card.style.top = box.bottom + scrollY + 6 + 'px';
+                card.classList.add('pa-shown');
+            });
+            link.addEventListener('mouseleave', () => card.classList.remove('pa-shown'));
         }
 
         const stored = () => { try { return JSON.parse(localStorage.getItem('design-highlights') ?? '{}'); } catch { return {}; } };
@@ -1471,6 +1581,14 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
             }
         }
 
+        const titleNode = document.getElementById('books');
+        if (titleNode !== null) noteable(titleNode, designName + ' / 1 Books');
+        const firstWords = element => element.textContent.replace(/[☐↺]/gu, '').replace(/\s+/gu, ' ').trim().split(' ').slice(0, 6).join(' ');
+        const writings = [...chapter.querySelectorAll('.pd-heading, .pd-prose, .pd-drawing, .pd-wireframe')].filter(one => !one.matches('.pd-drawing .pd-heading, .pd-wireframe .pd-heading'));
+        writings.forEach((one, at) => {
+            const name = one.matches('.pd-drawing') ? 'Figure ' + (one.querySelector('.pd-plate')?.dataset.drawing ?? '') : one.matches('.pd-wireframe') ? 'Figure The Three Regions' : firstWords(one);
+            noteable(one, designName + ' / ' + (at + 2) + ' ' + name);
+        });
         return {
             apply: state => {
                 for (const control of knobs.controls) {
@@ -1495,25 +1613,32 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
         let state = { ...defaults, ...kept() };
         const adjust = make('div', 'pd-adjust');
         adjust.append(make('p', 'pd-adjust-title', 'Adjust'));
-        adjust.append(make('h4', '', 'Options'));
+        const whole = make('div', 'pd-adjust-whole', 'A note on the whole design');
+        adjust.append(whole);
+        noteable(whole, designName);
         const options = make('div', 'pd-adjust-options');
         const inputs = new Map();
         const same = option => knobs.controls.every(control => state[control.id] === ({ ...defaults, ...option.set })[control.id]);
         const show = () => {
-            for (const button of options.children) button.setAttribute('aria-pressed', String(same(knobs.options.find(one => one.id === button.dataset.option))));
+            for (const button of options.querySelectorAll('button[data-option]')) button.setAttribute('aria-pressed', String(same(knobs.options.find(one => one.id === button.dataset.option))));
             for (const [id, input] of inputs) {
                 if (input.type === 'checkbox') input.checked = Boolean(state[id]);
                 else input.value = state[id];
             }
         };
         const set = next => { state = next; keep(state); page.apply(state); show(); };
+        let group;
         for (const option of knobs.options) {
+            if (option.group !== group) { options.append(make('h4', '', option.group)); group = option.group; }
             const button = make('button', '', option.label);
             button.type = 'button';
             button.dataset.option = option.id;
             button.append(make('small', '', option.note));
             button.addEventListener('click', () => set({ ...defaults, ...option.set }));
-            options.append(button);
+            const optionRow = make('div', 'pd-option-row');
+            optionRow.append(button);
+            options.append(optionRow);
+            noteable(optionRow, designName + ' / Option: ' + option.label);
         }
         adjust.append(options, make('h4', '', 'Controls'));
         for (const control of knobs.controls) {
@@ -1532,6 +1657,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
             inputs.set(control.id, input);
             row.append(input);
             adjust.append(row);
+            noteable(row, designName + ' / Control: ' + control.label);
         }
         const actions = make('div', 'pd-adjust-actions');
         const action = (label, run) => { const button = make('button', '', label); button.type = 'button'; button.addEventListener('click', run); actions.append(button); };
