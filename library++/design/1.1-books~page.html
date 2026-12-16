@@ -729,30 +729,37 @@ body[data-figure="key"] .pd-key { display: block; flex: 1 1 190px; min-width: 19
 .pd-key-says { display: block; opacity: .8; }
 .pd-key-row.pa-lit-key { background: color-mix(in oklch, #d8c48e 22%, transparent); }
 .pd-plate .pa-lit-key { color: #fff !important; text-shadow: 0 0 6px #d8c48e; }
-html.pa-staged body > *:not(.pd-stage):not(.pd-adjust) { display: none !important; }
-html.pa-staged body { margin: 0; background: #e8edef; }
-.pd-stage { position: fixed; inset: 0 360px 0 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.pd-stage iframe { flex: none; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 0 0 10px #1b2328, 0 30px 60px -20px rgb(0 0 0 / .45); transform-origin: center; }
-.pd-adjust { position: fixed; z-index: 100; inset-block-end: 14px; inset-inline-end: 14px; box-sizing: border-box; width: 330px; max-height: calc(100vh - 28px); overflow: auto; border-radius: 8px; background: oklch(0.27 0.02 219); box-shadow: 0 14px 40px -12px rgb(0 0 0 / .55); font: 400 12.5px/1.35 system-ui, sans-serif; color: #d6e1e3; scrollbar-width: thin; }
-.pd-adjust-head { position: sticky; top: 0; display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: oklch(0.24 0.02 219); }
-.pd-adjust-head b { flex: 1; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+html.pa-staged, html.pa-staged body { height: 100%; }
+html.pa-staged body { display: grid; grid-template-columns: minmax(0, 1fr) 310px; grid-template-rows: 54px minmax(0, 1fr); margin: 0; overflow: hidden; background: #e3e9eb; transition: grid-template-columns .3s ease, grid-template-rows .3s ease; }
+html.pa-staged body > *:not(.pd-stage-bar):not(.pd-stage):not(.pd-adjust):not(.pd-escape) { display: none !important; }
+html.pa-staged.pa-previewing body { grid-template-columns: minmax(0, 1fr) 0; grid-template-rows: 0 minmax(0, 1fr); }
+.pd-stage-bar { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; padding: 0 24px; font: 400 12.5px/1 system-ui, sans-serif; color: #33434a; }
+.pd-stage-name { margin-right: auto; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6b7d84; white-space: nowrap; }
+.pd-stage-bar button { padding: 7px 13px; border: 1px solid #c3cfd3; border-radius: 5px; background: #f5f8f9; font: inherit; color: inherit; cursor: pointer; }
+.pd-stage-bar button:hover { border-color: #8fa3ab; }
+.pd-stage-bar button[aria-pressed="true"] { border-color: #33434a; background: #33434a; color: #fff; }
+.pd-stage-bar .pd-preview-button { margin-left: 16px; border-color: #1f8a80; background: #1f8a80; color: #fff; }
+.pd-stage { grid-column: 1; grid-row: 2; position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.pd-stage iframe { position: absolute; left: 50%; top: 50%; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 0 0 9px #1b2328, 0 26px 50px -18px rgb(0 0 0 / .45); transform-origin: center; transition: box-shadow .3s ease, border-radius .3s ease; }
+html.pa-phone .pd-stage iframe, html.pa-tablet .pd-stage iframe { border-radius: 26px; box-shadow: 0 0 0 13px #1b2328, 0 26px 50px -18px rgb(0 0 0 / .45); }
+html.pa-previewing.pa-desktop .pd-stage iframe { border-radius: 0; box-shadow: none; }
+html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hidden; }
+.pd-escape { position: fixed; z-index: 10; top: 16px; left: 50%; transform: translateX(-50%); padding: 7px 14px; border-radius: 16px; background: rgb(20 28 32 / .84); color: #fff; font: 400 12px/1 system-ui, sans-serif; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+.pd-escape.pa-shown { opacity: 1; }
+.pd-adjust { grid-column: 2; grid-row: 1 / span 2; box-sizing: border-box; min-height: 0; overflow: auto; padding: 16px 16px 20px; background: oklch(0.27 0.02 219); font: 400 12.5px/1.35 system-ui, sans-serif; color: #d6e1e3; scrollbar-width: thin; }
+.pd-adjust-title { margin: 2px 0 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: oklch(0.82 0.02 200); }
 .pd-adjust button, .pd-adjust select { font: inherit; color: inherit; }
-.pd-adjust-head button { padding: 2px 8px; border: 0; border-radius: 3px; background: rgb(214 225 227 / .1); cursor: pointer; }
-.pd-adjust.pa-folded .pd-adjust-body { display: none; }
-.pd-adjust-body { padding: 6px 12px 12px; }
-.pd-adjust h4 { margin: 12px 0 6px; font-size: 10px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: oklch(0.65 0.04 180); }
-.pd-adjust-devices { display: flex; gap: 4px; }
-.pd-adjust-devices button, .pd-adjust-actions button { flex: 1; padding: 5px 6px; border: 1px solid rgb(214 225 227 / .18); border-radius: 4px; background: none; cursor: pointer; }
-.pd-adjust-devices button[aria-pressed="true"] { background: rgb(214 225 227 / .16); border-color: rgb(214 225 227 / .4); color: #fff; }
+.pd-adjust h4 { margin: 14px 0 6px; font-size: 10px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: oklch(0.65 0.04 180); }
 .pd-adjust-options { display: flex; flex-direction: column; gap: 3px; }
 .pd-adjust-options button { display: block; width: 100%; padding: 6px 8px; border: 1px solid transparent; border-radius: 4px; background: none; text-align: start; cursor: pointer; }
 .pd-adjust-options button:hover { background: rgb(214 225 227 / .07); }
 .pd-adjust-options button[aria-pressed="true"] { border-color: #d8c48e; background: color-mix(in oklch, #d8c48e 12%, transparent); color: #fff; }
 .pd-adjust-options small { display: block; margin-top: 2px; font-size: 11px; color: oklch(0.72 0.03 190); }
 .pd-adjust-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; margin: 0 0 7px; }
-.pd-adjust-control select { max-width: 190px; padding: 3px 4px; border: 1px solid rgb(214 225 227 / .2); border-radius: 4px; background: oklch(0.22 0.02 219); }
+.pd-adjust-control select { max-width: 170px; padding: 3px 4px; border: 1px solid rgb(214 225 227 / .2); border-radius: 4px; background: oklch(0.22 0.02 219); }
 .pd-adjust-control input { width: 16px; height: 16px; accent-color: #d8c48e; }
-.pd-adjust-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.pd-adjust-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+.pd-adjust-actions button { flex: 1; padding: 5px 6px; border: 1px solid rgb(214 225 227 / .18); border-radius: 4px; background: none; cursor: pointer; }
 </style></head>
   <body>
     <div id="root"><div class="sc-fnWaXB gpYsbE pd-container"><div class="sc-kslsaH ilUBoY pd-container"><div class="sc-ienaaN eosVBU pd-container"><div class="pd-book pd-design pa-editor-mode pa-desktop-device pa-whisper pa-editor pa-editing pa-paginated"><div class="pd-paragraph pd-running-head"><span class="pd-view"><button type="button" aria-pressed="false" class="pd-word pd-switch">book view</button></span><span class="pd-book-title" data-to="table"><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">The .Public Designs</span></a></span><span class="pd-book-title" data-to="cover"><a href="/inexplicable-phenomena/public-designs/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">The .Public Designs</span></a></span><span class="pd-square"><a href="/inexplicable-phenomena/public-designs/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">☐</span></a></span><span class="pd-turns"><span class="pd-word pd-label">Chapter 1</span><div class="pd-paragraph pd-navigation"><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">◁</span></a><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">☐</span></a><a href="/inexplicable-phenomena/public-designs/#designs" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">▷</span></a></div></span></div><div class="pd-paragraph pd-front"><a class="pd-board" href="/inexplicable-phenomena/public-designs/#table-of-contents" tabindex="-1" aria-hidden="true"></a><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-name pa-reference"><span class="pd-word pd-front-line">The</span><span class="pd-word pd-front-line">.Public</span><span class="pd-word pd-front-line">Designs</span></span></a><a href="/inexplicable-phenomena/public-identity/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-author pa-reference"><span class="pd-word pd-signature">Doug</span></span></a><span class="pd-word pd-front-tagline">The designs of the library, one chapter each.</span><a href="/inexplicable-phenomena/public-library/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-imprint pa-reference"><span class="pd-word pd-label">Subject</span> Inexplicable Phenomena</span></a></div><nav class="sc-bCwgXz gHBneX pd-container"><div class="sc-dlMzIO jgRvDj pd-container"><div class="pd-paragraph pd-parts pa-margin"><span class="pd-word pd-label">contents</span><span class="pd-turns"><a class="pd-word pd-turn">◁</a><a href="/inexplicable-phenomena/public-designs/#designs" class="pd-word pd-turn">▷</a></span><span class="pd-notes-switch"><button type="button" aria-pressed="false" aria-label="the notes" class="pd-word pd-square"></button></span></div><div class="sc-fFSRQT jwfsuC pd-container"><div class="pd-chapter pa-page pa-navigated pa-content-tree pa-table-of-contents" style="--index: 0;"><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="table-of-contents" class="pd-sentence pd-title pa-reference pa-self-reference pa-referent">Table of Contents</div></a><div class="pd-section"><a href="/inexplicable-phenomena/public-designs/" class="sc-dIrNh pa-reference pd-container"><div class="pd-sentence pd-heading pa-reference"><span class="sc-bqGEVu pa-content">Cover</span></div></a><div class="pd-container"><span class="pd-paragraph pa-parenthetical pa-branch" hidden=""></span></div></div><div class="pd-section"><a href="/inexplicable-phenomena/public-designs/#books" class="sc-dIrNh pa-reference pd-container"><div class="pd-sentence pd-heading pa-reference"><span class="sc-bqGEVu pa-content">Chapters</span></div></a><div class="pd-container"><a href="/inexplicable-phenomena/public-designs/#books" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#books" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-open pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Books</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-designs/#designs" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#designs" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Designs</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-designs/#manuals" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#manuals" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Manuals</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-designs/#libraries" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#libraries" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Libraries</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-designs/#biographies" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#biographies" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Biographies</span></div></a></div></div><div class="pd-section pa-open pa-appendix"><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div class="pd-sentence pd-heading pd-fold pa-reference pa-self-reference"><span role="button" tabindex="0" aria-expanded="false" class="pd-word pd-toggle"></span>Appendix</div></a><div class="pd-container pd-folder"><span role="button" tabindex="0" aria-expanded="false" class="pd-word pd-toggle"></span><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">The Tools of This Book</span></div></a><span class="pd-files"><span class="pd-file"><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-leaf">capture.mjs</a></span><span class="pd-file"><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-leaf">harvest.mjs</a></span><span class="pd-file"><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-leaf">answer.mjs</a></span></span></div></div></div><div class="pd-paragraph pd-navigation"><a href="/inexplicable-phenomena/public-designs/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">◁</span></a><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><span class="pd-word pa-reference pa-self-reference">☐</span></a><a href="/inexplicable-phenomena/public-designs/#books" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">▷</span></a></div></div></div></nav><div class="sc-fFSRQT jwfsuC pd-container"><div class="pd-chapter pd-canonical pa-page pa-open pa-navigated" style="--index: 1;"><a href="/inexplicable-phenomena/public-designs/#books" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="books" class="pd-sentence pd-title pa-subtitled pa-reference pa-self-reference pa-referent pa-margin">Books<span class="sc-bkbknG pa-subtitle">Everything Every Book Is Made Of</span></div></a><div class="pd-letter pd-figure pd-wireframe pa-margin"><span class="pd-wireframe-head"><span class="pd-wireframe-title">The Three Regions</span><span class="pd-devices"><button type="button" class="pd-device pd-desktop" aria-label="desktop" aria-pressed="true"></button><button type="button" class="pd-device pd-phone" aria-label="phone" aria-pressed="false"></button></span></span><span class="pd-frame" style="--ratio: 1.75;"><button type="button" class="pd-region pd-region-navigator" aria-pressed="false" style="left: 3%; top: 5%; width: 17%; height: 90%;"><span class="pd-region-name">Navigator</span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></button><button type="button" class="pd-region pd-region-page" aria-pressed="false" style="left: 22%; top: 5%; width: 44%; height: 90%;"><span class="pd-region-name">Page</span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></button><button type="button" class="pd-region pd-region-illustrator" aria-pressed="false" style="left: 68%; top: 5%; width: 29%; height: 90%;"><span class="pd-region-name">Illustrator</span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span></button></span><span class="pd-caption">A desktop: three columns, laid out by the Book. Press a region.</span></div><div class="pd-paragraph pa-margin">Every book in this library is to be read the same way, through three regions, and this chapter is about the book that will make that true. The Navigator stands at the left, the Page in the middle and the Illustrator at the right, and the Book lays them out through its <a href="/inexplicable-phenomena/public-reference-manual/#on-editors" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-quiet pa-reference">Editor</span></a>, three columns on a desktop and one on a phone. Today the manuals and this book read so, with book view a square away in the running head; when every book does, there will be no other view to switch to. A book is layout, and its chapters are its logical parts, which is the whole idea of the framework in a sentence.</div><div id="books--regions" class="pd-letter pd-figure pd-drawing pd-abstraction pa-referent pa-margin"><section class="pd-plate" data-drawing="Regions" style="--columns: 71;"><p class="pd-head"><span class="pd-on">[ Regions ]</span></p><pre class="pd-art">  <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">┌──────┐</a>                                                             
@@ -1073,7 +1080,6 @@ html.pa-staged body { margin: 0; background: #e8edef; }
     const params = new URLSearchParams(location.search);
     const device = params.get('device') ?? 'desktop';
     const framed = window.top !== window;
-    const sizes = { phone: [390, 844], tablet: [820, 1180] };
     const defaults = Object.fromEntries(knobs.controls.map(control => [control.id, control.value]));
     const kept = () => { try { return JSON.parse(sessionStorage.getItem('design-state') ?? 'null') ?? {}; } catch { return {}; } };
     const keep = state => sessionStorage.setItem('design-state', JSON.stringify(state));
@@ -1320,31 +1326,11 @@ html.pa-staged body { margin: 0; background: #e8edef; }
         };
     };
 
-    const panel = page => {
+    const panel = (page, holder) => {
         let state = { ...defaults, ...kept() };
         const adjust = make('div', 'pd-adjust');
-        if (sessionStorage.getItem('design-folded') === 'yes') adjust.classList.add('pa-folded');
-        const head = make('div', 'pd-adjust-head');
-        head.append(make('b', '', 'Adjust'));
-        const fold = make('button', '', adjust.classList.contains('pa-folded') ? 'Open' : 'Fold');
-        fold.type = 'button';
-        fold.addEventListener('click', () => {
-            adjust.classList.toggle('pa-folded');
-            fold.textContent = adjust.classList.contains('pa-folded') ? 'Open' : 'Fold';
-            sessionStorage.setItem('design-folded', adjust.classList.contains('pa-folded') ? 'yes' : 'no');
-        });
-        head.append(fold);
-        const body = make('div', 'pd-adjust-body');
-        body.append(make('h4', '', 'Device'));
-        const deviceRow = make('div', 'pd-adjust-devices');
-        for (const name of ['desktop', 'tablet', 'phone']) {
-            const button = make('button', '', name[0].toUpperCase() + name.slice(1));
-            button.type = 'button';
-            button.setAttribute('aria-pressed', String(name === device));
-            button.addEventListener('click', () => { const next = new URL(location.href); next.searchParams.set('device', name); location.assign(next.href); });
-            deviceRow.append(button);
-        }
-        body.append(deviceRow, make('h4', '', 'Options'));
+        adjust.append(make('p', 'pd-adjust-title', 'Adjust'));
+        adjust.append(make('h4', '', 'Options'));
         const options = make('div', 'pd-adjust-options');
         const inputs = new Map();
         const same = option => knobs.controls.every(control => state[control.id] === ({ ...defaults, ...option.set })[control.id]);
@@ -1364,7 +1350,7 @@ html.pa-staged body { margin: 0; background: #e8edef; }
             button.addEventListener('click', () => set({ ...defaults, ...option.set }));
             options.append(button);
         }
-        body.append(options, make('h4', '', 'Controls'));
+        adjust.append(options, make('h4', '', 'Controls'));
         for (const control of knobs.controls) {
             const row = make('label', 'pd-adjust-control');
             row.append(make('span', '', control.label));
@@ -1380,46 +1366,91 @@ html.pa-staged body { margin: 0; background: #e8edef; }
             }
             inputs.set(control.id, input);
             row.append(input);
-            body.append(row);
+            adjust.append(row);
         }
         const actions = make('div', 'pd-adjust-actions');
         const action = (label, run) => { const button = make('button', '', label); button.type = 'button'; button.addEventListener('click', run); actions.append(button); };
         action('As it stands', () => set({ ...defaults }));
         action('Forget my place', () => page.forget());
         action('Copy settings', () => navigator.clipboard?.writeText(JSON.stringify(state)));
-        body.append(actions);
-        adjust.append(head, body);
-        document.body.append(adjust);
+        adjust.append(actions);
+        holder.append(adjust);
         page.apply(state);
         show();
     };
 
-    if (!framed && sizes[device] !== undefined) {
-        document.documentElement.classList.add('pa-staged');
-        const stage = make('div', 'pd-stage');
-        const inner = make('iframe');
-        const [width, height] = sizes[device];
-        inner.width = String(width);
-        inner.height = String(height);
-        inner.title = 'this design on a ' + device;
-        inner.src = location.pathname + '?device=' + device + '&frame' + location.hash;
-        stage.append(inner);
-        document.body.append(stage);
-        const fit = () => { inner.style.transform = 'scale(' + Math.min(1, (stage.clientHeight - 60) / height, (stage.clientWidth - 60) / width) + ')'; };
-        fit();
-        addEventListener('resize', fit);
-        let ready;
-        const loaded = new Promise(done => { ready = done; });
-        inner.addEventListener('load', () => ready());
-        panel({
-            apply: state => loaded.then(() => inner.contentWindow.designPage?.apply(state)),
-            forget: () => loaded.then(() => inner.contentWindow.designPage?.forget()),
-        });
+    if (framed) {
+        const page = setup();
+        window.designPage = page;
+        page.apply({ ...defaults, ...kept() });
+        addEventListener('keydown', event => { if (event.key === 'Escape') window.parent.designEndPreview?.(); });
         return;
     }
-    const page = setup();
-    window.designPage = page;
-    if (framed) page.apply({ ...defaults, ...kept() });
-    else panel(page);
+
+    const sizes = { desktop: [1536, 864], tablet: [820, 1180], phone: [390, 844] };
+    let current = sizes[device] === undefined ? 'desktop' : device;
+    let previewing = false;
+    document.documentElement.classList.add('pa-staged', 'pa-' + current);
+    const bar = make('div', 'pd-stage-bar');
+    bar.append(make('span', 'pd-stage-name', 'Books, a design'));
+    const stage = make('div', 'pd-stage');
+    const inner = make('iframe');
+    inner.title = 'the design';
+    inner.src = location.pathname + '?frame' + location.hash;
+    stage.append(inner);
+    const hint = make('div', 'pd-escape', 'Esc to return to the design');
+    const fit = () => {
+        const full = previewing && current === 'desktop';
+        const [width, height] = full ? [stage.clientWidth, stage.clientHeight] : sizes[current];
+        inner.style.width = width + 'px';
+        inner.style.height = height + 'px';
+        const room = previewing ? 0 : 64;
+        const scale = full ? 1 : Math.min(1, (stage.clientHeight - room) / height, (stage.clientWidth - room) / width);
+        inner.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+    };
+    const deviceButtons = [];
+    for (const name of ['desktop', 'tablet', 'phone']) {
+        const button = make('button', '', name[0].toUpperCase() + name.slice(1));
+        button.type = 'button';
+        button.setAttribute('aria-pressed', String(name === current));
+        button.addEventListener('click', () => {
+            document.documentElement.classList.remove('pa-' + current);
+            current = name;
+            document.documentElement.classList.add('pa-' + current);
+            for (const one of deviceButtons) one.setAttribute('aria-pressed', String(one === button));
+            const next = new URL(location.href);
+            next.searchParams.set('device', name);
+            history.replaceState(null, '', next.href);
+            fit();
+        });
+        deviceButtons.push(button);
+        bar.append(button);
+    }
+    let hiding;
+    const preview = on => {
+        previewing = on;
+        document.documentElement.classList.toggle('pa-previewing', on);
+        hint.classList.toggle('pa-shown', on);
+        clearTimeout(hiding);
+        if (on) hiding = setTimeout(() => hint.classList.remove('pa-shown'), 2600);
+        requestAnimationFrame(fit);
+        if (on) inner.focus();
+    };
+    window.designEndPreview = () => { if (previewing) preview(false); };
+    const previewButton = make('button', 'pd-preview-button', 'Preview');
+    previewButton.type = 'button';
+    previewButton.addEventListener('click', () => preview(true));
+    bar.append(previewButton);
+    addEventListener('keydown', event => { if (event.key === 'Escape' && previewing) preview(false); });
+    document.body.append(bar, stage, hint);
+    new ResizeObserver(fit).observe(stage);
+    fit();
+    let ready;
+    const loaded = new Promise(done => { ready = done; });
+    inner.addEventListener('load', () => ready());
+    panel({
+        apply: state => loaded.then(() => inner.contentWindow.designPage?.apply(state)),
+        forget: () => loaded.then(() => inner.contentWindow.designPage?.forget()),
+    }, document.body);
 })();
 </script></body></html>
