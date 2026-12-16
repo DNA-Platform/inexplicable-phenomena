@@ -752,12 +752,23 @@ body[data-focus="on"] .pd-prose.pa-focusing .pd-sentence-part:not(.pa-focus) { c
 body[data-focus="on"] .pd-prose.pa-focusing a { color: inherit; }
 body[data-focus="on"] .pd-prose.pa-focusing .pa-focus { color: #3d4645; }
 body[data-focus="on"] .pd-prose.pa-focusing .pa-focus a { color: #1f4e79; }
-body[data-define="on"] .pd-prose a.pd-defined { text-decoration: underline dotted color-mix(in oklch, #81d8d0 80%, #3d4645) 1.5px; text-underline-offset: 4px; }
+body:is([data-define="place"], [data-define="beneath"]) .pd-prose a.pd-defined { text-decoration: underline dotted color-mix(in oklch, #81d8d0 80%, #3d4645) 1.5px; text-underline-offset: 4px; }
 .pd-definition { position: absolute; z-index: 30; max-width: 320px; padding: 7px 10px; border-left: 2px solid #81d8d0; border-radius: 2px; background: #fbfdfd; box-shadow: 0 8px 22px -10px rgb(0 0 0 / .35); font: 13px/1.4 Georgia, serif; color: #3d4645; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
 .pd-definition b { font-weight: normal; color: #060709; }
 .pd-definition.pa-shown { opacity: 1; }
 .pd-adjust-options h4 { margin: 12px 0 4px; }
 .pd-adjust-options h4:first-child { margin-top: 4px; }
+.pd-prose.pa-defining .pd-sentence-part, .pd-prose.pa-defining > .pd-signifier { opacity: .07; transition: opacity .25s ease; }
+.pd-in-place { position: absolute; inset: 0; overflow: hidden; color: #3d4645; animation: pd-appear .25s ease; }
+.pd-in-place-term { color: #060709; text-decoration: underline 2px color-mix(in oklch, #81d8d0 70%, white); text-underline-offset: 4px; }
+.pd-in-place-close { margin-left: .2em; padding: 0 .2em; border: 0; background: none; font: inherit; color: #1f8a80; cursor: pointer; }
+.pd-in-place-close:hover { color: #060709; }
+.pd-glossary { margin: 2.2em 0 0; padding: 1em 0 0; border-top: 1px solid color-mix(in srgb, #3d4645 14%, white); }
+.pd-glossary-entry { margin: 0 0 .55em; }
+.pd-glossary-term { color: #060709; }
+body[data-define="off"] .pd-glossary, body[data-define="off"] .pd-glossary-row { display: none; }
+.pd-glossary-row { display: block; margin: 2px 0 0 1.5rem; padding-left: 14px; color: inherit; text-decoration: none; }
+.pd-glossary-row:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pd-key { display: none; }
 body[data-figure="key"] .pd-drawing { justify-content: flex-start; }
 body[data-figure="key"] .pd-key { display: block; flex: 1 1 190px; min-width: 190px; max-width: 360px; margin: 0; padding: 4px 0 0; font: 400 12px/1.45 Georgia, serif; color: color-mix(in oklch, var(--glow) 80%, var(--night)); }
@@ -1117,7 +1128,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
     
   
 
-<script type="application/json" id="design-knobs">{"options":[{"id":"as-it-stands","group":"The page","label":"Books as it stands","note":"The chapter as the library draws it today.","set":{}},{"id":"described","group":"The page","label":"Descriptions that change","note":"The regions figure’s description stands below it and changes as you press it.","set":{"legend":"changing"}},{"id":"highlighted","group":"The page","label":"Descriptions highlighted","note":"All its descriptions stand below it, and the one for what you pressed is highlighted.","set":{"legend":"highlighted","accent":"underline"}},{"id":"full-width","group":"The page","label":"Full-width figures","note":"Every figure as a band the width of the page.","set":{"figure":"band"}},{"id":"with-keys","group":"The page","label":"Figures with their keys","note":"Every name a figure shows, with its meaning, lit together as you point.","set":{"figure":"key"}},{"id":"the-gist","group":"Interactive Reading","label":"The gist first","note":"Each paragraph’s first sentence, its sections in the Navigator, names lit across words and figures, and every figure with its key.","set":{"depth":"glance","index":true,"lighting":true,"figure":"key","legend":"changing"}},{"id":"core","group":"Interactive Reading","label":"Core sentences","note":"The simpler sentence inside each paragraph stands out, a few key words accented, the rest dimmed. Ana’s idea.","set":{"core":true}},{"id":"focus","group":"Interactive Reading","label":"A sentence in focus","note":"The sentence under the pointer stays in the ink and the rest of its paragraph steps back.","set":{"focus":true}},{"id":"definitions","group":"Interactive Reading","label":"Definitions on a term","note":"Point at a term the figures name, and its meaning appears beneath it.","set":{"define":true}},{"id":"paragraph-tools","group":"Interactive Reading","label":"Tools at a paragraph’s end","note":"Point at a paragraph: a highlighter, its core alone, and reset, off the end of its last line. Select words, then the highlighter.","set":{"tools":true}},{"id":"follow","group":"Interactive Reading","label":"Follow one idea","note":"Press a name in the words or a figure, and only what speaks of it stays.","set":{"thread":true,"lighting":true,"depth":"glance"}},{"id":"outline","group":"Interactive Reading","label":"Only the outline","note":"Headings and figures, no words at all.","set":{"depth":"outline","index":true}},{"id":"keeping-place","group":"Interactive Reading","label":"Keeping your place","note":"What you have read is marked, the sections fill as you read, and the page remembers where you were.","set":{"place":true,"index":true}},{"id":"everything","group":"Interactive Reading","label":"All of Interactive Reading","note":"Core sentences, a sentence in focus, definitions, the tools at a paragraph’s end, lighting and your place, together.","set":{"core":true,"focus":true,"define":true,"tools":true,"lighting":true,"place":true,"index":true}}],"controls":[{"id":"legend","label":"Description","type":"select","value":"caption","choices":[["caption","In the figure, as today"],["changing","Below, changing with the figure"],["highlighted","Below, highlighted as it changes"]]},{"id":"marker","label":"Indicator","type":"select","value":"line","choices":[["line","A line beside it"],["mark","A small page beside it"],["none","None"]]},{"id":"accent","label":"Highlight","type":"select","value":"darker","choices":[["darker","Darker"],["underline","Underlined"],["shaded","Shaded"]]},{"id":"figure","label":"Figures","type":"select","value":"today","choices":[["today","As today"],["band","Full width"],["key","Full width, with their keys"]]},{"id":"depth","label":"Depth","type":"select","value":"read","choices":[["read","Read: everything"],["glance","Glance: first sentences"],["outline","Outline: headings and figures"]]},{"id":"core","label":"Core sentences","type":"toggle","value":false},{"id":"focus","label":"A sentence in focus","type":"toggle","value":false},{"id":"define","label":"Definitions on a term","type":"toggle","value":false},{"id":"tools","label":"Tools at a paragraph’s end","type":"toggle","value":false},{"id":"index","label":"Sections in the Navigator","type":"toggle","value":false},{"id":"lighting","label":"Lighting: a name lights in the figures","type":"toggle","value":false},{"id":"thread","label":"Thread: press a name to follow it","type":"toggle","value":false},{"id":"place","label":"Place: what you have read","type":"toggle","value":false}]}</script>
+<script type="application/json" id="design-knobs">{"options":[{"id":"as-it-stands","group":"The page","label":"Books as it stands","note":"The chapter as the library draws it today.","set":{}},{"id":"described","group":"The page","label":"Descriptions that change","note":"The regions figure’s description stands below it and changes as you press it.","set":{"legend":"changing"}},{"id":"highlighted","group":"The page","label":"Descriptions highlighted","note":"All its descriptions stand below it, and the one for what you pressed is highlighted.","set":{"legend":"highlighted","accent":"underline"}},{"id":"full-width","group":"The page","label":"Full-width figures","note":"Every figure as a band the width of the page.","set":{"figure":"band"}},{"id":"with-keys","group":"The page","label":"Figures with their keys","note":"Every name a figure shows, with its meaning, lit together as you point.","set":{"figure":"key"}},{"id":"the-gist","group":"Interactive Reading","label":"The gist first","note":"Each paragraph’s first sentence, its sections in the Navigator, names lit across words and figures, and every figure with its key.","set":{"depth":"glance","index":true,"lighting":true,"figure":"key","legend":"changing"}},{"id":"core","group":"Interactive Reading","label":"Core sentences","note":"The simpler sentence inside each paragraph stands out, a few key words accented, the rest dimmed. Ana’s idea.","set":{"core":true}},{"id":"focus","group":"Interactive Reading","label":"A sentence in focus","note":"The sentence under the pointer stays in the ink and the rest of its paragraph steps back.","set":{"focus":true}},{"id":"definitions","group":"Interactive Reading","label":"Definitions in place","note":"Press a dotted term: its definition takes the paragraph’s place, the paragraph faded behind it, until ↩ or Escape. The definitions are kept in a Glossary at the back.","set":{"define":"place"}},{"id":"definitions-beneath","group":"Interactive Reading","label":"Definitions beneath a term","note":"Point at a dotted term and its definition appears in a card beneath it.","set":{"define":"beneath"}},{"id":"paragraph-tools","group":"Interactive Reading","label":"Tools at a paragraph’s end","note":"Point at a paragraph: a highlighter, its core alone, and reset, off the end of its last line. Select words, then the highlighter.","set":{"tools":true}},{"id":"follow","group":"Interactive Reading","label":"Follow one idea","note":"Press a name in the words or a figure, and only what speaks of it stays.","set":{"thread":true,"lighting":true,"depth":"glance"}},{"id":"outline","group":"Interactive Reading","label":"Only the outline","note":"Headings and figures, no words at all.","set":{"depth":"outline","index":true}},{"id":"keeping-place","group":"Interactive Reading","label":"Keeping your place","note":"What you have read is marked, the sections fill as you read, and the page remembers where you were.","set":{"place":true,"index":true}},{"id":"everything","group":"Interactive Reading","label":"All of Interactive Reading","note":"Core sentences, a sentence in focus, definitions, the tools at a paragraph’s end, lighting and your place, together.","set":{"core":true,"focus":true,"define":"place","tools":true,"lighting":true,"place":true,"index":true}}],"controls":[{"id":"legend","label":"Description","type":"select","value":"caption","choices":[["caption","In the figure, as today"],["changing","Below, changing with the figure"],["highlighted","Below, highlighted as it changes"]]},{"id":"marker","label":"Indicator","type":"select","value":"line","choices":[["line","A line beside it"],["mark","A small page beside it"],["none","None"]]},{"id":"accent","label":"Highlight","type":"select","value":"darker","choices":[["darker","Darker"],["underline","Underlined"],["shaded","Shaded"]]},{"id":"figure","label":"Figures","type":"select","value":"today","choices":[["today","As today"],["band","Full width"],["key","Full width, with their keys"]]},{"id":"depth","label":"Depth","type":"select","value":"read","choices":[["read","Read: everything"],["glance","Glance: first sentences"],["outline","Outline: headings and figures"]]},{"id":"core","label":"Core sentences","type":"toggle","value":false},{"id":"focus","label":"A sentence in focus","type":"toggle","value":false},{"id":"define","label":"Definitions","type":"select","value":"off","choices":[["off","Off"],["place","In place of the paragraph"],["beneath","Beneath the term"]]},{"id":"tools","label":"Tools at a paragraph’s end","type":"toggle","value":false},{"id":"index","label":"Sections in the Navigator","type":"toggle","value":false},{"id":"lighting","label":"Lighting: a name lights in the figures","type":"toggle","value":false},{"id":"thread","label":"Thread: press a name to follow it","type":"toggle","value":false},{"id":"place","label":"Place: what you have read","type":"toggle","value":false}]}</script>
 <script>
 (() => {
     const knobs = JSON.parse(document.getElementById('design-knobs').textContent);
@@ -1334,30 +1345,65 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
             });
         });
 
-        const meanings = new Map();
-        const meaningKey = word => word.toLowerCase().replace(/[^a-z ]/gu, '').trim().replace(/s$/u, '');
-        for (const one of chapter.querySelectorAll('.pd-drawing .pd-art [title]')) {
-            const name = one.textContent.replace(/[\u2039\u203a\u00b9]/gu, '').trim();
-            if (name === '' || /^[\u2500-\u257f\s]+$/u.test(name)) continue;
-            if (!meanings.has(meaningKey(name))) meanings.set(meaningKey(name), [name, one.getAttribute('title')]);
-        }
+        const glossary = {"Editor":["Layout","How a book sets out its three columns: the Navigator at the left, the chapter at the center, the Illustrator at the right. The code still calls it the Editor."],"Cover":["Cover","A book's front: its title, its author and its subject, met before any chapter."],"Synopsis":["Synopsis","A book told short, the paragraph a reader reads to decide whether to open it."],"Contents":["Contents","What a book holds, its front, its chapters and its end, listed in the order they are read."],"Chapters":["Chapter","The unit a book is read in: one title, and the sections, paragraphs and figures beneath it."],"Reference Manual":["Reference Manual","A type of book whose chapters stand in parts, and which opens at its first part."],"Part":["Part","A name that gathers chapters, as On Books gathers the manual's chapters about books."],"Navigated":["Navigated","Said of a chapter that can be turned to and from: it carries a Next and a Previous."],"Margin":["Margin","The space beside a writing where its note is kept: a square to press, and the note beneath it."],"Content Tree":["Content Tree","The Contents drawn as a tree in the Navigator, the part being read open and the rest folded away."],"Listing":["Listing","A file shown beside its chapter in the Illustrator, code most often."],"Abstraction":["Abstraction","An illustration drawn in characters: the classes behind a design, each name linked to where it is documented."],"Object Model":["Object Model","The classes of a codebase with their members, captured from the code itself."],"Switch":["Switch","A press that says or unsays an option of the book, as the light and the slide are."],"Drawing":["Drawing","A figure that sets one drawing of the chapter's Abstraction in the passage that discusses it."],"journey":["Journey","The path a reader takes through the library in a day, kept in the browser and begun again each morning."]};
         const card = make('div', 'pd-definition');
         document.body.append(card);
+        const undefine = paragraph => {
+            paragraph.classList.remove('pa-defining');
+            paragraph.querySelector(':scope > .pd-in-place')?.remove();
+        };
         for (const link of chapter.querySelectorAll('.pd-prose a')) {
-            const found = meanings.get(meaningKey(link.textContent));
-            if (found === undefined) continue;
+            const entry = glossary[link.textContent.trim()];
+            if (entry === undefined) continue;
+            const [term, says] = entry;
             link.classList.add('pd-defined');
             link.addEventListener('mouseenter', () => {
-                if (document.body.dataset.define !== 'on') return;
+                if (document.body.dataset.define !== 'beneath') return;
                 card.textContent = '';
-                card.append(make('b', '', found[0]), ' ' + found[1]);
+                card.append(make('b', '', term), ' ' + says);
                 const box = link.getBoundingClientRect();
                 card.style.left = box.left + scrollX + 'px';
                 card.style.top = box.bottom + scrollY + 6 + 'px';
                 card.classList.add('pa-shown');
             });
             link.addEventListener('mouseleave', () => card.classList.remove('pa-shown'));
+            link.addEventListener('click', event => {
+                if (document.body.dataset.define !== 'place') return;
+                event.preventDefault();
+                const paragraph = link.closest('.pd-prose');
+                undefine(paragraph);
+                const place = make('div', 'pd-in-place');
+                const name = make('a', 'pd-in-place-term', term);
+                name.href = link.href;
+                const back = make('button', 'pd-in-place-close', '\u21a9');
+                back.type = 'button';
+                back.title = 'back to the paragraph';
+                back.setAttribute('aria-label', 'back to the paragraph');
+                back.addEventListener('click', press => { press.preventDefault(); press.stopPropagation(); undefine(paragraph); });
+                place.append(name, ' ' + says + ' ', back);
+                paragraph.append(place);
+                paragraph.classList.add('pa-defining');
+            });
         }
+        addEventListener('keydown', event => { if (event.key === 'Escape') for (const one of chapter.querySelectorAll('.pa-defining')) undefine(one); });
+        const back = make('div', 'pd-glossary');
+        back.id = 'books--glossary';
+        back.append(make('div', 'pd-heading', 'Glossary'));
+        const entries = [...new Map(Object.values(glossary).map(entry => [entry[0], entry])).values()].sort((a, b) => a[0].localeCompare(b[0]));
+        for (const [term, says] of entries) {
+            const line = make('p', 'pd-glossary-entry');
+            line.append(make('span', 'pd-glossary-term', term), ' ' + says);
+            back.append(line);
+        }
+        chapter.append(back);
+        const lastRun = [...(document.querySelector('.pd-book > .pd-container:has(.pa-table-of-contents)')?.querySelectorAll('.pd-section') ?? [])].pop();
+        if (lastRun !== undefined) {
+            const row = make('a', 'pd-glossary-row', 'Glossary');
+            row.href = '#books--glossary';
+            row.addEventListener('click', event => { event.preventDefault(); back.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+            lastRun.after(row);
+        }
+
 
         const stored = () => { try { return JSON.parse(localStorage.getItem('design-highlights') ?? '{}'); } catch { return {}; } };
         const marks = new Map();
