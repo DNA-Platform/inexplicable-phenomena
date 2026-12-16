@@ -17,13 +17,13 @@
     },
     {
       "folder": "design",
-      "digest": "873268e5e390cacb",
+      "digest": "f321007ebe21376b",
       "walked": 218
     },
     {
       "folder": "identity/.subject",
-      "digest": "2031861f5375a4d3",
-      "walked": 125
+      "digest": "b6a0bbbe714c5d8d",
+      "walked": 127
     },
     {
       "folder": "project",
@@ -32,7 +32,7 @@
     },
     {
       "folder": "reference",
-      "digest": "263fdfef46cb93b5",
+      "digest": "52bf1a8b68dba240",
       "walked": 419
     }
   ]

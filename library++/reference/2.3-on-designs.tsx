@@ -32,7 +32,7 @@ export const chapter = () => (
             A design starts from the Book as it is. Its first version is a snapshot of the Book, each version after it changes one thing, and the Book is updated from the version that is chosen.
         </Paragraph>
         <Paragraph>
-            The Viewer shows a version running down from a desktop to a tablet to a phone, each drawn on its device from the version's own address, the device named in it. A press on one opens that address in a window the size of the device, and each device has a square for a note on the version.
+            The Viewer shows a version running down from a desktop to a tablet to a phone, each drawn on its device from the version's own address, the device named in it. A press on one opens that address in a browser tab of its own, and each device has a square for a note on the version.
         </Paragraph>
         <Paragraph>
             A Device is what a design is shown on, <Mention>[[[ one at a time ]]]</Mention>. It is an annotation of the Book, said when a reader chooses it, and it puts a class on the Book that the theme reads. Whatever a reader presses is a <Means>$[[ Switch ]]( ./On Switches )</Means>, and a Switch says an annotation. So a Design that needs another device declares one and lists it.

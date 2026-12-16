@@ -198,30 +198,6 @@ export const chapter = () => (
             ![[ page.html ]]
         </Append>
         <Append
-            identifier="legends"
-            type=".html"
-        >
-            ![[ legends.html ]]
-        </Append>
-        <Append
-            identifier="reading"
-            type=".html"
-        >
-            ![[ reading.html ]]
-        </Append>
-        <Append
-            identifier="figures"
-            type=".html"
-        >
-            ![[ figures.html ]]
-        </Append>
-        <Append
-            identifier="stations"
-            type=".html"
-        >
-            ![[ stations.html ]]
-        </Append>
-        <Append
             identifier="regions"
             type=".json"
         >

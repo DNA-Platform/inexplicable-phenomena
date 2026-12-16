@@ -15,7 +15,7 @@ const given = JSON.parse(readFileSync(file, 'utf8'));
 
 const browser = await puppeteer.connect({ browserURL: `http://localhost:${port}`, defaultViewport: null });
 const pages = await browser.pages();
-const page = pages.find(one => one.url().includes('localhost:5173'));
+const page = pages.find(one => one.url().includes('localhost:5173') && !one.url().includes('/design/')) ?? pages.find(one => one.url().includes('localhost:5173'));
 if (page === undefined) {
     console.log('no library page is open in the browser on port', port);
     browser.disconnect();

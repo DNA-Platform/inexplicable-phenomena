@@ -23,6 +23,12 @@ export const chapter = () => (
             Semantic consistency is the discipline of finding rather than inventing. It is slower at the start, because the found word carries obligations the invented one would have let me skip, and faster everywhere after, because every reader of the code already knows what a margin is for. It also keeps the code honest. A thing named for what it is can be caught being something else; a thing named for what it was hoped to be cannot.
         </Paragraph>
         <Paragraph>
+            Naming is the essence of code design, because an abstraction is a set of names that have to fit together. Call something a Book and say it is made of Words, and every name in the code can be correct while the code is wrong: a book is made of chapters, chapters of sections and paragraphs, and a reader meets a word only at the bottom of all that. Divide a car into its painted and unpainted parts and the division is exhaustive, true, and useless to anyone who has to fix the car. The pieces of an abstraction are pieces of a puzzle, chosen as much for the pieces they have to meet as for the picture on their faces, and every framework worth learning names its parts with exactly that care. Its documentation reads like a vocabulary, and that is the compliment.
+        </Paragraph>
+        <Paragraph>
+            A name also has to leave room for what comes later. The figures this library draws in characters were very nearly called drawings, and a drawing is made by a hand holding a pencil. The day the library needs a real drawing, the word would already be spent, and the puzzle would hold two pieces cut to the same shape. What those figures share is not how they were made but what they show, an abstraction, so that is their name; the characters on a dark ground are a theme, the honest word for a way of looking at a certain kind of data. Scalable code begins there, with ideas that fit.
+        </Paragraph>
+        <Paragraph>
             Cache invalidation is still hard. That one is on you.
         </Paragraph>
     </Chapter>

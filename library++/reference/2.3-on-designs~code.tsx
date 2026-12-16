@@ -129,7 +129,6 @@ export class $Viewer extends $Listing {
     protected designs = ['.html', '.png', '.jpg'];
     override get component(): ElementType { return Viewer; }
     override get files(): $Append[] { return super.files.filter(file => this.designs.includes(file.$type)); }
-    protected sizes: Record<string, [number, number]> = { phone: [390, 844], tablet: [820, 1180], desktop: [1536, 864] };
     get address(): string { return this.openFile === undefined ? '' : html.copy(this.openFile.text).trim(); }
     get designBook(): $Design | undefined {
         const book = this.book;
@@ -200,8 +199,7 @@ export class $Viewer extends $Listing {
     }
 
     choose(file: $Append, device: string): void {
-        const [width, height] = this.sizes[device] ?? this.sizes.desktop;
-        open(`${this.address}?device=${device}`, `${file.$identifier}-${device}`, `popup,width=${width},height=${height}`);
+        open(`${this.address}?device=${device}`, `${file.$identifier}-${device}`);
     }
 
     override options(): ReactNode {
