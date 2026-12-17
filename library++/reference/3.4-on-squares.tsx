@@ -15,6 +15,9 @@ export const chapter = () => (
         <Paragraph>
             The same sign stands wherever a book is moved through: beside a file in the <Means>$[[ Content Tree ]]( ./On Content Trees )</Means>, around the book's name in the <Means>$[[ Running Head ]]( ./On Running Heads )</Means>, and in the turns. A square asks to be tried, and one press does the most obvious thing.
         </Paragraph>
+        <Paragraph>
+            The Square is the library's canonical signifier, and where interaction is spoken of it is called the canonical. A signifier is a mark that shows where a press will do something; the canonical is the one this library repeats, so a reader who has learned it once knows it everywhere.
+        </Paragraph>
         <Listing identifier="code" />
         <Append
             identifier="code"

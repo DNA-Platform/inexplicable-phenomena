@@ -50,12 +50,13 @@
   └──────┬──────┘               └───────┘
          │  ‹Cover›¹  ‹Synopsis›¹  ‹Contents›¹  ‹Part›  ‹Append›
          │  ‹Part Cover›  ‹Navigated›   turns by Next · Previous
+         │  ‹Index›   the ideas it comes back to
          │ ◆ holds many
   ┌──────┴──────┐
   │ Section     │ ◆ has one ── Heading
   └──────┬──────┘
          │ ◆ holds many
-     Paragraph  ‹Margin›     Figure
+     Paragraph  ‹Margin›  ‹Summary›     Figure
 
 [ Cover ]
   ┌─────────────┐
@@ -76,9 +77,9 @@
   └──┬─────────┘
      △
      ├── Format       lends its writing a layer and a look
-     │     △── Cover · Synopsis · Contents · Theme · Margin
+     │     △── Cover · Synopsis · Contents · Theme · Margin · Index
      ├── Note         holds what was noted of its writing
-     │     △── Thought · Subtitle · Tagline
+     │     △── Thought · Subtitle · Tagline · Summary
      ├── Biography  △── Autobiography
      ├── Part         said of a chapter
      └── Append       said of a chapter
@@ -157,9 +158,14 @@
   ┌──────┐
   │ Kept │  said of a writing, it survives a refresh
   └──────┘
-  Book    ‹Kept›   its bookmark
-  Note    ‹Kept›   by its place
-  Option  ‹Kept›   whether it is said
+  Book       ‹Kept›   its bookmark, where it was left open
+  Note       ‹Kept›   by its place
+  Option     ‹Kept›   whether it is said
+
+  what a reader leaves, each ‹Kept› by its place
+  Highlight  said of a paragraph   the words a reader chose
+  Bookmark   said of a figure      one a book, set by hand
+  Fold       said of a figure      with the words that follow it
 
   ┌───────┐   ┌─────────┐
   │ Notes │   │ Journey │  atoms today; Kept replaces Notes

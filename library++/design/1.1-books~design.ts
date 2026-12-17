@@ -52,6 +52,8 @@ declare class $Tagline extends $Note {}
 
 declare class $Thought extends $Note {}
 
+declare class $Summary extends $Note {}
+
 declare class $ChapterTheme extends $Format {
     get theme(): $Theme;
 }

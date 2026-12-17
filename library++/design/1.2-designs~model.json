@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-16",
+ "captured": "2026-12-17",
  "classes": [
   {
    "id": "package/$Annotation",
@@ -605,7 +605,9 @@
      "scope": "public",
      "override": true
     }
-   ]
+   ],
+   "plannedBase": "$Note",
+   "plannedBaseId": "package/$Note"
   },
   {
    "id": "package/$Thought",
@@ -4180,12 +4182,6 @@
      "scope": "protected"
     },
     {
-     "kind": "field",
-     "name": "sizes",
-     "signature": "sizes: Record<string, [number, number]>",
-     "scope": "protected"
-    },
-    {
      "kind": "getter",
      "name": "component",
      "signature": "get component(): ElementType",
@@ -5263,8 +5259,8 @@
    "members": [
     {
      "kind": "field",
-     "name": "$cover",
-     "signature": "$cover: $Chapter | undefined",
+     "name": "$chapter",
+     "signature": "$chapter: $Chapter | undefined",
      "scope": "public"
     },
     {
@@ -5304,6 +5300,18 @@
      "kind": "getter",
      "name": "covers",
      "signature": "get covers(): $Chapter[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "chapters",
+     "signature": "get chapters(): $Chapter[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "places",
+     "signature": "get places(): $Chapter[]",
      "scope": "public"
     },
     {
