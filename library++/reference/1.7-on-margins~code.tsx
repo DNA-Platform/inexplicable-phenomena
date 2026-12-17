@@ -2,7 +2,7 @@ import { KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { $, $Atom, $check } from '@dna-platform/chemistry';
 import { $Annotation, $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section, $Title, $Writing, AnnotationSpecification, html, specify } from '@dna-platform/public';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
-import { Square as square } from './3.4-on-squares~code.tsx';
+import { CanonicalInteractive as canonicalInteractive } from './3.4-on-interactives~code.tsx';
 
 export class $Notes extends $Atom {
     notes = '';
@@ -56,10 +56,10 @@ export class $Margin extends $Format {
     override note(): ReactNode {
         if (!notes.shown) return null;
         const noted = this.noted;
-        const Square = $(square);
+        const CanonicalInteractive = $(canonicalInteractive);
         return (
             <>
-                <Square
+                <CanonicalInteractive
                     pressed={this.noting}
                     label={`a note on ${this.$place}`}
                     press={event => this.press(event)}
@@ -126,10 +126,10 @@ export class MarginSpecification extends AnnotationSpecification {
 
 export class $NotesSwitch extends $Annotation {
     override note(): ReactNode {
-        const Square = $(square);
+        const CanonicalInteractive = $(canonicalInteractive);
         return (
             <span className="pd-notes-switch">
-                <Square
+                <CanonicalInteractive
                     pressed={notes.shown}
                     label="the notes"
                     press={event => this.press(event)}

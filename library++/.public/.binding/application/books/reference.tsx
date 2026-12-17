@@ -33,7 +33,7 @@ import { chapter as OnLibraries3 } from '../../../../reference/3-on-libraries';
 import { chapter as OnJourneys } from '../../../../reference/3.1-on-journeys';
 import { chapter as OnThemes } from '../../../../reference/3.2-on-themes';
 import { chapter as OnWorkbenches } from '../../../../reference/3.3-on-workbenches';
-import { chapter as OnSquares } from '../../../../reference/3.4-on-squares';
+import { chapter as OnInteractives } from '../../../../reference/3.4-on-interactives';
 import { chapter as OnReferences } from '../../../../reference/3.5-on-references';
 import { chapter as OnLanguages4 } from '../../../../reference/4-on-languages';
 import { chapter as OnChemistry } from '../../../../reference/4.1-on-chemistry';
@@ -75,7 +75,7 @@ export const book = () => (
         {OnJourneys()}
         {OnThemes()}
         {OnWorkbenches()}
-        {OnSquares()}
+        {OnInteractives()}
         {OnReferences()}
         {OnLanguages4()}
         {OnChemistry()}

@@ -1,12 +1,10 @@
 import { ElementType, ReactNode, SyntheticEvent } from 'react';
 import { $ } from '@dna-platform/chemistry';
-import { $Annotation, $Append, $Cover, $TableOfContents, $Writing, Given, Theme as PublicTheme, html } from '@dna-platform/public';
+import { $Annotation, $Append, $Writing, Given, Theme as PublicTheme, html } from '@dna-platform/public';
 import { DesignTheme } from './2.3-on-designs~theme.tsx';
 import { $Book } from './2-on-books~code.tsx';
 import { EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
-import { $Chapter } from './1-on-chapters~code.tsx';
-import { margins, withMargin, withNotesSwitch } from './1.7-on-margins~code.tsx';
-import { $ContentTree, $PartNavigation, Whisper as whisper } from './2.4.2-on-content-trees~code.tsx';
+import { Whisper as whisper } from './2.4.2-on-content-trees~code.tsx';
 import { $Listing, $PoppedOut } from './2.4.4-on-listings~code.tsx';
 import { $Option, OfABookSpecification, Tab as tab } from './2.4.6-on-switches~code.tsx';
 
@@ -73,15 +71,6 @@ export class $Design extends $Book {
         );
     }
 
-    protected override $Bound(): void {
-        for (const chapter of this.text.find($Chapter))
-            if (!chapter.is($Cover) && !chapter.is($TableOfContents)) margins(chapter, this);
-        super.$Bound();
-        const navigation = this.table?.annotations.expressed($ContentTree)?.text.find($PartNavigation)[0];
-        if (navigation === undefined) return;
-        withMargin(navigation, `${this.title?.name ?? ''} / Navigator`, this);
-        withNotesSwitch(navigation, this);
-    }
 }
 
 export class $Device extends $Annotation {

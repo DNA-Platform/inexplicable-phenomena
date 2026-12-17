@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-17",
+ "captured": "2026-12-18",
  "classes": [
   {
    "id": "package/$Annotation",
@@ -4043,13 +4043,6 @@
      "signature": "$Define(): void",
      "scope": "protected",
      "override": true
-    },
-    {
-     "kind": "constructor",
-     "name": "$Bound",
-     "signature": "$Bound(): void",
-     "scope": "protected",
-     "override": true
     }
    ]
   },
@@ -6868,6 +6861,18 @@
     },
     {
      "kind": "field",
+     "name": "dougsAnnotationBlueDark",
+     "signature": "dougsAnnotationBlueDark = `color-mix(in oklch, ${this.night} 72%,…",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsAnnotationBlueLight",
+     "signature": "dougsAnnotationBlueLight = `oklch(from ${this.dougsTiffanyBlue} ca…",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "writingInk",
      "signature": "writingInk = '#23407a'",
      "scope": "public"
@@ -7001,13 +7006,52 @@
    ]
   },
   {
-   "id": "manual/$Square",
-   "name": "$Square",
+   "id": "manual/$Interactive",
+   "name": "$Interactive",
    "base": "$Word",
    "baseId": "package/$Word",
    "where": "manual",
-   "file": "reference/3.4-on-squares~code.tsx",
-   "chapter": "On Squares",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$label",
+     "signature": "$label = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Interactive",
+     "signature": "$Interactive(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$CanonicalInteractive",
+   "name": "$CanonicalInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
    "standing": "standing",
    "says": [],
    "members": [
@@ -7019,20 +7063,8 @@
     },
     {
      "kind": "field",
-     "name": "$label",
-     "signature": "$label = ''",
-     "scope": "public"
-    },
-    {
-     "kind": "field",
      "name": "$press",
      "signature": "$press: ((event: MouseEvent<HTMLElement>) => void) | undefined",
-     "scope": "public"
-    },
-    {
-     "kind": "constructor",
-     "name": "$Square",
-     "signature": "$Square(...chemicals: $Chemical[])",
      "scope": "public"
     },
     {

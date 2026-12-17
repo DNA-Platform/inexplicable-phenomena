@@ -10,6 +10,7 @@ import { chapter as MyVoice2 } from '../../../../../identity/.subject/2-my-voice
 import { chapter as MySenseOfOrganization3 } from '../../../../../identity/.subject/3-my-sense-of-organization';
 import { chapter as MySemantics4 } from '../../../../../identity/.subject/4-my-semantics';
 import { chapter as MySenseOfAesthetics5 } from '../../../../../identity/.subject/5-my-sense-of-aesthetics';
+import { chapter as Vision6 } from '../../../../../identity/.subject/6-vision';
 
 const Book = $($Book);
 
@@ -24,6 +25,7 @@ export const book = () => (
         {MySenseOfOrganization3()}
         {MySemantics4()}
         {MySenseOfAesthetics5()}
+        {Vision6()}
     </Book>
 );
 

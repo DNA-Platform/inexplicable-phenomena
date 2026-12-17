@@ -4,7 +4,7 @@ import { $Figure, $Writing } from '@dna-platform/public';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
 import { $Option, Switch as switchOf } from './2.4.6-on-switches~code.tsx';
 import { notes } from './1.7-on-margins~code.tsx';
-import { Square as square } from './3.4-on-squares~code.tsx';
+import { CanonicalInteractive as canonicalInteractive } from './3.4-on-interactives~code.tsx';
 
 export interface Member {
     kind: string;
@@ -179,9 +179,9 @@ export class $Hierarchy extends $Figure {
 
     square(of: Class): ReactNode {
         if (!notes.shown) return null;
-        const Square = $(square);
+        const CanonicalInteractive = $(canonicalInteractive);
         return (
-            <Square
+            <CanonicalInteractive
                 pressed={this.noting.includes(of.id)}
                 label={`a note on ${of.name}`}
                 press={() => this.note(of.id)}

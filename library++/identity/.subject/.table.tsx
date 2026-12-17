@@ -29,6 +29,9 @@ export const chapter = () => (
                 <Content>$[[ ./My Sense of Aesthetics ]]</Content>
             </Paragraph>
             <Paragraph>
+                <Content>$[[ ./Vision ]]</Content>
+            </Paragraph>
+            <Paragraph>
                 <Parenthetical />
                 <Word>
                     <Content>$[[ Public Identity ]]</Content>

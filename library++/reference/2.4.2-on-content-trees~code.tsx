@@ -46,7 +46,7 @@ export class $PageLeaf extends $Leaf {
     protected override $Define(): void {
         super.$Define();
         this.classes.remove(this, 'pd-leaf');
-        this.classes.add(this, 'pd-square');
+        this.classes.add(this, 'pd-canonical-interactive');
     }
 }
 
@@ -213,7 +213,7 @@ export class $PartNavigation extends $Paragraph {
 export class $ContentTree extends $Format {
     specification = new ContentTreeSpecification();
     override style = selection.div`
-        & > .pd-parts, .pd-files, a.pd-square, .pd-toggle { display: none; }
+        & > .pd-parts, .pd-files, a.pd-canonical-interactive, .pd-toggle { display: none; }
         .pd-book.pa-editing & { font: 400 13px/22px ${({ theme }) => theme.font}; color: color-mix(in srgb, ${({ theme }) => theme.ink} 78%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & > .pd-parts:not(:empty) { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; min-height: 33px; margin: 0; padding: 0 10px 0 1.5rem; background: ${({ theme }) => theme.tint}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-paper & > .pd-parts:not(:empty) { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 8%, ${({ theme }) => theme.paper}); }
@@ -221,8 +221,8 @@ export class $ContentTree extends $Format {
         .pd-book.pa-editing.pa-rule & > .pd-parts:not(:empty) { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 70%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-wash & > .pd-parts:not(:empty) { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 6%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & > :not(.pd-parts) { padding: 10px 12px 14px 1.5rem; }
-        .pd-book.pa-editing &:hover > .pd-parts > .pd-square { opacity: 1; }
-        .pd-book.pa-editing & > .pd-parts > .pd-square { order: 1; margin-inline-start: .4em; }
+        .pd-book.pa-editing &:hover > .pd-parts > .pd-canonical-interactive { opacity: 1; }
+        .pd-book.pa-editing & > .pd-parts > .pd-canonical-interactive { order: 1; margin-inline-start: .4em; }
         .pd-book.pa-editing & > .pd-parts > .pd-note { order: 3; flex-basis: 100%; margin-block: 2px 10px; }
         .pd-book.pa-editing & > .pd-parts .pd-label { font-size: ${({ theme }) => theme.label}; font-weight: normal; letter-spacing: .08em; opacity: 1; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & > .pd-parts .pd-turns { order: 2; margin-inline-start: auto; font-size: 11px; white-space: nowrap; letter-spacing: .3em; }
@@ -243,9 +243,9 @@ export class $ContentTree extends $Format {
         .pd-book.pa-editing & .pd-section > .pd-section > :not(:first-child) { margin: 0 0 0 calc(-1.5rem - 8px); padding: 0 0 0 calc(1.5rem + 16px); }
         .pd-book.pa-editing & .pd-section > :first-child:has(.pd-toggle[aria-expanded='false']) ~ * { display: none; }
         .pd-book.pa-editing & .pd-section.pa-open > :first-child .pd-heading, .pd-book.pa-editing & .pd-section:has(> .pd-section.pa-open) > :first-child .pd-heading, .pd-book.pa-editing & .pd-section:not(:has(.pd-fold)) .pd-heading, .pd-book.pa-editing & .pd-section .pd-paragraph.pa-open, .pd-book.pa-editing & .pd-leaf[aria-current='true'] { color: ${({ theme }) => theme.ink}; }
-        .pd-book.pa-editing & a.pd-square { display: flex; align-items: center; justify-content: center; width: 16px; height: 22px; font-size: 0; color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); text-decoration: none; }
-        .pd-book.pa-editing & a.pd-square::before { content: ''; box-sizing: border-box; width: 8px; height: 8px; border: 1px solid currentColor; }
-        .pd-book.pa-editing & a.pd-square:hover { color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & a.pd-canonical-interactive { display: flex; align-items: center; justify-content: center; width: 16px; height: 22px; font-size: 0; color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); text-decoration: none; }
+        .pd-book.pa-editing & a.pd-canonical-interactive::before { content: ''; box-sizing: border-box; width: 8px; height: 8px; border: 1px solid currentColor; }
+        .pd-book.pa-editing & a.pd-canonical-interactive:hover { color: ${({ theme }) => theme.ink}; }
         .pd-book.pa-editing & .pd-folder > .pd-files { display: block; grid-column: 1 / -1; }
         .pd-book.pa-editing & .pd-folder > .pd-toggle[aria-expanded='false'] ~ .pd-files { display: none; }
         .pd-book.pa-editing & .pd-file { display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; padding: 0 0 0 8px; }

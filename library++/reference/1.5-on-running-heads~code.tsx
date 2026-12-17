@@ -47,7 +47,7 @@ export class $RunningHead extends $Paragraph {
                         {book.title?.name}
                     </Word>
                 </span>
-                <span className="pd-square">
+                <span className="pd-canonical-interactive">
                     <Word>
                         <Reference>{book.means?.identifier}</Reference>
                         ☐

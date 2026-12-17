@@ -5,7 +5,7 @@ import { specifying } from './2.4.5-on-specifications~code.tsx';
 import { $Option, $Switch } from './2.4.6-on-switches~code.tsx';
 import { $Editor, Slide as slide } from './2.4.3-on-editors~code.tsx';
 import { Margin as margin, notes } from './1.7-on-margins~code.tsx';
-import { Square as square } from './3.4-on-squares~code.tsx';
+import { CanonicalInteractive as canonicalInteractive } from './3.4-on-interactives~code.tsx';
 
 export class $LightCode extends $Option {
     override defines(writing: $Writing): void {
@@ -163,9 +163,9 @@ export class $Listing extends $Paragraph {
 
     square(place: string, what: string): ReactNode {
         if (!notes.shown) return null;
-        const Square = $(square);
+        const CanonicalInteractive = $(canonicalInteractive);
         return (
-            <Square
+            <CanonicalInteractive
                 pressed={this.noting.includes(place)}
                 label={`a note on ${what}`}
                 press={() => this.note(place)}

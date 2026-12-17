@@ -83,7 +83,7 @@ export class $Editor extends $Format {
         & > .pd-book.pa-editing > .pd-illustrator .pd-pane { max-height: none; }
         & > .pd-book.pa-editing > .pd-illustrator > .pd-illustrations { display: grid; grid-auto-rows: minmax(0, 1fr); min-height: 0; }
         & > .pd-book.pa-editing.pa-popped-out > .pd-illustrator { position: fixed; inset: 0; z-index: 40; height: 100vh; padding: 0; }
-        .pd-illustrator, .pa-table-of-contents .pd-files, .pa-table-of-contents .pd-square, .pa-table-of-contents .pd-toggle { display: none; }
+        .pd-illustrator, .pa-table-of-contents .pd-files, .pa-table-of-contents .pd-canonical-interactive, .pa-table-of-contents .pd-toggle { display: none; }
         @media (max-width: ${({ theme }) => theme.narrowWidth}) {
             &:has(> .pd-book.pa-editing), &:has(> .pd-book.pa-editing.pa-words-away) { display: block; }
             & > .pd-book.pa-editing { display: block; }

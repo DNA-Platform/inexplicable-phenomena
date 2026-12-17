@@ -18,17 +18,17 @@ export class $Theme extends $PublicTheme {
     space = '1.25rem';
     band = '2rem';
     linger = '0.4s';
-    // Pencil grey: a 9B pencil laid down firmly, read off pencil makers' grade charts. A No. 2 line is #a1a1a1,
+    // Pencil Grey 9B: a 9B pencil laid down firmly, read off pencil makers' grade charts. A No. 2 line is #a1a1a1,
     // too light to read as text, and an 8B is #484848.
     pencilGrey = '#303030';
-    // Hofstadter's black: the cover of Gödel, Escher, Bach, twentieth anniversary edition, read off the
+    // Hofstadter Black: the cover of Gödel, Escher, Bach, twentieth anniversary edition, read off the
     // publisher's cover file. A dedication. Not pure black.
     hofstadtersBlack = '#060709';
     // Doug's Tiffany blue: Tiffany Blue as Tiffany's own press material gives it.
     dougsTiffanyBlue = '#81d8d0';
-    // Doug's opalescent turquoise: the outline that fades in around the title of his teaser of May 2026.
+    // Doug's Teaser Turquoise: the outline that fades in around the title of his teaser of May 2026.
     dougsOpalescentTurquoise = '#64d2d2';
-    // Doug's opalescent ice: the teaser's letters at rest, and where its shimmer begins and ends.
+    // Opalescent Baby Blue: the teaser's letters at rest, and where Opalescent Shimmer begins and ends.
     dougsOpalescentIce = '#c8f4fb';
     // Doug's opalescent seafoam: a green stop of the shimmer.
     dougsOpalescentSeafoam = '#b8eee8';
@@ -63,6 +63,13 @@ export class $Theme extends $PublicTheme {
     link = '#1f4e79';
     // The night: the ground of every illustration while the illustrations are dark. A slate with a little blue in it.
     night = 'oklch(0.294 0.028 222.6)';
+    // Doug's Annotation Blue Dark: the paper of a note on the dark ground of an illustration, the night with 28 parts
+    // in 100 of Doug's Tiffany blue.
+    dougsAnnotationBlueDark = `color-mix(in oklch, ${this.night} 72%, ${this.dougsTiffanyBlue})`;
+    // Doug's Annotation Blue Light: the paper of a note on the white page, a metamer of the eye's making. The canonical's
+    // outline is a line of Doug's Tiffany blue one pixel wide, and a line that fine keeps most of its lightness and loses
+    // most of its colour, so the paper that reads as the same blue keeps 55 parts in 100 of Tiffany's depth and 45 of its colour.
+    dougsAnnotationBlueLight = `oklch(from ${this.dougsTiffanyBlue} calc(1 - (1 - l) * 0.55) calc(c * 0.45) h)`;
     // The writing's ink: a navy, the light listing's colour for a name, worn in a diagram by a class a chapter is made of.
     writingInk = '#23407a';
     // The type's ink: Doug's opalescent honey darkened until it reads on paper, worn by a type said of a writing.
@@ -81,11 +88,11 @@ export class $Theme extends $PublicTheme {
 
     protected squares(): RuleSet {
         return css`
-            button.pd-square { position: relative; display: inline-block; width: 10px; height: 10px; padding: 0; border: 0; background: none; line-height: 0; color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); cursor: pointer; }
-            button.pd-square::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border: 1px solid currentColor; }
-            button.pd-square::after { content: ''; position: absolute; inset: 3px; box-sizing: border-box; border: 1px solid currentColor; opacity: 0; }
-            button.pd-square[aria-pressed='true']::after { opacity: 1; }
-            button.pd-square:hover { color: ${({ theme }) => theme.ink}; }
+            button.pd-canonical-interactive { position: relative; display: inline-block; width: 10px; height: 10px; padding: 0; border: 0; background: none; line-height: 0; color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); cursor: pointer; }
+            button.pd-canonical-interactive::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border: 1px solid currentColor; }
+            button.pd-canonical-interactive::after { content: ''; position: absolute; inset: 3px; box-sizing: border-box; border: 1px solid currentColor; opacity: 0; }
+            button.pd-canonical-interactive[aria-pressed='true']::after { opacity: 1; }
+            button.pd-canonical-interactive:hover { color: ${({ theme }) => theme.ink}; }
         `;
     }
 
@@ -140,7 +147,7 @@ export class $Theme extends $PublicTheme {
             .pd-drawing .pd-caption { margin-block-start: 10px; }
             .pd-book.pa-editing .pd-drawing > .pd-plate { cursor: pointer; }
             .pd-abstraction .pd-class-note { position: absolute; display: flex; align-items: center; height: 1lh; padding-inline-start: .5ch; }
-            .pd-abstraction button.pd-square, .pd-abstraction button.pd-square:hover { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
+            .pd-abstraction button.pd-canonical-interactive, .pd-abstraction button.pd-canonical-interactive:hover { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-abstraction .pd-note { display: block; box-sizing: border-box; width: 100%; margin: 12px 0 2px; padding: 8px 10px 10px; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--note); font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: var(--glow); caret-color: var(--glow); white-space: pre-wrap; resize: vertical; }
         `;
     }
@@ -198,16 +205,19 @@ export class $Theme extends $PublicTheme {
 
     protected margins(): RuleSet {
         return css`
-            .pa-margin > .pd-square { vertical-align: -.1em; margin-inline-start: .4em; opacity: 0; transition: opacity .15s ease; }
+            .pa-margin > .pd-canonical-interactive { vertical-align: -.1em; margin-inline-start: .4em; opacity: 0; transition: opacity .15s ease; }
+            :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin > .pd-canonical-interactive { width: 0; margin: 0; }
+            :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin > .pd-canonical-interactive::before { inset: 0 auto 0 .4em; width: 10px; }
+            :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin > .pd-canonical-interactive::after { inset: 3px auto 3px calc(.4em + 3px); width: 4px; }
             .pd-figure.pa-margin { position: relative; }
-            .pd-figure.pa-margin > .pd-square { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; margin: 0; }
-            .pa-margin:hover > .pd-square, .pa-margin > .pd-square:focus-visible, .pa-margin.pa-noted > .pd-square, .pa-margin > .pd-square[aria-pressed='true'] { opacity: 1; }
-            .pa-margin > .pd-square, .pa-margin > .pd-square:hover { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
+            .pd-figure.pa-margin > .pd-canonical-interactive { position: absolute; inset-block-end: 0; inset-inline-start: calc(100% + .4em); margin: 0; }
+            .pa-margin:hover > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive:focus-visible, .pa-margin.pa-noted > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; }
+            .pa-margin > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive:hover { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-parts > .pd-notes-switch { order: 2; display: inline-flex; margin-inline-start: .7em; }
-            .pd-notes-switch > button.pd-square::after { inset: 3px 2px; border: 0; background: linear-gradient(currentColor, currentColor) top left / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) bottom left / 60% 1px no-repeat; opacity: 1; }
-            .pd-notes-switch > button.pd-square[aria-pressed='true'] { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
-            .pd-notes-switch > button.pd-square[aria-pressed='true']::after { opacity: 0; }
-            .pa-margin > .pd-note { display: block; box-sizing: border-box; width: 100%; margin-block: .5em 0; padding: 4px 10px; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--note); font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: var(--glow); caret-color: var(--glow); white-space: pre-wrap; }
+            .pd-notes-switch > button.pd-canonical-interactive::after { inset: 3px 2px; border: 0; background: linear-gradient(currentColor, currentColor) top left / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) bottom left / 60% 1px no-repeat; opacity: 1; }
+            .pd-notes-switch > button.pd-canonical-interactive[aria-pressed='true'] { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
+            .pd-notes-switch > button.pd-canonical-interactive[aria-pressed='true']::after { opacity: 0; }
+            .pa-margin > .pd-note { display: block; box-sizing: border-box; width: 100%; margin-block: .5em 0; padding: 4px 10px; border: 1px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: ${({ theme }) => theme.dougsAnnotationBlueLight}; font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: ${({ theme }) => theme.ink}; caret-color: ${({ theme }) => theme.ink}; white-space: pre-wrap; overflow-anchor: none; }
             .pa-margin > textarea.pd-note { field-sizing: content; min-height: 3lh; padding-block: 8px 10px; overflow: hidden; outline: 0; resize: none; }
             .pd-title.pa-margin { display: flex; flex-wrap: wrap; align-items: baseline; }
             .pd-title.pa-margin > .pa-subtitle { order: 1; flex-basis: 100%; }
@@ -217,9 +227,9 @@ export class $Theme extends $PublicTheme {
 
     protected listing(): RuleSet {
         return css`
-            .pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator, .pd-drawing { --night: ${({ theme }) => theme.night}; --note: color-mix(in oklch, var(--night) 72%, ${({ theme }) => theme.dougsTiffanyBlue}); --dusk-top: oklch(0.414 0.026 219.3); --dusk: oklch(0.334 0.030 219.3); --bar-line: oklch(0.472 0.042 183.1); --glow: #d6e1e3; --dim: oklch(0.508 0.053 170.2); --brass: #d8c48e; --keyword: #8ad7ff; --string: #ffd48a; --name: #9be3d6; --comment: #5f8a86; --toward: 0%; }
+            .pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator, .pd-drawing { --night: ${({ theme }) => theme.night}; --note: ${({ theme }) => theme.dougsAnnotationBlueDark}; --dusk-top: oklch(0.414 0.026 219.3); --dusk: oklch(0.334 0.030 219.3); --bar-line: oklch(0.472 0.042 183.1); --glow: #d6e1e3; --dim: oklch(0.508 0.053 170.2); --brass: #d8c48e; --keyword: #8ad7ff; --string: #ffd48a; --name: #9be3d6; --comment: #5f8a86; --toward: 0%; }
             .pd-listing { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); min-width: 0; margin-block: ${({ theme }) => theme.space}; background: var(--night); color: var(--glow); }
-            .pd-book.pa-light-code :is(.pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator, .pd-drawing) { --night: #f6f7f4; --dusk-top: oklch(0.952 0.007 90); --dusk: #eceee8; --bar-line: oklch(0.912 0.027 90); --glow: #2b363c; --dim: oklch(0.738 0.033 88.3); --brass: #5d4a16; --keyword: #5a4fa8; --string: #2f7f6e; --name: #23407a; --comment: #8a94a3; --toward: 60%; }
+            .pd-book.pa-light-code :is(.pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator, .pd-drawing) { --night: #f6f7f4; --note: color-mix(in oklch, var(--night) 72%, ${({ theme }) => theme.dougsTiffanyBlue}); --dusk-top: oklch(0.952 0.007 90); --dusk: #eceee8; --bar-line: oklch(0.912 0.027 90); --glow: #2b363c; --dim: oklch(0.738 0.033 88.3); --brass: #5d4a16; --keyword: #5a4fa8; --string: #2f7f6e; --name: #23407a; --comment: #8a94a3; --toward: 60%; }
             .pd-book.pa-light-code .pd-listing { box-shadow: inset 0 0 0 1px color-mix(in srgb, ${({ theme }) => theme.ink} 12%, transparent); }
             .pd-listing-bar { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1px; min-width: 0; margin-block: 0; padding: 0 0 0 2px; background: linear-gradient(180deg, var(--dusk-top), var(--dusk)); border-block-end: thin solid var(--bar-line); }
             .pd-listing-bar .pd-file-tab { display: flex; align-items: center; white-space: nowrap; gap: 7px; padding: 9px 14px 8px 12px; border: 0; border-block-start: 2px solid transparent; background: none; font: 500 12px/1 ${({ theme }) => theme.codeFont}; color: color-mix(in oklch, var(--glow) 62%, var(--night)); cursor: pointer; }
@@ -245,8 +255,8 @@ export class $Theme extends $PublicTheme {
             .pd-illustrator :is(.pd-plates, .pd-previews, .pd-pane, .pd-illustrations):hover { scrollbar-color: color-mix(in oklch, var(--glow) 30%, transparent) transparent; }
             .pd-illustrator-bar::after { display: none; }
             .pd-illustrator-bar .pd-modes { flex: none; order: 1; margin-inline-start: auto; padding-inline-end: 0; }
-            .pd-illustrator-bar.pa-margin > .pd-square { flex: none; align-self: center; margin-inline: 10px 6px; }
-            .pd-illustrator-bar.pa-margin > .pd-note { position: absolute; inset-block-start: 100%; inset-inline: 0; z-index: 4; width: auto; margin: 0; }
+            .pd-illustrator-bar.pa-margin > .pd-canonical-interactive { flex: none; align-self: center; margin-inline: 10px 6px; }
+            .pd-illustrator-bar.pa-margin > .pd-note { position: absolute; inset-block-start: 100%; inset-inline: 0; z-index: 4; width: auto; margin: 0; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--note); color: var(--glow); caret-color: var(--glow); }
             .pd-illustrator-bar > .pd-file-tab { flex: 0 1 auto; min-width: 0; overflow: hidden; }
             .pd-tab-count { flex: none; align-self: center; box-sizing: border-box; inline-size: 22px; block-size: 22px; margin-inline-start: 6px; padding: 0; border: 1px solid color-mix(in oklch, var(--glow) 32%, transparent); border-radius: 3px; background: none; font: 500 11px/20px ${({ theme }) => theme.codeFont}; color: color-mix(in oklch, var(--glow) 72%, var(--night)); text-align: center; cursor: pointer; }
             .pd-tab-count:hover, .pd-tab-count[aria-expanded='true'] { border-color: color-mix(in oklch, var(--glow) 62%, transparent); color: var(--glow); }
@@ -408,7 +418,7 @@ export class $Theme extends $PublicTheme {
             }
             .pd-running-head a, .pd-running-head .pa-reference { text-decoration: none; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
             .pd-running-head a:hover, .pd-running-head a:hover .pa-reference { color: ${({ theme }) => theme.ink}; }
-            .pd-running-head .pd-square { margin-inline-start: 0.6em; }
+            .pd-running-head .pd-canonical-interactive { margin-inline-start: 0.6em; }
             .pd-running-head .pd-turns { display: inline-flex; align-items: baseline; gap: .6em; margin-inline-start: auto; }
             .pd-running-head .pd-turns .pd-label { font-size: inherit; letter-spacing: inherit; opacity: 1; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
             .pd-running-head .pd-navigation { margin-block: 0; }

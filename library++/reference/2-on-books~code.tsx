@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { $, $Chemical, next } from '@dna-platform/chemistry';
-import { $Append, $Book as $PublicBook, $Chapter as $PublicChapter, $Paragraph, $Referent, $Section, $Writing, Paginated as paginated, Theme as PublicTheme } from '@dna-platform/public';
+import { $Append, $Book as $PublicBook, $Chapter as $PublicChapter, $Cover, $Paragraph, $Referent, $Section, $TableOfContents, $Writing, Paginated as paginated, Theme as PublicTheme } from '@dna-platform/public';
 import { $Chapter } from './1-on-chapters~code.tsx';
 import { $Fold } from './1.4-on-parts~code.tsx';
 import { Front as front } from './1.2-on-covers~code.tsx';
@@ -10,7 +10,8 @@ import { journey } from './3.1-on-journeys~code.tsx';
 import { Illustrator as illustrator, PoppedOut, tabsOf } from './2.4.4-on-listings~code.tsx';
 import { appendixOf } from './2.4.1-on-appendices~code.tsx';
 import { $Editor, $EditorMode, Editor as editor, PageMode as pageMode } from './2.4.3-on-editors~code.tsx';
-import { $Branch, $ContentTree, Branch as branch, ContentTree as contentTree } from './2.4.2-on-content-trees~code.tsx';
+import { $Branch, $ContentTree, $PartNavigation, Branch as branch, ContentTree as contentTree } from './2.4.2-on-content-trees~code.tsx';
+import { margins, withMargin, withNotesSwitch } from './1.7-on-margins~code.tsx';
 
 const holds = (writing: $Writing, spot: string): boolean =>
     writing.annotations.expressed($Referent)?.identifier === spot
@@ -203,7 +204,13 @@ export class $Book extends $PublicBook {
         for (const section of this.sections)
             for (const entry of section.text.find($Paragraph))
                 if (entry.annotations.expressed($Branch) === undefined) entry.annotations.append(this, <Branch />);
+        for (const chapter of this.text.find($Chapter))
+            if (!chapter.is($Cover) && !chapter.is($TableOfContents)) margins(chapter, this);
         super.$Bound();
+        const navigation = table?.annotations.expressed($ContentTree)?.text.find($PartNavigation)[0];
+        if (navigation === undefined) return;
+        withMargin(navigation, `${this.title?.name ?? ''} / Navigator`, this);
+        withNotesSwitch(navigation, this);
     }
 }
 
