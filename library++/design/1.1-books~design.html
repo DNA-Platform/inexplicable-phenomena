@@ -794,6 +794,13 @@ body[data-interactive="on"] .pd-fold-bar.pa-folded > .pd-signifier { position: s
 body[data-interactive="on"] .pa-folded-away { display: none !important; }
 body[data-thread="on"] .pd-prose a { cursor: pointer; }
 body[data-thread="on"] .pd-prose .pd-accent { cursor: pointer; text-decoration: underline dotted color-mix(in oklch, #81d8d0 80%, #3d4645) 1.5px; text-underline-offset: 4px; }
+.pd-ptools button[hidden] { display: none; }
+.pd-ptools { align-items: center; }
+.pd-ptools-label { min-width: 0; margin: 0 2px 0 4px; font: 400 11px/16px system-ui, sans-serif; letter-spacing: .03em; color: #5f7178; white-space: nowrap; }
+.pd-ptools-label:empty { display: none; }
+.pd-ptools .pd-tool-summarize::before { content: ''; position: absolute; left: 3px; right: 3px; top: 4px; height: 1.5px; background: #3d4645; box-shadow: 0 3px 0 #3d4645; }
+.pd-ptools .pd-tool-summarize::after { content: ''; position: absolute; left: 3px; width: 4px; top: 10px; height: 1.5px; background: #3d4645; }
+.pd-thread-chip { inset-block-start: auto !important; inset-block-end: 18px; }
 .pd-key { display: none; }
 body[data-figure="key"] .pd-drawing { justify-content: flex-start; }
 body[data-figure="key"] .pd-key { display: block; flex: 1 1 190px; min-width: 190px; max-width: 360px; margin: 0; padding: 4px 0 0; font: 400 12px/1.45 Georgia, serif; color: color-mix(in oklch, var(--glow) 80%, var(--night)); }
@@ -1153,7 +1160,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
     
   
 
-<script type="application/json" id="design-knobs">{"options":[{"id":"as-it-stands","group":"The page","label":"Books as it stands","note":"The chapter as the library draws it today.","set":{}},{"id":"described","group":"The page","label":"Descriptions that change","note":"The regions figure’s description stands below it and changes as you press it.","set":{"legend":"changing"}},{"id":"highlighted","group":"The page","label":"Descriptions highlighted","note":"All its descriptions stand below it, and the one for what you pressed is highlighted.","set":{"legend":"highlighted","accent":"underline"}},{"id":"full-width","group":"The page","label":"Full-width figures","note":"Every figure as a band the width of the page.","set":{"figure":"band"}},{"id":"with-keys","group":"The page","label":"Figures with their keys","note":"Every name a figure shows, with its meaning, lit together as you point.","set":{"figure":"key"}},{"id":"definitions","group":"The page","label":"Definitions in place","note":"Press a dotted term: its definition takes the paragraph’s place, the paragraph faded behind it, until ↩ or Escape. The definitions are kept in a Glossary at the back.","set":{"define":"place"}},{"id":"definitions-beneath","group":"The page","label":"Definitions beneath a term","note":"Point at a dotted term and its definition appears in a card beneath it.","set":{"define":"beneath"}},{"id":"interactive","group":"Interactive Reading","label":"Interactive paragraphs","note":"Hold a paragraph to see its gist. Select words to highlight them. At the end of a paragraph’s last line: a sentence in focus for every paragraph, its core alone, fold its figure away, reset.","set":{"interactive":true}},{"id":"follow","group":"Interactive Reading","label":"Follow one idea","note":"Press a key phrase, dotted in Tiffany, and only the paragraphs that speak of it stay. References keep their own press.","set":{"thread":true}},{"id":"lighting","group":"Interactive Reading","label":"Lighting","note":"Point at a name in the words or a figure and it lights in both.","set":{"lighting":true}},{"id":"sections","group":"Interactive Reading","label":"Sections in the Navigator","note":"The chapter’s sections under Books, each with a square that hides it from the page.","set":{"index":true}},{"id":"everything","group":"Interactive Reading","label":"All of Interactive Reading","note":"Still a book at rest: everything waits for the reader to reach for it.","set":{"interactive":true,"thread":true,"lighting":true,"index":true}}],"controls":[{"id":"legend","label":"Description","type":"select","value":"caption","choices":[["caption","In the figure, as today"],["changing","Below, changing with the figure"],["highlighted","Below, highlighted as it changes"]]},{"id":"marker","label":"Indicator","type":"select","value":"line","choices":[["line","A line beside it"],["mark","A small page beside it"],["none","None"]]},{"id":"accent","label":"Highlight","type":"select","value":"darker","choices":[["darker","Darker"],["underline","Underlined"],["shaded","Shaded"]]},{"id":"figure","label":"Figures","type":"select","value":"today","choices":[["today","As today"],["band","Full width"],["key","Full width, with their keys"]]},{"id":"define","label":"Definitions","type":"select","value":"off","choices":[["off","Off"],["place","In place of the paragraph"],["beneath","Beneath the term"]]},{"id":"interactive","label":"Interactive paragraphs","type":"toggle","value":false},{"id":"thread","label":"Follow one idea","type":"toggle","value":false},{"id":"lighting","label":"Lighting","type":"toggle","value":false},{"id":"index","label":"Sections in the Navigator","type":"toggle","value":false}]}</script>
+<script type="application/json" id="design-knobs">{"options":[{"id":"as-it-stands","group":"The page","label":"Books as it stands","note":"The chapter as the library draws it today.","set":{}},{"id":"described","group":"The page","label":"Descriptions that change","note":"The regions figure’s description stands below it and changes as you press it.","set":{"legend":"changing"}},{"id":"highlighted","group":"The page","label":"Descriptions highlighted","note":"All its descriptions stand below it, and the one for what you pressed is highlighted.","set":{"legend":"highlighted","accent":"underline"}},{"id":"full-width","group":"The page","label":"Full-width figures","note":"Every figure as a band the width of the page.","set":{"figure":"band"}},{"id":"with-keys","group":"The page","label":"Figures with their keys","note":"Every name a figure shows, with its meaning, lit together as you point.","set":{"figure":"key"}},{"id":"definitions","group":"The page","label":"Definitions in place","note":"Press a dotted term: its definition takes the paragraph’s place, the paragraph faded behind it, until ↩ or Escape. The definitions are kept in a Glossary at the back.","set":{"define":"place"}},{"id":"definitions-beneath","group":"The page","label":"Definitions beneath a term","note":"Point at a dotted term and its definition appears in a card beneath it.","set":{"define":"beneath"}},{"id":"interactive","group":"Interactive Reading","label":"Interactive paragraphs","note":"Select words to highlight them. Hold a paragraph to summarize it, and let go. Wait at a paragraph’s end for its squares, each named as you point at it and shown only where it does something: Summarize, Fold, Focus, Reset.","set":{"interactive":true}},{"id":"follow","group":"Interactive Reading","label":"Follow","note":"Press a key phrase, dotted in Tiffany, and only the paragraphs that speak of it stay. References keep their own press.","set":{"thread":true}},{"id":"lighting","group":"Interactive Reading","label":"Lighting","note":"Point at a name in the words or a figure and it lights in both.","set":{"lighting":true}},{"id":"sections","group":"Interactive Reading","label":"Sections in the Navigator","note":"The chapter’s sections under Books, each with a square that hides it from the page.","set":{"index":true}},{"id":"everything","group":"Interactive Reading","label":"All of Interactive Reading","note":"Still a book at rest: everything waits for the reader to reach for it.","set":{"interactive":true,"thread":true,"lighting":true,"index":true}}],"controls":[{"id":"legend","label":"Description","type":"select","value":"caption","choices":[["caption","In the figure, as today"],["changing","Below, changing with the figure"],["highlighted","Below, highlighted as it changes"]]},{"id":"marker","label":"Indicator","type":"select","value":"line","choices":[["line","A line beside it"],["mark","A small page beside it"],["none","None"]]},{"id":"accent","label":"Highlight","type":"select","value":"darker","choices":[["darker","Darker"],["underline","Underlined"],["shaded","Shaded"]]},{"id":"figure","label":"Figures","type":"select","value":"today","choices":[["today","As today"],["band","Full width"],["key","Full width, with their keys"]]},{"id":"define","label":"Definitions","type":"select","value":"off","choices":[["off","Off"],["place","In place of the paragraph"],["beneath","Beneath the term"]]},{"id":"interactive","label":"Interactive paragraphs","type":"toggle","value":false},{"id":"thread","label":"Follow","type":"toggle","value":false},{"id":"lighting","label":"Lighting","type":"toggle","value":false},{"id":"index","label":"Sections in the Navigator","type":"toggle","value":false}]}</script>
 <script>
 (() => {
     const knobs = JSON.parse(document.getElementById('design-knobs').textContent);
@@ -1540,15 +1547,33 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
             const paragraph = prose.find(one => one.contains(range.startContainer) && one.contains(range.endContainer));
             if (paragraph === undefined) return;
             const at = [offsetOf(paragraph, range.startContainer, range.startOffset), offsetOf(paragraph, range.endContainer, range.endOffset)];
+            const whole = paragraph.textContent;
+            const letter = /[\p{L}\p{N}'\u2019]/u;
+            while (at[0] > 0 && letter.test(whole[at[0] - 1])) at[0] -= 1;
+            while (at[1] < whole.length && letter.test(whole[at[1]])) at[1] += 1;
             const now = stored()[keys.get(paragraph)];
             if (now !== undefined && now[0] === at[0] && now[1] === at[1]) highlight(paragraph);
             else highlight(paragraph, at[0], at[1]);
             selection.removeAllRanges();
+            refreshTools();
         });
 
         let holding;
+        const showGist = paragraph => {
+            if (paragraph.querySelector(':scope > .pd-gist') !== null) return;
+            const rest = paragraph.textContent.replace(/\s+/gu, ' ').trim();
+            const gist = make('div', 'pd-gist');
+            gists.get(paragraph).forEach((sentence, at) => {
+                const part = make('span', 'pd-gist-part', sentence + ' ');
+                part.style.animationDelay = at * 140 + 'ms';
+                gist.append(part);
+            });
+            gist.append(make('span', 'pd-gist-end'), make('span', 'pd-gist-rest', rest));
+            paragraph.append(gist);
+            paragraph.classList.add('pa-gisting');
+        };
         const ungist = () => {
-            for (const one of chapter.querySelectorAll('.pa-gisting')) {
+            for (const one of chapter.querySelectorAll('.pa-gisting:not(.pa-pinned)')) {
                 one.classList.remove('pa-gisting');
                 one.querySelector(':scope > .pd-gist')?.remove();
             }
@@ -1570,16 +1595,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
                 holding = setTimeout(() => {
                     removeEventListener('pointermove', cancel);
                     getSelection()?.removeAllRanges();
-                    const rest = paragraph.textContent.replace(/\s+/gu, ' ').trim();
-                    const gist = make('div', 'pd-gist');
-                    gists.get(paragraph).forEach((sentence, at) => {
-                        const part = make('span', 'pd-gist-part', sentence + ' ');
-                        part.style.animationDelay = at * 140 + 'ms';
-                        gist.append(part);
-                    });
-                    gist.append(make('span', 'pd-gist-end'), make('span', 'pd-gist-rest', rest));
-                    paragraph.append(gist);
-                    paragraph.classList.add('pa-gisting');
+                    showGist(paragraph);
                 }, 220);
             });
         }
@@ -1623,39 +1639,71 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
         let showing;
         let hiding;
         let overTools = false;
-        const ptool = (name, label, run) => {
+        const toolLabel = make('span', 'pd-ptools-label');
+        const ptool = (name, verb, label, run) => {
             const button = make('button', 'pd-tool pd-tool-' + name);
             button.type = 'button';
-            button.title = label;
+            button.title = verb;
             button.setAttribute('aria-label', label);
             button.addEventListener('mousedown', event => event.preventDefault());
+            button.addEventListener('mouseenter', () => { toolLabel.textContent = verb; });
             button.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); run(button); });
             ptools.append(button);
             return button;
         };
-        const focusButton = ptool('focus', 'a sentence in focus, in every paragraph', () => {
+        const summarizeButton = ptool('summarize', 'Summarize', 'summarize this paragraph in its own place', () => {
+            if (toolsOn === undefined) return;
+            if (toolsOn.classList.contains('pa-pinned')) {
+                toolsOn.classList.remove('pa-pinned', 'pa-gisting');
+                toolsOn.querySelector(':scope > .pd-gist')?.remove();
+            } else {
+                showGist(toolsOn);
+                toolsOn.classList.add('pa-pinned');
+            }
+            refreshTools();
+        });
+        const foldButton = ptool('fold', 'Fold', 'fold this paragraph and its figure away', () => {
+            const group = groupOf.get(toolsOn);
+            if (group !== undefined) fold(group, true);
+            ptools.classList.remove('pa-shown');
+        });
+        const focusButton = ptool('focus', 'Focus', 'focus on one sentence at a time, in every paragraph', () => {
             const on = document.body.dataset.focus !== 'on';
             document.body.dataset.focus = on ? 'on' : 'off';
             localStorage.setItem('design-focus', on ? 'on' : 'off');
             focusButton.classList.toggle('pa-on', on);
         });
-        ptool('core', 'this paragraph\u2019s core alone', () => toolsOn?.classList.toggle('pa-core-only'));
-        ptool('fold', 'fold this paragraph\u2019s figure away', () => {
-            const group = groupOf.get(toolsOn);
-            if (group !== undefined) fold(group, true);
-            ptools.classList.remove('pa-shown');
-        });
-        ptool('reset', 'reset this paragraph', () => {
+        const resetButton = ptool('reset', 'Reset', 'reset this paragraph', () => {
             if (toolsOn === undefined) return;
             highlight(toolsOn);
-            toolsOn.classList.remove('pa-core-only');
+            toolsOn.classList.remove('pa-pinned', 'pa-gisting');
+            toolsOn.querySelector(':scope > .pd-gist')?.remove();
+            refreshTools();
         });
+        ptools.append(toolLabel);
+        ptools.addEventListener('mouseleave', () => { toolLabel.textContent = ''; });
+        const refreshTools = () => {
+            if (toolsOn === undefined) return;
+            summarizeButton.hidden = !gists.has(toolsOn);
+            summarizeButton.classList.toggle('pa-on', toolsOn.classList.contains('pa-pinned'));
+            foldButton.hidden = !groupOf.has(toolsOn);
+            resetButton.hidden = !(marks.has(toolsOn) || toolsOn.classList.contains('pa-pinned'));
+            if (ptools.classList.contains('pa-shown')) placeTools(toolsOn);
+        };
         document.body.dataset.focus = localStorage.getItem('design-focus') === 'on' ? 'on' : 'off';
         focusButton.classList.toggle('pa-on', document.body.dataset.focus === 'on');
         document.body.append(ptools);
+        const lastText = paragraph => {
+            const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+            let found = null;
+            for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) if (node.textContent.trim() !== '' && node.parentElement.closest('button, .pd-gist') === null) found = node;
+            return found;
+        };
         const placeTools = paragraph => {
+            const node = lastText(paragraph);
+            if (node === null) return;
             const range = document.createRange();
-            range.selectNodeContents(paragraph);
+            range.selectNodeContents(node);
             const lines = [...range.getClientRects()].filter(one => one.width > 0);
             const last = lines[lines.length - 1];
             if (last === undefined) return;
@@ -1669,6 +1717,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
             clearTimeout(showing);
             showing = setTimeout(() => {
                 toolsOn = paragraph;
+                refreshTools();
                 placeTools(paragraph);
                 ptools.classList.add('pa-shown');
             }, ptools.classList.contains('pa-shown') ? 60 : 180);
