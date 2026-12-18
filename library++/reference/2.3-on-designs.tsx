@@ -16,7 +16,7 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A Design is a <Means>$[[ Book ]]( ./On Books )</Means> of the designs of Books, its own first. A chapter of it is one design, and beside the chapter stand its versions. A Design is a type of <Means>$[[ Reference Manual ]]( ./On Manuals )</Means>, so it reads and looks as the manual does, its <Means>$[[ Parts ]]( ./On Parts )</Means> in a <Means>$[[ content tree ]]( ./On Content Trees )</Means>.
+            A Design is a <Means>$[[ Book ]]( ./On Books )</Means> of the designs of Books, its own first. A chapter of it is one design, and beside the chapter stand its versions. A Design is a type of <Means>$[[ Reference Manual ]]( ./On Manuals )</Means>, so it reads and looks as the manual does, its <Means>$[[ Parts ]]( ./On Parts )</Means> in a <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means>.
         </Paragraph>
         <Paragraph>
             A Book is a Design by the one line above, which says its class.

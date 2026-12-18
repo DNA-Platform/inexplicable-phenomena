@@ -6,6 +6,8 @@ export class $Interactive extends $Word {
     $label = '';
     $pressed = false;
     $disabled = false;
+    $state = '';
+    $tip = '';
     $press: ((event: MouseEvent<HTMLElement>) => void) | undefined = undefined;
 
     $Interactive(...chemicals: $Chemical[]) {
@@ -14,7 +16,15 @@ export class $Interactive extends $Word {
     }
 
     override container(props: ContainerProps): ReactNode {
-        return super.container({ type: 'button', title: this.$label, 'aria-label': this.$label, 'aria-pressed': this.$pressed, disabled: this.$disabled, onClick: event => this.press(event), ...props });
+        const tip = (
+            <span
+                className="pd-tip"
+                aria-hidden="true"
+            >
+                {this.$tip || this.$label}
+            </span>
+        );
+        return super.container({ type: 'button', 'aria-label': this.$label, 'aria-pressed': this.$pressed, disabled: this.$disabled, ...({ 'data-state': this.$state || undefined } as ContainerProps), onClick: event => this.press(event), ...props, children: <>{props.children}{tip}</> });
     }
 
     press(event: MouseEvent<HTMLElement>): void {
@@ -40,6 +50,17 @@ export class $CanonicalInteractive extends $Interactive {
     protected override $Define(): void {
         super.$Define();
         this.classes.add(this, 'pd-canonical-interactive');
+    }
+}
+
+export class $NotesInteractive extends $Interactive {
+    override write(): ReactNode {
+        return null;
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-notes-interactive');
     }
 }
 
@@ -102,7 +123,7 @@ export class $BookmarkInteractive extends $Interactive {
 
 export class $ResetInteractive extends $Interactive {
     override write(): ReactNode {
-        return '↺';
+        return null;
     }
 
     protected override $Define(): void {
@@ -113,7 +134,7 @@ export class $ResetInteractive extends $Interactive {
 
 export class $UndoInteractive extends $Interactive {
     override write(): ReactNode {
-        return '◁';
+        return null;
     }
 
     protected override $Define(): void {
@@ -124,7 +145,7 @@ export class $UndoInteractive extends $Interactive {
 
 export class $RedoInteractive extends $Interactive {
     override write(): ReactNode {
-        return '▷';
+        return null;
     }
 
     protected override $Define(): void {
@@ -135,6 +156,7 @@ export class $RedoInteractive extends $Interactive {
 
 export const Interactive = $($Interactive);
 export const CanonicalInteractive = $($CanonicalInteractive);
+export const NotesInteractive = $($NotesInteractive);
 export const ReadingInteractive = $($ReadingInteractive);
 export const SummaryInteractive = $($SummaryInteractive);
 export const FoldInteractive = $($FoldInteractive);

@@ -83,7 +83,7 @@ export const chapter = () => (
                     <Content>$[[ ./On Appendices ]]</Content>
                 </Paragraph>
                 <Paragraph>
-                    <Content>$[[ ./On Content Trees ]]</Content>
+                    <Content>$[[ ./On Content Catalogues ]]</Content>
                 </Paragraph>
                 <Paragraph>
                     <Content>$[[ ./On Editors ]]</Content>

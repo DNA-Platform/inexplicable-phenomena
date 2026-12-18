@@ -1,5 +1,5 @@
 declare class $Navigator extends $Paragraph {
-    get tree(): $ContentTree | undefined;
+    get tree(): $ContentCatalogue | undefined;
     get chapters(): $Chapter[];
     walk(step: number): void;
 }

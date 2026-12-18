@@ -11,7 +11,6 @@ export type Entry = { margin: $Margin; kind: string; text: string; section: stri
 
 export class $AnnotationCatalogue extends $Paragraph {
     here = -1;
-    ends = '';
     protected _held = false;
     get entries(): Entry[] {
         const book = this.book as $Book | undefined;
@@ -48,26 +47,17 @@ export class $AnnotationCatalogue extends $Paragraph {
             <>
                 <span className="pd-catalogue-head">
                     <Label>
-                        annotation catalogue
+                        annotations
                     </Label>
-                    <span
-                        className="pd-turns"
-                        hidden={entries.length < 2}
-                    >
+                    <span className="pd-turns">
                         <Interactive
                             label="The annotation before"
-                            disabled={this.ends.includes('back')}
                             press={() => this.step(-1)}
-                        >
-                            ◁
-                        </Interactive>
+                        />
                         <Interactive
                             label="The next annotation"
-                            disabled={this.ends.includes('next')}
                             press={() => this.step(1)}
-                        >
-                            ▷
-                        </Interactive>
+                        />
                     </span>
                 </span>
                 {entries.map((entry, at) => (
@@ -79,6 +69,10 @@ export class $AnnotationCatalogue extends $Paragraph {
                         ) : null}
                         <span className={`pd-catalogue-entry pd-catalogue-${entry.kind}${at === this.here ? ' pa-here' : ''}`}>
                             <Interactive
+                                label={`Delete this ${entry.kind}`}
+                                press={() => this.remove(entry)}
+                            />
+                            <Interactive
                                 label={entry.text}
                                 press={() => this.visit(at)}
                             >
@@ -88,14 +82,6 @@ export class $AnnotationCatalogue extends $Paragraph {
                                 <span className="pd-catalogue-figure">
                                     {entry.figure}
                                 </span>
-                            )}
-                            {entry.kind === 'note' ? null : (
-                                <Interactive
-                                    label="Remove"
-                                    press={() => this.remove(entry)}
-                                >
-                                    ×
-                                </Interactive>
                             )}
                         </span>
                     </Fragment>
@@ -110,7 +96,6 @@ export class $AnnotationCatalogue extends $Paragraph {
         this.here = at;
         this._held = true;
         (this.book as $Book | undefined)?.visit(entry.margin, entry.kind);
-        this.mark();
     }
 
     step(by: number): void {
@@ -120,15 +105,17 @@ export class $AnnotationCatalogue extends $Paragraph {
 
     turn(by: number): number {
         const entries = this.entries;
-        if (this.here >= 0 && this.here < entries.length) {
-            const at = this.here + by;
-            return at >= 0 && at < entries.length ? at : -1;
-        }
+        const count = entries.length;
+        if (count === 0) return -1;
+        if (this.here >= 0 && this.here < count) return (this.here + by + count) % count;
         const line = innerHeight * .4;
         const tops = entries.map(entry => boxOf(entry)?.top);
-        if (by > 0) return tops.findIndex(top => top !== undefined && top > line);
-        for (let at = tops.length - 1; at >= 0; at -= 1) if (tops[at] !== undefined && (tops[at] ?? 0) <= line) return at;
-        return -1;
+        if (by > 0) {
+            const below = tops.findIndex(top => top !== undefined && top > line);
+            return below === -1 ? 0 : below;
+        }
+        for (let at = count - 1; at >= 0; at -= 1) if (tops[at] !== undefined && (tops[at] ?? 0) <= line) return at;
+        return count - 1;
     }
 
     locate(): void {
@@ -147,22 +134,20 @@ export class $AnnotationCatalogue extends $Paragraph {
             });
             if (found !== this.here) this.here = found;
         }
-        this.mark();
     }
 
     release(): void {
         this._held = false;
     }
 
-    mark(): void {
-        const ends = [this.turn(-1) === -1 ? 'back' : '', this.turn(1) === -1 ? 'next' : ''].join(' ').trim();
-        if (ends !== this.ends) this.ends = ends;
-    }
-
     remove(entry: Entry): void {
         const book = this.book as $Book | undefined;
         if (entry.kind === 'highlight') entry.margin.highlight();
         if (entry.kind === 'bookmark') book?.bookmarkAt(entry.margin);
+        if (entry.kind === 'note') {
+            notes.write(entry.margin.$place, '');
+            notes.expand(entry.margin.$place, false);
+        }
         book?.relocate();
     }
 

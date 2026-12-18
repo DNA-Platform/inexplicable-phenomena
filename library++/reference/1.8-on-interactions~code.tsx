@@ -109,10 +109,15 @@ export class $Interactions extends $Atom {
         this.kept = kept;
     }
 
+    get wraps(): { back: boolean; next: boolean } {
+        const last = this.steps.length - 1;
+        return { back: last > 0 && this.at === 0, next: last > 0 && this.at === last };
+    }
+
     protected step(by: number): string[] {
         const steps = this.steps;
-        const at = this.at + by;
-        if (at < 0 || at >= steps.length) return [];
+        if (steps.length < 2) return [];
+        const at = (this.at + by + steps.length) % steps.length;
         const was = this.all;
         this.history = JSON.stringify({ steps, at });
         this.kept = steps[at];

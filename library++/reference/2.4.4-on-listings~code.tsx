@@ -4,7 +4,7 @@ import { $Append, $Chapter, $Figure, $Paragraph, $Section, $Word, $Writing, Code
 import { specifying } from './2.4.5-on-specifications~code.tsx';
 import { $Option, $Switch } from './2.4.6-on-switches~code.tsx';
 import { $Editor, Slide as slide } from './2.4.3-on-editors~code.tsx';
-import { Margin as margin, notes } from './1.7-on-margins~code.tsx';
+import { IllustratorInteractives, Margin as margin, notes } from './1.7-on-margins~code.tsx';
 import { CanonicalInteractive as canonicalInteractive } from './3.4-on-interactives~code.tsx';
 
 export class $LightCode extends $Option {
@@ -332,7 +332,10 @@ export class $Illustrator extends $Paragraph {
         return (
             <>
                 <Bar illustrator={this}>
-                    <Margin place={`${this.book?.title?.name ?? ''} / Illustrator`} />
+                    <Margin
+                        place={`${this.book?.title?.name ?? ''} / Illustrator`}
+                        interactives={IllustratorInteractives}
+                    />
                 </Bar>
                 <div className="pd-illustrations">
                     {this.illustrations.filter(illustration => illustration.files.includes(file)).map((illustration, index) => {

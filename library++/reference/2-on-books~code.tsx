@@ -10,8 +10,8 @@ import { journey } from './3.1-on-journeys~code.tsx';
 import { Illustrator as illustrator, PoppedOut, tabsOf } from './2.4.4-on-listings~code.tsx';
 import { appendixOf } from './2.4.1-on-appendices~code.tsx';
 import { $Editor, $EditorMode, Editor as editor, EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
-import { $Branch, $ContentTree, $PartNavigation, Branch as branch, ContentTree as contentTree } from './2.4.2-on-content-trees~code.tsx';
-import { $Margin, margins, notes, withMargin, withNotesSwitch, writings } from './1.7-on-margins~code.tsx';
+import { $Branch, $ContentCatalogue, $PartNavigation, Branch as branch, ContentCatalogue as contentCatalogue } from './2.4.2-on-content-catalogues~code.tsx';
+import { $Margin, margins, NavigatorInteractives, notes, withMargin, writings } from './1.7-on-margins~code.tsx';
 import { interactions, offsetOf, rangeOf } from './1.8-on-interactions~code.tsx';
 import { $AnnotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
 
@@ -33,7 +33,7 @@ export class $Book extends $PublicBook {
         return this.text.find($Chapter).flatMap(chapter => writings(chapter)).flatMap(writing => writing.annotations.find($Margin));
     }
     get catalogue(): $AnnotationCatalogue | undefined {
-        return this.table?.annotations.expressed($ContentTree)?.text.find($AnnotationCatalogue)[0];
+        return this.table?.annotations.expressed($ContentCatalogue)?.text.find($AnnotationCatalogue)[0];
     }
     get sections(): $Section[] {
         const sections = this.table?.text.find($Section) ?? [];
@@ -430,10 +430,10 @@ export class $Book extends $PublicBook {
 
     protected override $Bound(): void {
         const table = this.table;
-        if (table !== undefined && table.annotations.expressed($ContentTree) === undefined && (this.is($EditorMode) || this.appendix.length > 0)) {
-            const ContentTree = $(contentTree);
+        if (table !== undefined && table.annotations.expressed($ContentCatalogue) === undefined && (this.is($EditorMode) || this.appendix.length > 0)) {
+            const ContentCatalogue = $(contentCatalogue);
             table.annotations.add(this,
-                <ContentTree />
+                <ContentCatalogue />
             );
             table.annotations.define();
         }
@@ -444,10 +444,9 @@ export class $Book extends $PublicBook {
         for (const chapter of this.text.find($Chapter))
             if (!chapter.is($Cover) && !chapter.is($TableOfContents)) margins(chapter, this);
         super.$Bound();
-        const navigation = table?.annotations.expressed($ContentTree)?.text.find($PartNavigation)[0];
+        const navigation = table?.annotations.expressed($ContentCatalogue)?.text.find($PartNavigation)[0];
         if (navigation === undefined) return;
-        withMargin(navigation, `${this.title?.name ?? ''} / Navigator`, this);
-        withNotesSwitch(navigation, this);
+        withMargin(navigation, `${this.title?.name ?? ''} / Navigator`, this, NavigatorInteractives);
     }
 }
 

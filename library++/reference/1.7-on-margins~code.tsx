@@ -1,10 +1,10 @@
-import { KeyboardEvent, MouseEvent, ReactElement, ReactNode } from 'react';
+import { ElementType, Fragment, KeyboardEvent, MouseEvent, ReactElement, ReactNode } from 'react';
 import { $, $Atom, $check } from '@dna-platform/chemistry';
-import { $Annotation, $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section, $Summary, $Title, $Writing, AnnotationSpecification, html, identifier, specify } from '@dna-platform/public';
+import { $Annotation, $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section, $Summary, $Title, $Word, $Writing, AnnotationSpecification, html, identifier, specify } from '@dna-platform/public';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
-import { BookmarkInteractive as bookmarkInteractive, CanonicalInteractive as canonicalInteractive, FoldInteractive as foldInteractive, ReadingInteractive as readingInteractive, RedoInteractive as redoInteractive, ResetInteractive as resetInteractive, SummaryInteractive as summaryInteractive, UndoInteractive as undoInteractive } from './3.4-on-interactives~code.tsx';
+import { BookmarkInteractive as bookmarkInteractive, CanonicalInteractive as canonicalInteractive, FoldInteractive as foldInteractive, NotesInteractive as notesInteractive, ReadingInteractive as readingInteractive, RedoInteractive as redoInteractive, ResetInteractive as resetInteractive, SummaryInteractive as summaryInteractive, UndoInteractive as undoInteractive } from './3.4-on-interactives~code.tsx';
 import type { $Book } from './2-on-books~code.tsx';
-import { interaction, interactions, SummaryInteraction as summaryInteraction, textsOf } from './1.8-on-interactions~code.tsx';
+import { interaction, interactions, rangeOf, SummaryInteraction as summaryInteraction, textsOf } from './1.8-on-interactions~code.tsx';
 
 export class $Notes extends $Atom {
     notes = '';
@@ -51,56 +51,49 @@ export const notes = new $Notes();
 export class $Margin extends $Format {
     specification = new MarginSpecification();
     $place = '';
-    fitsAtTheEnd = true;
-    lastLine = 0;
-    cell = 24;
+    $interactives: ElementType | undefined = undefined;
+    bands = '';
+    holding = false;
     protected draft?: string;
-    protected _held = false;
     get noted(): string { return notes.of(this.$place); }
     get noting(): boolean { return notes.expands(this.$place); }
     get writing(): $Writing | undefined { return this.parent instanceof $Writing ? this.parent : undefined; }
     get aside(): boolean { return this.writing === undefined || this.writing.parent instanceof $Annotation; }
     get summarizes(): boolean { return this.writing?.is($Summary) === true; }
     get folded(): boolean { return interactions.content(this.$place, 'fold') !== undefined; }
+    get bookmarked(): boolean { return interactions.content(this.$place, 'bookmark') !== undefined; }
     get highlighted(): [number, number] | undefined {
         const range = interactions.content(this.$place, 'highlight')?.split(' ').map(Number);
         return range === undefined ? undefined : [range[0], range[1]];
     }
-    get cells(): number {
+    get interactives(): ElementType {
         const writing = this.writing;
-        if (this.aside) return 0;
-        const paragraph = writing instanceof $Paragraph;
-        if (interactions.plain && paragraph) return 1;
-        return (paragraph ? 1 : 0) + (this.summarizes ? 1 : 0) + (writing instanceof $Figure ? 2 : 0) + 2;
-    }
-    get canonicalAt(): 'end' | 'margin' | 'list' {
-        const writing = this.writing;
-        if (this.aside) return 'end';
-        if (writing instanceof $Figure) return this.folded && this.cells > 0 ? 'list' : 'margin';
-        if (!(writing instanceof $Paragraph) || this.fitsAtTheEnd) return 'end';
-        return this.lastLine < this.cells * this.cell ? 'list' : 'margin';
+        if (this.$interactives !== undefined) return this.$interactives;
+        if (writing instanceof $Title) return titleInteractives;
+        if (writing instanceof $Heading) return headingInteractives;
+        if (writing instanceof $Figure) return figureInteractives;
+        return paragraphInteractives;
     }
 
     override note(): ReactNode {
-        const noted = this.noted;
-        const at = this.canonicalAt;
-        const lane = at === 'margin' && this.writing instanceof $Paragraph;
+        const Interactives = this.interactives;
         return (
             <>
-                {notes.shown && at !== 'list' && !lane ? this.canonical() : null}
-                {notes.shown && lane ? (
-                    <span
-                        className="pd-canonical-lane"
-                        style={{ top: `${this.lastLine}px` }}
-                    >
-                        {this.canonical()}
+                {this.bands === '' ? null : (
+                    <span className="pd-bands">
+                        {(JSON.parse(this.bands) as number[][]).map(([left, top, width, height], at) => (
+                            <span
+                                key={at}
+                                style={{ left, top, width, height }}
+                            />
+                        ))}
                     </span>
-                ) : null}
+                )}
                 {notes.shown && this.noting ? (
                     <textarea
                         className="pd-note"
                         aria-label={`the note on ${this.$place}`}
-                        defaultValue={noted}
+                        defaultValue={this.noted}
                         autoFocus
                         onFocus={event => this.room(event.currentTarget)}
                         onClick={event => event.preventDefault()}
@@ -109,7 +102,7 @@ export class $Margin extends $Format {
                         onKeyDown={event => this.key(event)}
                     />
                 ) : null}
-                {this.interactives()}
+                <Interactives margin={this} />
             </>
         );
     }
@@ -120,104 +113,61 @@ export class $Margin extends $Format {
             <CanonicalInteractive
                 pressed={this.noting}
                 label={`a note on ${this.$place}`}
+                tip={this.noting ? 'Close the note' : this.noted === '' ? 'Write a note' : 'Open the note'}
                 press={event => this.press(event)}
             />
         );
     }
 
-    interactives(): ReactNode {
-        const writing = this.writing;
-        const book = this.book as $Book | undefined;
-        if (writing === undefined || book === undefined || this.aside) return null;
-        const ReadingInteractive = $(readingInteractive);
-        const SummaryInteractive = $(summaryInteractive);
-        const FoldInteractive = $(foldInteractive);
-        const BookmarkInteractive = $(bookmarkInteractive);
-        const ResetInteractive = $(resetInteractive);
-        const UndoInteractive = $(undoInteractive);
-        const RedoInteractive = $(redoInteractive);
-        const paragraph = writing instanceof $Paragraph;
-        const plain = interactions.plain && paragraph;
-        return (
-            <span className="pd-interactives">
-                {paragraph ? (
-                    <ReadingInteractive
-                        pressed={!plain}
-                        label={plain ? 'Turn paragraph interactions on' : 'Turn paragraph interactions off'}
-                        press={() => book.read()}
-                    />
-                ) : null}
-                {plain ? null : (
-                    <>
-                        {this.summarizes ? (
-                            <SummaryInteractive
-                                label="Hold for summary"
-                                hold={(held: boolean) => this.hold(held)}
-                            />
-                        ) : null}
-                        {writing instanceof $Figure ? (
-                            <BookmarkInteractive
-                                pressed={interactions.content(this.$place, 'bookmark') !== undefined}
-                                label="Bookmark"
-                                press={() => book.bookmarkAt(this)}
-                            />
-                        ) : null}
-                        {writing instanceof $Figure || writing instanceof $Heading ? (
-                            <FoldInteractive
-                                pressed={interactions.content(this.$place, 'fold') !== undefined}
-                                label={interactions.content(this.$place, 'fold') !== undefined ? 'Unfold' : 'Fold'}
-                                press={() => book.fold(this)}
-                            />
-                        ) : null}
-                        <ResetInteractive
-                            label={['Reset this', 'Reset all', 'As it was'][interactions.stage]}
-                            press={() => book.reset(this)}
-                        />
-                        <span className="pd-turns">
-                            <UndoInteractive
-                                label="Undo"
-                                press={() => book.undo()}
-                            />
-                            <RedoInteractive
-                                label="Redo"
-                                press={() => book.redo()}
-                            />
-                        </span>
-                    </>
-                )}
-                {notes.shown && this.canonicalAt === 'list' ? this.canonical() : null}
-            </span>
-        );
-    }
-
     measure(element: Element): void {
         if (!(this.writing instanceof $Paragraph) || this.aside || element.getClientRects().length === 0) return;
-        let last: Text | undefined;
-        for (const text of textsOf(element)) if (text.data.trim() !== '') last = text;
-        const range = document.createRange();
-        if (last !== undefined) {
-            const end = last.data.trimEnd().length;
-            range.setStart(last, end - 1);
-            range.setEnd(last, end);
-        }
-        const content = last === undefined ? [...element.children].filter(child => !child.matches('.pd-interactives, .pd-canonical-interactive, .pd-canonical-lane, .pd-note, .pd-summary')).pop() : undefined;
-        const character = [...(last === undefined ? content?.getClientRects() ?? [] : range.getClientRects())].pop();
-        if (character === undefined) return;
         const box = element.getBoundingClientRect();
         const style = getComputedStyle(element);
-        const gap = Number.parseFloat(style.columnGap) || 0;
-        const fits = box.right - character.right - gap >= Number.parseFloat(style.fontSize) * .4 + 13;
-        const line = Math.round(character.top - box.top);
-        const cell = element.querySelector(':scope > .pd-interactives > :not(.pd-canonical-interactive)')?.getBoundingClientRect().height;
-        if (fits !== this.fitsAtTheEnd) this.fitsAtTheEnd = fits;
-        if (line !== this.lastLine) this.lastLine = line;
-        if (cell !== undefined && cell > 0 && cell !== this.cell) this.cell = cell;
+        const bands = this.band(element, box.top + Number.parseFloat(style.paddingTop), box, Math.round(Number.parseFloat(style.lineHeight)));
+        if (bands !== this.bands) this.bands = bands;
+    }
+
+    band(element: Element, first: number, box: DOMRect, line: number): string {
+        const range = this.highlighted;
+        const kept = range === undefined ? undefined : rangeOf(element, range[0], range[1]);
+        if (kept === undefined) return '';
+        const whole = new Range();
+        whole.setStart(kept.startContainer, kept.startOffset);
+        whole.setEnd(kept.endContainer, kept.endOffset);
+        const lines = new Map<number, [number, number, number]>();
+        for (const text of textsOf(element)) {
+            if (!whole.intersectsNode(text)) continue;
+            const piece = new Range();
+            piece.selectNodeContents(text);
+            if (text === kept.startContainer) piece.setStart(text, kept.startOffset);
+            if (text === kept.endContainer) piece.setEnd(text, kept.endOffset);
+            for (const rect of piece.getClientRects()) {
+                if (rect.width === 0) continue;
+                const middle = Math.round(rect.top + rect.height / 2);
+                const at = [...lines.keys()].find(one => Math.abs(one - middle) < line / 2) ?? middle;
+                const now = lines.get(at);
+                lines.set(at, now === undefined ? [rect.left, rect.right, rect.top + rect.height / 2] : [Math.min(now[0], rect.left), Math.max(now[1], rect.right), now[2]]);
+            }
+        }
+        const snap = (value: number): number => Math.round(value * devicePixelRatio) / devicePixelRatio;
+        const measure = document.createElement('canvas').getContext('2d');
+        if (measure !== null) measure.font = getComputedStyle(element).font;
+        const space = measure?.measureText(' ').width ?? 0;
+        const ordered = [...lines.values()].sort((a, b) => a[2] - b[2]);
+        return JSON.stringify(ordered.map(([left, wide, middle], at) => {
+            const right = at < ordered.length - 1 ? wide + space : wide;
+            const edge = first + Math.round((middle - first - line / 2) / line) * line;
+            const top = snap(edge);
+            const start = snap(left);
+            return [start - box.left, top - box.top, snap(right) - start, snap(edge + line) - top];
+        }));
     }
 
     override defines(writing: $Writing): void {
         super.defines(writing);
         writing.classes.add(this, 'pa-margin');
         if (notes.shown && this.noted !== '') writing.classes.add(this, 'pa-noted');
+        if (interactions.plain && writing instanceof $Paragraph) writing.classes.add(this, 'pa-paused');
         if (writing.id.value === undefined) writing.id.set(this, identifier.slug(this.$place));
     }
 
@@ -256,12 +206,14 @@ export class $Margin extends $Format {
         if (writing === undefined) return;
         const SummaryInteraction = $(summaryInteraction);
         const said = interactions.of(this.$place).map(([kind, content]) => interaction(kind, content)).filter((given): given is ReactElement => given !== undefined);
-        writing.$is = this._held ? [...said, <SummaryInteraction />] : said;
+        writing.$is = this.holding ? [...said, <SummaryInteraction />] : said;
+        const element = document.getElementById(String(writing.id.value ?? ''));
+        if (element !== null) this.measure(element);
     }
 
     hold(held: boolean): void {
-        if (held === this._held) return;
-        this._held = held;
+        if (held === this.holding) return;
+        this.holding = held;
         this.apply();
     }
 
@@ -286,23 +238,194 @@ export class MarginSpecification extends AnnotationSpecification {
     }
 }
 
-export class $NotesSwitch extends $Annotation {
-    override note(): ReactNode {
-        const CanonicalInteractive = $(canonicalInteractive);
+export class $Interactives extends $Word {
+    $margin: $Margin | undefined = undefined;
+
+    override write(): ReactNode {
+        const margin = this.$margin;
+        const book = margin?.book as $Book | undefined;
+        if (margin === undefined || book === undefined) return null;
+        return this.cells(margin, book);
+    }
+
+    cells(margin: $Margin, book: $Book): ReactNode[] {
+        return [this.notes(), this.note(margin)];
+    }
+
+    notes(): ReactNode {
+        const NotesInteractive = $(notesInteractive);
         return (
-            <span className="pd-notes-switch">
-                <CanonicalInteractive
-                    pressed={notes.shown}
-                    label="the notes"
-                    press={event => this.press(event)}
+            <NotesInteractive
+                key="notes"
+                pressed={notes.shown}
+                label={notes.shown ? 'Hide the notes' : 'Show the notes'}
+                press={() => { notes.shown = !notes.shown; }}
+            />
+        );
+    }
+
+    note(margin: $Margin): ReactNode {
+        if (!notes.shown) return null;
+        return (
+            <Fragment key="note">
+                {margin.canonical()}
+            </Fragment>
+        );
+    }
+
+    reading(book: $Book): ReactNode {
+        const ReadingInteractive = $(readingInteractive);
+        const plain = interactions.plain;
+        return (
+            <ReadingInteractive
+                key="reading"
+                pressed={!plain}
+                label={plain ? 'Turn paragraph interactions on' : 'Turn paragraph interactions off'}
+                press={() => book.read()}
+            />
+        );
+    }
+
+    summary(margin: $Margin): ReactNode {
+        if (!margin.summarizes) return null;
+        const SummaryInteractive = $(summaryInteractive);
+        return (
+            <SummaryInteractive
+                key="summary"
+                pressed={margin.holding}
+                label="Hold for summary"
+                tip={margin.holding ? 'Let go to read it all' : 'Hold for the summary'}
+                hold={(held: boolean) => margin.hold(held)}
+            />
+        );
+    }
+
+    bookmark(margin: $Margin, book: $Book): ReactNode {
+        const BookmarkInteractive = $(bookmarkInteractive);
+        return (
+            <BookmarkInteractive
+                key="bookmark"
+                pressed={margin.bookmarked}
+                label="Bookmark"
+                tip={margin.bookmarked ? 'Take the bookmark away' : 'Bookmark this figure'}
+                press={() => book.bookmarkAt(margin)}
+            />
+        );
+    }
+
+    fold(margin: $Margin, book: $Book): ReactNode {
+        const FoldInteractive = $(foldInteractive);
+        return (
+            <FoldInteractive
+                key="fold"
+                pressed={margin.folded}
+                label={margin.folded ? 'Unfold' : 'Fold'}
+                tip={margin.folded ? 'Unfold' : margin.writing instanceof $Figure ? 'Fold this figure and its paragraphs' : 'Fold this section'}
+                press={() => book.fold(margin)}
+            />
+        );
+    }
+
+    turns(book: $Book): ReactNode {
+        const UndoInteractive = $(undoInteractive);
+        const RedoInteractive = $(redoInteractive);
+        const wraps = interactions.wraps;
+        return (
+            <span
+                key="turns"
+                className="pd-turns"
+            >
+                <UndoInteractive
+                    state={wraps.back ? 'wraps' : ''}
+                    label="Undo"
+                    tip={wraps.back ? 'Undo, back round to all of them' : 'Undo'}
+                    press={() => book.undo()}
+                />
+                <RedoInteractive
+                    state={wraps.next ? 'wraps' : ''}
+                    label="Redo"
+                    tip={wraps.next ? 'Redo, back round to none of them' : 'Redo'}
+                    press={() => book.redo()}
                 />
             </span>
         );
     }
 
-    press(event: MouseEvent<HTMLElement>): void {
-        event.preventDefault();
-        notes.shown = !notes.shown;
+    reset(margin: $Margin, book: $Book): ReactNode {
+        const ResetInteractive = $(resetInteractive);
+        const stage = interactions.stage;
+        return (
+            <ResetInteractive
+                key="reset"
+                state={['this', 'all', 'as-it-was'][stage]}
+                label={['Reset this', 'Reset all', 'As it was'][stage]}
+                press={() => book.reset(margin)}
+            />
+        );
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-interactives');
+    }
+}
+
+export class $ParagraphInteractives extends $Interactives {
+    override cells(margin: $Margin, book: $Book): ReactNode[] {
+        if (interactions.plain) return [this.reading(book), this.notes(), this.note(margin)];
+        return [this.reading(book), this.notes(), this.note(margin), this.summary(margin), this.turns(book), this.reset(margin, book)];
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-paragraph-interactives');
+    }
+}
+
+export class $FigureInteractives extends $Interactives {
+    override cells(margin: $Margin, book: $Book): ReactNode[] {
+        return [this.fold(margin, book), this.bookmark(margin, book), this.notes(), this.note(margin), this.turns(book), this.reset(margin, book)];
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-figure-interactives');
+    }
+}
+
+export class $HeadingInteractives extends $Interactives {
+    override cells(margin: $Margin, book: $Book): ReactNode[] {
+        return [this.notes(), this.note(margin), this.fold(margin, book), this.turns(book), this.reset(margin, book)];
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-heading-interactives');
+    }
+}
+
+export class $TitleInteractives extends $Interactives {
+    override cells(margin: $Margin, book: $Book): ReactNode[] {
+        return [this.notes(), this.note(margin), this.turns(book), this.reset(margin, book)];
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-title-interactives');
+    }
+}
+
+export class $NavigatorInteractives extends $Interactives {
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-navigator-interactives');
+    }
+}
+
+export class $IllustratorInteractives extends $Interactives {
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-illustrator-interactives');
     }
 }
 
@@ -315,19 +438,14 @@ export function margins(chapter: $Chapter, author: $Writing): void {
     }
 }
 
-export function withMargin(writing: $Writing, place: string, author: $Writing): void {
+export function withMargin(writing: $Writing, place: string, author: $Writing, interactives?: ElementType): void {
     if (writing.annotations.find($Margin).length > 0) return;
     const Margin = $(margin);
     writing.annotations.append(author,
-        <Margin place={place} />
-    );
-}
-
-export function withNotesSwitch(writing: $Writing, author: $Writing): void {
-    if (writing.annotations.find($NotesSwitch).length > 0) return;
-    const NotesSwitch = $(notesSwitch);
-    writing.annotations.append(author,
-        <NotesSwitch />
+        <Margin
+            place={place}
+            interactives={interactives}
+        />
     );
 }
 
@@ -341,7 +459,16 @@ export function writings(of: $Writing): $Writing[] {
 }
 
 export const Margin = $($Margin);
-export const NotesSwitch = $($NotesSwitch);
+export const Interactives = $($Interactives);
+export const ParagraphInteractives = $($ParagraphInteractives);
+export const FigureInteractives = $($FigureInteractives);
+export const HeadingInteractives = $($HeadingInteractives);
+export const TitleInteractives = $($TitleInteractives);
+export const NavigatorInteractives = $($NavigatorInteractives);
+export const IllustratorInteractives = $($IllustratorInteractives);
 
 const margin = Margin;
-const notesSwitch = NotesSwitch;
+const paragraphInteractives = ParagraphInteractives;
+const figureInteractives = FigureInteractives;
+const headingInteractives = HeadingInteractives;
+const titleInteractives = TitleInteractives;

@@ -4,7 +4,7 @@ import { $Annotation, $Append, $Writing, Given, Theme as PublicTheme, html } fro
 import { DesignTheme } from './2.3-on-designs~theme.tsx';
 import { $Book } from './2-on-books~code.tsx';
 import { EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
-import { Whisper as whisper } from './2.4.2-on-content-trees~code.tsx';
+import { Whisper as whisper } from './2.4.2-on-content-catalogues~code.tsx';
 import { $Listing, $PoppedOut } from './2.4.4-on-listings~code.tsx';
 import { $Option, OfABookSpecification, Tab as tab } from './2.4.6-on-switches~code.tsx';
 

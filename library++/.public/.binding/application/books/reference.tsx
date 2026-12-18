@@ -24,7 +24,7 @@ import { chapter as OnAbstractions } from '../../../../reference/2.3.3-on-abstra
 import { chapter as OnCodeAbstractions } from '../../../../reference/2.3.4-on-code-abstractions';
 import { chapter as OnManuals } from '../../../../reference/2.4-on-manuals';
 import { chapter as OnAppendices } from '../../../../reference/2.4.1-on-appendices';
-import { chapter as OnContentTrees } from '../../../../reference/2.4.2-on-content-trees';
+import { chapter as OnContentCatalogues } from '../../../../reference/2.4.2-on-content-catalogues';
 import { chapter as OnEditors } from '../../../../reference/2.4.3-on-editors';
 import { chapter as OnListings } from '../../../../reference/2.4.4-on-listings';
 import { chapter as OnSpecifications } from '../../../../reference/2.4.5-on-specifications';
@@ -69,7 +69,7 @@ export const book = () => (
         {OnCodeAbstractions()}
         {OnManuals()}
         {OnAppendices()}
-        {OnContentTrees()}
+        {OnContentCatalogues()}
         {OnEditors()}
         {OnListings()}
         {OnSpecifications()}

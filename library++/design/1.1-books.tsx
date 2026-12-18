@@ -5,7 +5,7 @@ import { Wireframe } from '../reference/2.3.2-on-wireframes~code.tsx';
 import { Drawing } from '../reference/2.3.3-on-abstractions~code.tsx';
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
 import { Viewer } from '../reference/2.3-on-designs~code.tsx';
-import { Looks } from '../reference/2.4.2-on-content-trees~code.tsx';
+import { Looks } from '../reference/2.4.2-on-content-catalogues~code.tsx';
 import { Quiet } from '../reference/3.5-on-references~code.tsx';
 
 export const chapter = () => (
@@ -138,7 +138,7 @@ export const chapter = () => (
                 The Contents, as a reader moves through them
             </Drawing>
             <Paragraph>
-                The package supplies the anatomy and the annotations, and what this library adds are the two instruments either side of the Page. The Navigator is the one a reader finds their way with, and it holds the <Means><Quiet />$[[ Content Tree ]]( Public Reference Manual / On Content Trees )</Means>, which is the book's Contents seen as a tree: its Parts, the Chapters in each, and the files a chapter's listing shows. The tree is designed to read all of that off the model rather than off the written table, which stays a chapter of its own with more to say than a tree can; today it still reads the table's sections and folds, and the model lacks only which part stands inside which. Only the part being read stays open, so the tree says where a reader is and keeps politely quiet about everything else.
+                The package supplies the anatomy and the annotations, and what this library adds are the two instruments either side of the Page. The Navigator is the one a reader finds their way with, and it holds the <Means><Quiet />$[[ Content Catalogue ]]( Public Reference Manual / On Content Catalogues )</Means>, which is the book's Contents seen as a tree: its Parts, the Chapters in each, and the files a chapter's listing shows. The tree is designed to read all of that off the model rather than off the written table, which stays a chapter of its own with more to say than a tree can; today it still reads the table's sections and folds, and the model lacks only which part stands inside which. Only the part being read stays open, so the tree says where a reader is and keeps politely quiet about everything else.
                 <Summary>
                     The Navigator is how a reader finds their way. It shows the contents as a tree and keeps open only the part being read.
                 </Summary>
@@ -271,7 +271,7 @@ export const chapter = () => (
                 The first name, and the name of the thing
             </Drawing>
             <Paragraph>
-                A name says what a thing is, in a word anyone already uses, and most of the first names here were names of the screen. A viewer became the Illustrator once it was clear that what it holds is whatever illustrates a point, files among them, and the Viewer that shows a design on its devices is to become a Sketch, or a Screen. A sidebar became the Content Tree, since it is a table of contents, and the tree then took its place inside a Navigator, because where a thing stands is the Book's to decide. A diagram became an Abstraction, an illustration drawn in characters that any book may have, and a figure of one of its drawings became a Drawing, while the plate it stands on in the Illustrator kept its name. The reader became what a reader leaves behind, which the language of books had named centuries ago, and the modes are to go with book view, since every book is read one way, in its three regions; they are struck in the model and stand in the code until then.
+                A name says what a thing is, in a word anyone already uses, and most of the first names here were names of the screen. A viewer became the Illustrator once it was clear that what it holds is whatever illustrates a point, files among them, and the Viewer that shows a design on its devices is to become a Sketch, or a Screen. A sidebar became the Content Tree, since it is a table of contents, and then the Content Catalogue, and it took its place inside a Navigator, because where a thing stands is the Book's to decide. A diagram became an Abstraction, an illustration drawn in characters that any book may have, and a figure of one of its drawings became a Drawing, while the plate it stands on in the Illustrator kept its name. The reader became what a reader leaves behind, which the language of books had named centuries ago, and the modes are to go with book view, since every book is read one way, in its three regions; they are struck in the model and stand in the code until then.
                 <Summary>
                     A name should say what a thing is, in a word anyone already uses. Most of the first names here were names of the screen, and were replaced.
                 </Summary>

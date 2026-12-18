@@ -41,7 +41,7 @@ for (const one of tabs) {
         const shown = [...document.querySelectorAll('.pd-chapter')].find(chapter => !chapter.classList.contains('pa-table-of-contents') && chapter.getClientRects().length > 0);
         return {
             chapter: shown?.querySelector('.pd-title')?.firstChild?.textContent?.trim() ?? 'none',
-            notes: document.querySelector('.pd-notes-switch button')?.getAttribute('aria-pressed') === 'true' ? 'on' : 'off',
+            notes: document.querySelector('.pd-notes-interactive')?.getAttribute('aria-pressed') === 'true' ? 'on' : 'off',
             open: document.querySelectorAll('textarea.pd-note').length,
             places: [...document.querySelectorAll('textarea.pd-note')].map(box => `${(box.getAttribute('aria-label') ?? '').replace('the note on ', '')}${box.value.trim() === '' ? ' (empty)' : ''}`),
         };

@@ -6,7 +6,7 @@ export const chapter = () => (
     <Chapter>
         <Part>On Manuals</Part>
         <Title>
-            [[ On Content Trees ]]
+            [[ On Content Catalogues ]]
             <Subtitle>Which Show Where You Are</Subtitle>
         </Title>
         <Code
@@ -14,7 +14,7 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A Content Tree is a cross between a file tree and a <Means>$[[ Table of Contents ]]( ./On Contents )</Means>. Each <Means>$[[ Part ]]( ./On Parts )</Means> of it is written in the Table of Contents as a section headed by a Fold, as above, and each <Means>$[[ Chapter ]]( ./On Chapters )</Means> as an entry under it.
+            A Content Catalogue is a cross between a file tree and a <Means>$[[ Table of Contents ]]( ./On Contents )</Means>. Each <Means>$[[ Part ]]( ./On Parts )</Means> of it is written in the Table of Contents as a section headed by a Fold, as above, and each <Means>$[[ Chapter ]]( ./On Chapters )</Means> as an entry under it.
         </Paragraph>
         <Paragraph>
             Everything in it is collapsed but the Part the reader is in. A press on a Part, or on anything in it, opens that level and closes the other Parts. An arrow opens and closes its own level and nothing else, so a reader can move around freely. A Chapter that keeps several files shows them while it is open.

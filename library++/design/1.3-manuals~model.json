@@ -605,9 +605,7 @@
      "scope": "public",
      "override": true
     }
-   ],
-   "plannedBase": "$Note",
-   "plannedBaseId": "package/$Note"
+   ]
   },
   {
    "id": "package/$Thought",
@@ -3723,6 +3721,24 @@
     },
     {
      "kind": "field",
+     "name": "$interactives",
+     "signature": "$interactives: ElementType | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "bands",
+     "signature": "bands = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "holding",
+     "signature": "holding = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "draft",
      "signature": "draft: string",
      "scope": "protected"
@@ -3740,11 +3756,71 @@
      "scope": "public"
     },
     {
+     "kind": "getter",
+     "name": "writing",
+     "signature": "get writing(): $Writing | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "aside",
+     "signature": "get aside(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "summarizes",
+     "signature": "get summarizes(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "folded",
+     "signature": "get folded(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "bookmarked",
+     "signature": "get bookmarked(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "highlighted",
+     "signature": "get highlighted(): [number, number] | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "interactives",
+     "signature": "get interactives(): ElementType",
+     "scope": "public"
+    },
+    {
      "kind": "method",
      "name": "note",
      "signature": "note(): ReactNode",
      "scope": "public",
      "override": true
+    },
+    {
+     "kind": "method",
+     "name": "canonical",
+     "signature": "canonical(): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "measure",
+     "signature": "measure(element: Element): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "band",
+     "signature": "band(element: Element, first: number, box: DOMRect, line: number): string",
+     "scope": "public"
     },
     {
      "kind": "method",
@@ -3768,6 +3844,12 @@
     },
     {
      "kind": "method",
+     "name": "room",
+     "signature": "room(note: HTMLTextAreaElement): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "wrote",
      "signature": "wrote(text: string): void",
      "scope": "public"
@@ -3776,6 +3858,24 @@
      "kind": "method",
      "name": "key",
      "signature": "key(event: KeyboardEvent<HTMLTextAreaElemen…): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "apply",
+     "signature": "apply(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "hold",
+     "signature": "hold(held: boolean): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "highlight",
+     "signature": "highlight(start?: number, end?: number): void",
      "scope": "public"
     },
     {
@@ -3788,13 +3888,432 @@
    ]
   },
   {
-   "id": "manual/$NotesSwitch",
-   "name": "$NotesSwitch",
-   "base": "$Annotation",
-   "baseId": "package/$Annotation",
+   "id": "manual/$Interactives",
+   "name": "$Interactives",
+   "base": "$Word",
+   "baseId": "package/$Word",
    "where": "manual",
    "file": "reference/1.7-on-margins~code.tsx",
    "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$margin",
+     "signature": "$margin: $Margin | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "cells",
+     "signature": "cells(margin: $Margin, book: $Book): ReactNode[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "notes",
+     "signature": "notes(): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(margin: $Margin): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "reading",
+     "signature": "reading(book: $Book): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "summary",
+     "signature": "summary(margin: $Margin): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "bookmark",
+     "signature": "bookmark(margin: $Margin, book: $Book): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "fold",
+     "signature": "fold(margin: $Margin, book: $Book): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "turns",
+     "signature": "turns(book: $Book): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "reset",
+     "signature": "reset(margin: $Margin, book: $Book): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$ParagraphInteractives",
+   "name": "$ParagraphInteractives",
+   "base": "$Interactives",
+   "baseId": "manual/$Interactives",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "cells",
+     "signature": "cells(margin: $Margin, book: $Book): ReactNode[]",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$FigureInteractives",
+   "name": "$FigureInteractives",
+   "base": "$Interactives",
+   "baseId": "manual/$Interactives",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "cells",
+     "signature": "cells(margin: $Margin, book: $Book): ReactNode[]",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$HeadingInteractives",
+   "name": "$HeadingInteractives",
+   "base": "$Interactives",
+   "baseId": "manual/$Interactives",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "cells",
+     "signature": "cells(margin: $Margin, book: $Book): ReactNode[]",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$TitleInteractives",
+   "name": "$TitleInteractives",
+   "base": "$Interactives",
+   "baseId": "manual/$Interactives",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "cells",
+     "signature": "cells(margin: $Margin, book: $Book): ReactNode[]",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$NavigatorInteractives",
+   "name": "$NavigatorInteractives",
+   "base": "$Interactives",
+   "baseId": "manual/$Interactives",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$IllustratorInteractives",
+   "name": "$IllustratorInteractives",
+   "base": "$Interactives",
+   "baseId": "manual/$Interactives",
+   "where": "manual",
+   "file": "reference/1.7-on-margins~code.tsx",
+   "chapter": "On Margins",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Interactions",
+   "name": "$Interactions",
+   "base": "$Atom",
+   "baseId": "chemistry/$Atom",
+   "where": "manual",
+   "file": "reference/1.8-on-interactions~code.tsx",
+   "chapter": "On Interactions",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "kept",
+     "signature": "kept = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "history",
+     "signature": "history = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "resetting",
+     "signature": "resetting = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "plain",
+     "signature": "plain = false",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "all",
+     "signature": "get all(): Record<string, string[][]>",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "steps",
+     "signature": "get steps(): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "at",
+     "signature": "get at(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "stage",
+     "signature": "get stage(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "wraps",
+     "signature": "get wraps(): { back: boolean; next: boolean }",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "of",
+     "signature": "of(place: string): string[][]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "content",
+     "signature": "content(place: string, kind: string): string | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "say",
+     "signature": "say(place: string, kind: string, content = ''): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "unsay",
+     "signature": "unsay(place: string, kind: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "change",
+     "signature": "change(changes: [string, string, string | unde…): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "reset",
+     "signature": "reset(own: (place: string, kind: string, cont…, book: string): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "undo",
+     "signature": "undo(): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "redo",
+     "signature": "redo(): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "keep",
+     "signature": "keep(all: Record<string, string[][]>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "step",
+     "signature": "step(by: number): string[]",
+     "scope": "protected"
+    }
+   ]
+  },
+  {
+   "id": "manual/$HighlightInteraction",
+   "name": "$HighlightInteraction",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.8-on-interactions~code.tsx",
+   "chapter": "On Interactions",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "_range",
+     "signature": "_range: StaticRange",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "start",
+     "signature": "get start(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "end",
+     "signature": "get end(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "paint",
+     "signature": "paint(writing: $Writing): void",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "unpaint",
+     "signature": "unpaint(): void",
+     "scope": "protected"
+    }
+   ]
+  },
+  {
+   "id": "manual/$FoldInteraction",
+   "name": "$FoldInteraction",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.8-on-interactions~code.tsx",
+   "chapter": "On Interactions",
    "standing": "standing",
    "says": [],
    "members": [
@@ -3807,11 +4326,103 @@
     },
     {
      "kind": "method",
-     "name": "press",
-     "signature": "press(event: MouseEvent<HTMLElement>): void",
-     "scope": "public"
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
     }
    ]
+  },
+  {
+   "id": "manual/$BookmarkInteraction",
+   "name": "$BookmarkInteraction",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.8-on-interactions~code.tsx",
+   "chapter": "On Interactions",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$SummaryInteraction",
+   "name": "$SummaryInteraction",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.8-on-interactions~code.tsx",
+   "chapter": "On Interactions",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "fit",
+     "signature": "fit(writing: $Writing): void",
+     "scope": "protected"
+    }
+   ]
+  },
+  {
+   "id": "manual/$Summary",
+   "name": "$Summary",
+   "base": "$Summary",
+   "baseId": "package/$Summary",
+   "where": "manual",
+   "file": "reference/1.9-on-summaries~code.tsx",
+   "chapter": "On Summaries",
+   "standing": "standing",
+   "says": [
+    "a summary holds what its writing comes to"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    }
+   ],
+   "plannedBase": "$Note",
+   "plannedBaseId": "package/$Note"
   },
   {
    "id": "manual/$Book",
@@ -3836,6 +4447,30 @@
      "scope": "protected"
     },
     {
+     "kind": "field",
+     "name": "_hold",
+     "signature": "_hold: ReturnType<typeof setTimeout>",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_holding",
+     "signature": "_holding: $Margin",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_from",
+     "signature": "_from: [number, number]",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_quiet",
+     "signature": "_quiet = false",
+     "scope": "protected"
+    },
+    {
      "kind": "getter",
      "name": "start",
      "signature": "get start(): ",
@@ -3851,6 +4486,24 @@
      "kind": "getter",
      "name": "appendix",
      "signature": "get appendix(): ",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "placed",
+     "signature": "get placed(): string",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "margins",
+     "signature": "get margins(): $Margin[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "catalogue",
+     "signature": "get catalogue(): $AnnotationCatalogue | undefined",
      "scope": "public"
     },
     {
@@ -3931,6 +4584,126 @@
      "kind": "method",
      "name": "popOut",
      "signature": "popOut(name: string, ...kept: string[]): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "down",
+     "signature": "down(event: PointerEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "move",
+     "signature": "move(event: PointerEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "up",
+     "signature": "up(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "select",
+     "signature": "select(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "guard",
+     "signature": "guard(event: MouseEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "fold",
+     "signature": "fold(margin: $Margin): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "bookmarkAt",
+     "signature": "bookmarkAt(margin: $Margin): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "reset",
+     "signature": "reset(margin: $Margin): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "undo",
+     "signature": "undo(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "redo",
+     "signature": "redo(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "read",
+     "signature": "read(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "applyAt",
+     "signature": "applyAt(places: string[]): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "relocate",
+     "signature": "relocate(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "boundTo",
+     "signature": "boundTo(margin: $Margin): $Margin[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "visit",
+     "signature": "visit(margin: $Margin, kind = ''): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "arrive",
+     "signature": "arrive(margin: $Margin, kind: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "restore",
+     "signature": "restore(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "place",
+     "signature": "place(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "within",
+     "signature": "within(event: MouseEvent, margin: $Margin): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "marginOf",
+     "signature": "marginOf(target: EventTarget | Node | null): $Margin | undefined",
      "scope": "public"
     },
     {
@@ -5064,8 +5837,8 @@
    "base": "$Word",
    "baseId": "package/$Word",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -5128,8 +5901,8 @@
    "base": "$Leaf",
    "baseId": "manual/$Leaf",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -5162,8 +5935,8 @@
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -5243,8 +6016,8 @@
    "base": "$Word",
    "baseId": "package/$Word",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [
     "a turn holds what the subject turns to at its writing"
@@ -5284,8 +6057,8 @@
    "base": "$Paragraph",
    "baseId": "package/$Paragraph",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -5330,22 +6103,22 @@
    ]
   },
   {
-   "id": "manual/$ContentTree",
-   "name": "$ContentTree",
+   "id": "manual/$ContentCatalogue",
+   "name": "$ContentCatalogue",
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [
-    "a content tree is said of a table of contents"
+    "a content catalogue is said of a table of contents"
    ],
    "members": [
     {
      "kind": "field",
      "name": "style",
-     "signature": "style = selection.div` & > .pd-parts, .pd-files…",
+     "signature": "style = selection.div` & > .pd-parts, & > .pd-a…",
      "scope": "public",
      "override": true
     },
@@ -5408,8 +6181,8 @@
    "base": "$Option",
    "baseId": "manual/$Option",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -5428,8 +6201,8 @@
    "base": "$NavigatorLook",
    "baseId": "manual/$NavigatorLook",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -5448,8 +6221,8 @@
    "base": "$NavigatorLook",
    "baseId": "manual/$NavigatorLook",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -5468,8 +6241,8 @@
    "base": "$NavigatorLook",
    "baseId": "manual/$NavigatorLook",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -5488,8 +6261,8 @@
    "base": "$NavigatorLook",
    "baseId": "manual/$NavigatorLook",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -5508,8 +6281,8 @@
    "base": "$NavigatorLook",
    "baseId": "manual/$NavigatorLook",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -5528,8 +6301,8 @@
    "base": "$Paragraph",
    "baseId": "package/$Paragraph",
    "where": "manual",
-   "file": "reference/2.4.2-on-content-trees~code.tsx",
-   "chapter": "On Content Trees",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [],
    "members": [
@@ -6594,6 +7367,87 @@
    ]
   },
   {
+   "id": "manual/$AnnotationCatalogue",
+   "name": "$AnnotationCatalogue",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/2.4.7-on-annotation-catalogues~code.tsx",
+   "chapter": "On Annotation Catalogues",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "here",
+     "signature": "here = -1",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "_held",
+     "signature": "_held = false",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "entries",
+     "signature": "get entries(): Entry[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "visit",
+     "signature": "visit(at: number): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "step",
+     "signature": "step(by: number): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "turn",
+     "signature": "turn(by: number): number",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "locate",
+     "signature": "locate(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "release",
+     "signature": "release(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "remove",
+     "signature": "remove(entry: Entry): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
    "id": "manual/$Journey",
    "name": "$Journey",
    "base": "$Atom",
@@ -6861,14 +7715,38 @@
     },
     {
      "kind": "field",
-     "name": "dougsAnnotationBlueDark",
-     "signature": "dougsAnnotationBlueDark = `color-mix(in oklch, ${this.night} 72%,…",
+     "name": "dougsAnnotationBlue",
+     "signature": "dougsAnnotationBlue = `color-mix(in oklch, ${this.night} 72%,…",
      "scope": "public"
     },
     {
      "kind": "field",
-     "name": "dougsAnnotationBlueLight",
-     "signature": "dougsAnnotationBlueLight = `oklch(from ${this.dougsTiffanyBlue} ca…",
+     "name": "dougsAnnotationLightBlue",
+     "signature": "dougsAnnotationLightBlue = `oklch(from ${this.dougsTiffanyBlue} ca…",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "dougsHighlighterBlue",
+     "signature": "dougsHighlighterBlue = `oklch(from ${this.dougsTiffanyBlue} ca…",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "highlightedFontBlue",
+     "signature": "highlightedFontBlue = `rgb(from ${this.ink} calc(r * 196 / 25…",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "visualStudioCodeRed",
+     "signature": "visualStudioCodeRed = '#f75c66'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "visualStudioCodeRedLight",
+     "signature": "visualStudioCodeRedLight = `oklch(from ${this.visualStudioCodeRed}…",
      "scope": "public"
     },
     {
@@ -7023,6 +7901,36 @@
      "scope": "public"
     },
     {
+     "kind": "field",
+     "name": "$pressed",
+     "signature": "$pressed = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$disabled",
+     "signature": "$disabled = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$state",
+     "signature": "$state = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$tip",
+     "signature": "$tip = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$press",
+     "signature": "$press: ((event: MouseEvent<HTMLElement>) => void) | undefined",
+     "scope": "public"
+    },
+    {
      "kind": "constructor",
      "name": "$Interactive",
      "signature": "$Interactive(...chemicals: $Chemical[])",
@@ -7034,6 +7942,12 @@
      "signature": "container(props: ContainerProps): ReactNode",
      "scope": "public",
      "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: MouseEvent<HTMLElement>): void",
+     "scope": "public"
     },
     {
      "kind": "constructor",
@@ -7056,15 +7970,97 @@
    "says": [],
    "members": [
     {
-     "kind": "field",
-     "name": "$pressed",
-     "signature": "$pressed = false",
-     "scope": "public"
+     "kind": "method",
+     "name": "container",
+     "signature": "container(props: ContainerProps): ReactNode",
+     "scope": "public",
+     "override": true
     },
     {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$NotesInteractive",
+   "name": "$NotesInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$ReadingInteractive",
+   "name": "$ReadingInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$SummaryInteractive",
+   "name": "$SummaryInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
      "kind": "field",
-     "name": "$press",
-     "signature": "$press: ((event: MouseEvent<HTMLElement>) => void) | undefined",
+     "name": "$hold",
+     "signature": "$hold: ((held: boolean) => void) | undefined",
      "scope": "public"
     },
     {
@@ -7074,6 +8070,154 @@
      "scope": "public",
      "override": true
     },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "down",
+     "signature": "down(event: PointerEvent<HTMLElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$FoldInteractive",
+   "name": "$FoldInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$BookmarkInteractive",
+   "name": "$BookmarkInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$ResetInteractive",
+   "name": "$ResetInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$UndoInteractive",
+   "name": "$UndoInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$RedoInteractive",
+   "name": "$RedoInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
     {
      "kind": "method",
      "name": "write",
@@ -7272,7 +8416,7 @@
     {
      "kind": "getter",
      "name": "tree",
-     "signature": "get tree(): $ContentTree | undefined",
+     "signature": "get tree(): $ContentCatalogue | undefined",
      "scope": "public",
      "planned": true
     },

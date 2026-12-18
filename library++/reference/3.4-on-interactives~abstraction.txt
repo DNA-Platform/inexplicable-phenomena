@@ -1,0 +1,23 @@
+[ Shapes ]
+  ●○   the switch     the left one filled while a paragraph's interactions are on
+  ⧉    the notes      the front square blue while the notes show
+  □    the note       a square inside while it is open, filled once it is written
+  ▭    Summarize      fills with Doug's Highlighter Blue while it is held
+  ▯    the bookmark   filled when it is set
+  ⊟    the fold       a minus, and a plus once folded
+  ◀▶   the turns      hollow when the next press goes round to the other end
+  ↺    Reset          a dot that grows across its three presses
+     each says what it does in a tooltip after a moment's pause
+
+[ Interactives ]
+  ┌──────────────┐
+  │ Interactives │  a writing's list of Interactives
+  └──────┬───────┘
+         △ is a
+         ├── Paragraph Interactives     in the margin, at the paragraph's corner
+         ├── Figure Interactives        in the margin, beside the figure
+         ├── Heading Interactives       at the end of the heading's line
+         ├── Title Interactives         at the end of the title's line
+         ├── Navigator Interactives     in the Navigator's head
+         └── Illustrator Interactives   in the Illustrator's bar
+     every list holds the notes and the note, and Reset is always last
