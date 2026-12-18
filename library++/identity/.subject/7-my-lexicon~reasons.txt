@@ -1,0 +1,11 @@
+kept             ontology          ontological        epistemology       epistemological
+                 epistemic         logic              logical            proof
+                 theoretical       consistency        consistent         explanation
+                 justification     composition        compose            include
+                 inclusion         collect            collection         set
+                 possess           possession         perspective        perspectival
+                 equal             equality           equivalence        equate
+                 different         indifferent        differential       derivative
+                 identical
+
+avoided          explanandum       qualia

@@ -32,6 +32,9 @@ export const chapter = () => (
                 <Content>$[[ ./Vision ]]</Content>
             </Paragraph>
             <Paragraph>
+                <Content>$[[ ./My Lexicon ]]</Content>
+            </Paragraph>
+            <Paragraph>
                 <Parenthetical />
                 <Word>
                     <Content>$[[ Public Identity ]]</Content>

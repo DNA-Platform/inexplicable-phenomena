@@ -1,0 +1,18 @@
+subject          subjective        subjectivity       to subject
+object           objective         objectivity        objectify          to object
+relationship     relate            relation           relative           relativity
+representation   represent         representative     representativity
+reference        refer             referential        referent           referee
+identity         identify          identifier         identification
+individual       individuate       individuation      individuality
+
+type             typical           prototype          prototypical
+property         proper            quality            qualify            qualification
+class            classify          classification
+character        characterize      characterization
+universal        universe          general            generalization
+particle         particular        particulate
+species          specialize        speciate           specify            specification
+infer            inference         explain            explanation
+justify          justification     semantic           linguistic         aesthetic
+adjective        adjectival        form               formal
