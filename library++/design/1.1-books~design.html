@@ -1396,7 +1396,9 @@ design.feature('full-width', (page, say) => {
 });
 </script>
 <style data-feature="narrow">
-body[data-narrow] .pd-book.pa-editing > .pd-container:has(> .pd-chapter.pa-open) { padding-inline-end: 2.25rem; }
+@media (max-width: 75rem) {
+    body[data-narrow] .pd-book.pa-editing > .pd-container:has(> .pd-chapter.pa-open) { padding-inline-end: 2.25rem; }
+}
 @media (max-width: 40rem) {
     body[data-narrow] .pd-book.pa-editing > .pd-container:has(> .pd-chapter.pa-open) { padding-inline: 12px 34px; }
     body[data-narrow] .pd-book > .pd-container:has(.pa-table-of-contents) > :first-child { display: none; }

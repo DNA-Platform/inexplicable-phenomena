@@ -164,9 +164,9 @@ export class $Theme extends $PublicTheme {
             .pd-abstraction .pd-plates > .pd-plate > .pd-caption { padding-inline: 28px; }
             .pd-abstraction .pd-caption { margin: 14px 0 0; text-align: center; font: italic 400 13px/1.4 ${({ theme }) => theme.font}; color: color-mix(in oklch, var(--glow) 72%, var(--sheet)); }
             .pd-abstraction .pd-caption .pd-label { margin-inline-end: .8em; font-style: normal; font-size: ${({ theme }) => theme.label}; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in oklch, var(--glow) 58%, var(--sheet)); }
-            .pd-drawing { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 22px 28px; box-sizing: border-box; width: auto; max-width: none; margin: ${({ theme }) => theme.space} 0; padding: 18px 20px 16px; background: var(--night); color: var(--glow); }
+            .pd-drawing { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 22px 28px; box-sizing: border-box; width: auto; max-width: none; margin: ${({ theme }) => theme.space} 0; padding: 18px 20px 16px; background: var(--night); color: var(--glow); }
             .pd-drawing > .pd-plate { flex: none; container-type: normal; box-sizing: border-box; width: fit-content; max-width: 100%; margin: 0; padding: 12px 16px 10px; cursor: auto; }
-            .pd-drawing :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); line-height: 1.2; }
+            .pd-drawing :is(.pd-art, .pd-head) { font-size: 12px; line-height: 1.2; }
             .pd-drawing .pd-caption { margin-block-start: 10px; }
             .pd-book.pa-editing .pd-drawing > .pd-plate { cursor: pointer; }
             .pd-abstraction .pd-class-note { position: absolute; display: flex; align-items: center; height: 1lh; padding-inline-start: .5ch; }

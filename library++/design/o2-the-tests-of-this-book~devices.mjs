@@ -39,13 +39,19 @@ try {
         const illustrator = document.querySelector('.pd-illustrator').getBoundingClientRect();
         const frames = Object.fromEntries([...document.querySelectorAll('.pd-viewer .pd-preview')].map(one => {
             const { top, bottom, left, right } = one.querySelector('.pd-frame').getBoundingClientRect();
-            return [[...one.classList].find(name => name !== 'pd-preview').replace('pd-', ''), { top, bottom, left, right }];
+            return [[...one.classList].find(name => name !== 'pd-preview').replace('pd-', '').replace('-preview', ''), { top, bottom, left, right }];
         }));
         return { illustrator: { top: illustrator.top, bottom: illustrator.bottom, left: illustrator.left, right: illustrator.right }, frames };
     });
-    const { desktop, tablet, phone } = previews.frames;
+    const { desktop, tablet, phone, screen } = previews.frames;
     check('in the Illustrator the three devices all stand inside the window', [desktop, tablet, phone].every(one => one.bottom <= height && one.left >= previews.illustrator.left && one.right <= previews.illustrator.right), previews);
     check('the tablet and the phone stand side by side beneath the desktop', Math.abs(tablet.top - phone.top) < 4 && tablet.top > desktop.bottom && phone.left > tablet.right, previews.frames);
+    check('another design of the chapter stands on a screen beneath the phone, as wide as the phone, and not in a tab', screen.top > phone.bottom && Math.abs(screen.left - phone.left) < 2 && Math.abs(screen.right - phone.right) < 2 && screen.bottom <= height && !(await page.evaluate(() => [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].some(one => one.textContent.includes('interactives')))), { screen, phone });
+    const pressed = new Promise(done => browser.once('targetcreated', done));
+    await page.evaluate(() => document.querySelector('.pd-screen-preview .pd-open').click());
+    const opened = await pressed;
+    check('and a press on it opens that design', opened.url().includes('interactives.html'), opened.url());
+    await (await opened.page())?.close();
     await photograph(page, 'devices-viewer', { x: previews.illustrator.left, width: previews.illustrator.right - previews.illustrator.left });
 
     const opening = new Promise(done => browser.once('targetcreated', done));

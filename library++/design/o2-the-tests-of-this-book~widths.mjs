@@ -1,4 +1,4 @@
-import { photograph, promises, read } from './o2-the-tests-of-this-book~reader.mjs';
+import { arrive, photograph, promises, read, settle, workbench } from './o2-the-tests-of-this-book~reader.mjs';
 
 const { check, report } = promises('the widths');
 
@@ -30,6 +30,8 @@ const measure = page => page.evaluate(() => {
         illustrator: box(document.querySelector('.pd-illustrator')),
         chapterEnds: Math.max(...[...open.children].map(one => one.getBoundingClientRect().bottom)),
         column: Math.max(...column),
+        dark: box(document.querySelector('.pd-illustrator-bar')),
+        drawn: [...new Set([...open.querySelectorAll('.pd-drawing .pd-art')].map(art => getComputedStyle(art).fontSize))],
         drawingsOver: drawings.filter(over => over > 0.5).length,
         drawings: drawings.length,
     };
@@ -40,7 +42,20 @@ for (const [width, height] of [[1536, 864], [1280, 800], [1024, 768], [820, 1180
     try {
         const seen = await measure(page);
         check(`at ${width} nothing scrolls sideways`, seen.scrolls === width, { scrolls: seen.scrolls });
-        check(`at ${width} every drawing stands whole in its band`, seen.drawings > 0 && seen.drawingsOver === 0, { drawings: seen.drawings, over: seen.drawingsOver });
+        if (width > 1200) check(`at ${width}, a laptop, the drawings keep their 12 pixels`, seen.drawn.join() === '12px', seen.drawn);
+        if (width <= 1200 || width === 1536) check(`at ${width} every drawing stands whole in its band`, seen.drawings > 0 && seen.drawingsOver === 0, { drawings: seen.drawings, over: seen.drawingsOver });
+        check(`at ${width} the page is never wider than the book`, seen.paragraph.width <= 656, { words: seen.paragraph.width });
+        if (width === 1536) {
+            const laptop = [seen.navigator.right, seen.paragraph.left - seen.navigator.right, seen.paragraph.width, seen.dark.left - seen.paragraph.right, seen.dark.width].map(Math.round);
+            check('the laptop is the book: 240 of Navigator, 56 of white, 656 of words, 56 of white, 496 of Illustrator', laptop.join(' ') === '240 56 656 56 496', laptop);
+            await page.setViewport({ width: 1540, height: 884 });
+            await arrive(page, `${workbench}/design/1.1-books~design.html?device=desktop`);
+            await settle(800);
+            const designed = await measure(page.frames().find(frame => frame.url().includes('?frame')));
+            check('and it is the design\'s laptop, region for region', ['navigator', 'head', 'paragraph', 'dark'].every(region => Math.abs(designed[region].left - seen[region].left) < 1 && Math.abs(designed[region].width - seen[region].width) < 1), { design: designed.paragraph, library: seen.paragraph });
+            await page.setViewport({ width, height });
+            await arrive(page, `${workbench}/public-designs/#books`);
+        }
         check(`at ${width} the margin's Interactives stand inside the window`, seen.column <= width, { column: seen.column });
         if (width > 1200) check(`at ${width} the Illustrator stands beside the page`, seen.illustrator.left >= seen.paragraph.right, { illustrator: seen.illustrator.left, paragraph: seen.paragraph.right });
         if (width <= 1200 && width > 640) {

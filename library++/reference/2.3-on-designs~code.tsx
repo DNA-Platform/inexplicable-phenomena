@@ -117,8 +117,8 @@ export class $DesignAlone extends $Option {
 export class $Viewer extends $Listing {
     protected designs = ['.html', '.png', '.jpg'];
     override get component(): ElementType { return Viewer; }
-    override get files(): $Append[] { return super.files.filter(file => this.designs.includes(file.$type)); }
-    get address(): string { return this.openFile === undefined ? '' : html.copy(this.openFile.text).trim(); }
+    override get files(): $Append[] { return super.files.filter(file => this.designs.includes(file.$type)).slice(0, 1); }
+    get screens(): $Append[] { return super.files.filter(file => this.designs.includes(file.$type)).slice(1); }
     get designBook(): $Design | undefined {
         const book = this.book;
         return book instanceof $Design ? book : undefined;
@@ -160,8 +160,37 @@ export class $Viewer extends $Listing {
                         {this.noting.includes(this.place(names[index])) ? this.writing(this.place(names[index]), `the ${names[index]}`) : null}
                     </div>
                 ))}
+                {this.screens.length === 0 ? null : (
+                    <div className="pd-screens">
+                        {this.screens.map(screen => this.screen(screen))}
+                    </div>
+                )}
             </div>
         );
+    }
+
+    screen(file: $Append): ReactNode {
+        const name = file.$identifier;
+        const place = this.place(name);
+        return (
+            <div
+                key={name}
+                className="pd-preview pd-screen-preview"
+            >
+                <span className="pd-caption">
+                    {name}
+                    {this.square(place, `the ${name}`)}
+                </span>
+                <div className="pd-frame">
+                    {this.device(file, 'screen', () => this.choose(file, 'desktop'))}
+                </div>
+                {this.noting.includes(place) ? this.writing(place, `the ${name}`) : null}
+            </div>
+        );
+    }
+
+    address(file: $Append): string {
+        return html.copy(file.text).trim();
     }
 
     device(file: $Append, device: string, press?: () => void): ReactNode {
@@ -188,7 +217,7 @@ export class $Viewer extends $Listing {
     }
 
     choose(file: $Append, device: string): void {
-        open(`${this.address}?device=${device}`, `${file.$identifier}-${device}`);
+        open(`${this.address(file)}?device=${device}`, `${file.$identifier}-${device}`);
     }
 
     override options(): ReactNode {
@@ -228,14 +257,14 @@ export class $Viewer extends $Listing {
         if (file.$type !== '.html') {
             return (
                 <img
-                    src={this.address}
+                    src={this.address(file)}
                     alt=""
                 />
             );
         }
         return (
             <iframe
-                src={device === '' ? this.address : `${this.address}?device=${device}`}
+                src={device === '' ? this.address(file) : `${this.address(file)}?device=${device}`}
                 title={`${file.$identifier}${file.$type}`}
                 onLoad={this.loaded}
             />

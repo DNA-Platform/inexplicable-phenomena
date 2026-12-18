@@ -303,6 +303,12 @@ export const chapter = () => (
             ![[ design.html ]]
         </Append>
         <Append
+            identifier="interactives"
+            type=".html"
+        >
+            ![[ interactives.html ]]
+        </Append>
+        <Append
             identifier="regions"
             type=".json"
         >
