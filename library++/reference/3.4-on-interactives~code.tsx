@@ -5,6 +5,7 @@ import { $Word, ContainerProps } from '@dna-platform/public';
 export class $Interactive extends $Word {
     $label = '';
     $pressed = false;
+    $disabled = false;
     $press: ((event: MouseEvent<HTMLElement>) => void) | undefined = undefined;
 
     $Interactive(...chemicals: $Chemical[]) {
@@ -13,7 +14,7 @@ export class $Interactive extends $Word {
     }
 
     override container(props: ContainerProps): ReactNode {
-        return super.container({ type: 'button', title: this.$label, 'aria-label': this.$label, 'aria-pressed': this.$pressed, onClick: event => this.press(event), ...props });
+        return super.container({ type: 'button', title: this.$label, 'aria-label': this.$label, 'aria-pressed': this.$pressed, disabled: this.$disabled, onClick: event => this.press(event), ...props });
     }
 
     press(event: MouseEvent<HTMLElement>): void {

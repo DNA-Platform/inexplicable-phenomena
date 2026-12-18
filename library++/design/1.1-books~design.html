@@ -1242,6 +1242,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
 {
     "label": "The Three Regions",
     "state": "in",
+    "implementation": "Built: the Wireframe figure, its devices and regions pressed through its own state (Public Reference Manual / On Wireframes).",
     "note": "The regions figure answers a press as the library's does: a device, a region, and a caption that says what was pressed.",
     "data": {
         "title": "The Three Regions",
@@ -1385,6 +1386,7 @@ body[data-full-width] .pd-drawing > .pd-plate { flex: none; margin: 0 !important
 {
     "label": "Full-width figures",
     "state": "in",
+    "implementation": "Built: the theme's drawing rules lay every Drawing out as a band the width of the Page.",
     "note": "Every figure as a band the width of the page."
 }
 </script>
@@ -1417,6 +1419,7 @@ body:is([data-legend="changing"], [data-legend="highlighted"]) .pd-wireframe .pd
 {
     "label": "Descriptions",
     "state": "trial",
+    "implementation": "Each passage is writing in the chapter, one for each device and region, standing beneath the Wireframe; the Wireframe's press already says which is current, and a Format said of each passage marks the current one, as a Margin marks its writing.",
     "note": "The regions figure's description stands below it, beside the figure it describes.",
     "controls": [
         {
@@ -1555,6 +1558,7 @@ body[data-keys] .pd-key { display: block; flex: 1 1 190px; min-width: 190px; max
 {
     "label": "Keys",
     "state": "trial",
+    "implementation": "A Key said of a Drawing: the names its Abstraction links, each with the sentence its link already carries, set beside the plates and lit with the name by the Drawing's own hover.",
     "note": "Every name a figure shows, with its meaning, lit together as you point.",
     "controls": [
         {
@@ -1633,6 +1637,7 @@ body:is([data-define="place"], [data-define="beneath"]) .pd-prose a.pd-defined {
 {
     "label": "Definitions",
     "state": "trial",
+    "implementation": "A Glossary chapter of definitions, each a Referent; a term in the text is a Means into it, so the binder fails on a term with none and on a misquoted definition. Drawn in place or beneath by an Interaction said of the paragraph, as the Summary Interaction draws a summary.",
     "note": "A term's definition, kept in a Glossary at the back.",
     "controls": [
         {
@@ -1866,8 +1871,9 @@ design.feature('definitions', ({ chapter, data }, say, values) => {
         }
         const options = make('div', 'pd-adjust-options');
         const inputs = new Map();
-        const offered = [{ id: 'as-it-stands', label: `${title} as it stands`, note: stands, set: {} }, ...features.filter(one => one.state === 'trial').flatMap(one => one.options)];
-        const same = option => controls.every(control => state[control.id] === ({ ...defaults, ...option.set })[control.id]);
+        const offered = [{ id: 'as-it-stands', label: `${title} as it stands`, note: stands, set: {}, controls }, ...features.filter(one => one.state === 'trial').flatMap(one => one.options.map(option => ({ ...option, controls: one.controls })))];
+        const cleared = option => Object.fromEntries(option.controls.map(control => [control.id, control.value]));
+        const same = option => option.controls.every(control => state[control.id] === ({ ...cleared(option), ...option.set })[control.id]);
         const show = () => {
             for (const button of options.querySelectorAll('button[data-option]')) button.setAttribute('aria-pressed', String(same(offered.find(one => one.id === button.dataset.option))));
             for (const [id, input] of inputs) {
@@ -1882,7 +1888,7 @@ design.feature('definitions', ({ chapter, data }, say, values) => {
             button.type = 'button';
             button.dataset.option = option.id;
             button.append(make('small', '', option.note));
-            button.addEventListener('click', () => set({ ...defaults, ...option.set }));
+            button.addEventListener('click', () => set(same(option) && option.id !== 'as-it-stands' ? { ...state, ...cleared(option) } : { ...state, ...cleared(option), ...option.set }));
             const row = make('div', 'pd-option-row');
             row.append(button);
             options.append(row);

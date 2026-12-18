@@ -70,7 +70,7 @@ export class $Margin extends $Format {
         const writing = this.writing;
         if (this.aside) return 0;
         const paragraph = writing instanceof $Paragraph;
-        if (interactions.plain) return paragraph ? 1 : 0;
+        if (interactions.plain && paragraph) return 1;
         return (paragraph ? 1 : 0) + (this.summarizes ? 1 : 0) + (writing instanceof $Figure ? 2 : 0) + 2;
     }
     get canonicalAt(): 'end' | 'margin' | 'list' {
@@ -136,9 +136,8 @@ export class $Margin extends $Format {
         const ResetInteractive = $(resetInteractive);
         const UndoInteractive = $(undoInteractive);
         const RedoInteractive = $(redoInteractive);
-        const plain = interactions.plain;
         const paragraph = writing instanceof $Paragraph;
-        if (plain && !paragraph) return null;
+        const plain = interactions.plain && paragraph;
         return (
             <span className="pd-interactives">
                 {paragraph ? (
@@ -243,6 +242,7 @@ export class $Margin extends $Format {
     wrote(text: string): void {
         notes.write(this.$place, text);
         this.draft = undefined;
+        (this.book as $Book | undefined)?.relocate();
     }
 
     key(event: KeyboardEvent<HTMLTextAreaElement>): void {

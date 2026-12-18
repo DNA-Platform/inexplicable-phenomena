@@ -53,7 +53,10 @@ export const chapter = () => (
                 A feature from its trial to its deletion
             </Drawing>
             <Paragraph>
-                A feature has a state. On trial, only its own option shows it. Once it is agreed its state becomes in, and every option shows it with no option of its own, which is all that agreeing changes. Built in the library, it reaches the design when the page is captured again, and its block is deleted. Features are built and tested one at a time, each driven against the same pages before the next is begun, which is far easier than finishing several at once.
+                A feature has a state. On trial, only its own option shows it. Once it is agreed its state becomes in, and every option shows it with no option of its own, which is all that agreeing changes. Built in the library, it reaches the design when the page is captured again, and its block is deleted. A Sketch is never retired: its features leave one by one as they are built, and where one cannot be taken out cleanly a little dormant code is tolerated.
+            </Paragraph>
+            <Paragraph>
+                Features compose. Any of them can be on at once, so an option turns its own feature on or off and leaves the others as they stand, and a feature that cannot be laid over the rest is resolved before a new one is added. Each feature is written with a note on how the library's abstractions would build it, so building begins from a plan rather than a guess; and features are built and tested one at a time, each driven against the same pages before the next is begun, which is far easier than finishing several at once.
             </Paragraph>
         </Section>
         <CodeAbstraction />

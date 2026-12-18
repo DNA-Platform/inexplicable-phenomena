@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { $, $Chemical, next } from '@dna-platform/chemistry';
-import { $Append, $Book as $PublicBook, $Chapter as $PublicChapter, $Cover, $Figure, $Paragraph, $Referent, $Section, $TableOfContents, $Writing, Paginated as paginated, Theme as PublicTheme } from '@dna-platform/public';
+import { $Append, $Book as $PublicBook, $Chapter as $PublicChapter, $Cover, $Figure, $Heading, $Paragraph, $Referent, $Section, $TableOfContents, $Writing, Paginated as paginated, Theme as PublicTheme } from '@dna-platform/public';
 import { $Chapter } from './1-on-chapters~code.tsx';
 import { $Fold } from './1.4-on-parts~code.tsx';
 import { Front as front } from './1.2-on-covers~code.tsx';
@@ -11,8 +11,9 @@ import { Illustrator as illustrator, PoppedOut, tabsOf } from './2.4.4-on-listin
 import { appendixOf } from './2.4.1-on-appendices~code.tsx';
 import { $Editor, $EditorMode, Editor as editor, EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 import { $Branch, $ContentTree, $PartNavigation, Branch as branch, ContentTree as contentTree } from './2.4.2-on-content-trees~code.tsx';
-import { $Margin, margins, withMargin, withNotesSwitch, writings } from './1.7-on-margins~code.tsx';
-import { interactions, offsetOf } from './1.8-on-interactions~code.tsx';
+import { $Margin, margins, notes, withMargin, withNotesSwitch, writings } from './1.7-on-margins~code.tsx';
+import { interactions, offsetOf, rangeOf } from './1.8-on-interactions~code.tsx';
+import { $AnnotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
 
 const holds = (writing: $Writing, spot: string): boolean =>
     writing.annotations.expressed($Referent)?.identifier === spot
@@ -30,6 +31,9 @@ export class $Book extends $PublicBook {
     get placed(): string { return `${this.title?.name ?? ''} / `; }
     get margins(): $Margin[] {
         return this.text.find($Chapter).flatMap(chapter => writings(chapter)).flatMap(writing => writing.annotations.find($Margin));
+    }
+    get catalogue(): $AnnotationCatalogue | undefined {
+        return this.table?.annotations.expressed($ContentTree)?.text.find($AnnotationCatalogue)[0];
     }
     get sections(): $Section[] {
         const sections = this.table?.text.find($Section) ?? [];
@@ -52,6 +56,7 @@ export class $Book extends $PublicBook {
         void this[next]('mount').then(() => {
             this.listen();
             this.restore();
+            requestAnimationFrame(() => this.catalogue?.locate());
         });
     }
 
@@ -183,6 +188,7 @@ export class $Book extends $PublicBook {
         const now = margin.highlighted;
         if (now !== undefined && now[0] === start && now[1] === end) margin.highlight();
         else margin.highlight(start, end);
+        this.relocate();
         selection.removeAllRanges();
         this._quiet = true;
     }
@@ -211,6 +217,7 @@ export class $Book extends $PublicBook {
         event.preventDefault();
         event.stopPropagation();
         margin.highlight();
+        this.relocate();
     }
 
     fold(margin: $Margin): void {
@@ -245,6 +252,11 @@ export class $Book extends $PublicBook {
     applyAt(places: string[]): void {
         for (const margin of this.margins)
             if (places.includes(margin.$place)) margin.apply();
+        this.relocate();
+    }
+
+    relocate(): void {
+        requestAnimationFrame(() => this.catalogue?.locate());
     }
 
     boundTo(margin: $Margin): $Margin[] {
@@ -260,13 +272,39 @@ export class $Book extends $PublicBook {
         return bound;
     }
 
-    visit(margin: $Margin): void {
+    visit(margin: $Margin, kind = ''): void {
         const figure = interactions.content(margin.$place, 'fold');
         if (figure !== undefined && figure !== '') {
             const folded = this.margins.find(one => one.$place === figure);
             if (folded !== undefined) this.fold(folded);
         }
-        requestAnimationFrame(() => document.getElementById(String(margin.writing?.id.value ?? ''))?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+        for (let one = margin.writing; one !== undefined && one.parent instanceof $Writing && one.parent !== one && !(one instanceof $Chapter); one = one.parent) {
+            if (!(one.parent instanceof $Section)) continue;
+            const heading = one.parent.text.find($Heading)[0]?.annotations.find($Margin)[0];
+            if (heading !== undefined && heading.writing !== margin.writing && interactions.content(heading.$place, 'fold') !== undefined) this.fold(heading);
+        }
+        if (kind === 'note') {
+            notes.shown = true;
+            notes.expand(margin.$place, true);
+        }
+        requestAnimationFrame(() => requestAnimationFrame(() => this.arrive(margin, kind)));
+    }
+
+    arrive(margin: $Margin, kind: string): void {
+        const element = document.getElementById(String(margin.writing?.id.value ?? ''));
+        if (element === null) return;
+        const range = kind === 'highlight' ? margin.highlighted : undefined;
+        const kept = range === undefined ? undefined : rangeOf(element, range[0], range[1]);
+        if (kept !== undefined) {
+            const measured = document.createRange();
+            measured.setStart(kept.startContainer, kept.startOffset);
+            measured.setEnd(kept.endContainer, kept.endOffset);
+            const box = measured.getBoundingClientRect();
+            scrollBy({ top: box.top + box.height / 2 - innerHeight / 2, behavior: 'smooth' });
+            return;
+        }
+        const note = kind === 'note' ? element.querySelector(':scope > textarea.pd-note') : null;
+        (note ?? element).scrollIntoView({ block: kind === 'bookmark' ? 'start' : 'center', behavior: 'smooth' });
     }
 
     restore(): void {
@@ -316,9 +354,19 @@ export class $Book extends $PublicBook {
         const select = (): void => this.select();
         const guard = (event: MouseEvent): void => this.guard(event);
         const place = (): void => this.place();
+        let locating = 0;
+        const scrolled = (): void => {
+            cancelAnimationFrame(locating);
+            locating = requestAnimationFrame(() => this.catalogue?.locate());
+        };
+        const moved = (event: Event): void => {
+            if (!(event.target instanceof Element) || event.target.closest('.pd-annotation-catalogue') === null) this.catalogue?.release();
+        };
         const pages = new ResizeObserver(place);
         for (const page of document.querySelectorAll('.pa-page')) pages.observe(page);
         document.fonts.addEventListener('loadingdone', place);
+        addEventListener('scroll', scrolled, { passive: true });
+        for (const kind of ['wheel', 'touchmove', 'keydown']) addEventListener(kind, moved, { passive: true });
         addEventListener('click', press);
         addEventListener('keydown', key);
         addEventListener('pointerdown', down, true);
@@ -330,6 +378,8 @@ export class $Book extends $PublicBook {
         void this[next]('unmount').then(() => {
             pages.disconnect();
             document.fonts.removeEventListener('loadingdone', place);
+            removeEventListener('scroll', scrolled);
+            for (const kind of ['wheel', 'touchmove', 'keydown']) removeEventListener(kind, moved);
             removeEventListener('click', press);
             removeEventListener('keydown', key);
             removeEventListener('pointerdown', down, true);

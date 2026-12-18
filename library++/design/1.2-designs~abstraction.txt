@@ -43,7 +43,8 @@
   │ Feature │  state: trial or in
   └────┬────┘
        ├── its style      gated on what it says of the page, never on an off
-       ├── its knobs      a label, its state, a note, controls, options, data
+       ├── its knobs      its state, a note, controls, options, data,
+       │                  and how the library's abstractions would build it
        ├── its template   the markup it adds, if any
        └── its script     says attributes, classes, elements, listeners
      withheld, it takes back all it said; deleted, it is gone whole

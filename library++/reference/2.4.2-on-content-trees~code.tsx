@@ -221,7 +221,9 @@ export class $ContentTree extends $Format {
         .pd-book.pa-editing & .pd-catalogue-head + * { margin-block-start: 6px; }
         .pd-book.pa-editing & .pd-annotation-catalogue .pd-interactive { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: start; cursor: pointer; }
         .pd-book.pa-editing & .pd-catalogue-head .pd-interactive { color: color-mix(in srgb, ${({ theme }) => theme.ink} 60%, ${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & .pd-catalogue-head .pd-interactive:hover { color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-catalogue-head .pd-interactive:not(:disabled):hover { color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-catalogue-head .pd-interactive:disabled { opacity: .3; cursor: default; }
+        .pd-book.pa-editing & .pd-catalogue-head .pd-turns[hidden] { display: none; }
         .pd-book.pa-editing & .pd-catalogue-section { display: block; padding: 0 12px 0 1.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: color-mix(in srgb, ${({ theme }) => theme.ink} 52%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & .pd-catalogue-entry { position: relative; display: flex; align-items: center; height: 22px; padding: 0 24px 0 calc(1.5rem + 8px); border-inline-start: 2px solid transparent; white-space: nowrap; }
         .pd-book.pa-editing & .pd-catalogue-entry::before { content: ''; flex: none; box-sizing: border-box; width: 8px; height: 8px; margin: 0 4px; }
