@@ -145,7 +145,7 @@ export class $Book extends $PublicBook {
         this._quiet = false;
         if (interactions.plain || event.button !== 0 || !event.isPrimary || !(event.target instanceof Element) || event.target.closest('button, textarea') !== null) return;
         const margin = this.marginOf(event.target);
-        if (margin === undefined || !margin.summarizes) return;
+        if (margin === undefined || !margin.summarizes || !this.within(event, margin)) return;
         this._from = [event.clientX, event.clientY];
         this._hold = setTimeout(() => {
             if (getSelection()?.isCollapsed === false) return;
@@ -205,7 +205,7 @@ export class $Book extends $PublicBook {
         const range = margin?.highlighted;
         const element = document.getElementById(String(margin?.writing?.id.value ?? ''));
         const caret = document.caretRangeFromPoint(event.clientX, event.clientY);
-        if (margin === undefined || range === undefined || element === null || caret === null) return;
+        if (margin === undefined || range === undefined || element === null || caret === null || !this.within(event, margin)) return;
         const at = offsetOf(element, caret.startContainer, caret.startOffset);
         if (at < range[0] || at > range[1]) return;
         event.preventDefault();
@@ -278,6 +278,11 @@ export class $Book extends $PublicBook {
             const element = document.getElementById(String(margin.writing?.id.value ?? ''));
             if (element !== null) margin.measure(element);
         }
+    }
+
+    within(event: MouseEvent, margin: $Margin): boolean {
+        const box = document.getElementById(String(margin.writing?.id.value ?? ''))?.getBoundingClientRect();
+        return box !== undefined && event.clientX >= box.left && event.clientX <= box.right;
     }
 
     marginOf(target: EventTarget | Node | null): $Margin | undefined {

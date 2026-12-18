@@ -213,12 +213,15 @@ export class $Theme extends $PublicTheme {
             .pa-margin > .pd-canonical-lane > .pd-canonical-interactive { position: absolute; inset: 0; width: auto; height: auto; color: color-mix(in oklch, ${({ theme }) => theme.holdingInk} 68%, ${({ theme }) => theme.dougsTiffanyBlue}); opacity: 0; transition: opacity .18s ease ${({ theme }) => theme.linger}; }
             .pa-margin > .pd-canonical-lane > .pd-canonical-interactive::before { inset: calc(50% - 6.5px) 6.5px auto; height: 13px; }
             .pa-margin > .pd-canonical-lane > .pd-canonical-interactive::after { inset: calc(50% - 3.5px) 9.5px auto; height: 7px; }
-            .pa-margin:hover > .pd-canonical-lane > .pd-canonical-interactive, .pa-margin > .pd-canonical-lane > .pd-canonical-interactive:focus-visible, .pa-margin.pa-noted > .pd-canonical-lane > .pd-canonical-interactive, .pa-margin > .pd-canonical-lane > .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; transition-delay: 0s; }
+            .pa-margin:hover > .pd-canonical-lane > .pd-canonical-interactive, .pa-margin > .pd-canonical-lane > .pd-canonical-interactive:focus-visible, .pa-margin.pa-noted > .pd-canonical-lane > .pd-canonical-interactive, .pa-margin > .pd-canonical-lane > .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; transition: opacity .09s ease; }
             .pa-margin > .pd-canonical-lane > .pd-canonical-interactive:is(:hover, :focus-visible) { color: ${({ theme }) => theme.holdingInk}; }
             .pa-margin.pa-noted > .pd-canonical-lane > .pd-canonical-interactive::after { opacity: 1; border-color: ${({ theme }) => theme.dougsTiffanyBlue}; background: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-figure.pa-margin { position: relative; }
+            :is(.pd-paragraph, .pd-figure).pa-margin::before, :is(.pd-paragraph, .pd-figure).pa-margin::after { content: ''; position: absolute; top: 0; bottom: 0; }
+            :is(.pd-paragraph, .pd-figure).pa-margin::before { right: 100%; width: 3.5rem; }
+            :is(.pd-paragraph, .pd-figure).pa-margin::after { left: 100%; width: 1.5rem; }
             .pd-figure.pa-margin > .pd-canonical-interactive { position: absolute; inset-block-end: 0; inset-inline-start: calc(100% + 10.5px); margin: 0; }
-            .pa-margin:hover > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive:focus-visible, .pa-margin.pa-noted > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; transition-delay: 0s; }
+            .pa-margin:hover > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive:focus-visible, .pa-margin.pa-noted > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; transition: opacity .09s ease; }
             .pa-margin > .pd-canonical-interactive:is(:hover, :focus-visible) { color: ${({ theme }) => theme.holdingInk}; }
             .pa-margin.pa-noted > .pd-canonical-interactive::after { opacity: 1; border-color: ${({ theme }) => theme.dougsTiffanyBlue}; background: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-parts > .pd-notes-switch { order: 2; display: inline-flex; margin-inline-start: .7em; }
@@ -234,8 +237,8 @@ export class $Theme extends $PublicTheme {
             .pd-interactives { position: absolute; inset-block-start: -1px; inset-inline-start: calc(100% + 4px); z-index: 2; display: flex; flex-direction: column; width: 26px; color: color-mix(in srgb, ${({ theme }) => theme.ink} 74%, ${({ theme }) => theme.paper}); pointer-events: none; }
             .pd-interactives > * { pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity .18s ease ${({ theme }) => theme.linger}, visibility 0s linear calc(${({ theme }) => theme.linger} + .18s); }
             .pd-figure.pa-margin > .pd-interactives { inset-block-start: 0; }
-            .pa-margin:hover > .pd-interactives > *, .pd-interactives:focus-within > *, .pd-figure.pa-folded > .pd-interactives > *, .pa-margin.pa-noted > .pd-interactives > .pd-canonical-interactive, .pd-interactives > .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; visibility: visible; transition: opacity .18s ease .12s, visibility 0s linear .12s; }
-            .pa-page:has(.pa-margin:hover) .pa-margin:not(:hover, .pa-folded) > .pd-interactives:not(:focus-within) > * { transition: opacity 0s linear .12s, visibility 0s linear .12s; }
+            .pa-margin:hover > .pd-interactives > *, .pd-interactives:focus-within > *, .pd-figure.pa-folded > .pd-interactives > *, .pa-margin.pa-noted > .pd-interactives > .pd-canonical-interactive, .pd-interactives > .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; visibility: visible; transition: opacity .09s ease .06s, visibility 0s linear .06s; }
+            .pa-page:has(.pa-margin:hover) .pa-margin:not(:hover, .pa-folded) > .pd-interactives:not(:focus-within) > * { transition: opacity 0s linear .06s, visibility 0s linear .06s; }
             .pd-interactives .pd-interactive { position: relative; display: block; box-sizing: border-box; width: 26px; height: 24px; margin: 0; padding: 0; border: 0; background: none; font: 400 16px/21px ${({ theme }) => theme.font}; text-align: center; color: inherit; cursor: pointer; }
             .pd-interactives .pd-interactive:is(:hover, :focus-visible, :active) { color: ${({ theme }) => theme.ink}; }
             .pd-interactives .pd-interactive::before, .pd-interactives .pd-interactive::after { content: none; position: absolute; box-sizing: border-box; }
