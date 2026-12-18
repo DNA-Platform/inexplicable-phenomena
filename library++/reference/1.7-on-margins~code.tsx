@@ -103,26 +103,23 @@ export class $Margin extends $Format {
         const UndoInteractive = $(undoInteractive);
         const RedoInteractive = $(redoInteractive);
         const plain = interactions.plain;
+        const paragraph = writing instanceof $Paragraph;
+        if (plain && !paragraph) return null;
         return (
             <span className="pd-interactives">
-                <ReadingInteractive
-                    pressed={!plain}
-                    label={plain ? 'Interactive reading is off' : 'Interactive reading'}
-                    press={() => book.read()}
-                />
+                {paragraph ? (
+                    <ReadingInteractive
+                        pressed={!plain}
+                        label={plain ? 'Turn paragraph interactions on' : 'Turn paragraph interactions off'}
+                        press={() => book.read()}
+                    />
+                ) : null}
                 {plain ? null : (
                     <>
                         {this.summarizes ? (
                             <SummaryInteractive
-                                label="Hold for the summary"
+                                label="Hold for summary"
                                 hold={(held: boolean) => this.hold(held)}
-                            />
-                        ) : null}
-                        {writing instanceof $Figure || writing instanceof $Heading ? (
-                            <FoldInteractive
-                                pressed={interactions.content(this.$place, 'fold') !== undefined}
-                                label="Fold"
-                                press={() => book.fold(this)}
                             />
                         ) : null}
                         {writing instanceof $Figure ? (
@@ -132,18 +129,27 @@ export class $Margin extends $Format {
                                 press={() => book.bookmarkAt(this)}
                             />
                         ) : null}
+                        {writing instanceof $Figure || writing instanceof $Heading ? (
+                            <FoldInteractive
+                                pressed={interactions.content(this.$place, 'fold') !== undefined}
+                                label={interactions.content(this.$place, 'fold') !== undefined ? 'Unfold' : 'Fold'}
+                                press={() => book.fold(this)}
+                            />
+                        ) : null}
                         <ResetInteractive
                             label={['Reset this', 'Reset all', 'As it was'][interactions.stage]}
                             press={() => book.reset(this)}
                         />
-                        <UndoInteractive
-                            label="Undo"
-                            press={() => book.undo()}
-                        />
-                        <RedoInteractive
-                            label="Redo"
-                            press={() => book.redo()}
-                        />
+                        <span className="pd-turns">
+                            <UndoInteractive
+                                label="Undo"
+                                press={() => book.undo()}
+                            />
+                            <RedoInteractive
+                                label="Redo"
+                                press={() => book.redo()}
+                            />
+                        </span>
                     </>
                 )}
             </span>

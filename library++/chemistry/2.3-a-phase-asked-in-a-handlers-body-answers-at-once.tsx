@@ -1,4 +1,4 @@
-import { Append, Means, Paragraph, Part, Title } from '@dna-platform/public';
+import { Append, Code, Means, Paragraph, Part, Title } from '@dna-platform/public';
 import { Chapter } from '../reference/1-on-chapters~code.tsx';
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
 
@@ -12,6 +12,10 @@ export const chapter = () => (
         <Paragraph>
             What a handler writes is drawn only after the handler returns, and this[next] answers the asking chemical's own phase, so this[next]('layout') asked in the handler's body answers at once, before the draw its write causes.
         </Paragraph>
+        <Code
+            identifier="drawer"
+            type=".tsx"
+        />
         <Paragraph>
             Asked after one yield it answers after the draw, provided the write reacted the chemical that asks.
         </Paragraph>
@@ -23,6 +27,12 @@ export const chapter = () => (
             type=".txt"
         >
             ![[ abstraction.txt ]]
+        </Append>
+        <Append
+            identifier="drawer"
+            type=".tsx"
+        >
+            ![[ drawer.tsx ]]
         </Append>
     </Chapter>
 );

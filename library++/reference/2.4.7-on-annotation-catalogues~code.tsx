@@ -1,31 +1,37 @@
-import { ReactNode } from 'react';
+import { Fragment, ReactNode } from 'react';
 import { $ } from '@dna-platform/chemistry';
-import { $Paragraph, html } from '@dna-platform/public';
+import { $Chapter, $Heading, $Paragraph, $Section, $Writing, html } from '@dna-platform/public';
 import { $Margin, notes } from './1.7-on-margins~code.tsx';
-import { interactions } from './1.8-on-interactions~code.tsx';
+import { interactions, textsOf } from './1.8-on-interactions~code.tsx';
 import { Interactive as interactive } from './3.4-on-interactives~code.tsx';
 import type { $Book } from './2-on-books~code.tsx';
 
-export type Entry = { margin: $Margin; kind: string; text: string };
+export type Entry = { margin: $Margin; kind: string; text: string; section: string };
 
 export class $AnnotationCatalogue extends $Paragraph {
-    protected _at = -1;
+    here = -1;
     get entries(): Entry[] {
         const book = this.book as $Book | undefined;
         const entries: Entry[] = [];
         for (const margin of book?.margins ?? []) {
             const writing = margin.writing;
             if (writing === undefined) continue;
+            const kept = interactions.of(margin.$place);
+            const noted = notes.of(margin.$place).trim();
+            if (kept.length === 0 && noted === '') continue;
             const words = html.copy(writing.text).replace(/\s+/gu, ' ').trim();
-            for (const [kind, content] of interactions.of(margin.$place)) {
+            const section = sectionOf(writing);
+            for (const [kind, content] of kept) {
                 if (kind === 'highlight') {
                     const [start, end] = content.split(' ').map(Number);
-                    entries.push({ margin, kind, text: wholeWords(words, start, end) || words });
+                    entries.push({ margin, kind, text: wholeWords(shown(writing) ?? words, start, end) || words, section });
                 }
-                if (kind === 'bookmark' || (kind === 'fold' && content === '')) entries.push({ margin, kind, text: words || 'Figure' });
+                if (kind === 'bookmark') {
+                    const number = Number((writing as unknown as { number?: number }).number ?? 0);
+                    entries.push({ margin, kind, text: number > 0 ? `Figure ${number}\n${words}` : words, section: '' });
+                }
             }
-            const noted = notes.of(margin.$place).trim();
-            if (noted !== '') entries.push({ margin, kind: 'note', text: noted });
+            if (noted !== '') entries.push({ margin, kind: 'note', text: noted, section });
         }
         return [...entries.filter(entry => entry.kind === 'bookmark'), ...entries.filter(entry => entry.kind !== 'bookmark')];
     }
@@ -38,7 +44,7 @@ export class $AnnotationCatalogue extends $Paragraph {
             <>
                 <span className="pd-catalogue-head">
                     <span className="pd-label">
-                        annotation catalogue
+                        Annotation Catalogue
                     </span>
                     <span className="pd-turns">
                         <Interactive
@@ -56,25 +62,29 @@ export class $AnnotationCatalogue extends $Paragraph {
                     </span>
                 </span>
                 {entries.map((entry, at) => (
-                    <span
-                        key={`${entry.margin.$place} ${entry.kind}`}
-                        className={`pd-catalogue-entry pd-catalogue-${entry.kind}`}
-                    >
-                        <Interactive
-                            label={entry.text}
-                            press={() => this.visit(at)}
-                        >
-                            {entry.text}
-                        </Interactive>
-                        {entry.kind === 'note' ? null : (
+                    <Fragment key={`${entry.margin.$place} ${entry.kind}`}>
+                        {entry.section !== '' && entry.section !== entries[at - 1]?.section ? (
+                            <span className="pd-catalogue-section">
+                                {entry.section}
+                            </span>
+                        ) : null}
+                        <span className={`pd-catalogue-entry pd-catalogue-${entry.kind}${at === this.here ? ' pa-here' : ''}`}>
                             <Interactive
-                                label="Take it away"
-                                press={() => this.remove(entry)}
+                                label={entry.text}
+                                press={() => this.visit(at)}
                             >
-                                ×
+                                {entry.text}
                             </Interactive>
-                        )}
-                    </span>
+                            {entry.kind === 'note' ? null : (
+                                <Interactive
+                                    label="Remove"
+                                    press={() => this.remove(entry)}
+                                >
+                                    ×
+                                </Interactive>
+                            )}
+                        </span>
+                    </Fragment>
                 ))}
             </>
         );
@@ -83,20 +93,19 @@ export class $AnnotationCatalogue extends $Paragraph {
     visit(at: number): void {
         const entry = this.entries[at];
         if (entry === undefined) return;
-        this._at = at;
+        this.here = at;
         (this.book as $Book | undefined)?.visit(entry.margin);
     }
 
     step(by: number): void {
         const last = this.entries.length - 1;
-        this.visit(Math.max(0, Math.min(last, this._at + by)));
+        this.visit(Math.max(0, Math.min(last, this.here + by)));
     }
 
     remove(entry: Entry): void {
         const book = this.book as $Book | undefined;
         if (entry.kind === 'highlight') entry.margin.highlight();
         if (entry.kind === 'bookmark') book?.bookmarkAt(entry.margin);
-        if (entry.kind === 'fold') book?.fold(entry.margin);
     }
 
     protected override $Define(): void {
@@ -105,12 +114,29 @@ export class $AnnotationCatalogue extends $Paragraph {
     }
 }
 
+function shown(writing: $Writing): string | undefined {
+    const element = document.getElementById(String(writing.id.value ?? ''));
+    return element === null ? undefined : textsOf(element).map(text => text.data).join('');
+}
+
+function sectionOf(writing: $Writing): string {
+    let one = writing;
+    while (one.parent instanceof $Writing && one.parent !== one && !(one instanceof $Chapter)) {
+        one = one.parent;
+        if (one instanceof $Section) {
+            const heading = one.text.find($Heading)[0];
+            return heading === undefined ? '' : html.copy(heading.text).replace(/\s+/gu, ' ').trim();
+        }
+    }
+    return '';
+}
+
 function wholeWords(words: string, start: number, end: number): string {
     let from = Math.max(0, start);
     let to = Math.min(words.length, end);
-    while (from > 0 && words[from - 1] !== ' ') from -= 1;
-    while (to < words.length && words[to] !== ' ') to += 1;
-    return words.slice(from, to).trim();
+    while (from > 0 && !/\s/u.test(words[from - 1])) from -= 1;
+    while (to < words.length && !/\s/u.test(words[to])) to += 1;
+    return words.slice(from, to).replace(/\s+/gu, ' ').trim();
 }
 
 export const AnnotationCatalogue = $($AnnotationCatalogue);

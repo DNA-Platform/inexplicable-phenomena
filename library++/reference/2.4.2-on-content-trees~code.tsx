@@ -215,24 +215,30 @@ export class $ContentTree extends $Format {
     specification = new ContentTreeSpecification();
     override style = selection.div`
         & > .pd-parts, & > .pd-annotation-catalogue, .pd-files, a.pd-canonical-interactive, .pd-toggle { display: none; }
-        .pd-book.pa-editing & > .pd-annotation-catalogue:not(:empty) { display: block; margin-block-start: 12px; padding: 0 0 12px; box-shadow: inset 0 1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & .pd-catalogue-head { display: flex; align-items: center; min-height: 33px; padding: 0 10px 0 1.5rem; }
-        .pd-book.pa-editing & .pd-catalogue-head .pd-label { flex: 1; font-size: ${({ theme }) => theme.label}; font-weight: normal; letter-spacing: .08em; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) { display: flex; flex-direction: column; height: 100%; }
+        .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) > :not(.pd-parts, .pd-annotation-catalogue) { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+        .pd-book.pa-editing & > .pd-annotation-catalogue:not(:empty) { display: flex; flex: 0 0 38%; flex-direction: column; min-height: 0; margin: 0; padding: 0 0 12px; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; border-block-start: 1px solid color-mix(in srgb, ${({ theme }) => theme.ink} 12%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-catalogue-head { position: sticky; top: 0; z-index: 1; display: flex; flex: none; align-items: center; min-height: 33px; margin-block-end: 8px; padding: 0 10px 0 1.5rem; background: ${({ theme }) => theme.tint}; }
+        .pd-book.pa-editing & .pd-catalogue-head .pd-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12px; font-weight: normal; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, ${({ theme }) => theme.ink} 78%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & .pd-annotation-catalogue .pd-interactive { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: start; cursor: pointer; }
-        .pd-book.pa-editing & .pd-catalogue-head .pd-turns { font-size: 11px; letter-spacing: .3em; color: color-mix(in srgb, ${({ theme }) => theme.ink} 60%, ${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & .pd-catalogue-head .pd-interactive:hover { color: ${({ theme }) => theme.ink}; }
-        .pd-book.pa-editing & .pd-catalogue-entry { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr) 14px; align-items: center; gap: 6px; height: 22px; padding: 0 10px 0 1.5rem; }
-        .pd-book.pa-editing & .pd-catalogue-entry > .pd-interactive:first-child { grid-column: 2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-        .pd-book.pa-editing & .pd-catalogue-entry > .pd-interactive:first-child:hover { color: ${({ theme }) => theme.ink}; }
-        .pd-book.pa-editing & .pd-catalogue-entry > .pd-interactive + .pd-interactive { grid-column: 3; text-align: center; opacity: 0; }
-        .pd-book.pa-editing & .pd-catalogue-entry:hover > .pd-interactive + .pd-interactive { opacity: .7; }
+        .pd-book.pa-editing & .pd-catalogue-head .pd-turns { flex: none; white-space: nowrap; }
+        .pd-book.pa-editing & .pd-catalogue-head .pd-turns > .pd-interactive { padding: 4px 3px; }
+        .pd-book.pa-editing & .pd-catalogue-head .pd-interactive:hover { color: ${({ theme }) => theme.hofstadtersBlack}; }
+        .pd-book.pa-editing & .pd-catalogue-section { display: block; margin: 9px 12px 3px 1.5rem; font-size: 11px; line-height: 16px; color: #8a9594; }
+        .pd-book.pa-editing & .pd-catalogue-entry { position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr); align-items: start; gap: 7px; padding: 4px 24px 4px calc(1.5rem - 2px); border-inline-start: 2px solid transparent; font-size: 13px; line-height: 18px; color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-catalogue-entry.pa-here { border-inline-start-color: ${({ theme }) => theme.link}; }
+        .pd-book.pa-editing & .pd-catalogue-entry > .pd-interactive:first-child { grid-column: 2; grid-row: 1; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: pre-line; }
+        .pd-book.pa-editing & .pd-catalogue-entry:is(:hover, .pa-here) > .pd-interactive:first-child { color: ${({ theme }) => theme.hofstadtersBlack}; }
+        .pd-book.pa-editing & .pd-catalogue-bookmark > .pd-interactive:first-child::first-line { color: ${({ theme }) => theme.slate}; }
+        .pd-book.pa-editing & .pd-catalogue-entry > .pd-interactive + .pd-interactive { position: absolute; top: 3px; right: 8px; width: 18px; height: 18px; font-size: 14px; line-height: 18px; text-align: center; color: #8a9594; opacity: 0; transition: opacity .15s ease; }
+        .pd-book.pa-editing & .pd-catalogue-entry:hover > .pd-interactive + .pd-interactive, .pd-book.pa-editing & .pd-catalogue-entry > .pd-interactive + .pd-interactive:focus-visible { opacity: 1; }
+        .pd-book.pa-editing & .pd-catalogue-entry > .pd-interactive + .pd-interactive:hover { color: ${({ theme }) => theme.hofstadtersBlack}; }
         .pd-book.pa-editing & .pd-catalogue-entry::before { content: ''; grid-column: 1; grid-row: 1; justify-self: center; box-sizing: border-box; }
-        .pd-book.pa-editing & .pd-catalogue-highlight::before { width: 9px; height: 11px; background: ${({ theme }) => theme.dougsAnnotationLightBlue}; }
-        .pd-book.pa-editing & .pd-catalogue-note::before { width: 8px; height: 8px; border: 1px solid ${({ theme }) => theme.dougsTiffanyBlue}; }
-        .pd-book.pa-editing & .pd-catalogue-bookmark::before { width: 8px; height: 11px; background: ${({ theme }) => theme.dougsTiffanyBlue}; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
-        .pd-book.pa-editing & .pd-catalogue-fold::before { width: 9px; height: 9px; border: 1px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 5px 1px no-repeat; }
+        .pd-book.pa-editing & .pd-catalogue-highlight::before { width: 10px; height: 13px; margin-block-start: 2px; background: color-mix(in oklch, ${({ theme }) => theme.dougsTiffanyBlue} 34%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-catalogue-note::before { width: 11px; height: 11px; margin-block-start: 3px; border: 1px solid ${({ theme }) => theme.dougsTiffanyBlue}; }
+        .pd-book.pa-editing & .pd-catalogue-bookmark::before { width: 14px; height: 18px; background: ${({ theme }) => theme.dougsTiffanyBlue}; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M1.5 1.2h9v13.2L6 11.2l-4.5 3.2z'/%3E%3C/svg%3E") center / 12px 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M1.5 1.2h9v13.2L6 11.2l-4.5 3.2z'/%3E%3C/svg%3E") center / 12px 16px no-repeat; }
         .pd-book.pa-editing & { font: 400 13px/22px ${({ theme }) => theme.font}; color: color-mix(in srgb, ${({ theme }) => theme.ink} 78%, ${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & > .pd-parts:not(:empty) { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; min-height: 33px; margin: 0; padding: 0 10px 0 1.5rem; background: ${({ theme }) => theme.tint}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & > .pd-parts:not(:empty) { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: nowrap; align-items: center; min-height: 33px; margin: 0; padding: 0 10px 0 1.5rem; background: ${({ theme }) => theme.tint}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-paper & > .pd-parts:not(:empty) { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 8%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-band & > .pd-parts:not(:empty) { box-shadow: none; }
         .pd-book.pa-editing.pa-rule & > .pd-parts:not(:empty) { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 70%, ${({ theme }) => theme.paper}); }
@@ -241,7 +247,7 @@ export class $ContentTree extends $Format {
         .pd-book.pa-editing &:hover > .pd-parts > .pd-canonical-interactive { opacity: 1; }
         .pd-book.pa-editing & > .pd-parts > .pd-canonical-interactive { order: 1; margin-inline-start: .4em; }
         .pd-book.pa-editing & > .pd-parts > .pd-note { order: 3; flex-basis: 100%; margin-block: 2px 10px; }
-        .pd-book.pa-editing & > .pd-parts .pd-label { font-size: ${({ theme }) => theme.label}; font-weight: normal; letter-spacing: .08em; opacity: 1; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & > .pd-parts .pd-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: normal; letter-spacing: .04em; opacity: 1; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & > .pd-parts .pd-turns { order: 2; margin-inline-start: auto; font-size: 11px; white-space: nowrap; letter-spacing: .3em; }
         .pd-book.pa-editing & > .pd-parts .pd-turn { color: color-mix(in srgb, ${({ theme }) => theme.ink} 25%, ${({ theme }) => theme.paper}); text-decoration: none; }
         .pd-book.pa-editing & > .pd-parts .pd-turn[href] { color: color-mix(in srgb, ${({ theme }) => theme.ink} 60%, ${({ theme }) => theme.paper}); }

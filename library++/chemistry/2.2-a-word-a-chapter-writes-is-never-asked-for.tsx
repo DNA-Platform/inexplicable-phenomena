@@ -1,4 +1,4 @@
-import { Append, Means, Paragraph, Part, Title } from '@dna-platform/public';
+import { Append, Code, Means, Paragraph, Part, Title } from '@dna-platform/public';
 import { Chapter } from '../reference/1-on-chapters~code.tsx';
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
 
@@ -12,6 +12,10 @@ export const chapter = () => (
         <Paragraph>
             A registration answers only an ask, and a word a chapter writes is made from the chapter's children before any code asks for it, so no registration reaches it.
         </Paragraph>
+        <Code
+            identifier="chapters"
+            type=".tsx"
+        />
         <Paragraph>
             So the library subclasses the package's class once and exports it under the framework's name, Chapter = $($Chapter), and every chapter imports it from the library's code. Asking there is a pitch, parked.
         </Paragraph>
@@ -23,6 +27,12 @@ export const chapter = () => (
             type=".txt"
         >
             ![[ abstraction.txt ]]
+        </Append>
+        <Append
+            identifier="chapters"
+            type=".tsx"
+        >
+            ![[ chapters.tsx ]]
         </Append>
     </Chapter>
 );

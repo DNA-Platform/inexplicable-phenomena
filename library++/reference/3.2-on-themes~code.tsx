@@ -141,8 +141,8 @@ export class $Theme extends $PublicTheme {
             .pd-abstraction .pd-plates > .pd-plate > .pd-caption { padding-inline: 28px; }
             .pd-abstraction .pd-caption { margin: 14px 0 0; text-align: center; font: italic 400 13px/1.4 ${({ theme }) => theme.font}; color: color-mix(in oklch, var(--glow) 72%, var(--sheet)); }
             .pd-abstraction .pd-caption .pd-label { margin-inline-end: .8em; font-style: normal; font-size: ${({ theme }) => theme.label}; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in oklch, var(--glow) 58%, var(--sheet)); }
-            .pd-drawing { display: block; box-sizing: border-box; width: fit-content; max-width: 100%; margin: ${({ theme }) => theme.space} auto; padding: 10px; background: var(--night); color: var(--glow); }
-            .pd-drawing > .pd-plate { container-type: normal; box-sizing: border-box; width: fit-content; max-width: 100%; margin-inline: auto; padding: 12px 16px 10px; cursor: auto; }
+            .pd-drawing { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 22px 28px; box-sizing: border-box; width: auto; max-width: none; margin: ${({ theme }) => theme.space} 0; padding: 18px 20px 16px; background: var(--night); color: var(--glow); }
+            .pd-drawing > .pd-plate { flex: none; container-type: normal; box-sizing: border-box; width: fit-content; max-width: 100%; margin: 0; padding: 12px 16px 10px; cursor: auto; }
             .pd-drawing :is(.pd-art, .pd-head) { font-size: 12px; line-height: 1.2; }
             .pd-drawing .pd-caption { margin-block-start: 10px; }
             .pd-book.pa-editing .pd-drawing > .pd-plate { cursor: pointer; }
@@ -205,14 +205,15 @@ export class $Theme extends $PublicTheme {
 
     protected margins(): RuleSet {
         return css`
-            .pa-margin > .pd-canonical-interactive { vertical-align: -.1em; margin-inline-start: .4em; opacity: 0; transition: opacity .15s ease; }
+            .pa-margin > .pd-canonical-interactive { width: 13px; height: 13px; vertical-align: -.15em; margin-inline-start: .4em; color: color-mix(in oklch, ${({ theme }) => theme.holdingInk} 68%, ${({ theme }) => theme.dougsTiffanyBlue}); opacity: 0; transition: opacity .18s ease ${({ theme }) => theme.linger}; }
             :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin > .pd-canonical-interactive { width: 0; margin: 0; }
-            :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin > .pd-canonical-interactive::before { inset: 0 auto 0 .4em; width: 10px; }
-            :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin > .pd-canonical-interactive::after { inset: 3px auto 3px calc(.4em + 3px); width: 4px; }
+            :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin > .pd-canonical-interactive::before { inset: 0 auto 0 .4em; width: 13px; }
+            :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin > .pd-canonical-interactive::after { inset: 3px auto 3px calc(.4em + 3px); width: 7px; }
             .pd-figure.pa-margin { position: relative; }
-            .pd-figure.pa-margin > .pd-canonical-interactive { position: absolute; inset-block-end: 0; inset-inline-start: calc(100% + .4em); margin: 0; }
-            .pa-margin:hover > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive:focus-visible, .pa-margin.pa-noted > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; }
-            .pa-margin > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive:hover { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
+            .pd-figure.pa-margin > .pd-canonical-interactive { position: absolute; inset-block-end: 0; inset-inline-start: calc(100% + 10.5px); margin: 0; }
+            .pa-margin:hover > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive:focus-visible, .pa-margin.pa-noted > .pd-canonical-interactive, .pa-margin > .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; transition-delay: 0s; }
+            .pa-margin > .pd-canonical-interactive:is(:hover, :focus-visible) { color: ${({ theme }) => theme.holdingInk}; }
+            .pa-margin.pa-noted > .pd-canonical-interactive::after { opacity: 1; border-color: ${({ theme }) => theme.dougsTiffanyBlue}; background: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-parts > .pd-notes-switch { order: 2; display: inline-flex; margin-inline-start: .7em; }
             .pd-notes-switch > button.pd-canonical-interactive::after { inset: 3px 2px; border: 0; background: linear-gradient(currentColor, currentColor) top left / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) bottom left / 60% 1px no-repeat; opacity: 1; }
             .pd-notes-switch > button.pd-canonical-interactive[aria-pressed='true'] { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
@@ -223,29 +224,39 @@ export class $Theme extends $PublicTheme {
             .pd-title.pa-margin > .pa-subtitle { order: 1; flex-basis: 100%; }
             .pd-title.pa-margin > .pd-note { order: 2; }
             :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin { position: relative; }
-            .pd-interactives { position: absolute; inset-block-start: 0; inset-inline-start: calc(100% + 1.1em); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; visibility: hidden; transition: opacity .18s ease ${({ theme }) => theme.linger}, visibility 0s linear calc(${({ theme }) => theme.linger} + .18s); }
-            .pd-figure.pa-margin > .pd-interactives { inset-inline-start: calc(100% + .6em); }
-            .pa-margin:hover > .pd-interactives, .pd-interactives:focus-within { opacity: 1; visibility: visible; transition: opacity .18s ease .12s, visibility 0s linear 0s; }
-            .pd-interactives > .pd-interactive { position: relative; width: 14px; height: 14px; padding: 0; border: 0; background: none; font: 400 12px/14px ${({ theme }) => theme.font}; color: color-mix(in srgb, ${({ theme }) => theme.ink} 58%, ${({ theme }) => theme.paper}); cursor: pointer; }
-            .pd-interactives > .pd-interactive:is(:hover, :focus-visible) { color: ${({ theme }) => theme.ink}; }
-            .pd-interactives > .pd-interactive::before, .pd-interactives > .pd-interactive::after { content: none; position: absolute; box-sizing: border-box; }
-            .pd-interactives > .pd-fold-interactive::before { content: ''; inset: 2px; border: 1px solid currentColor; }
-            .pd-interactives > .pd-fold-interactive::after { content: ''; inset: 6.5px 4px auto; height: 1px; background: currentColor; }
-            .pd-interactives > .pd-bookmark-interactive::before { content: ''; inset: 1px 3px; background: currentColor; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
-            .pd-interactives > .pd-bookmark-interactive::after { content: ''; inset: 2px 4px 3.5px; background: ${({ theme }) => theme.paper}; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%); }
-            .pd-interactives > .pd-bookmark-interactive[aria-pressed='true'] { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
-            .pd-interactives > .pd-bookmark-interactive[aria-pressed='true']::after { content: none; }
-            .pd-interactives > .pd-summary-interactive::before { content: ''; inset: 3.5px 2px auto; height: 1px; background: currentColor; box-shadow: 0 3px 0 currentColor; }
-            .pd-interactives > .pd-summary-interactive::after { content: ''; inset: 9.5px auto auto 2px; width: 5px; height: 1px; background: currentColor; }
-            .pd-interactives > .pd-reading-interactive::before { content: ''; inset: 4px auto auto 0; width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }
-            .pd-interactives > .pd-reading-interactive::after { content: ''; inset: 4px 0 auto auto; width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; background: currentColor; }
-            .pd-interactives > .pd-reading-interactive[aria-pressed='false']::after { background: none; }
+            .pd-interactives { position: absolute; inset-block-start: -1px; inset-inline-start: calc(100% + 4px); z-index: 2; display: flex; flex-direction: column; width: 26px; color: color-mix(in srgb, ${({ theme }) => theme.ink} 74%, ${({ theme }) => theme.paper}); opacity: 0; visibility: hidden; transition: opacity .18s ease ${({ theme }) => theme.linger}, visibility 0s linear calc(${({ theme }) => theme.linger} + .18s); }
+            .pd-figure.pa-margin > .pd-interactives { inset-block-start: 0; }
+            .pa-margin:hover > .pd-interactives, .pd-interactives:focus-within, .pd-figure.pa-folded > .pd-interactives { opacity: 1; visibility: visible; transition: opacity .18s ease .12s, visibility 0s linear .12s; }
+            .pa-page:has(.pa-margin:hover) .pa-margin:not(:hover, .pa-folded) > .pd-interactives:not(:focus-within) { transition: opacity 0s linear .12s, visibility 0s linear .12s; }
+            .pd-interactives .pd-interactive { position: relative; display: block; box-sizing: border-box; width: 26px; height: 24px; margin: 0; padding: 0; border: 0; background: none; font: 400 16px/21px ${({ theme }) => theme.font}; text-align: center; color: inherit; cursor: pointer; }
+            .pd-interactives .pd-interactive:is(:hover, :focus-visible, :active) { color: ${({ theme }) => theme.ink}; }
+            .pd-interactives .pd-interactive::before, .pd-interactives .pd-interactive::after { content: none; position: absolute; box-sizing: border-box; }
+            .pd-interactives > .pd-reading-interactive { display: flex; align-items: center; justify-content: center; gap: 4px; }
+            .pd-interactives > .pd-reading-interactive::before, .pd-interactives > .pd-reading-interactive::after { content: ''; position: static; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; background: ${({ theme }) => theme.paper}; }
+            .pd-interactives > .pd-reading-interactive[aria-pressed='true']::before, .pd-interactives > .pd-reading-interactive[aria-pressed='false']::after { background: currentColor; }
+            .pd-interactives > .pd-summary-interactive { touch-action: none; }
+            .pd-interactives > .pd-summary-interactive::before { content: ''; left: 6px; right: 7px; top: 9px; height: 1px; background: currentColor; }
+            .pd-interactives > .pd-summary-interactive::after { content: ''; left: 6px; top: 14px; width: 8px; height: 1px; background: currentColor; }
+            .pd-interactives > .pd-summary-interactive:active::before { right: 11px; }
+            .pd-interactives > .pd-bookmark-interactive { color: color-mix(in oklch, ${({ theme }) => theme.holdingInk} 68%, ${({ theme }) => theme.dougsTiffanyBlue}); }
+            .pd-interactives > .pd-bookmark-interactive:is(:hover, :focus-visible) { color: ${({ theme }) => theme.holdingInk}; }
+            .pd-interactives > .pd-bookmark-interactive::before, .pd-interactives > .pd-bookmark-interactive::after { content: ''; inset: 0 4px; -webkit-mask: var(--ribbon) center / 100% 100% no-repeat; mask: var(--ribbon) center / 100% 100% no-repeat; }
+            .pd-interactives > .pd-bookmark-interactive::before { --ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M1.5 1.2h9v13.2L6 11.2l-4.5 3.2z'/%3E%3C/svg%3E"); background: ${({ theme }) => theme.dougsTiffanyBlue}; opacity: 0; }
+            .pd-interactives > .pd-bookmark-interactive::after { --ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M1.5 1.2h9v13.2L6 11.2l-4.5 3.2z' fill='none' stroke='%23000' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E"); background: currentColor; }
+            .pd-interactives > .pd-bookmark-interactive[aria-pressed='true']::before { opacity: 1; }
+            .pd-interactives > .pd-fold-interactive { display: flex; align-items: center; justify-content: center; }
+            .pd-interactives > .pd-fold-interactive::before { content: ''; position: static; width: 8px; height: 8px; margin: 0 0 3px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+            .pd-interactives > .pd-fold-interactive[aria-pressed='true']::before { margin: 0 3px 0 0; transform: rotate(-45deg); }
+            .pd-heading.pa-margin > .pd-interactives > .pd-fold-interactive { position: absolute; inset-block-start: 5px; inset-inline-start: -21px; width: 15px; height: 15px; }
+            .pd-interactives > .pd-turns { display: flex; width: 26px; height: 24px; }
+            .pd-interactives .pd-turns > .pd-interactive { width: 13px; font: 400 11px/24px ${({ theme }) => theme.font}; }
             .pd-paragraph.pa-folded { display: none; }
             .pd-fold-bar { display: none; }
+            .pd-figure.pa-folded { display: block; min-height: 0; padding: 0; background: none; box-shadow: none; }
             .pd-figure.pa-folded > :not(.pd-fold-bar, .pd-interactives, .pd-canonical-interactive, .pd-note) { display: none; }
-            .pd-figure.pa-folded > .pd-fold-bar { display: flex; align-items: center; min-height: 34px; padding: 0 16px; background: ${({ theme }) => theme.night}; font: italic 400 ${({ theme }) => theme.size}/1.4 ${({ theme }) => theme.font}; color: #d6e1e3; }
+            .pd-figure.pa-folded > .pd-fold-bar { display: flex; align-items: center; min-height: 2.5rem; padding: 0; background: none; font: italic 400 ${({ theme }) => theme.size}/1.4 ${({ theme }) => theme.font}; color: ${({ theme }) => theme.slate}; }
             .pd-section:has(> .pd-heading.pa-folded:first-child) > :not(:first-child), .pd-section:has(> :first-child > .pd-heading.pa-folded) > :not(:first-child) { display: none; }
-            ::highlight(pa-highlight) { background-color: ${({ theme }) => theme.dougsAnnotationLightBlue}; }
+            ::highlight(pa-highlight) { background-color: color-mix(in oklch, ${({ theme }) => theme.dougsTiffanyBlue} 34%, ${({ theme }) => theme.paper}); }
             .pd-summary { display: none; }
             .pd-paragraph.pa-summarized { position: relative; }
             .pd-paragraph.pa-summarized { color: color-mix(in srgb, ${({ theme }) => theme.ink} 30%, ${({ theme }) => theme.paper}); }
@@ -426,7 +437,7 @@ export class $Theme extends $PublicTheme {
             a.pa-reference:has(> .pa-cited) { color: ${({ theme }) => theme.pencilGrey}; text-decoration-color: currentColor; }
             .pa-self-reference { color: inherit; text-decoration: none; }
             .pd-heading.pa-self-reference { color: ${({ theme }) => theme.slate}; }
-            a.pa-self-reference:has(> .pd-heading:not(.pd-fold)) { cursor: text; }
+            a.pa-self-reference:has(> .pd-heading) { cursor: default; text-decoration-color: transparent; }
             .pa-referent { scroll-margin-block-start: ${({ theme }) => theme.space}; }
             .pd-title.pa-referent { scroll-margin-block-start: 100vh; }
             .pa-content { color: inherit; }

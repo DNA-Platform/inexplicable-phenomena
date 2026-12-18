@@ -1,4 +1,4 @@
-import { Append, Means, Paragraph, Part, Title } from '@dna-platform/public';
+import { Append, Code, Means, Paragraph, Part, Title } from '@dna-platform/public';
 import { Chapter } from '../reference/1-on-chapters~code.tsx';
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
 
@@ -12,6 +12,10 @@ export const chapter = () => (
         <Paragraph>
             What is written inside a chemical arrives in its bond constructor, a method named for its class, as the instances they are.
         </Paragraph>
+        <Code
+            identifier="chandelier"
+            type=".tsx"
+        />
         <Paragraph>
             In a subclass the bond constructor calls its parent's by name first, and $Chemistry raises if one on the chain was not called. Then it sets what the instance must own, since a value written beside a field is made once, and an object made there would be shared by every instance.
         </Paragraph>
@@ -23,6 +27,12 @@ export const chapter = () => (
             type=".txt"
         >
             ![[ abstraction.txt ]]
+        </Append>
+        <Append
+            identifier="chandelier"
+            type=".tsx"
+        >
+            ![[ chandelier.tsx ]]
         </Append>
     </Chapter>
 );
