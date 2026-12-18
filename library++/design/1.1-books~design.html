@@ -670,7 +670,8 @@ body:has(.eosVBU > .pd-book.pa-editing) { margin: 0px; }
 .gHBneX .pa-table-of-contents .pd-heading { font-size: 1em; margin-block: 0px calc(0.3125rem); }
 .gHBneX .pa-table-of-contents .pd-section > :not(:first-child) { margin-inline-start: 1.25rem; }
 .gHBneX .pa-table-of-contents a.pa-reference { color: color-mix(in oklch, rgb(48, 48, 48) 93%, rgb(129, 216, 208)); text-decoration-line: none; }
-.gHBneX .pa-table-of-contents .pa-content { color: color-mix(in oklch, rgb(48, 48, 48) 93%, rgb(129, 216, 208)); }</style><style>
+.gHBneX .pa-table-of-contents .pa-content { color: color-mix(in oklch, rgb(48, 48, 48) 93%, rgb(129, 216, 208)); }</style>
+<style data-part="stage">
 :root {
     /* The Book. Pencil Grey 9B, pressed firmly. Hofstadter Black, from the anniversary cover of GEB. */
     --paper: #ffffff;
@@ -686,343 +687,7 @@ body:has(.eosVBU > .pd-book.pa-editing) { margin: 0px; }
     --tiffany: #81d8d0;
     --ink: color-mix(in oklch, var(--pencil-grey-9b), var(--tiffany) 7%);
     --note: color-mix(in oklch, var(--night) 72%, var(--tiffany));
-    --selection: color-mix(in oklch, var(--tiffany) 34%, var(--paper));
-    --selected-ink: color-mix(in oklch, var(--ink) 91%, var(--hofstadter-black));
 }
-.pd-legends { position: relative; }
-body[data-legend="caption"] .pd-legends { display: none; }
-body:not([data-legend="caption"]) .pd-wireframe .pd-caption { display: none; }
-body[data-legend="changing"] .pd-legends { display: grid; }
-body[data-legend="changing"] .pd-legend { grid-area: 1 / 1; opacity: 0; transition: opacity .35s ease; }
-body[data-legend="changing"] .pd-legend.pa-current { opacity: 1; }
-body[data-legend="highlighted"] .pd-press { display: none; }
-body[data-legend="highlighted"] .pd-legend { text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: color .35s ease, background-color .35s ease, text-decoration-color .35s ease; }
-body[data-legend="highlighted"][data-accent="darker"] .pd-legend.pa-current { color: rgb(6 7 9); }
-body[data-legend="highlighted"][data-accent="underline"] .pd-legend.pa-current { text-decoration-color: #c9b277; }
-body[data-legend="highlighted"][data-accent="shaded"] .pd-legend.pa-current { background-color: color-mix(in oklch, #d8c48e 20%, white); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.pd-legend-marker { position: absolute; left: -16px; top: 0; width: 2px; height: 0; border-radius: 1px; background: #d8c48e; opacity: 0; pointer-events: none; transition: opacity .25s ease, top .35s ease, height .35s ease; }
-body.pa-over-figure:not([data-marker="none"]) .pd-legend-marker { opacity: 1; }
-body[data-marker="mark"] .pd-legend-marker { left: -24px; width: 10px; height: 14px !important; box-sizing: border-box; border: 1px solid #b9a466; border-radius: 1px; background: none; }
-body[data-marker="mark"] .pd-legend-marker::after { content: ''; position: absolute; inset: 4px 2px 6px; background: #b9a466; }
-.pd-wireframe .pd-reset { position: relative; width: 26px; height: 22px; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--dim); font: 400 15px/22px Georgia, "Times New Roman", serif; cursor: pointer; }
-.pd-wireframe .pd-reset:hover { color: var(--glow); background: color-mix(in oklch, var(--glow) 10%, transparent); }
-.pd-wireframe .pd-reset[hidden], body[data-legend="caption"] .pd-wireframe .pd-reset { display: none; }
-.pd-signifier { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 14px; height: 14px; margin: 0 0 0 .35em; padding: 0; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 1px; background: none; color: inherit; vertical-align: -1px; cursor: pointer; }
-.pd-signifier:hover { border-color: currentColor; }
-.pd-signifier.pa-absent { border-color: #7fb3d5; }
-.pd-signifier.pa-absent::before { content: ''; width: 7px; height: 1.5px; background: #7fb3d5; }
-body[data-depth="outline"] .pd-prose { display: none; }
-body[data-depth="glance"] .pd-detail { display: none; }
-body[data-depth="glance"] .pa-opened .pd-detail { display: inline; animation: pd-appear .25s ease; }
-body:not([data-depth="glance"]) .pd-prose > .pd-signifier { display: none; }
-@keyframes pd-appear { from { opacity: 0; } to { opacity: 1; } }
-.pd-index { display: block !important; grid-column: 1 / -1 !important; margin: 2px 0 6px !important; padding: 0 !important; border: 0 !important; }
-body:not([data-index="on"]) .pd-index, body:not([data-index="on"]) .pd-book-signifier { display: none !important; }
-.pd-index-row { display: grid; grid-template-columns: 20px minmax(0, 1fr); grid-template-rows: auto 2px; align-items: center; min-height: 22px; padding-inline-start: 26px; font-size: 12px; line-height: 20px; }
-.pd-index-row a { overflow: hidden; color: inherit; text-decoration: none; white-space: nowrap; text-overflow: ellipsis; opacity: .85; }
-.pd-index-row a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
-.pd-index-row .pd-signifier { margin: 0; }
-.pd-index-row .pd-done { grid-column: 2; height: 2px; border-radius: 1px; background: linear-gradient(to right, #9fb8c4 var(--done, 0%), color-mix(in srgb, currentColor 8%, transparent) var(--done, 0%)); }
-body[data-place="off"] .pd-index-row .pd-done { visibility: hidden; }
-.pd-book-signifier.pa-some-absent { border-color: #7fb3d5; background: #7fb3d5; }
-.pa-absent-section { display: none !important; }
-body[data-lighting="on"] .pa-lit-word { background: color-mix(in oklch, #d8c48e 35%, white); border-radius: 2px; }
-body[data-lighting="on"] .pa-lit-figure, .pa-thread-figure { color: #fff !important; text-shadow: 0 0 6px #d8c48e; }
-body[data-thread="on"] .pd-prose a, body[data-thread="on"] .pd-drawing .pd-n { cursor: crosshair; }
-body.pa-following .pd-prose:not(.pa-on-thread) { opacity: .16; transition: opacity .3s ease; }
-.pd-thread-chip { position: fixed; z-index: 50; inset-block-start: 14px; inset-inline-start: 50%; transform: translateX(-50%); display: none; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 14px; background: oklch(0.27 0.02 219); color: #d6e1e3; font: 400 12px/1 Georgia, "Times New Roman", serif; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .5); }
-body.pa-following .pd-thread-chip { display: inline-flex; }
-.pd-thread-chip button { padding: 0 2px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-body[data-place="on"] .pd-prose.pa-read { box-shadow: -14px 0 0 -12px #b7c6cc; }
-.pd-here { display: none; margin: 0 0 4px; font: 400 10px/1 Georgia, "Times New Roman", serif; letter-spacing: .08em; text-transform: uppercase; color: #7fb3d5; }
-body[data-place="on"] .pd-here { display: block; }
-body:is([data-figure="band"], [data-figure="key"]) .pd-drawing { width: auto !important; max-width: none !important; display: flex !important; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 22px 28px; padding: 18px 20px 16px !important; }
-body:is([data-figure="band"], [data-figure="key"]) .pd-drawing > .pd-plate { flex: none; margin: 0 !important; }
-body[data-core="on"] .pd-prose.pa-has-core, .pd-prose.pa-core-only { color: color-mix(in srgb, #3d4645 32%, white); transition: color .3s ease; }
-body[data-core="on"] .pd-prose.pa-has-core a, .pd-prose.pa-core-only a { color: inherit; }
-body[data-core="on"] .pd-prose .pd-core, .pd-prose.pa-core-only .pd-core { color: #3d4645; }
-body[data-core="on"] .pd-prose .pd-accent, .pd-prose.pa-core-only .pd-accent { color: #060709; text-decoration: underline 2px color-mix(in oklch, #81d8d0 70%, white); text-underline-offset: 4px; }
-.pd-tools { position: absolute; z-index: 20; display: flex; gap: 3px; padding: 2px; border-radius: 4px; background: rgb(255 255 255 / .92); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-.pd-tools.pa-shown { opacity: 1; pointer-events: auto; }
-body:not([data-tools="on"]) .pd-tools { display: none; }
-.pd-tool { position: relative; box-sizing: border-box; width: 16px; height: 16px; padding: 0; border: 1px solid color-mix(in srgb, #3d4645 40%, transparent); border-radius: 1px; background: none; cursor: pointer; }
-.pd-tool:hover { border-color: #3d4645; }
-.pd-tool-highlight::before { content: ''; position: absolute; inset: 3px; background: #81d8d0; }
-.pd-tool-highlight.pa-armed { border-color: #1f8a80; box-shadow: 0 0 0 2px color-mix(in oklch, #81d8d0 45%, transparent); }
-.pd-tool-core::before { content: ''; position: absolute; left: 3px; right: 3px; top: 6px; height: 2px; background: #3d4645; box-shadow: 0 -3px 0 color-mix(in srgb, #3d4645 30%, white), 0 3px 0 color-mix(in srgb, #3d4645 30%, white); }
-.pd-tool-reset::before { content: '↺'; position: absolute; inset: 0; font: 11px/14px Georgia, "Times New Roman", serif; text-align: center; color: #3d4645; }
-.pd-noteable { position: relative; }
-.pd-heading.pd-noteable { pointer-events: auto; cursor: default; }
-.pd-design-square, .pd-adjust .pd-noteable > .pd-design-square {
-    position: absolute; z-index: 5; top: -2px; right: -30px; box-sizing: border-box;
-    width: 26px; height: 25px; padding: 3px 4px; border: 0; border-radius: 0;
-    color: var(--tiffany); background: transparent; cursor: pointer; opacity: 0; transition: opacity .18s ease var(--linger);
-}
-.pd-design-square::before, .pd-design-square::after {
-    content: ''; position: absolute; box-sizing: border-box; border: 1px solid currentColor;
-}
-.pd-design-square::before { inset: 6px 7px 6px 6px; }
-.pd-design-square::after { inset: 9px 10px 9px 9px; opacity: 0; }
-.pd-design-square[aria-expanded="true"]::after, .pd-design-square.pa-noted::after { opacity: 1; }
-.pd-design-square.pa-noted::after { background: currentColor; }
-.pd-noteable:is(:hover,:focus-within) > .pd-design-square, .pd-adjust .pd-noteable > .pd-design-square { opacity: 1; transition-delay: 0s; }
-.pd-design-note {
-    display: block; box-sizing: border-box; width: 100%; margin: .5em 0 0; min-height: 3lh;
-    padding: 8px 10px 10px; border: 0; border-inline-start: 2px solid var(--tiffany); border-radius: 0;
-    background: var(--note); color: var(--glow); caret-color: var(--glow);
-    font: 400 var(--book-size)/1.45 var(--book-font); resize: none; overflow: hidden;
-}
-.pd-design-note[hidden] { display: none; }
-.pd-design-note:focus { outline: 0; box-shadow: inset 0 0 0 1px var(--tiffany); }
-.pd-adjust .pd-noteable > .pd-design-square { right: 2px; top: 2px; }
-.pd-adjust .pd-design-note { margin: 2px 0 8px; }
-.pd-adjust-whole { margin: 0 0 6px; padding: 6px 30px 6px 8px; font-size: 11.5px; color: var(--glow); }
-.pd-option-row { position: relative; }
-.pd-option-row > button[data-option] { padding-right: 30px !important; }
-body[data-focus="on"] .pd-prose.pa-focusing .pd-sentence-part:not(.pa-focus) { color: color-mix(in srgb, #3d4645 40%, white); }
-body[data-focus="on"] .pd-prose.pa-focusing a { color: inherit; }
-body[data-focus="on"] .pd-prose.pa-focusing .pa-focus { color: #3d4645; }
-body[data-focus="on"] .pd-prose.pa-focusing .pa-focus a { color: #1f4e79; }
-body:is([data-define="place"], [data-define="beneath"]) .pd-prose a.pd-defined { text-decoration: underline dotted color-mix(in oklch, #81d8d0 80%, #3d4645) 1.5px; text-underline-offset: 4px; }
-.pd-definition { position: absolute; z-index: 30; max-width: 320px; padding: 7px 10px; border-left: 2px solid #81d8d0; border-radius: 2px; background: #fbfdfd; box-shadow: 0 8px 22px -10px rgb(0 0 0 / .35); font: 13px/1.4 Georgia, serif; color: #3d4645; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
-.pd-definition b { font-weight: normal; color: #060709; }
-.pd-definition.pa-shown { opacity: 1; }
-.pd-adjust-options h4 { margin: 12px 0 4px; }
-.pd-adjust-options h4:first-child { margin-top: 4px; }
-.pd-prose.pa-defining .pd-sentence-part, .pd-prose.pa-defining > .pd-signifier { opacity: .07; transition: opacity .25s ease; }
-.pd-in-place { position: absolute; inset: 0; overflow: hidden; color: #3d4645; animation: pd-appear .25s ease; }
-.pd-in-place-term { color: #060709; text-decoration: underline 2px color-mix(in oklch, #81d8d0 70%, white); text-underline-offset: 4px; }
-.pd-in-place-close { margin-left: .2em; padding: 0 .2em; border: 0; background: none; font: inherit; color: #1f8a80; cursor: pointer; }
-.pd-in-place-close:hover { color: #060709; }
-.pd-glossary { margin: 2.2em 0 0; padding: 1em 0 0; border-top: 1px solid color-mix(in srgb, #3d4645 14%, white); }
-.pd-glossary-entry { margin: 0 0 .55em; }
-.pd-glossary-term { color: #060709; }
-body[data-define="off"] .pd-glossary, body[data-define="off"] .pd-glossary-row { display: none; }
-.pd-glossary-row { display: block; margin: 2px 0 0 1.5rem; padding-left: 14px; color: inherit; text-decoration: none; }
-.pd-glossary-row:hover { text-decoration: underline; text-underline-offset: 3px; }
-body[data-highlight="on"] .pd-prose ::selection, body[data-highlight="on"] .pd-prose::selection {
-    background: var(--selection); color: var(--selected-ink);
-}
-.pd-highlight { background: var(--selection); color: var(--selected-ink, inherit); padding-block: .21em; cursor: pointer; }
-.pd-prose.pa-gisting > :not(.pd-gist, .pd-design-square) { opacity: .28; pointer-events: none; }
-.pd-prose.pa-gisting { user-select: none; }
-.pd-gist { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.pd-gist-part { color: var(--ink); }
-.pd-gist {
-    z-index: 1;
-    background: linear-gradient(var(--paper) 0 0) 0 0 / 100% var(--above) no-repeat,
-                linear-gradient(to right, var(--paper) var(--through), transparent calc(var(--through) + 2.2em)) 0 var(--above) / 100% 1lh no-repeat,
-                linear-gradient(to right, var(--paper) var(--carry), transparent calc(var(--carry) + 2.2em)) 0 calc(var(--above) + 1lh) / 100% 1lh no-repeat;
-}
-body[data-interactive="on"] .pd-prose.pa-has-core { cursor: default; }
-.pd-ptools { position: absolute; z-index: 20; display: flex; gap: 3px; padding: 2px 3px; border-radius: 4px; background: rgb(255 255 255 / .95); opacity: 0; pointer-events: none; transition: opacity .18s ease; }
-.pd-ptools.pa-shown { opacity: 1; pointer-events: auto; }
-body:not([data-interactive="on"]) .pd-ptools { display: none; }
-.pd-ptools .pd-tool.pa-on { border-color: #1f8a80; background: color-mix(in oklch, #81d8d0 28%, white); }
-.pd-ptools .pd-tool-focus::before { content: ''; position: absolute; left: 3px; right: 3px; top: 6px; height: 2px; background: #3d4645; box-shadow: 0 -3px 0 color-mix(in srgb, #3d4645 30%, white), 0 3px 0 color-mix(in srgb, #3d4645 30%, white); }
-.pd-ptools .pd-tool-core::before { content: ''; position: absolute; inset: 4px; background: #3d4645; box-shadow: none; height: auto; }
-.pd-ptools .pd-tool-fold::before { content: ''; position: absolute; left: 3px; right: 3px; top: 6.5px; height: 1.5px; background: #7fb3d5; }
-.pd-fold-bar { display: none; }
-body[data-interactive="on"] .pa-folded-away { display: none !important; }
-body[data-thread="on"] .pd-prose a { cursor: pointer; }
-body[data-thread="on"] .pd-prose .pd-idea { cursor: pointer; text-decoration: underline dotted color-mix(in oklch, #81d8d0 80%, #3d4645) 1.5px; text-underline-offset: 4px; }
-.pd-ptools button[hidden] { display: none; }
-.pd-ptools { align-items: center; }
-/* The margin borrows the ink of the Page. The note keeps its own square. */
-.pd-ptools.pa-margin-tools {
-    flex-direction: column;
-    width: 26px;
-    gap: 0;
-    padding: 0;
-    background: transparent;
-    color: color-mix(in oklch, #303030, #81d8d0 7%);
-}
-.pd-ptools.pa-margin-tools .pd-ptools-label { display: none; }
-.pd-ptools.pa-margin-tools > button { margin-block: 2px; }
-body[data-shapes="on"] .pd-ptools.pa-margin-tools > button {
-    width: 26px;
-    height: 24px;
-    margin: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    opacity: .75;
-}
-body[data-shapes="on"] .pd-ptools.pa-margin-tools > button:is(:hover, :focus-visible, .pa-on) { opacity: 1; }
-body[data-shapes="on"] .pa-margin-tools .pd-signifier { gap: 3px; }
-body[data-shapes="on"] .pa-margin-tools .pd-signifier::before,
-body[data-shapes="on"] .pa-margin-tools .pd-signifier::after {
-    content: '';
-    width: 9px;
-    height: 9px;
-    box-sizing: border-box;
-    border-radius: 50%;
-    border: 1px solid currentColor;
-    background: white;
-}
-body[data-shapes="on"] .pa-margin-tools .pd-signifier::before { background: currentColor; }
-body[data-shapes="on"] .pa-margin-tools .pd-signifier[aria-checked="true"]::before,
-body[data-shapes="on"] .pa-margin-tools .pd-signifier[aria-checked="false"]::after { box-shadow: 0 0 0 1px white, 0 0 0 2px currentColor; }
-body[data-shapes="on"] .pa-margin-tools .pd-tool-summarize::before {
-    left: 5px; right: 5px; top: 6px; height: 1.5px; background: currentColor; box-shadow: 0 5px currentColor;
-}
-body[data-shapes="on"] .pa-margin-tools .pd-tool-summarize::after {
-    left: 5px; top: 16px; width: 8px; height: 1.5px; background: currentColor;
-}
-body[data-shapes="on"] .pa-margin-tools .pd-tool-summarize.pa-on::after { width: 11px; }
-body[data-shapes="on"] .pa-margin-tools .pd-tool-reset::before { font: 16px/21px Georgia, serif; }
-body[data-margin="on"] .pd-book.pa-editing > .pd-container:has(> .pd-chapter.pa-open) { padding-inline-end: 2.25rem; }
-
-body[data-margin="on"] .pd-prose::after {
-    content: ''; position: absolute; inset: 0 -5px 0 auto; width: 5px;
-}
-body[data-interactive="on"] :is(.pd-prose, #books) > .pd-design-square { opacity: 0; transition-delay: 0s; }
-body[data-interactive="on"] :is(.pd-prose, #books):is(.pa-tools, :focus-within) > .pd-design-square { opacity: 1; }
-body[data-interactive="on"] .pd-prose:not(.pa-tools) > .pd-design-square:not(:focus-visible) { pointer-events: none; }
-
-@media (max-width: 40rem) {
-    body[data-margin="on"] .pd-book.pa-editing > .pd-container:has(> .pd-chapter.pa-open) { padding-inline: 12px 34px; }
-}
-@media (40rem < width < 75rem) {
-    body[data-interactive="on"] .pd-container:has(> .pd-book.pa-editing:not(.pa-words-away)) { grid-template-columns: 13rem minmax(0, 1fr); }
-    body[data-interactive="on"] .pd-book.pa-editing:not(.pa-words-away, .pa-popped-out) > .pd-illustrator { grid-area: 100 / 2; position: static; }
-}
-body[data-hover="on"] .pd-prose:not(:hover):not(:focus-within):not(.pa-on-thread) .pd-idea { text-decoration: none; }
-body.pa-paused .pd-prose .pd-idea { text-decoration: none; cursor: text; }
-body.pa-paused .pd-ptools .pd-tool { display: none; }
-.pd-ptools .pd-signifier { margin: 0; }
-.pd-ptools-label { min-width: 0; margin: 0 2px 0 4px; font: 400 11px/16px Georgia, "Times New Roman", serif; letter-spacing: .03em; color: #5f7178; white-space: nowrap; }
-.pd-ptools-label:empty { display: none; }
-.pd-ptools .pd-tool-summarize::before { content: ''; position: absolute; left: 3px; right: 3px; top: 4px; height: 1.5px; background: #3d4645; box-shadow: 0 3px 0 #3d4645; }
-.pd-ptools .pd-tool-summarize::after { content: ''; position: absolute; left: 3px; width: 4px; top: 10px; height: 1.5px; background: #3d4645; }
-.pd-thread-chip { inset-block-start: auto !important; inset-block-end: 18px; }
-.pd-thread-chip .pd-thread-name { font-weight: 400; color: #81d8d0; }
-.pd-thread-chip button:disabled { opacity: .3; cursor: default; }
-body[data-interactive="on"] .pd-fold-bar {
-    display: block; position: relative; height: 0; margin: 1.25rem 0 0; scroll-margin-top: 3rem;
-}
-body[data-interactive="on"] .pd-fold-bar + :is(.pd-drawing, .pd-wireframe) { margin-block-start: 0 !important; }
-.pd-fold-title { display: none; }
-.pd-fold-bar.pa-folded { height: auto !important; min-height: 2.5rem; }
-.pd-fold-bar.pa-folded .pd-fold-title { display: block; color: #3b4a55; font-style: italic; }
-.pd-figure-tools {
-    position: absolute; z-index: 4; right: -30px; top: 0; width: 26px;
-    display: flex; flex-direction: column; gap: 28px; align-items: center;
-    padding: 0 0 4px 6px; color: var(--ink); box-sizing: content-box;
-}
-.pd-fold-bar.pa-folded .pd-figure-tools { gap: 2px; }
-.pd-figure-tools, .pd-section-fold { opacity: 0; transition: opacity .18s ease var(--linger); }
-.pd-fold-bar:has(+ :is(:hover, :focus-within)) .pd-figure-tools,
-.pd-fold-bar:is(:hover, :focus-within, .pa-folded) .pd-figure-tools,
-.pd-fold-bar:is(:hover, :focus-within) + .pd-figure > .pd-design-square,
-.pd-heading:is(:hover, :focus-within) .pd-section-fold,
-.pd-heading:has(.pd-section-fold.pa-absent) > :is(.pd-design-square,.pd-section-fold) { opacity: 1; transition-delay: 0s; }
-body[data-interactive="on"] .pd-figure > .pd-design-square { top: 24px; }
-.pd-figure-tools > button, .pd-section-fold { position: relative; margin: 0; color: inherit; cursor: pointer; }
-.pd-figure-tools > .pd-signifier, .pd-heading .pd-section-fold { border-color: currentColor; width: 15px; height: 15px; opacity: .75; }
-.pd-figure-tools > .pd-signifier::after, .pd-section-fold::after { content: ''; position: absolute; inset: -5px; }
-.pd-heading .pd-section-fold { position: absolute; right: -2px; top: 4px; color: var(--ink); opacity: 0; }
-.pd-figure-tools > .pd-ribbon { width: 26px; height: 24px; padding: 0 4px; border: 0; background: none; color: var(--tiffany); }
-.pd-ribbon svg, .pd-annotation-mark svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
-.pd-ribbon.pa-set svg, .pd-annotation-bookmark .pd-annotation-mark svg { fill: currentColor; }
-
-.pd-tool-summarize { touch-action: none; }
-body[data-fine="on"][data-shapes="on"][data-margin="on"] {
-    --mark: color-mix(in srgb, var(--ink) 74%, var(--paper));
-    --holding: #1f8a80;
-    --edge: color-mix(in oklch, var(--holding) 68%, var(--tiffany));
-    & .pd-chapter .pd-design-square, & .pd-figure-tools > .pd-ribbon, & .pd-annotation-note .pd-annotation-mark {
-        color: var(--edge); border-color: currentColor;
-    }
-    & .pd-chapter .pd-design-square.pa-noted::after, & .pd-figure-tools .pd-ribbon.pa-set svg {
-        color: var(--tiffany);
-    }
-    & .pd-chapter .pd-design-square:is(:hover, :focus-visible), & .pd-figure-tools .pd-ribbon:is(:hover, :focus-visible) { color: var(--holding); }
-    & .pd-figure-tools .pd-ribbon svg { stroke-width: 1; }
-    & .pd-figure-tools .pd-ribbon.pa-set svg { stroke: var(--edge); }
-    & .pa-margin-tools > button { opacity: 1; color: var(--mark); }
-    & .pa-margin-tools > button:is(:hover, :focus-visible, :active) { color: var(--ink); }
-    & .pa-margin-tools .pd-signifier { gap: 4px; }
-    & .pa-margin-tools .pd-signifier::before, & .pa-margin-tools .pd-signifier::after {
-        width: 7px; height: 7px; border: 1px solid currentColor; background: var(--paper); box-shadow: none;
-    }
-    & .pa-margin-tools .pd-signifier[aria-checked="true"]::before,
-    & .pa-margin-tools .pd-signifier[aria-checked="false"]::after { background: currentColor; }
-    & .pa-margin-tools .pd-tool-summarize::before { left: 6px; right: 7px; top: 9px; height: 1px; box-shadow: none; }
-    & .pa-margin-tools .pd-tool-summarize::after { left: 6px; top: 14px; width: 8px; height: 1px; }
-    & .pa-margin-tools .pd-tool-summarize:active::before { right: 11px; }
-    & .pd-figure-tools > .pd-signifier, & .pd-heading .pd-section-fold, & .pd-index-row > .pd-signifier {
-        width: 15px; height: 15px; border: 0; color: var(--mark);
-    }
-    & .pd-figure-tools > .pd-signifier, & .pd-index-row > .pd-signifier { opacity: 1; }
-    & :is(.pd-figure-tools, .pd-heading, .pd-index-row) > .pd-signifier::before {
-        content: ''; box-sizing: border-box; width: 8px; height: 8px; margin: 0 0 3px;
-        background: none; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg);
-    }
-    & .pd-index-row > .pd-signifier::before { width: 6px; height: 6px; }
-    & :is(.pd-figure-tools, .pd-heading, .pd-index-row) > .pd-signifier[aria-expanded="false"]::before {
-        margin: 0 3px 0 0; transform: rotate(-45deg);
-    }
-    & :is(.pd-figure-tools, .pd-heading, .pd-index-row) > .pd-signifier:is(:hover, :focus-visible) { color: var(--ink); }
-}
-body:not([data-interactive="on"]) .pd-section-fold,
-body[data-interactive="on"][data-sections="off"] .pd-section > .pa-self-reference:has(> .pd-heading.pd-noteable),
-body[data-interactive="on"][data-sections="on"] .pd-section.pa-closed > :not(:first-child) { display: none !important; }
-body[data-interactive="on"][data-sections="off"] .pd-index { display: none !important; }
-.pd-annotations { display: none; }
-@media (min-width: 641px) {
-.pd-book > .pd-two-navigations { display: flex !important; flex-direction: column; overflow: hidden !important; }
-.pd-two-navigations > .pd-contents-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--below, 0px)), transparent 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - var(--below, 0px)), transparent 100%); }
-body[data-interactive="on"] .pd-two-navigations > .pd-annotations:not([hidden]) { display: flex; flex: 0 0 38%; flex-direction: column; min-height: 0; }
-}
-.pd-annotations-head .pd-signifier { display: none; }
-@media (max-width: 40rem) {
-    body[data-interactive="on"] .pd-book > .pd-two-navigations { transition: none; }
-    body[data-interactive="on"] .pd-book:has(.pd-annotations:not([hidden])) > .pd-running-head { padding-top: 10px; min-height: 42px; }
-    body[data-interactive="on"] .pd-book > .pd-two-navigations:has(> .pd-annotations:not([hidden])) {
-        display: block !important; position: static; height: auto; margin: 0 12px; overflow: visible;
-        border: 0; font: 400 13px/22px var(--book-font); color: var(--ink);
-    }
-    .pd-two-navigations > .pd-contents-body { display: none; }
-    .pd-two-navigations .pd-annotations:not([hidden]) { display: block; }
-    .pd-annotations .pd-annotations-head { padding: 0 6px; min-height: 30px; border: 0; cursor: pointer; }
-    .pd-annotations-head .pd-signifier { display: inline-flex; margin: 0 8px 0 0; }
-    .pd-annotations:not(.pa-open) :is(.pd-annotations-turns, .pd-annotations-body) { display: none; }
-    .pd-annotations.pa-open .pd-annotations-body { max-height: 35vh; }
-}
-.pd-annotations-head { display: flex; flex: none; align-items: center; min-height: 33px; padding: 0 10px 0 1.5rem; background: color-mix(in oklch, white, #81d8d0 3.5%); border-top: 1px solid color-mix(in srgb, var(--ink) 12%, white); }
-.pd-annotations-name { flex: 1; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 78%, white); }
-.pd-annotations-turns button { padding: 4px 3px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-.pd-annotations-turns button:hover { color: #060709; }
-.pd-annotations-turns button:disabled { opacity: .3; cursor: default; }
-.pd-annotations-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 0 12px; scrollbar-width: none; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent 100%); }
-.pd-annotations-section { margin: 9px 12px 3px 1.5rem; font-size: 11px; line-height: 16px; color: #8a9594; }
-.pd-annotation { position: relative; display: flex; align-items: flex-start; border-inline-start: 2px solid transparent; }
-.pd-annotation.pa-here { border-inline-start-color: #1f4e79; }
-.pd-annotation-go { display: grid; flex: 1; grid-template-columns: 14px minmax(0, 1fr); gap: 7px; padding: 4px 24px 4px calc(1.5rem - 2px); border: 0; background: none; font: inherit; font-size: 13px; line-height: 18px; color: var(--ink); text-align: start; cursor: pointer; }
-.pd-annotation:hover .pd-annotation-go, .pd-annotation.pa-here .pd-annotation-go { color: #060709; }
-.pd-annotation-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.pd-annotation-mark { display: block; justify-self: center; }
-.pd-annotation-highlight .pd-annotation-mark { width: 10px; height: 13px; margin-top: 2px; background: var(--selection); }
-.pd-annotation-note .pd-annotation-mark { box-sizing: border-box; width: 11px; height: 11px; margin-top: 3px; border: 1px solid var(--tiffany); }
-.pd-annotation-bookmark .pd-annotation-mark { width: 14px; height: 18px; color: var(--tiffany); }
-.pd-annotation-figure { display: block; color: #3b4a55; }
-.pd-index-row > .pd-signifier { opacity: .42; transition: opacity .18s ease; }
-.pd-index-row:hover > .pd-signifier, .pd-index-row > .pd-signifier:is(.pa-absent, :focus-visible) { opacity: 1; }
-.pd-annotation-away { position: absolute; top: 3px; right: 8px; width: 18px; height: 18px; padding: 0; border: 0; background: none; font: 400 14px/18px Georgia, "Times New Roman", serif; color: #8a9594; opacity: 0; cursor: pointer; transition: opacity .15s ease; }
-.pd-annotation:hover .pd-annotation-away, .pd-annotation-away:focus-visible { opacity: 1; }
-.pd-annotation-away:hover { color: #060709; }
-.pd-key { display: none; }
-body[data-interactive="on"] .pd-drawing .pd-plate { cursor: default; }
-body[data-interactive="on"] .pd-drawing { scroll-margin-top: 1.25rem; }
-body[data-figure="key"] .pd-drawing { justify-content: flex-start; }
-body[data-figure="key"] .pd-key { display: block; flex: 1 1 190px; min-width: 190px; max-width: 360px; margin: 0; padding: 4px 0 0; font: 400 12px/1.45 Georgia, serif; color: color-mix(in oklch, var(--glow) 80%, var(--night)); }
-.pd-key-head { margin: 0 0 8px; font: 400 10px/1 Georgia, "Times New Roman", serif; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in oklch, var(--glow) 55%, var(--night)); }
-.pd-key-row { margin: 0 0 7px; padding: 2px 6px; border-radius: 3px; transition: background .2s ease; }
-.pd-key-name { display: block; color: var(--glow); }
-.pd-key-says { display: block; opacity: .8; }
-.pd-key-row.pa-lit-key { background: color-mix(in oklch, #d8c48e 22%, transparent); }
-.pd-plate .pa-lit-key { color: #fff !important; text-shadow: 0 0 6px #d8c48e; }
 html.pa-staged, html.pa-staged body { height: 100%; }
 html.pa-staged body { display: grid; grid-template-columns: minmax(0, 1fr) 310px; grid-template-rows: 54px minmax(0, 1fr); margin: 0; overflow: hidden; background: oklch(0.414 0.026 219.3); transition: grid-template-columns .3s ease, grid-template-rows .3s ease; }
 html.pa-staged body > *:not(.pd-stage-bar):not(.pd-stage):not(.pd-adjust):not(.pd-escape) { display: none !important; }
@@ -1059,14 +724,45 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
 .pd-adjust-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; margin: 0 0 7px; }
 .pd-adjust-control select { max-width: 170px; padding: 3px 4px; border: 1px solid rgb(214 225 227 / .2); border-radius: 4px; background: color-mix(in oklch, oklch(0.294 0.028 222.6) 80%, black); }
 .pd-adjust-control input { width: 16px; height: 16px; accent-color: #d8c48e; }
-.pd-reading-controls { padding: 4px 0 0 10px; }
-.pd-reading-controls .pd-adjust-control { padding-right: 30px; align-items: center; margin: 0; min-height: 27px; }
-.pd-reading-controls .pd-adjust-control label { cursor: pointer; }
-.pd-reading-controls .pd-adjust-control:has(:disabled) label { opacity: .55; }
-.pd-reading-controls .pd-adjust-control input { cursor: pointer; }
 .pd-adjust-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
 .pd-adjust-actions button { flex: 1; padding: 5px 6px; border: 1px solid rgb(214 225 227 / .18); border-radius: 4px; background: none; cursor: pointer; }
-</style></head>
+.pd-adjust-options h4 { margin: 12px 0 4px; }
+.pd-adjust-options h4:first-child { margin-top: 4px; }
+.pd-adjust-control { padding-right: 30px; min-height: 27px; }
+.pd-adjust-in { position: relative; margin: 0 0 3px; padding: 6px 30px 6px 8px; }
+.pd-adjust-in small { display: block; margin-top: 2px; font-size: 11px; color: oklch(0.72 0.03 190); }
+</style>
+<style data-part="notes">
+.pd-noteable { position: relative; }
+.pd-heading.pd-noteable { pointer-events: auto; cursor: default; }
+.pd-design-square, .pd-adjust .pd-noteable > .pd-design-square {
+    position: absolute; z-index: 5; top: -2px; right: -30px; box-sizing: border-box;
+    width: 26px; height: 25px; padding: 3px 4px; border: 0; border-radius: 0;
+    color: var(--tiffany); background: transparent; cursor: pointer; opacity: 0; transition: opacity .18s ease var(--linger);
+}
+.pd-design-square::before, .pd-design-square::after {
+    content: ''; position: absolute; box-sizing: border-box; border: 1px solid currentColor;
+}
+.pd-design-square::before { inset: 6px 7px 6px 6px; }
+.pd-design-square::after { inset: 9px 10px 9px 9px; opacity: 0; }
+.pd-design-square[aria-expanded="true"]::after, .pd-design-square.pa-noted::after { opacity: 1; }
+.pd-design-square.pa-noted::after { background: currentColor; }
+.pd-noteable:is(:hover,:focus-within) > .pd-design-square, .pd-adjust .pd-noteable > .pd-design-square { opacity: 1; transition-delay: 0s; }
+.pd-design-note {
+    display: block; box-sizing: border-box; width: 100%; margin: .5em 0 0; min-height: 3lh;
+    padding: 8px 10px 10px; border: 0; border-inline-start: 2px solid var(--tiffany); border-radius: 0;
+    background: var(--note); color: var(--glow); caret-color: var(--glow);
+    font: 400 var(--book-size)/1.45 var(--book-font); resize: none; max-height: min(45vh, 12lh); overflow-y: auto; scrollbar-width: thin;
+}
+.pd-design-note[hidden] { display: none; }
+.pd-design-note:focus { outline: 0; box-shadow: inset 0 0 0 1px var(--tiffany); }
+.pd-adjust .pd-noteable > .pd-design-square { right: 2px; top: 2px; }
+.pd-adjust .pd-design-note { margin: 2px 0 8px; }
+.pd-adjust-whole { margin: 0 0 6px; padding: 6px 30px 6px 8px; font-size: 11.5px; color: var(--glow); }
+.pd-option-row { position: relative; }
+.pd-option-row > button[data-option] { padding-right: 30px !important; }
+</style>
+</head>
   <body>
     <div id="root"><div class="sc-fnWaXB gpYsbE pd-container"><div class="sc-kslsaH ilUBoY pd-container"><div class="sc-ienaaN eosVBU pd-container"><div class="pd-book pd-design pa-editor-mode pa-desktop-device pa-whisper pa-editor pa-editing pa-paginated"><div class="pd-paragraph pd-running-head"><span class="pd-view"><button type="button" aria-pressed="false" class="pd-word pd-switch">book view</button></span><span class="pd-book-title" data-to="table"><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">The .Public Designs</span></a></span><span class="pd-book-title" data-to="cover"><a href="/inexplicable-phenomena/public-designs/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">The .Public Designs</span></a></span><span class="pd-square"><a href="/inexplicable-phenomena/public-designs/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">☐</span></a></span><span class="pd-turns"><span class="pd-word pd-label">Chapter 1</span><div class="pd-paragraph pd-navigation"><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">◁</span></a><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">☐</span></a><a href="/inexplicable-phenomena/public-designs/#designs" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">▷</span></a></div></span></div><div class="pd-paragraph pd-front"><a class="pd-board" href="/inexplicable-phenomena/public-designs/#table-of-contents" tabindex="-1" aria-hidden="true"></a><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-name pa-reference"><span class="pd-word pd-front-line">The</span><span class="pd-word pd-front-line">.Public</span><span class="pd-word pd-front-line">Designs</span></span></a><a href="/inexplicable-phenomena/public-identity/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-author pa-reference"><span class="pd-word pd-signature">Doug</span></span></a><span class="pd-word pd-front-tagline">The designs of the library, one chapter each.</span><a href="/inexplicable-phenomena/public-library/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-imprint pa-reference"><span class="pd-word pd-label">Subject</span> Inexplicable Phenomena</span></a></div><nav class="sc-bCwgXz gHBneX pd-container"><div class="sc-dlMzIO jgRvDj pd-container"><div class="pd-paragraph pd-parts pa-margin"><span class="pd-word pd-label">contents</span><span class="pd-turns"><a class="pd-word pd-turn">◁</a><a href="/inexplicable-phenomena/public-designs/#designs" class="pd-word pd-turn">▷</a></span><span class="pd-notes-switch"><button type="button" aria-pressed="false" aria-label="the notes" class="pd-word pd-square"></button></span></div><div class="sc-fFSRQT jwfsuC pd-container"><div class="pd-chapter pa-page pa-navigated pa-content-tree pa-table-of-contents" style="--index: 0;"><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="table-of-contents" class="pd-sentence pd-title pa-reference pa-self-reference pa-referent">Table of Contents</div></a><div class="pd-section"><a href="/inexplicable-phenomena/public-designs/" class="sc-dIrNh pa-reference pd-container"><div class="pd-sentence pd-heading pa-reference"><span class="sc-bqGEVu pa-content">Cover</span></div></a><div class="pd-container"><span class="pd-paragraph pa-parenthetical pa-branch" hidden=""></span></div></div><div class="pd-section"><a href="/inexplicable-phenomena/public-designs/#books" class="sc-dIrNh pa-reference pd-container"><div class="pd-sentence pd-heading pa-reference"><span class="sc-bqGEVu pa-content">Chapters</span></div></a><div class="pd-container"><a href="/inexplicable-phenomena/public-designs/#books" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#books" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-open pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Books</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-designs/#designs" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#designs" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Designs</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-designs/#manuals" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#manuals" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Manuals</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-designs/#libraries" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#libraries" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Libraries</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-designs/#biographies" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#biographies" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Biographies</span></div></a></div></div><div class="pd-section pa-open pa-appendix"><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div class="pd-sentence pd-heading pd-fold pa-reference pa-self-reference"><span role="button" tabindex="0" aria-expanded="false" class="pd-word pd-toggle"></span>Appendix</div></a><div class="pd-container pd-folder"><span role="button" tabindex="0" aria-expanded="false" class="pd-word pd-toggle"></span><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">The Tools of This Book</span></div></a><span class="pd-files"><span class="pd-file"><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-leaf">capture.mjs</a></span><span class="pd-file"><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-leaf">harvest.mjs</a></span><span class="pd-file"><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-square">☐</a><a href="/inexplicable-phenomena/public-designs/#the-tools-of-this-book" aria-current="false" class="pd-word pd-leaf">answer.mjs</a></span></span></div></div></div><div class="pd-paragraph pd-navigation"><a href="/inexplicable-phenomena/public-designs/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">◁</span></a><a href="/inexplicable-phenomena/public-designs/#table-of-contents" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><span class="pd-word pa-reference pa-self-reference">☐</span></a><a href="/inexplicable-phenomena/public-designs/#books" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">▷</span></a></div></div></div></nav><div class="sc-fFSRQT jwfsuC pd-container"><div class="pd-chapter pd-canonical pa-page pa-open pa-navigated" style="--index: 1;"><a href="/inexplicable-phenomena/public-designs/#books" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="books" class="pd-sentence pd-title pa-subtitled pa-reference pa-self-reference pa-referent pa-margin">Books<span class="sc-bkbknG pa-subtitle">Everything Every Book Is Made Of</span></div></a><div class="pd-letter pd-figure pd-wireframe pa-margin"><span class="pd-wireframe-head"><span class="pd-wireframe-title">The Three Regions</span><span class="pd-devices"><button type="button" class="pd-device pd-desktop" aria-label="desktop" aria-pressed="true"></button><button type="button" class="pd-device pd-phone" aria-label="phone" aria-pressed="false"></button></span></span><span class="pd-frame" style="--ratio: 1.75;"><button type="button" class="pd-region pd-region-navigator" aria-pressed="false" style="left: 3%; top: 5%; width: 17%; height: 90%;"><span class="pd-region-name">Navigator</span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></button><button type="button" class="pd-region pd-region-page" aria-pressed="false" style="left: 22%; top: 5%; width: 44%; height: 90%;"><span class="pd-region-name">Page</span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></button><button type="button" class="pd-region pd-region-illustrator" aria-pressed="false" style="left: 68%; top: 5%; width: 29%; height: 90%;"><span class="pd-region-name">Illustrator</span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span></button></span><span class="pd-caption">A desktop: three columns, laid out by the Book. Press a region.</span></div><div class="pd-paragraph pa-margin">Every book in this library is to be read the same way, through three regions, and this chapter is about the book that will make that true. The Navigator stands at the left, the Page in the middle and the Illustrator at the right, and the Book lays them out through its <a href="/inexplicable-phenomena/public-reference-manual/#on-editors" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-quiet pa-reference">Editor</span></a>, three columns on a desktop and one on a phone. Today the manuals and this book read so, with book view a square away in the running head; when every book does, there will be no other view to switch to. A book is layout, and its chapters are its logical parts, which is the whole idea of the framework in a sentence.</div><div id="books--regions" class="pd-letter pd-figure pd-drawing pd-abstraction pa-referent pa-margin"><section class="pd-plate" data-drawing="Regions" style="--columns: 71;"><p class="pd-head"><span class="pd-on">[ Regions ]</span></p><pre class="pd-art">  <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">┌──────┐</a>                                                             
   <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">│</a><span class="pd-in"><a class="" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover."> </a><a class="pd-n pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">Book</a><a class="" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover."> </a></span><a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">│</a>  <a class="pd-b pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-editors" target="_blank" rel="noopener" title="This is said of a book.">‹</a><a class="pd-t pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-editors" target="_blank" rel="noopener" title="This is said of a book.">Layout</a><a class="pd-b pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-editors" target="_blank" rel="noopener" title="This is said of a book.">›</a>  <span class="pd-c">three</span> <span class="pd-c">regions,</span> <span class="pd-c">side</span> <span class="pd-c">by</span> <span class="pd-c">side</span>                      
@@ -1387,86 +1083,128 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
   <span class="pd-c">reader</span>           <a class="pd-n pd-ty pd-p" href="/inexplicable-phenomena/public-designs/#books" target="_blank" rel="noopener">Kept</a>           <span class="pd-c">what</span> <span class="pd-c">a</span> <span class="pd-c">reader</span> <span class="pd-c">leaves</span> <span class="pd-c">behind</span>        
   <span class="pd-c">page</span> <span class="pd-l">·</span> <span class="pd-c">editor</span>    <span class="pd-c">three</span> <span class="pd-c">regions</span>  <span class="pd-c">one</span> <span class="pd-c">way</span> <span class="pd-c">to</span> <span class="pd-c">read,</span> <span class="pd-c">so</span> <span class="pd-c">no</span> <span class="pd-c">mode</span>        
 </pre><button type="button" class="pd-to-figure" aria-label="Figure 13 in the chapter"></button><p class="pd-caption"><span class="pd-label">Figure 13</span>The first name, and the name of the thing</p></section></div></div></div></div></div></div></div></div></div>
-    
-  
-
-<script type="application/json" id="design-knobs">{"options":[{"id":"as-it-stands","group":"The page","label":"Books as it stands","note":"The chapter as the library draws it today.","set":{}},{"id":"described","group":"The page","label":"Descriptions that change","note":"The regions figure’s description stands below it and changes as you press it.","set":{"legend":"changing"}},{"id":"highlighted","group":"The page","label":"Descriptions highlighted","note":"All its descriptions stand below it, and the one for what you pressed is highlighted.","set":{"legend":"highlighted","accent":"underline"}},{"id":"full-width","group":"The page","label":"Full-width figures","note":"Every figure as a band the width of the page.","set":{"figure":"band"}},{"id":"with-keys","group":"The page","label":"Figures with their keys","note":"Every name a figure shows, with its meaning, lit together as you point.","set":{"figure":"key"}},{"id":"definitions","group":"The page","label":"Definitions in place","note":"Press a dotted term: its definition takes the paragraph’s place, the paragraph faded behind it, until ↩ or Escape. The definitions are kept in a Glossary at the back.","set":{"define":"place"}},{"id":"definitions-beneath","group":"The page","label":"Definitions beneath a term","note":"Point at a dotted term and its definition appears in a card beneath it.","set":{"define":"beneath"}}],"controls":[{"id":"legend","label":"Description","type":"select","value":"caption","choices":[["caption","In the figure, as today"],["changing","Below, changing with the figure"],["highlighted","Below, highlighted as it changes"]]},{"id":"marker","label":"Indicator","type":"select","value":"line","choices":[["line","A line beside it"],["mark","A small page beside it"],["none","None"]]},{"id":"accent","label":"Highlight","type":"select","value":"darker","choices":[["darker","Darker"],["underline","Underlined"],["shaded","Shaded"]]},{"id":"figure","label":"Figures","type":"select","value":"today","choices":[["today","As today"],["band","Full width"],["key","Full width, with their keys"]]},{"id":"define","label":"Definitions","type":"select","value":"off","choices":[["off","Off"],["place","In place of the paragraph"],["beneath","Beneath the term"]]}]}</script>
-<script>
+<script type="application/json" id="design">
+{
+    "name": "Books design",
+    "chapter": "books",
+    "title": "Books",
+    "stands": "The chapter as the library draws it today."
+}
+</script>
+<script data-part="core">
 (() => {
-    const knobs = JSON.parse(document.getElementById('design-knobs').textContent);
-    const plan = {"title":"The Three Regions","devices":{"desktop":{"caption":"A desktop: three columns, laid out by the Book. Press a region.","ratio":1.75},"phone":{"caption":"A phone: one column, the Page and then the Illustrator, as drawn today; the phone is still to be designed.","ratio":0.5}},"regions":[{"name":"Navigator","kind":"navigator","lines":7,"says":"The Navigator: the book's parts and chapters, and where you are among them.","boxes":{"desktop":[3,5,17,90],"phone":[5,4,90,12]}},{"name":"Page","kind":"page","lines":14,"covered":true,"says":"The Page: the chapter, read as a document, with nothing of the interface in it.","boxes":{"desktop":[22,5,44,90],"phone":[5,18,90,48]}},{"name":"Illustrator","kind":"illustrator","lines":10,"plates":[4,3,3],"says":"The Illustrator slides over the Page, as its arrow does. Press it again to bring the Page back.","boxes":{"desktop":[68,5,29,90],"phone":[5,68,90,28],"desktop slid":[22,5,75,90]}}]};
-    const params = new URLSearchParams(location.search);
-    const device = params.get('device') ?? 'desktop';
-    const framed = window.top !== window;
-    const defaults = Object.fromEntries(knobs.controls.map(control => [control.id, control.value]));
-    const kept = () => {
-        try {
-            const state = JSON.parse(sessionStorage.getItem('design-state') ?? '{}');
-            if (state.trial) { state[state.trial] = true; delete state.trial; }
-            if (state.interactive) {
-                state.fine ??= true;
-                state.hold ??= true;
-                state.highlight ??= true;
-            }
-            return state;
-        } catch { return {}; }
-    };
-    const keep = state => sessionStorage.setItem('design-state', JSON.stringify(state));
+    const read = element => JSON.parse(element.textContent);
     const make = (tag, className, text) => {
         const element = document.createElement(tag);
         if (className) element.className = className;
         if (text !== undefined) element.textContent = text;
         return element;
     };
-
-    const designName = 'Books design';
-    const designNotes = {
-        all: () => { try { return JSON.parse(localStorage.getItem('design-notes') ?? '{}'); } catch { return {}; } },
-        write: (place, text) => {
-            const all = designNotes.all();
-            if (text.trim() === '') delete all[place];
-            else all[place] = text;
-            localStorage.setItem('design-notes', JSON.stringify(all));
-            document.dispatchEvent(new CustomEvent('design-noted'));
+    const say = () => {
+        const taken = [];
+        const kept = new WeakMap();
+        const keep = (element, name, restore) => {
+            const names = kept.get(element) ?? new Set();
+            kept.set(element, names);
+            if (names.has(name)) return;
+            names.add(name);
+            taken.push(restore);
+        };
+        return {
+            attribute(element, name, value) {
+                const was = element.getAttribute(name);
+                keep(element, `attribute ${name}`, () => was === null ? element.removeAttribute(name) : element.setAttribute(name, was));
+                if (value === null) element.removeAttribute(name);
+                else element.setAttribute(name, value);
+            },
+            style(element, property, value) {
+                const was = element.style.getPropertyValue(property);
+                keep(element, `style ${property}`, () => element.style.setProperty(property, was));
+                element.style.setProperty(property, value);
+            },
+            toggle(element, name, on) {
+                const was = element.classList.contains(name);
+                keep(element, `class ${name}`, () => element.classList.toggle(name, was));
+                element.classList.toggle(name, on);
+            },
+            text(element, value) {
+                const was = [...element.childNodes];
+                keep(element, 'text', () => element.replaceChildren(...was));
+                element.textContent = value;
+            },
+            insert(made, where, reference) {
+                reference[where](made);
+                taken.push(() => made.remove());
+                return made;
+            },
+            listen(target, kind, run, options) {
+                target.addEventListener(kind, run, options);
+                taken.push(() => target.removeEventListener(kind, run, options));
+            },
+            withdraw() {
+                while (taken.length > 0) taken.pop()();
+            },
+        };
+    };
+    window.design = {
+        ...read(document.getElementById('design')),
+        features: [],
+        make,
+        say,
+        feature(id, express) {
+            const knobs = read(document.querySelector(`script[type="application/json"][data-feature="${id}"]`));
+            this.features.push({ id, controls: [], options: [], ...knobs, express });
+        },
+        template(id) {
+            return document.querySelector(`template[data-feature="${id}"]`).content.cloneNode(true).firstElementChild;
         },
     };
-    const showNote = new WeakMap();
-    const noteState = () => {
-        try { return JSON.parse(localStorage.getItem('books-design-open-notes') ?? '{}'); }
-        catch { return {}; }
+})();
+</script>
+<script data-part="notes">
+(() => {
+    const { name, make } = design;
+    const opening = `${name.toLowerCase().replace(/\W+/gu, '-')}-open-notes`;
+    const all = () => { try { return JSON.parse(localStorage.getItem('design-notes') ?? '{}'); } catch { return {}; } };
+    const write = (place, text) => {
+        const kept = all();
+        if (text.trim() === '') delete kept[place];
+        else kept[place] = text;
+        localStorage.setItem('design-notes', JSON.stringify(kept));
     };
-    const noteable = (element, place, holder = element, after = element) => {
+    const opened = () => { try { return JSON.parse(localStorage.getItem(opening) ?? '{}'); } catch { return {}; } };
+    const closedAtFirst = '.pd-adjust-whole, .pd-adjust-in, .pd-option-row';
+    design.noteable = (element, place, holder = element, after = element) => {
         const square = make('button', 'pd-design-square');
         square.type = 'button';
         square.title = 'a note';
-        square.setAttribute('aria-label', 'a note on ' + place);
+        square.setAttribute('aria-label', `a note on ${place}`);
         const card = make('textarea', 'pd-note pd-design-note');
-        card.setAttribute('aria-label', 'the note on ' + place);
-        card.value = designNotes.all()[place] ?? '';
-        card.hidden = card.value.trim() === '' || !(noteState()[place] ?? !element.matches('.pd-adjust-whole, .pd-option-row'));
+        card.setAttribute('aria-label', `the note on ${place}`);
+        card.value = all()[place] ?? '';
+        card.hidden = card.value.trim() === '' || !(opened()[place] ?? !element.matches(closedAtFirst));
         const size = () => {
             if (!card.offsetWidth) return;
             card.style.height = 'auto';
-            card.style.height = card.scrollHeight + 2 + 'px';
+            card.style.height = `${card.scrollHeight + 2}px`;
+        };
+        const sync = () => {
+            square.classList.toggle('pa-noted', card.value.trim() !== '');
+            square.setAttribute('aria-expanded', String(!card.hidden));
         };
         const open = on => {
             card.hidden = !on;
             sync();
             if (on) size();
         };
-        showNote.set(square, () => { open(true); remember(); });
-        const sync = () => {
-            square.classList.toggle('pa-noted', card.value.trim() !== '');
-            square.setAttribute('aria-expanded', String(!card.hidden));
-        };
         const remember = () => {
-            const state = noteState();
+            const state = opened();
             if (!square.classList.contains('pa-noted')) delete state[place];
             else state[place] = !card.hidden;
             const text = JSON.stringify(state);
-            if (text !== localStorage.getItem('books-design-open-notes')) localStorage.setItem('books-design-open-notes', text);
+            if (text !== localStorage.getItem(opening)) localStorage.setItem(opening, text);
         };
-        card.addEventListener('input', () => { designNotes.write(place, card.value); sync(); remember(); size(); });
+        card.addEventListener('input', () => { write(place, card.value); sync(); remember(); size(); });
         card.addEventListener('keydown', event => { if (event.key === 'Escape') { event.stopPropagation(); card.blur(); open(false); remember(); } });
         square.addEventListener('mousedown', event => event.preventDefault());
         square.addEventListener('click', event => {
@@ -1488,928 +1226,625 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
             size();
         }).observe(card);
     };
-
-    const setup = () => {
-        const chapter = document.getElementById('books')?.closest('.pd-chapter') ?? document.querySelector('.pd-chapter');
-        const enabled = name => document.body.dataset[name] === 'on';
-        const paused = () => document.body.classList.contains('pa-paused');
-        const inFigure = element => element.closest('.pd-figure, .pd-drawing, .pd-wireframe, .pd-looks') !== null;
-        const signifier = (label, press) => {
-            const button = make('button', 'pd-signifier');
-            button.type = 'button';
-            button.setAttribute('aria-label', label);
-            button.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); press(button); });
-            return button;
-        };
-
-        const figure = chapter.querySelector('.pd-wireframe');
-        const devices = figure.querySelector('.pd-devices');
-        const reset = make('button', 'pd-reset', '\u21ba');
-        reset.type = 'button';
-        reset.setAttribute('aria-label', 'back to where the figure starts');
-        devices.prepend(reset);
-        figure.insertAdjacentHTML('afterend', "<div class=\"pd-paragraph pd-legends\"><span class=\"pd-legend-marker\"></span><span class=\"pd-legend\" data-state=\"desktop\">On a desktop the Book lays itself out in three columns, the Navigator, the Page and the Illustrator.<span class=\"pd-press\"> Press a region to read about it.</span> </span><span class=\"pd-legend\" data-state=\"Navigator\">The Navigator, at the left, holds the book's table of contents where a reader can use it: its parts and chapters, and where the reader is among them. </span><span class=\"pd-legend\" data-state=\"Page\">The Page, in the middle, holds the open chapter, read as a document with nothing of the interface in it and scrolled rather than turned. </span><span class=\"pd-legend\" data-state=\"Illustrator\">The Illustrator, at the right, holds what the chapter has to show; a press slides it over the Page, as its arrow does, and another brings the Page back. </span><span class=\"pd-legend\" data-state=\"phone\">On a phone the regions stand in one column, the Page and then the Illustrator, as drawn today; the phone is still to be designed.</span></div>");
-        const frame = figure.querySelector('.pd-frame');
-        const caption = figure.querySelector('.pd-caption');
-        const deviceButtons = [...figure.querySelectorAll('.pd-device')];
-        const regions = [...figure.querySelectorAll('.pd-region')];
-        const block = chapter.querySelector('.pd-legends');
-        const passages = [...block.querySelectorAll('.pd-legend')];
-        const marker = block.querySelector('.pd-legend-marker');
-        const wire = { device: 'desktop', chosen: '', slid: false };
-        const place = () => {
-            const current = passages.find(one => one.classList.contains('pa-current'));
-            const rects = current === undefined ? [] : [...current.getClientRects()].filter(one => one.width > 0);
-            if (rects.length === 0) return;
-            const top = block.getBoundingClientRect().top;
-            marker.style.top = (rects[0].top - top + 3) + 'px';
-            marker.style.height = Math.max(8, rects[rects.length - 1].bottom - rects[0].top - 6) + 'px';
-        };
-        const draw = () => {
-            frame.style.setProperty('--ratio', plan.devices[wire.device].ratio);
-            for (const button of deviceButtons) button.setAttribute('aria-pressed', String(button.getAttribute('aria-label') === wire.device));
-            plan.regions.forEach((region, index) => {
-                const button = regions[index];
-                const box = (wire.slid ? region.boxes[wire.device + ' slid'] : undefined) ?? region.boxes[wire.device];
-                button.style.left = box[0] + '%';
-                button.style.top = box[1] + '%';
-                button.style.width = box[2] + '%';
-                button.style.height = box[3] + '%';
-                button.setAttribute('aria-pressed', String(region.name === wire.chosen));
-                button.classList.toggle('pd-covered', wire.slid && region.covered === true);
-            });
-            const chosen = plan.regions.find(region => region.name === wire.chosen);
-            caption.textContent = chosen === undefined ? plan.devices[wire.device].caption : chosen.says;
-            for (const one of passages) one.classList.toggle('pa-current', one.dataset.state === (wire.chosen || wire.device));
-            reset.hidden = wire.device === 'desktop' && wire.chosen === '' && !wire.slid;
-            requestAnimationFrame(place);
-        };
-        for (const button of deviceButtons) button.addEventListener('click', () => { wire.device = button.getAttribute('aria-label'); wire.chosen = ''; wire.slid = false; draw(); });
-        regions.forEach((button, index) => button.addEventListener('click', () => {
-            const region = plan.regions[index];
-            const slides = region.boxes[wire.device + ' slid'] !== undefined;
-            wire.slid = slides ? !wire.slid : false;
-            wire.chosen = wire.chosen === region.name && !slides ? '' : region.name;
-            draw();
-        }));
-        reset.addEventListener('click', () => { wire.device = 'desktop'; wire.chosen = ''; wire.slid = false; draw(); });
-        figure.addEventListener('mouseenter', () => { place(); document.body.classList.add('pa-over-figure'); });
-        figure.addEventListener('mouseleave', () => document.body.classList.remove('pa-over-figure'));
-        draw();
-
-        const prose = [...chapter.querySelectorAll('.pd-paragraph')].filter(one => !inFigure(one) && !one.classList.contains('pd-legends'));
-        for (const one of prose) one.classList.add('pd-prose');
-
-        const wrap = (root, start, end, className) => {
-            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-            const pieces = [];
-            let at = 0;
-            for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
-                const length = node.textContent.length;
-                const from = Math.max(start, at);
-                const to = Math.min(end, at + length);
-                if (from < to) pieces.push([node, from - at, to - at]);
-                at += length;
-                if (at >= end) break;
-            }
-            const made = [];
-            for (const [node, from, to] of pieces) {
-                let target = node;
-                if (from > 0) target = target.splitText(from);
-                if (to - from < target.textContent.length) target.splitText(to - from);
-                const span = make('span', className);
-                target.parentNode.insertBefore(span, target);
-                span.append(target);
-                made.push(span);
-            }
-            return made;
-        };
-        const unwrap = spans => {
-            for (const span of spans) {
-                const parent = span.parentNode;
-                if (parent === null) continue;
-                while (span.firstChild) parent.insertBefore(span.firstChild, span);
-                span.remove();
-                parent.normalize();
-            }
-        };
-        const cores = [[["Every book in this library is to be read the same way, through three regions","A book is layout, and its chapters are its logical parts"],["three regions","logical parts"]],[["Each region is something the library already had a word for.","Everything else is what a reader leaves behind"],["already had a word for","leaves behind"]],[["The Illustrator beside this chapter holds the two halves of the design.","A design chapter wants all three"],["two halves","all three"]],[["Each drawing also stands in this chapter as a figure","So the plates are the chapter's illustrated contents"],["illustrated contents"]],[["Nothing a drawing links to is remembered.","only the names are checked."],["remembered","only the names"]],[["A Book has one Cover, one Synopsis, one table of Contents and one Theme, and it holds its Chapters","Those are the parts anyone would name if asked what a book is"],["anyone would name"]],[["A Reference Manual is a Book with parts","a reference manual is a book."],["with parts"]],[["the library's Book is subclassed once, at the base","The chapter is, because a chapter has kinds."],["subclassed once","has kinds"]],[["Everything a book draws is a writing, and each writing holds the next","What varies from book to book is said of a writing"],["holds the next","said of a writing"]],[["A Chapter has one Title","Its kinds are types said of it","Any chapter carries any of them with no line written"],["types said of it"]],[["Had the kinds been subclasses","That is the parallel hierarchy","The package had already answered the question with composition."],["parallel hierarchy","composition"]],[["The Book decides where a thing is drawn and the type says what it is","it can never replace what its writing writes"],["never replace"]],[["An Annotation is anything said of a writing, and it confers one property, the one its class is named for."],["one property"]],[["An annotation has four powers and no others."],["four powers"]],[["The Navigator is the one a reader finds their way with","the tree says where a reader is"],["finds their way","where a reader is"]],[["The tree is drawn almost exactly as a code editor draws its file tree","The file tree is the inspiration for the control and never its semantics"],["inspiration for the control"]],[["Its look is an Option of the Book","Whisper is the one in use."],["Whisper"]],[["The Illustrator is the instrument a chapter illustrates its point with"],["illustrates its point"]],[["So there is one Illustrator, composed of whatever illustrations the open chapter has"],["one Illustrator"]],[["On the screen the Illustrator is a container.","Left and Right move through them while Up and Down move the Page"],["a container"]],[["No hook holds state anywhere in the instrument.","a press costs one paint and remounts nothing."],["one paint"]],[["A Drawing is the figure this design adds to every book.","a good page often has both."],["often has both"]],[["Every kind in this chapter answers to the same test","Only a kind that needs what a class alone gives","becomes a class"],["the same test"]],[["The Drawing is that kind.","a drawing is a figure."],["is a figure"]],[["A theme is not a kind of writing.","Every color the theme dedicates is named for something real"],["something real"]],[["Light is the Page and dark is the illustration"],["Light","dark"]],[["A library has four things worth keeping between visits","What is in the library is what the person leaves behind."],["four things","leaves behind"]],[["The library's own words already hold three of the four.","each of them wants to be kept."],["wants to be kept"]],[["So the statefulness of the library is to be one word, said of a writing: kept."],["one word"]],[["A kept note is to be kept by its place"],["by its place"]],[["A Margin is said of a title, a heading, a paragraph or a figure","Reviewing is to be the Option that says a Margin of every writing in the book"],["Reviewing"]],[["A name says what a thing is, in a word anyone already uses","most of the first names here were names of the screen."],["anyone already uses","names of the screen"]],[["A subclass is a sentence that has to be true"],["has to be true"]],[["every book here is a digital native.","The library is dedicated to Douglas Hofstadter"],["digital native"]]];
-        const summaries = ["Every book here is read the same way, through three regions: its contents at the left, the chapter in the middle, and what the chapter shows at the right.","Nothing new had to be invented. Each region is something a book already has, and the rest is what a reader leaves behind.","A design is shown three ways: the page as a reader meets it, the structure behind it, and a map to read before either.","Every drawing stands beside the words that discuss it and again in the Illustrator, which works as the chapter's illustrated contents.","The names in the drawings are checked against the code. One the code does not know is drawn plain, which is how a missing name gets noticed.","A book is its cover, its synopsis, its contents, its theme and its chapters, and anyone who has held a book can see when one is missing.","A reference manual is a book whose chapters stand in parts, a class of its own with its own defaults, theme and rules.","The library's Book is subclassed once, and every type of book stands beneath it. The hard part is the chapter, because a chapter has kinds.","Everything in a book is a writing that holds the next smaller one. What varies between books is said of a writing, never built as a second kind.","A chapter has one title and holds sections, paragraphs and figures. A cover or a synopsis is a type said of a chapter, so any chapter can carry one.","Had each kind of chapter been a subclass, every library would have to write them all again. With composition, a library subclasses Chapter once and every kind follows.","The type says what a thing is and the Book decides where it is drawn, which is why the Book draws a cover's front itself.","An annotation gives a writing one property, the one it is named for. A Format gives it a look, and a Note holds what was noted of it.","An annotation can do four things: check its writing, act on it at every draw, take back what it did, and draw around it, never in its place.","The Navigator is how a reader finds their way. It shows the contents as a tree and keeps open only the part being read.","The tree borrows the look of a code editor's file tree, because people can already read one, and keeps the library's own words for what it holds.","The Navigator's look is an option, one of five to try one at a time. Whisper is the one in use.","The Illustrator is where a chapter shows what it means, in code, in abstractions, in designs, and one day in pictures.","Every book shares one Illustrator, made of whatever the open chapter has to show, so a new kind of book only has to bring a new illustration.","The Illustrator gives each illustration a tab, can send one to a browser tab of its own, and slides over the page and back.","Pressing a switch adds or takes back one annotation, and rules already written do the rest, so a press costs one paint.","A Drawing sets one drawing in the passage that discusses it. Pressed in the Illustrator, it turns the page to that passage.","Every kind answers the same questions in the same order, and only one that needs what a class alone can give becomes a class.","A Drawing passes that test. It writes what a Figure cannot, and a drawing is a figure, so it is a class.","A theme is a set of values: one paper, one ink, one type. A book changes only its accents, and every color is named for something real.","Light is for reading and dark is for looking, so the page and the illustration stand against each other.","Four things are worth keeping between visits: where a book was left open, the path taken, what was pressed and what was written. A person is not in the library; these are what the person leaves behind.","The library already has words for three of them: a bookmark, a journey and a note. What was pressed is an option, and all four want to be kept.","One word covers it: kept. Say it of a book, a note or an option, and it survives a refresh.","A note is kept by its place: the book, the chapter, its position and the first words, so it can still be found when the text changes.","A margin is a square beside a writing with a note beneath it, off until a reader asks to review, so a book being read shows only its writing.","A name should say what a thing is, in a word anyone already uses. Most of the first names here were names of the screen, and were replaced.","A subclass has to make a true sentence, and true is not enough: a cover is a chapter, and Cover is still a type. Several names are still open.","These books were never on paper and would not survive it. The library is dedicated to Douglas Hofstadter."];
-        const gists = new Map();
-        for (const paragraph of prose) {
-            const text = paragraph.textContent;
-            const found = cores.find(([core]) => core.every(one => text.includes(one)));
-            if (found === undefined) continue;
-            for (const one of found[0]) { const start = text.indexOf(one); wrap(paragraph, start, start + one.length, 'pd-core'); }
-            for (const one of found[1]) { const start = text.indexOf(one); wrap(paragraph, start, start + one.length, 'pd-accent'); }
-            paragraph.classList.add('pa-has-core');
-            gists.set(paragraph, summaries[cores.indexOf(found)].split(/(?<=[.!?]) /u));
-        }
-
-        const boundary = /[.!?](?=\s+[A-Z\u201c"(])/gu;
-        prose.forEach(paragraph => {
-            const text = paragraph.textContent;
-            const ends = [...text.matchAll(boundary)].map(found => found.index + 1);
-            let start = 0;
-            [...ends, text.length].forEach((end, at) => {
-                if (end <= start) return;
-                for (const span of wrap(paragraph, start, end, 'pd-sentence-part')) span.dataset.sentence = String(at);
-                start = end;
-            });
-            paragraph.addEventListener('mouseover', event => {
-                if (paused() || document.body.dataset.focus !== 'on' || document.body.dataset.interactive !== 'on') return;
-                const part = event.target instanceof Element ? event.target.closest('.pd-sentence-part') : null;
-                if (part === null) return;
-                paragraph.classList.add('pa-focusing');
-                for (const one of paragraph.querySelectorAll('.pd-sentence-part')) one.classList.toggle('pa-focus', one.dataset.sentence === part.dataset.sentence);
-            });
-            paragraph.addEventListener('mouseleave', () => {
-                paragraph.classList.remove('pa-focusing');
-                for (const one of paragraph.querySelectorAll('.pa-focus')) one.classList.remove('pa-focus');
-            });
+    design.notes = chapter => {
+        const title = document.getElementById(design.chapter);
+        if (title !== null) design.noteable(title, `${name} / 1 ${design.title}`);
+        const firstWords = element => element.textContent.replace(/[☐↺]/gu, '').replace(/\s+/gu, ' ').trim().split(' ').slice(0, 6).join(' ');
+        const writings = [...chapter.querySelectorAll('.pd-heading, .pd-prose, .pd-drawing, .pd-wireframe')].filter(one => !one.matches('.pd-drawing .pd-heading, .pd-wireframe .pd-heading'));
+        writings.forEach((one, at) => {
+            const named = one.matches('.pd-drawing') ? `Figure ${one.querySelector('.pd-plate')?.dataset.drawing ?? ''}` : one.matches('.pd-wireframe') ? 'Figure The Three Regions' : firstWords(one);
+            design.noteable(one, `${name} / ${at + 2} ${named}`);
         });
-
-        const glossary = {"Editor":["Layout","How a book sets out its three columns: the Navigator at the left, the chapter at the center, the Illustrator at the right. The code still calls it the Editor."],"Cover":["Cover","A book's front: its title, its author and its subject, met before any chapter."],"Synopsis":["Synopsis","A book told short, the paragraph a reader reads to decide whether to open it."],"Contents":["Contents","What a book holds, its front, its chapters and its end, listed in the order they are read."],"Chapters":["Chapter","The unit a book is read in: one title, and the sections, paragraphs and figures beneath it."],"Reference Manual":["Reference Manual","A type of book whose chapters stand in parts, and which opens at its first part."],"Part":["Part","A name that gathers chapters, as On Books gathers the manual's chapters about books."],"Navigated":["Navigated","Said of a chapter that can be turned to and from: it carries a Next and a Previous."],"Margin":["Margin","The space beside a writing where its note is kept: a square to press, and the note beneath it."],"Content Tree":["Content Tree","The Contents drawn as a tree in the Navigator, the part being read open and the rest folded away."],"Listing":["Listing","A file shown beside its chapter in the Illustrator, code most often."],"Abstraction":["Abstraction","An illustration drawn in characters: the classes behind a design, each name linked to where it is documented."],"Object Model":["Object Model","The classes of a codebase with their members, captured from the code itself."],"Switch":["Switch","A press that says or unsays an option of the book, as the light and the slide are."],"Drawing":["Drawing","A figure that sets one drawing of the chapter's Abstraction in the passage that discusses it."],"journey":["Journey","The path a reader takes through the library in a day, kept in the browser and begun again each morning."]};
-        const card = make('div', 'pd-definition');
-        document.body.append(card);
-        const undefine = paragraph => {
-            paragraph.classList.remove('pa-defining');
-            paragraph.querySelector(':scope > .pd-in-place')?.remove();
+    };
+})();
+</script>
+<script type="application/json" data-feature="regions">
+{
+    "label": "The Three Regions",
+    "state": "in",
+    "note": "The regions figure answers a press as the library's does: a device, a region, and a caption that says what was pressed.",
+    "data": {
+        "title": "The Three Regions",
+        "devices": {
+            "desktop": {
+                "caption": "A desktop: three columns, laid out by the Book. Press a region.",
+                "ratio": 1.75
+            },
+            "phone": {
+                "caption": "A phone: one column, the Page and then the Illustrator, as drawn today; the phone is still to be designed.",
+                "ratio": 0.5
+            }
+        },
+        "regions": [
+            {
+                "name": "Navigator",
+                "kind": "navigator",
+                "lines": 7,
+                "says": "The Navigator: the book's parts and chapters, and where you are among them.",
+                "boxes": {
+                    "desktop": [
+                        3,
+                        5,
+                        17,
+                        90
+                    ],
+                    "phone": [
+                        5,
+                        4,
+                        90,
+                        12
+                    ]
+                }
+            },
+            {
+                "name": "Page",
+                "kind": "page",
+                "lines": 14,
+                "covered": true,
+                "says": "The Page: the chapter, read as a document, with nothing of the interface in it.",
+                "boxes": {
+                    "desktop": [
+                        22,
+                        5,
+                        44,
+                        90
+                    ],
+                    "phone": [
+                        5,
+                        18,
+                        90,
+                        48
+                    ]
+                }
+            },
+            {
+                "name": "Illustrator",
+                "kind": "illustrator",
+                "lines": 10,
+                "plates": [
+                    4,
+                    3,
+                    3
+                ],
+                "says": "The Illustrator slides over the Page, as its arrow does. Press it again to bring the Page back.",
+                "boxes": {
+                    "desktop": [
+                        68,
+                        5,
+                        29,
+                        90
+                    ],
+                    "phone": [
+                        5,
+                        68,
+                        90,
+                        28
+                    ],
+                    "desktop slid": [
+                        22,
+                        5,
+                        75,
+                        90
+                    ]
+                }
+            }
+        ]
+    }
+}
+</script>
+<script data-feature="regions">
+design.feature('regions', ({ chapter, data }, say) => {
+    const figure = chapter.querySelector('.pd-wireframe');
+    if (figure === null) return;
+    const frame = figure.querySelector('.pd-frame');
+    const caption = figure.querySelector('.pd-caption');
+    const devices = [...figure.querySelectorAll('.pd-device')];
+    const regions = [...figure.querySelectorAll('.pd-region')];
+    const wire = { device: 'desktop', chosen: '', slid: false };
+    const draw = () => {
+        say.style(frame, '--ratio', String(data.devices[wire.device].ratio));
+        for (const button of devices) say.attribute(button, 'aria-pressed', String(button.getAttribute('aria-label') === wire.device));
+        data.regions.forEach((region, index) => {
+            const button = regions[index];
+            const box = (wire.slid ? region.boxes[`${wire.device} slid`] : undefined) ?? region.boxes[wire.device];
+            say.style(button, 'left', `${box[0]}%`);
+            say.style(button, 'top', `${box[1]}%`);
+            say.style(button, 'width', `${box[2]}%`);
+            say.style(button, 'height', `${box[3]}%`);
+            say.attribute(button, 'aria-pressed', String(region.name === wire.chosen));
+            say.toggle(button, 'pd-covered', wire.slid && region.covered === true);
+        });
+        const chosen = data.regions.find(region => region.name === wire.chosen);
+        say.text(caption, chosen === undefined ? data.devices[wire.device].caption : chosen.says);
+        say.attribute(figure, 'data-state', wire.chosen || wire.device);
+        say.attribute(figure, 'data-slid', String(wire.slid));
+        figure.dispatchEvent(new CustomEvent('design-drawn'));
+    };
+    for (const button of devices)
+        say.listen(button, 'click', () => {
+            wire.device = button.getAttribute('aria-label');
+            wire.chosen = '';
+            wire.slid = false;
+            draw();
+        });
+    regions.forEach((button, index) => say.listen(button, 'click', () => {
+        const region = data.regions[index];
+        const slides = region.boxes[`${wire.device} slid`] !== undefined;
+        wire.slid = slides ? !wire.slid : false;
+        wire.chosen = wire.chosen === region.name && !slides ? '' : region.name;
+        draw();
+    }));
+    draw();
+});
+</script>
+<style data-feature="full-width">
+body[data-full-width] .pd-drawing { width: auto !important; max-width: none !important; display: flex !important; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 22px 28px; padding: 18px 20px 16px !important; }
+body[data-full-width] .pd-drawing > .pd-plate { flex: none; margin: 0 !important; }
+</style>
+<script type="application/json" data-feature="full-width">
+{
+    "label": "Full-width figures",
+    "state": "in",
+    "note": "Every figure as a band the width of the page."
+}
+</script>
+<script data-feature="full-width">
+design.feature('full-width', (page, say) => {
+    say.attribute(document.body, 'data-full-width', '');
+});
+</script>
+<style data-feature="descriptions">
+.pd-legends { position: relative; display: none; }
+body[data-legend="changing"] .pd-legends { display: grid; }
+body[data-legend="highlighted"] .pd-legends { display: block; }
+body:is([data-legend="changing"], [data-legend="highlighted"]) .pd-wireframe .pd-caption { display: none; }
+body[data-legend="changing"] .pd-legend { grid-area: 1 / 1; opacity: 0; transition: opacity .35s ease; }
+body[data-legend="changing"] .pd-legend.pa-current { opacity: 1; }
+body[data-legend="highlighted"] .pd-press { display: none; }
+body[data-legend="highlighted"] .pd-legend { text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: color .35s ease, background-color .35s ease, text-decoration-color .35s ease; }
+body[data-legend="highlighted"][data-accent="darker"] .pd-legend.pa-current { color: rgb(6 7 9); }
+body[data-legend="highlighted"][data-accent="underline"] .pd-legend.pa-current { text-decoration-color: #c9b277; }
+body[data-legend="highlighted"][data-accent="shaded"] .pd-legend.pa-current { background-color: color-mix(in oklch, #d8c48e 20%, white); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pd-legend-marker { position: absolute; left: -16px; top: 0; width: 2px; height: 0; border-radius: 1px; background: #d8c48e; opacity: 0; pointer-events: none; transition: opacity .25s ease, top .35s ease, height .35s ease; }
+body.pa-over-figure:is([data-marker="line"], [data-marker="mark"]) .pd-legend-marker { opacity: 1; }
+body[data-marker="mark"] .pd-legend-marker { left: -24px; width: 10px; height: 14px !important; box-sizing: border-box; border: 1px solid #b9a466; border-radius: 1px; background: none; }
+body[data-marker="mark"] .pd-legend-marker::after { content: ''; position: absolute; inset: 4px 2px 6px; background: #b9a466; }
+.pd-wireframe .pd-reset { display: none; position: relative; width: 26px; height: 22px; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--dim); font: 400 15px/22px Georgia, "Times New Roman", serif; cursor: pointer; }
+body:is([data-legend="changing"], [data-legend="highlighted"]) .pd-wireframe .pd-reset:not([hidden]) { display: inline-block; }
+.pd-wireframe .pd-reset:hover { color: var(--glow); background: color-mix(in oklch, var(--glow) 10%, transparent); }
+</style>
+<script type="application/json" data-feature="descriptions">
+{
+    "label": "Descriptions",
+    "state": "trial",
+    "note": "The regions figure's description stands below it, beside the figure it describes.",
+    "controls": [
+        {
+            "id": "legend",
+            "label": "Description",
+            "type": "select",
+            "value": "caption",
+            "choices": [
+                [
+                    "caption",
+                    "In the figure, as today"
+                ],
+                [
+                    "changing",
+                    "Below, changing with the figure"
+                ],
+                [
+                    "highlighted",
+                    "Below, highlighted as it changes"
+                ]
+            ]
+        },
+        {
+            "id": "marker",
+            "label": "Indicator",
+            "type": "select",
+            "value": "line",
+            "choices": [
+                [
+                    "line",
+                    "A line beside it"
+                ],
+                [
+                    "mark",
+                    "A small page beside it"
+                ],
+                [
+                    "none",
+                    "None"
+                ]
+            ]
+        },
+        {
+            "id": "accent",
+            "label": "Highlight",
+            "type": "select",
+            "value": "darker",
+            "choices": [
+                [
+                    "darker",
+                    "Darker"
+                ],
+                [
+                    "underline",
+                    "Underlined"
+                ],
+                [
+                    "shaded",
+                    "Shaded"
+                ]
+            ]
+        }
+    ],
+    "options": [
+        {
+            "id": "described",
+            "label": "Descriptions that change",
+            "note": "The regions figure’s description stands below it and changes as you press it.",
+            "set": {
+                "legend": "changing"
+            }
+        },
+        {
+            "id": "highlighted",
+            "label": "Descriptions highlighted",
+            "note": "All its descriptions stand below it, and the one for what you pressed is highlighted.",
+            "set": {
+                "legend": "highlighted",
+                "accent": "underline"
+            }
+        }
+    ]
+}
+</script>
+<template data-feature="descriptions"><div class="pd-paragraph pd-legends"><span class="pd-legend-marker"></span><span class="pd-legend" data-state="desktop">On a desktop the Book lays itself out in three columns, the Navigator, the Page and the Illustrator.<span class="pd-press"> Press a region to read about it.</span> </span><span class="pd-legend" data-state="Navigator">The Navigator, at the left, holds the book's table of contents where a reader can use it: its parts and chapters, and where the reader is among them. </span><span class="pd-legend" data-state="Page">The Page, in the middle, holds the open chapter, read as a document with nothing of the interface in it and scrolled rather than turned. </span><span class="pd-legend" data-state="Illustrator">The Illustrator, at the right, holds what the chapter has to show; a press slides it over the Page, as its arrow does, and another brings the Page back. </span><span class="pd-legend" data-state="phone">On a phone the regions stand in one column, the Page and then the Illustrator, as drawn today; the phone is still to be designed.</span></div></template>
+<script data-feature="descriptions">
+design.feature('descriptions', ({ chapter, template }, say, values) => {
+    const figure = chapter.querySelector('.pd-wireframe');
+    if (figure === null) return;
+    say.attribute(document.body, 'data-legend', values.legend);
+    say.attribute(document.body, 'data-marker', values.marker);
+    say.attribute(document.body, 'data-accent', values.accent);
+    const block = say.insert(template(), 'after', figure);
+    const passages = [...block.querySelectorAll('.pd-legend')];
+    const marker = block.querySelector('.pd-legend-marker');
+    const reset = design.make('button', 'pd-reset', '\u21ba');
+    reset.type = 'button';
+    reset.setAttribute('aria-label', 'back to where the figure starts');
+    say.insert(reset, 'prepend', figure.querySelector('.pd-devices'));
+    say.listen(reset, 'click', () => figure.querySelector('.pd-device[aria-label="desktop"]')?.click());
+    const place = () => {
+        const current = passages.find(one => one.classList.contains('pa-current'));
+        const rects = current === undefined ? [] : [...current.getClientRects()].filter(one => one.width > 0);
+        if (rects.length === 0) return;
+        const top = block.getBoundingClientRect().top;
+        marker.style.top = `${rects[0].top - top + 3}px`;
+        marker.style.height = `${Math.max(8, rects[rects.length - 1].bottom - rects[0].top - 6)}px`;
+    };
+    const follow = () => {
+        for (const one of passages) one.classList.toggle('pa-current', one.dataset.state === figure.dataset.state);
+        reset.hidden = figure.dataset.state === 'desktop' && figure.dataset.slid !== 'true';
+        requestAnimationFrame(place);
+    };
+    say.toggle(document.body, 'pa-over-figure', false);
+    say.listen(figure, 'design-drawn', follow);
+    say.listen(figure, 'mouseenter', () => {
+        place();
+        say.toggle(document.body, 'pa-over-figure', true);
+    });
+    say.listen(figure, 'mouseleave', () => say.toggle(document.body, 'pa-over-figure', false));
+    follow();
+});
+</script>
+<style data-feature="keys">
+body[data-keys] .pd-drawing { width: auto !important; max-width: none !important; display: flex !important; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: 22px 28px; padding: 18px 20px 16px !important; }
+body[data-keys] .pd-drawing > .pd-plate { flex: none; margin: 0 !important; }
+body[data-keys] .pd-key { display: block; flex: 1 1 190px; min-width: 190px; max-width: 360px; margin: 0; padding: 4px 0 0; font: 400 12px/1.45 Georgia, serif; color: color-mix(in oklch, var(--glow) 80%, var(--night)); }
+.pd-key-head { margin: 0 0 8px; font: 400 10px/1 Georgia, "Times New Roman", serif; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in oklch, var(--glow) 55%, var(--night)); }
+.pd-key-row { margin: 0 0 7px; padding: 2px 6px; border-radius: 3px; transition: background .2s ease; }
+.pd-key-name { display: block; color: var(--glow); }
+.pd-key-says { display: block; opacity: .8; }
+.pd-key-row.pa-lit-key { background: color-mix(in oklch, #d8c48e 22%, transparent); }
+.pd-plate .pa-lit-key { color: #fff !important; text-shadow: 0 0 6px #d8c48e; }
+</style>
+<script type="application/json" data-feature="keys">
+{
+    "label": "Keys",
+    "state": "trial",
+    "note": "Every name a figure shows, with its meaning, lit together as you point.",
+    "controls": [
+        {
+            "id": "keys",
+            "label": "Keys",
+            "type": "toggle",
+            "value": false
+        }
+    ],
+    "options": [
+        {
+            "id": "with-keys",
+            "label": "Figures with their keys",
+            "note": "Every name a figure shows, with its meaning, lit together as you point.",
+            "set": {
+                "keys": true
+            }
+        }
+    ]
+}
+</script>
+<script data-feature="keys">
+design.feature('keys', ({ chapter }, say) => {
+    say.attribute(document.body, 'data-keys', '');
+    const clean = text => text.replace(/[\u2039\u203a\u00b9]/gu, '').replace(/\s+/gu, ' ').trim();
+    for (const drawing of chapter.querySelectorAll('.pd-drawing')) {
+        const plate = drawing.querySelector('.pd-plate');
+        if (plate === null) continue;
+        const meanings = new Map();
+        const spans = [...plate.querySelectorAll('.pd-art [title]')].filter(one => !/^[\u2500-\u257f\s]+$/u.test(one.textContent));
+        for (const one of spans) if (!meanings.has(clean(one.textContent))) meanings.set(clean(one.textContent), one.getAttribute('title'));
+        if (meanings.size === 0) continue;
+        const key = design.make('aside', 'pd-key');
+        key.append(design.make('p', 'pd-key-head', 'Key'));
+        for (const [name, says] of meanings) {
+            const row = design.make('div', 'pd-key-row');
+            row.dataset.name = name;
+            row.append(design.make('span', 'pd-key-name', name), design.make('span', 'pd-key-says', says));
+            key.append(row);
+        }
+        say.insert(key, 'append', drawing);
+        const glow = (name, on) => {
+            for (const one of spans) if (clean(one.textContent) === name) say.toggle(one, 'pa-lit-key', on);
+            for (const one of key.querySelectorAll('.pd-key-row')) one.classList.toggle('pa-lit-key', on && one.dataset.name === name);
         };
-        for (const link of chapter.querySelectorAll('.pd-prose a')) {
-            const entry = glossary[link.textContent.trim()];
-            if (entry === undefined) continue;
-            const [term, says] = entry;
-            link.classList.add('pd-defined');
-            link.addEventListener('mouseenter', () => {
-                if (document.body.dataset.define !== 'beneath') return;
+        for (const row of key.querySelectorAll('.pd-key-row')) {
+            row.addEventListener('mouseenter', () => glow(row.dataset.name, true));
+            row.addEventListener('mouseleave', () => glow(row.dataset.name, false));
+        }
+        for (const one of spans) {
+            say.listen(one, 'mouseenter', () => glow(clean(one.textContent), true));
+            say.listen(one, 'mouseleave', () => glow(clean(one.textContent), false));
+        }
+    }
+});
+</script>
+<style data-feature="definitions">
+@keyframes pd-appear { from { opacity: 0; } to { opacity: 1; } }
+body:is([data-define="place"], [data-define="beneath"]) .pd-prose a.pd-defined { text-decoration: underline dotted color-mix(in oklch, #81d8d0 80%, #3d4645) 1.5px; text-underline-offset: 4px; }
+.pd-definition { position: absolute; z-index: 30; max-width: 320px; padding: 7px 10px; border-left: 2px solid #81d8d0; border-radius: 2px; background: #fbfdfd; box-shadow: 0 8px 22px -10px rgb(0 0 0 / .35); font: 13px/1.4 Georgia, serif; color: #3d4645; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.pd-definition b { font-weight: normal; color: #060709; }
+.pd-definition.pa-shown { opacity: 1; }
+.pd-prose.pa-defining { color: color-mix(in srgb, currentColor 7%, transparent); transition: color .25s ease; }
+.pd-prose.pa-defining > :not(.pd-in-place, .pd-design-square) { opacity: .07; transition: opacity .25s ease; }
+.pd-in-place { position: absolute; inset: 0; overflow: hidden; color: #3d4645; animation: pd-appear .25s ease; }
+.pd-in-place-term { color: #060709; text-decoration: underline 2px color-mix(in oklch, #81d8d0 70%, white); text-underline-offset: 4px; }
+.pd-in-place-close { margin-left: .2em; padding: 0 .2em; border: 0; background: none; font: inherit; color: #1f8a80; cursor: pointer; }
+.pd-in-place-close:hover { color: #060709; }
+.pd-glossary { margin: 2.2em 0 0; padding: 1em 0 0; border-top: 1px solid color-mix(in srgb, #3d4645 14%, white); }
+.pd-glossary-entry { margin: 0 0 .55em; }
+.pd-glossary-term { color: #060709; }
+.pd-glossary-row { display: block; margin: 2px 0 0 1.5rem; padding-left: 14px; color: inherit; text-decoration: none; }
+.pd-glossary-row:hover { text-decoration: underline; text-underline-offset: 3px; }
+</style>
+<script type="application/json" data-feature="definitions">
+{
+    "label": "Definitions",
+    "state": "trial",
+    "note": "A term's definition, kept in a Glossary at the back.",
+    "controls": [
+        {
+            "id": "define",
+            "label": "Definitions",
+            "type": "select",
+            "value": "off",
+            "choices": [
+                [
+                    "off",
+                    "Off"
+                ],
+                [
+                    "place",
+                    "In place of the paragraph"
+                ],
+                [
+                    "beneath",
+                    "Beneath the term"
+                ]
+            ]
+        }
+    ],
+    "options": [
+        {
+            "id": "definitions",
+            "label": "Definitions in place",
+            "note": "Press a dotted term: its definition takes the paragraph’s place, the paragraph faded behind it, until ↩ or Escape. The definitions are kept in a Glossary at the back.",
+            "set": {
+                "define": "place"
+            }
+        },
+        {
+            "id": "definitions-beneath",
+            "label": "Definitions beneath a term",
+            "note": "Point at a dotted term and its definition appears in a card beneath it.",
+            "set": {
+                "define": "beneath"
+            }
+        }
+    ],
+    "data": {
+        "Editor": [
+            "Layout",
+            "How a book sets out its three columns: the Navigator at the left, the chapter at the center, the Illustrator at the right. The code still calls it the Editor."
+        ],
+        "Cover": [
+            "Cover",
+            "A book's front: its title, its author and its subject, met before any chapter."
+        ],
+        "Synopsis": [
+            "Synopsis",
+            "A book told short, the paragraph a reader reads to decide whether to open it."
+        ],
+        "Contents": [
+            "Contents",
+            "What a book holds, its front, its chapters and its end, listed in the order they are read."
+        ],
+        "Chapters": [
+            "Chapter",
+            "The unit a book is read in: one title, and the sections, paragraphs and figures beneath it."
+        ],
+        "Reference Manual": [
+            "Reference Manual",
+            "A type of book whose chapters stand in parts, and which opens at its first part."
+        ],
+        "Part": [
+            "Part",
+            "A name that gathers chapters, as On Books gathers the manual's chapters about books."
+        ],
+        "Navigated": [
+            "Navigated",
+            "Said of a chapter that can be turned to and from: it carries a Next and a Previous."
+        ],
+        "Margin": [
+            "Margin",
+            "The space beside a writing where its note is kept: a square to press, and the note beneath it."
+        ],
+        "Content Tree": [
+            "Content Tree",
+            "The Contents drawn as a tree in the Navigator, the part being read open and the rest folded away."
+        ],
+        "Listing": [
+            "Listing",
+            "A file shown beside its chapter in the Illustrator, code most often."
+        ],
+        "Abstraction": [
+            "Abstraction",
+            "An illustration drawn in characters: the classes behind a design, each name linked to where it is documented."
+        ],
+        "Object Model": [
+            "Object Model",
+            "The classes of a codebase with their members, captured from the code itself."
+        ],
+        "Switch": [
+            "Switch",
+            "A press that says or unsays an option of the book, as the light and the slide are."
+        ],
+        "Drawing": [
+            "Drawing",
+            "A figure that sets one drawing of the chapter's Abstraction in the passage that discusses it."
+        ],
+        "journey": [
+            "Journey",
+            "The path a reader takes through the library in a day, kept in the browser and begun again each morning."
+        ]
+    }
+}
+</script>
+<script data-feature="definitions">
+design.feature('definitions', ({ chapter, data }, say, values) => {
+    say.attribute(document.body, 'data-define', values.define);
+    const card = say.insert(design.make('div', 'pd-definition'), 'append', document.body);
+    const undefine = paragraph => {
+        say.toggle(paragraph, 'pa-defining', false);
+        paragraph.querySelector(':scope > .pd-in-place')?.remove();
+    };
+    for (const link of chapter.querySelectorAll('.pd-prose a')) {
+        const entry = data[link.textContent.trim()];
+        if (entry === undefined) continue;
+        const [term, says] = entry;
+        say.toggle(link, 'pd-defined', true);
+        if (values.define === 'beneath') {
+            say.listen(link, 'mouseenter', () => {
                 card.textContent = '';
-                card.append(make('b', '', term), ' ' + says);
+                card.append(design.make('b', '', term), ` ${says}`);
                 const box = link.getBoundingClientRect();
-                card.style.left = box.left + scrollX + 'px';
-                card.style.top = box.bottom + scrollY + 6 + 'px';
+                card.style.left = `${box.left + scrollX}px`;
+                card.style.top = `${box.bottom + scrollY + 6}px`;
                 card.classList.add('pa-shown');
             });
-            link.addEventListener('mouseleave', () => card.classList.remove('pa-shown'));
-            link.addEventListener('click', event => {
-                if (document.body.dataset.define !== 'place') return;
+            say.listen(link, 'mouseleave', () => card.classList.remove('pa-shown'));
+        }
+        if (values.define === 'place')
+            say.listen(link, 'click', event => {
                 event.preventDefault();
                 const paragraph = link.closest('.pd-prose');
                 undefine(paragraph);
-                const place = make('div', 'pd-in-place');
-                const name = make('a', 'pd-in-place-term', term);
+                const shown = design.make('div', 'pd-in-place');
+                const name = design.make('a', 'pd-in-place-term', term);
                 name.href = link.href;
-                const back = make('button', 'pd-in-place-close', '\u21a9');
+                const back = design.make('button', 'pd-in-place-close', '\u21a9');
                 back.type = 'button';
                 back.title = 'back to the paragraph';
                 back.setAttribute('aria-label', 'back to the paragraph');
                 back.addEventListener('click', press => { press.preventDefault(); press.stopPropagation(); undefine(paragraph); });
-                place.append(name, ' ' + says + ' ', back);
-                paragraph.append(place);
-                paragraph.classList.add('pa-defining');
+                shown.append(name, ` ${says} `, back);
+                say.insert(shown, 'append', paragraph);
+                say.toggle(paragraph, 'pa-defining', true);
             });
-        }
-        addEventListener('keydown', event => { if (event.key === 'Escape') for (const one of chapter.querySelectorAll('.pa-defining')) { event.preventDefault(); undefine(one); } });
-        const back = make('div', 'pd-glossary');
-        back.id = 'books--glossary';
-        back.append(make('div', 'pd-heading', 'Glossary'));
-        const entries = [...new Map(Object.values(glossary).map(entry => [entry[0], entry])).values()].sort((a, b) => a[0].localeCompare(b[0]));
-        for (const [term, says] of entries) {
-            const line = make('p', 'pd-glossary-entry');
-            line.append(make('span', 'pd-glossary-term', term), ' ' + says);
-            back.append(line);
-        }
-        chapter.append(back);
-        const lastRun = [...(document.querySelector('.pd-book > .pd-container:has(.pa-table-of-contents)')?.querySelectorAll('.pd-section') ?? [])].pop();
-        if (lastRun !== undefined) {
-            const row = make('a', 'pd-glossary-row', 'Glossary');
-            row.href = '#books--glossary';
-            row.addEventListener('click', event => { event.preventDefault(); back.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-            lastRun.after(row);
-        }
-
-
-        const sections = [...chapter.querySelectorAll('.pd-section')].filter(section => section.querySelector('.pd-heading') !== null && !inFigure(section));
-        const tree = document.querySelector('.pd-book > .pd-container:has(.pa-table-of-contents)');
-        const books = [...(tree?.querySelectorAll('.pd-section > .pd-container') ?? [])].find(one => one.querySelector('.pa-content')?.textContent.trim() === 'Books');
-        const index = make('div', 'pd-index');
-        const closed = new Set(JSON.parse(localStorage.getItem('books-design-sections') ?? '[]'));
-        const squareOf = new Map();
-        const bookSquare = signifier('unfold all of Books', () => {
-            for (const section of sections) setSection(section, false);
-            for (const group of groups) fold(group, false);
-        });
-        bookSquare.classList.add('pd-book-signifier');
-        const syncSections = () => {
-            for (const [section, squares] of squareOf) {
-                const shut = section.classList.contains('pa-closed');
-                for (const square of squares) {
-                    square.classList.toggle('pa-absent', shut);
-                    square.setAttribute('aria-expanded', String(!shut));
-                }
-            }
-            bookSquare.classList.toggle('pa-some-absent', (enabled('sections') && closed.size > 0) || groups.some(one => one.bar.classList.contains('pa-folded')));
-        };
-        const setSection = (section, shut) => {
-            const id = section.querySelector('.pd-heading').id;
-            if (shut) closed.add(id);
-            else closed.delete(id);
-            section.classList.toggle('pa-closed', shut);
-            localStorage.setItem('books-design-sections', JSON.stringify([...closed]));
-            syncSections();
-        };
-        const foldSection = section => setSection(section, !section.classList.contains('pa-closed'));
-        for (const section of sections) {
-            const row = make('div', 'pd-index-row');
-            const link = make('a', '', section.querySelector('.pd-heading').textContent.trim());
-            link.href = '#';
-            link.addEventListener('click', event => { event.preventDefault(); section.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-            const square = signifier('fold or unfold ' + link.textContent, () => foldSection(section));
-            const heading = section.querySelector('.pd-heading');
-            section.classList.toggle('pa-closed', closed.has(heading.id));
-            const control = signifier('fold or unfold ' + link.textContent, () => foldSection(section));
-            control.classList.add('pd-section-fold');
-            heading.append(control);
-            squareOf.set(section, [square, control]);
-            row.append(square, link);
-            index.append(row);
-        }
-        if (books !== undefined) {
-            books.after(index);
-            const name = [...books.querySelectorAll('a')].find(one => one.textContent.trim() === 'Books');
-            (books.querySelector('.pd-paragraph') ?? books).append(bookSquare);
-        }
-
-        const plates = document.querySelector('.pd-illustrator .pd-plates');
-        const representations = new Map();
-        const namesOf = word => {
-            if (!representations.has(word)) representations.set(word, [...document.querySelectorAll('.pd-drawing :is(a, span)')].filter(one => one.childElementCount === 0 && one.textContent.trim() === word));
-            return representations.get(word);
-        };
-        const doings = [
-            ['Bookmark', '.pd-ribbon, .pd-annotation-bookmark'],
-            ['Fold', '.pd-figure-tools .pd-signifier, .pd-section-fold, .pd-tool-fold, .pd-index-row > .pd-signifier, .pd-book-signifier'],
-            ['Highlight', '.pd-highlight, .pd-annotation-highlight'],
-            ['Summary', '.pd-tool-summarize, .pa-gisting'],
-            ['Index', '.pd-idea, .pd-thread-chip'],
-            ['Note', '.pd-annotation-note'],
-        ];
-        const representing = target => target instanceof Element && !(paused() && target.closest('.pd-prose')) ? doings.find(([, where]) => target.closest(where) !== null)?.[0] : undefined;
-        let represented;
-        const represent = (word, on) => {
-            for (const one of namesOf(word)) one.classList.toggle('pa-lit-figure', on);
-        };
-        document.addEventListener('mouseover', event => {
-            if (document.body.dataset.lighting !== 'on') return;
-            const word = representing(event.target);
-            if (word === represented) return;
-            if (represented !== undefined) represent(represented, false);
-            represented = word;
-            if (word !== undefined) represent(word, true);
-        });
-        const key = word => word.toLowerCase().replace(/[^a-z ]/gu, '').trim().replace(/s$/u, '');
-        const words = [...chapter.querySelectorAll('.pd-prose a')];
-        const named = [...chapter.querySelectorAll('.pd-drawing .pd-n, .pd-drawing .pd-t, .pd-wireframe .pd-region-name')];
-        const light = (word, on) => {
-            if (document.body.dataset.lighting !== 'on' || (on && paused())) return;
-            for (const one of named) if (key(one.textContent) === word) one.classList.toggle('pa-lit-figure', on);
-            for (const one of words) if (key(one.textContent) === word) one.classList.toggle('pa-lit-word', on);
-        };
-        for (const one of [...words, ...named]) {
-            one.addEventListener('mouseenter', () => light(key(one.textContent), true));
-            one.addEventListener('mouseleave', () => light(key(one.textContent), false));
-        }
-        const ideas = ['three regions', 'said of a writing', 'parallel hierarchy', 'leaves behind', 'kept', 'bookmark', 'journey', 'subclass', 'composition', 'abstraction', 'annotation', 'theme', 'option', 'navigator', 'illustrator', 'margin']
-            .map(name => ({ name, pattern: new RegExp('\\b' + name, 'iu') }))
-            .map(idea => ({ ...idea, trail: prose.filter(one => idea.pattern.test(one.textContent)) }))
-            .filter(idea => idea.trail.length > 1);
-        for (const paragraph of prose) {
-            let marked = 0;
-            for (const idea of ideas.filter(one => one.trail.includes(paragraph)).sort((a, b) => a.trail.length - b.trail.length)) {
-                if (marked === 2) break;
-                const found = idea.pattern.exec(paragraph.textContent);
-                const spans = wrap(paragraph, found.index, found.index + idea.name.length, 'pd-idea');
-                if (spans.some(one => one.closest('a') !== null)) { unwrap(spans); continue; }
-                for (const span of spans) span.addEventListener('click', event => {
-                    if (paused() || document.body.dataset.thread !== 'on') return;
-                    event.preventDefault();
-                    follow(idea, paragraph);
-                });
-                marked += 1;
-            }
-        }
-        const chip = make('div', 'pd-thread-chip');
-        const chipBack = make('button', '', '◁');
-        const chipName = make('b', 'pd-thread-name');
-        const chipCount = make('span', 'pd-thread-count');
-        const chipNext = make('button', '', '▷');
-        const chipStop = make('button', '', '×');
-        chipBack.setAttribute('aria-label', 'the paragraph before');
-        chipNext.setAttribute('aria-label', 'the next paragraph');
-        chipStop.setAttribute('aria-label', 'stop tracing');
-        for (const one of [chipBack, chipNext, chipStop]) one.type = 'button';
-        chip.append(chipBack, chipName, chipCount, chipNext, chipStop);
-        document.body.append(chip);
-        let trail = [];
-        let step = 0;
-        const arrive = move => {
-            const paragraph = trail[step];
-            unfoldFor(paragraph);
-            chipCount.textContent = (step + 1) + ' of ' + trail.length;
-            chipBack.disabled = step === 0;
-            chipNext.disabled = step === trail.length - 1;
-            if (move) paragraph.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        };
-        const follow = (idea, from) => {
-            trail = idea?.trail ?? [];
-            step = Math.max(0, trail.indexOf(from));
-            document.body.classList.toggle('pa-following', trail.length > 0);
-            for (const one of prose) one.classList.toggle('pa-on-thread', trail.includes(one));
-            for (const one of named) one.classList.toggle('pa-thread-figure', idea !== undefined && key(one.textContent) === key(idea.name));
-            if (trail.length === 0) return;
-            chipName.textContent = idea.name;
-            arrive(false);
-        };
-        chipBack.addEventListener('click', () => { step -= 1; arrive(true); });
-        chipNext.addEventListener('click', () => { step += 1; arrive(true); });
-        chipStop.addEventListener('click', () => follow());
-
-        const clean = text => text.replace(/[\u2039\u203a\u00b9]/gu, '').replace(/\s+/gu, ' ').trim();
-        for (const drawing of chapter.querySelectorAll('.pd-drawing')) {
-            const plate = drawing.querySelector('.pd-plate');
-            if (plate === null) continue;
-            const meanings = new Map();
-            const spans = [...plate.querySelectorAll('.pd-art [title]')].filter(one => !/^[\u2500-\u257f\s]+$/u.test(one.textContent));
-            for (const one of spans) if (!meanings.has(clean(one.textContent))) meanings.set(clean(one.textContent), one.getAttribute('title'));
-            if (meanings.size === 0) continue;
-            const aside = make('aside', 'pd-key');
-            aside.append(make('p', 'pd-key-head', 'Key'));
-            for (const [name, says] of meanings) {
-                const row = make('div', 'pd-key-row');
-                row.dataset.name = name;
-                row.append(make('span', 'pd-key-name', name), make('span', 'pd-key-says', says));
-                aside.append(row);
-            }
-            drawing.append(aside);
-            const glow = (name, on) => {
-                for (const one of spans) if (clean(one.textContent) === name) one.classList.toggle('pa-lit-key', on);
-                for (const one of aside.querySelectorAll('.pd-key-row')) if (one.dataset.name === name) one.classList.toggle('pa-lit-key', on);
-            };
-            for (const row of aside.querySelectorAll('.pd-key-row')) {
-                row.addEventListener('mouseenter', () => glow(row.dataset.name, true));
-                row.addEventListener('mouseleave', () => glow(row.dataset.name, false));
-            }
-            for (const one of spans) {
-                one.addEventListener('mouseenter', () => glow(clean(one.textContent), true));
-                one.addEventListener('mouseleave', () => glow(clean(one.textContent), false));
-            }
-        }
-
-        const titleNode = document.getElementById('books');
-        if (titleNode !== null) noteable(titleNode, designName + ' / 1 Books');
-        const firstWords = element => element.textContent.replace(/[☐↺]/gu, '').replace(/\s+/gu, ' ').trim().split(' ').slice(0, 6).join(' ');
-        const writings = [...chapter.querySelectorAll('.pd-heading, .pd-prose, .pd-drawing, .pd-wireframe')].filter(one => !one.matches('.pd-drawing .pd-heading, .pd-wireframe .pd-heading'));
-        writings.forEach((one, at) => {
-            const name = one.matches('.pd-drawing') ? 'Figure ' + (one.querySelector('.pd-plate')?.dataset.drawing ?? '') : one.matches('.pd-wireframe') ? 'Figure The Three Regions' : firstWords(one);
-            noteable(one, designName + ' / ' + (at + 2) + ' ' + name);
-        });
-        const offsetOf = (root, node, offset) => { const range = document.createRange(); range.setStart(root, 0); range.setEnd(node, offset); return range.toString().length; };
-        const keyOf = paragraph => paragraph.textContent.replace(/\s+/gu, ' ').trim().slice(0, 48);
-        const keys = new Map(prose.map(one => [one, keyOf(one)]));
-        const stored = () => { try { return JSON.parse(localStorage.getItem('design-highlights') ?? '{}'); } catch { return {}; } };
-        const marks = new Map();
-        const quoted = paragraph => {
-            const whole = paragraph.textContent.slice(0, paragraph.textContent.length - (paragraph.querySelector('.pd-gist')?.textContent.length ?? 0));
-            let [start, end] = stored()[keys.get(paragraph)];
-            while (start > 0 && whole[start - 1].trim() !== '') start -= 1;
-            while (end < whole.length && whole[end].trim() !== '') end += 1;
-            return whole.slice(start, end).trim();
-        };
-        const annotations = make('div', 'pd-annotations');
-        const annotationsHead = make('div', 'pd-annotations-head');
-        const annotationsTurns = make('span', 'pd-annotations-turns');
-        const annotationsBack = make('button', '', '◁');
-        const annotationsNext = make('button', '', '▷');
-        annotationsBack.type = 'button';
-        annotationsNext.type = 'button';
-        annotationsBack.setAttribute('aria-label', 'the annotation before');
-        annotationsNext.setAttribute('aria-label', 'the next annotation');
-        annotationsTurns.append(annotationsBack, annotationsNext);
-        const narrow = matchMedia('(max-width: 40rem)');
-        const openAnnotations = open => {
-            annotations.classList.toggle('pa-open', open);
-            annotationsSquare.setAttribute('aria-expanded', String(open));
-            annotationsSquare.classList.toggle('pa-absent', !open);
-            edges();
-        };
-        const annotationsSquare = signifier('Annotations', () => openAnnotations(!annotations.classList.contains('pa-open')));
-        annotationsSquare.setAttribute('aria-expanded', 'false');
-        annotationsSquare.classList.add('pa-absent');
-        annotationsHead.append(annotationsSquare, make('span', 'pd-annotations-name', 'Annotations'), annotationsTurns);
-        annotationsHead.addEventListener('click', event => {
-            if (narrow.matches && !event.target.closest('button')) annotationsSquare.click();
-        });
-        const annotationsBody = make('div', 'pd-annotations-body');
-        annotations.append(annotationsHead, annotationsBody);
-        annotations.hidden = true;
-        tree?.append(annotations);
-        tree?.classList.add('pd-two-navigations');
-        tree?.firstElementChild?.classList.add('pd-contents-body');
-        let annotated = [];
-        let ready = false;
-        let here = -1;
-        const edges = () => {
-            for (const one of [tree?.firstElementChild, annotationsBody]) {
-                if (one === null || one === undefined) continue;
-                one.style.setProperty('--above', one.scrollTop > 2 ? '22px' : '0px');
-                one.style.setProperty('--below', one.scrollHeight - one.clientHeight - one.scrollTop > 2 ? '26px' : '0px');
-            }
-        };
-        const follows = (a, b) => a === b ? 0 : a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
-        let held = -1;
-        const boxOf = entry => {
-            const section = entry.at.closest('.pd-section.pa-closed');
-            if (section && enabled('sections')) return section.getBoundingClientRect();
-            const box = entry.place().getBoundingClientRect();
-            return box.width > 0 ? box : (groupOf.get(entry.at)?.bar ?? entry.at).getBoundingClientRect();
-        };
-        const visited = entry => enabled('visit') || entry.kind !== 'bookmark';
-        const turn = by => {
-            const steps = annotated.map((entry, at) => ({ entry, at })).filter(one => visited(one.entry));
-            const standing = steps.findIndex(one => one.at === here);
-            if (standing >= 0) return steps[standing + by]?.at ?? -1;
-            const line = innerHeight * .4;
-            const beyond = steps.filter(one => by > 0 ? boxOf(one.entry).top > line : boxOf(one.entry).top <= line);
-            return (by > 0 ? beyond[0] : beyond.at(-1))?.at ?? -1;
-        };
-        const visit = at => {
-            const entry = annotated[at];
-            if (entry === undefined) return;
-            if (narrow.matches) openAnnotations(false);
-            entry.reveal();
-            const target = entry.place();
-            target.scrollIntoView({ block: entry.kind === 'bookmark' ? 'start' : 'center', behavior: 'smooth' });
-            for (const one of entry.lit()) {
-                one.classList.remove('pa-arrived');
-                void one.offsetWidth;
-                one.classList.add('pa-arrived');
-            }
-            held = at;
-            stand(at);
-        };
-        const stand = at => {
-            here = at;
-            annotated.forEach((entry, one) => entry.row.classList.toggle('pa-here', one === at));
-            annotationsTurns.hidden = annotated.filter(visited).length < 2;
-            annotationsBack.disabled = turn(-1) === -1;
-            annotationsNext.disabled = turn(1) === -1;
-            const row = annotated[at]?.row;
-            if (row === undefined || annotationsBody.matches(':hover')) return;
-            const top = row.getBoundingClientRect().top - annotationsBody.getBoundingClientRect().top + annotationsBody.scrollTop;
-            if (top - 26 < annotationsBody.scrollTop || top + row.offsetHeight + 26 > annotationsBody.scrollTop + annotationsBody.clientHeight) annotationsBody.scrollTo({ top: top - annotationsBody.clientHeight * .4, behavior: 'smooth' });
-        };
-        const unfoldFor = paragraph => {
-            const section = paragraph.closest('.pd-section.pa-closed');
-            if (section && enabled('sections')) setSection(section, false);
-            const group = groupOf.get(paragraph);
-            if (group !== undefined && group.bar.classList.contains('pa-folded')) fold(group, false);
-        };
-        const gather = () => {
-            if (!ready) return;
-            const marked = groups.find(one => one.ribbon.classList.contains('pa-set'));
-            const chosen = prose.filter(one => marks.has(one)).map(paragraph => ({
-                kind: 'highlight',
-                text: quoted(paragraph),
-                at: paragraph,
-                reveal: () => { unfoldFor(paragraph); ungist(); },
-                place: () => marks.get(paragraph)[0],
-                lit: () => marks.get(paragraph),
-                remove: () => highlight(paragraph),
-            }));
-            const kept = designNotes.all();
-            const noted = [...chapter.querySelectorAll('.pd-noteable')].map(writing => ({ writing, square: writing.querySelector(':scope > .pd-design-square') })).filter(one => one.square !== null).map(one => ({ ...one, text: kept[one.square.getAttribute('aria-label').slice('a note on '.length)] ?? '' })).filter(one => one.text.trim() !== '').map(({ writing, square, text }) => ({
-                kind: 'note',
-                text: text.replace(/\s+/gu, ' ').trim(),
-                at: writing,
-                reveal: () => {
-                    unfoldFor(writing);
-                    if (enabled('visit')) {
-                        showNote.get(square)?.();
-                    }
-                },
-                place: () => enabled('visit') && !writing.nextElementSibling.hidden ? writing.nextElementSibling : writing,
-                lit: () => [square],
-            }));
-            annotated = [...chosen, ...noted].sort((a, b) => follows(a.at, b.at));
-            if (marked !== undefined) annotated.unshift({ kind: 'bookmark', text: marked.caption, at: marked.bar, reveal: () => { unfoldFor(marked.bar); if (enabled('visit') && marked.bar.classList.contains('pa-folded')) fold(marked, false); }, place: () => marked.bar, lit: () => [marked.ribbon], remove: () => bookmark() });
-            annotationsBody.textContent = '';
-            held = -1;
-            let section;
-            annotated.forEach((entry, at) => {
-                const heading = entry.kind === 'bookmark' ? '' : entry.at.closest('.pd-section')?.querySelector('.pd-heading')?.textContent.trim() ?? 'Books';
-                if (heading !== '' && heading !== section) { annotationsBody.append(make('p', 'pd-annotations-section', heading)); section = heading; }
-                const row = make('div', 'pd-annotation pd-annotation-' + entry.kind);
-                const go = make('button', 'pd-annotation-go');
-                go.type = 'button';
-                const mark = make('span', 'pd-annotation-mark');
-                if (entry.kind === 'bookmark') mark.innerHTML = ribbonDrawing;
-                const words = make('span', 'pd-annotation-text');
-                const figure = entry.kind === 'bookmark' ? /^(Figure \d+)\s+/u.exec(entry.text) : null;
-                if (figure !== null) words.append(make('span', 'pd-annotation-figure', figure[1]));
-                words.append(entry.text.slice(figure === null ? 0 : figure[0].length));
-                go.append(mark, words);
-                go.addEventListener('click', () => visit(at));
-                row.append(go);
-                if (entry.remove !== undefined) {
-                    const away = make('button', 'pd-annotation-away', '×');
-                    away.type = 'button';
-                    away.title = 'Remove';
-                    away.setAttribute('aria-label', 'remove this ' + entry.kind);
-                    away.addEventListener('click', () => { entry.remove(); refreshTools(); });
-                    row.append(away);
-                }
-                entry.row = row;
-                annotationsBody.append(row);
-            });
-            annotations.hidden = annotated.length === 0;
-            locate();
-            edges();
-        };
-        const locate = () => {
-            if (held >= 0 && held < annotated.length) { stand(held); return; }
-            let found = -1;
-            let nearest = Infinity;
-            annotated.forEach((entry, at) => {
-                const box = boxOf(entry);
-                if (box.bottom < 0 || box.top > innerHeight) return;
-                const far = Math.abs(box.top - innerHeight * .4);
-                if (far < nearest) { nearest = far; found = at; }
-            });
-            stand(found);
-        };
-        for (const kind of ['wheel', 'touchmove', 'keydown']) addEventListener(kind, event => { if (!annotations.contains(event.target)) held = -1; }, { passive: true });
-        let locating;
-        addEventListener('scroll', () => { cancelAnimationFrame(locating); locating = requestAnimationFrame(locate); }, { passive: true });
-        for (const one of [tree?.firstElementChild, annotationsBody]) one?.addEventListener('scroll', edges, { passive: true });
-        addEventListener('resize', edges);
-        annotationsBack.addEventListener('click', () => visit(turn(-1)));
-        annotationsNext.addEventListener('click', () => visit(turn(1)));
-        document.addEventListener('design-noted', () => gather());
-        const highlight = (paragraph, start, end) => {
-            unwrap(marks.get(paragraph) ?? []);
-            marks.delete(paragraph);
-            const all = stored();
-            if (start === undefined) delete all[keys.get(paragraph)];
-            else {
-                marks.set(paragraph, wrap(paragraph, start, end, 'pd-highlight'));
-                all[keys.get(paragraph)] = [start, end];
-            }
-            localStorage.setItem('design-highlights', JSON.stringify(all));
-            gather();
-        };
-        const saved = stored();
-        for (const paragraph of prose) {
-            const range = saved[keys.get(paragraph)];
-            if (range !== undefined) highlight(paragraph, range[0], range[1]);
-        }
-        document.addEventListener('mouseup', () => {
-            if (!enabled('highlight') || paused() || document.body.dataset.interactive !== 'on') return;
-            const selection = getSelection();
-            if (selection === null || selection.isCollapsed || selection.rangeCount === 0) return;
-            const range = selection.getRangeAt(0);
-            const paragraph = prose.find(one => one.contains(range.startContainer) && one.contains(range.endContainer));
-            if (paragraph === undefined || range.startContainer.parentElement?.closest('.pd-gist') || range.endContainer.parentElement?.closest('.pd-gist')) return;
-            const at = [offsetOf(paragraph, range.startContainer, range.startOffset), offsetOf(paragraph, range.endContainer, range.endOffset)];
-            if (heldSummary) return;
-            selected = true;
-            const now = stored()[keys.get(paragraph)];
-            if (now !== undefined && now[0] === at[0] && now[1] === at[1]) highlight(paragraph);
-            else highlight(paragraph, at[0], at[1]);
-            selection.removeAllRanges();
-            refreshTools();
-        });
-
-        let peeking, pending, origin;
-        let selected = false;
-        let heldSummary = false;
-        const cancelHold = () => {
-            clearTimeout(pending);
-            origin = undefined;
-        };
-        const ungist = () => {
-            cancelHold();
-            if (!peeking) return;
-            peeking.classList.remove('pa-gisting');
-            peeking.querySelector('.pd-gist')?.remove();
-            peeking = undefined;
-        };
-        const fitGist = () => {
-            if (!peeking) return;
-            const gist = peeking.querySelector('.pd-gist');
-            const last = Array.from(gist.firstChild.getClientRects()).at(-1);
-            if (!last) return;
-            const box = gist.getBoundingClientRect();
-            const line = parseFloat(getComputedStyle(gist).lineHeight);
-            const middle = (last.top + last.bottom) / 2;
-            const above = Math.floor((middle - box.top) / line) * line;
-            const through = last.right - box.left + parseFloat(getComputedStyle(gist).fontSize) / 4;
-            gist.style.setProperty('--carry', (through - box.width) + 'px');
-            gist.style.setProperty('--above', above + 'px');
-            gist.style.setProperty('--through', through + 'px');
-        };
-        addEventListener('resize', fitGist);
-        const peek = paragraph => {
-            if (!enabled('interactive') || !enabled('hold') || paused() || !gists.has(paragraph) || peeking) return;
-            cancelHold();
-            heldSummary = true;
-            peeking = paragraph;
-            const gist = make('div', 'pd-gist');
-            gist.append(make('span', 'pd-gist-part', gists.get(paragraph).join(' ')));
-            paragraph.append(gist);
-            paragraph.classList.add('pa-gisting');
-            fitGist();
-        };
-        document.addEventListener('pointerdown', event => {
-            selected = heldSummary = false;
-            ungist();
-            if (event.button !== 0 || !event.isPrimary || !enabled('hold') || paused() || event.target.closest('button, textarea')) return;
-            const paragraph = event.target.closest('.pd-prose');
-            if (!gists.has(paragraph)) return;
-            origin = event;
-            pending = setTimeout(() => {
-                if (getSelection().isCollapsed) peek(paragraph);
-            }, 260);
-        }, true);
-        addEventListener('pointermove', event => {
-            if (origin && Math.hypot(event.clientX - origin.clientX, event.clientY - origin.clientY) > 4) cancelHold();
-        });
-        addEventListener('pointerup', ungist, true);
-        addEventListener('pointercancel', ungist, true);
-        addEventListener('blur', ungist);
-        document.addEventListener('visibilitychange', ungist);
-        chapter.addEventListener('click', event => {
-            if (!enabled('interactive') || paused()) return;
-            const paragraph = event.target.closest('.pd-prose');
-            if (!paragraph || event.target.closest('button, textarea')) return;
-            if (heldSummary || selected || !getSelection().isCollapsed) {
+    }
+    if (values.define === 'place')
+        say.listen(document, 'keydown', event => {
+            if (event.key !== 'Escape') return;
+            for (const one of chapter.querySelectorAll('.pa-defining')) {
                 event.preventDefault();
-                event.stopPropagation();
-                return;
+                undefine(one);
             }
-            if (event.target.closest('.pd-highlight')) highlight(paragraph);
-            else return;
-            event.preventDefault();
-            event.stopPropagation();
-            refreshTools();
-        }, true);
-        const ribbonDrawing = '<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M1.5 1.2h9v13.2L6 11.2l-4.5 3.2z"/></svg>';
-        const bookmark = group => {
-            const was = groups.find(one => one.ribbon.classList.contains('pa-set'));
-            was?.ribbon.classList.remove('pa-set');
-            was?.ribbon.setAttribute('aria-pressed', 'false');
-            if (group === undefined || was === group) localStorage.removeItem('design-bookmark');
-            else {
-                group.ribbon.classList.add('pa-set');
-                group.ribbon.setAttribute('aria-pressed', 'true');
-                localStorage.setItem('design-bookmark', group.name);
-            }
-            gather();
-        };
-        const folded = (() => { try { return new Set(JSON.parse(localStorage.getItem('design-folded') ?? '[]')); } catch { return new Set(); } })();
-        const groups = [];
-        const groupOf = new Map();
-        const fold = (group, on) => {
-            group.bar.classList.toggle('pa-folded', on);
-            for (const one of [group.figure, ...group.members]) one.classList.toggle('pa-folded-away', on);
-            group.square.classList.toggle('pa-absent', on);
-            group.square.setAttribute('aria-expanded', String(!on));
-            if (on) folded.add(group.name);
-            else folded.delete(group.name);
-            localStorage.setItem('design-folded', JSON.stringify([...folded]));
-            syncSections();
-        };
-        for (const figureNode of chapter.querySelectorAll('.pd-drawing, .pd-wireframe')) {
-            const wire = figureNode.matches('.pd-wireframe');
-            const name = wire ? 'The Three Regions' : figureNode.querySelector('.pd-plate')?.dataset.drawing ?? '';
-            const caption = wire ? 'The Three Regions' : (() => { const node = figureNode.querySelector('.pd-caption'); if (node === null) return name; const label = node.querySelector('.pd-label')?.textContent ?? ''; return (label + ' ' + node.textContent.slice(label.length)).replace(/\s+/gu, ' ').trim(); })();
-            const members = [];
-            let next = figureNode.nextElementSibling;
-            while (next !== null && !next.matches('.pd-drawing, .pd-wireframe, .pd-heading, .pd-section, .pd-glossary, .pd-fold-bar')) {
-                members.push(next);
-                next = next.nextElementSibling;
-            }
-            const bar = make('div', 'pd-fold-bar');
+        });
+    const glossary = design.make('div', 'pd-glossary');
+    glossary.id = `${design.chapter}--glossary`;
+    glossary.append(design.make('div', 'pd-heading', 'Glossary'));
+    const entries = [...new Map(Object.values(data).map(entry => [entry[0], entry])).values()].sort((a, b) => a[0].localeCompare(b[0]));
+    for (const [term, says] of entries) {
+        const line = design.make('p', 'pd-glossary-entry');
+        line.append(design.make('span', 'pd-glossary-term', term), ` ${says}`);
+        glossary.append(line);
+    }
+    say.insert(glossary, 'append', chapter);
+    const lastRun = [...(document.querySelector('.pd-book > .pd-container:has(.pa-table-of-contents)')?.querySelectorAll('.pd-section') ?? [])].pop();
+    if (lastRun === undefined) return;
+    const row = design.make('a', 'pd-glossary-row', 'Glossary');
+    row.href = `#${glossary.id}`;
+    row.addEventListener('click', event => { event.preventDefault(); glossary.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+    say.insert(row, 'after', lastRun);
+});
+</script>
+<script data-part="stage">
+(() => {
+    const { name, title, stands, features, make } = design;
+    const framed = window.top !== window;
+    const device = new URLSearchParams(location.search).get('device') ?? 'desktop';
+    const controls = features.filter(one => one.state === 'trial').flatMap(one => one.controls);
+    const defaults = Object.fromEntries(controls.map(control => [control.id, control.value]));
+    const kept = () => { try { return JSON.parse(sessionStorage.getItem('design-state') ?? '{}'); } catch { return {}; } };
+    const keep = state => sessionStorage.setItem('design-state', JSON.stringify(state));
 
-            const group = { name, figure: figureNode, members, bar, square: undefined };
-            group.square = signifier('fold or unfold ' + name, () => fold(group, !bar.classList.contains('pa-folded')));
-            group.caption = caption;
-            group.ribbon = make('button', 'pd-ribbon');
-            group.ribbon.type = 'button';
-            group.ribbon.title = 'Bookmark';
-            group.ribbon.setAttribute('aria-label', 'bookmark ' + name);
-            group.ribbon.innerHTML = ribbonDrawing;
-            group.ribbon.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); bookmark(group); });
-            const tools = make('div', 'pd-figure-tools');
-            tools.append(group.ribbon, group.square);
-            group.square.setAttribute('aria-expanded', 'true');
-            bar.append(make('span', 'pd-fold-title', caption), tools);
-            figureNode.before(bar);
-            groups.push(group);
-            groupOf.set(figureNode, group);
-            for (const one of members) if (one.matches('.pd-prose')) groupOf.set(one, group);
-            if (folded.has(name)) fold(group, true);
-        }
-
-        plates?.addEventListener('click', event => {
-            if (!enabled('interactive') || event.defaultPrevented) return;
-            const plate = event.target.closest('.pd-plate[data-drawing]');
-            if (!plate || event.target.closest('textarea, button:not(.pd-to-figure), a:not(.pd-on)')) return;
-            if (event.detail && !getSelection().isCollapsed && plate.contains(getSelection().anchorNode)) return;
-            const group = groups.find(one => one.name === plate.dataset.drawing);
-            if (!group) return;
-            event.preventDefault();
-            unfoldFor(group.figure);
-            group.figure.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-        });
-        const headings = [document.getElementById('books'), ...chapter.querySelectorAll('.pd-section .pd-heading')].filter(one => one !== null && !inFigure(one));
-        for (const one of headings) one.addEventListener('click', event => { if (event.target.closest('button, textarea') === null) event.preventDefault(); });
-        const under = writing => prose.includes(writing) ? [writing] : writing.id === 'books' ? prose : prose.filter(one => writing.closest('.pd-section')?.contains(one));
-        const groupsUnder = writing => [...new Set(under(writing).map(one => groupOf.get(one)).filter(one => one !== undefined))];
-        const ptools = make('div', 'pd-ptools');
-        let toolsOn;
-        let showing;
-        let hiding;
-        let overTools = false;
-        const toolLabel = make('span', 'pd-ptools-label');
-        const ptool = (name, verb, label, run) => {
-            const button = make('button', 'pd-tool pd-tool-' + name);
-            button.type = 'button';
-            button.title = verb;
-            button.setAttribute('aria-label', label);
-            button.addEventListener('mousedown', event => event.preventDefault());
-            button.addEventListener('mouseenter', () => { toolLabel.textContent = verb; });
-            button.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); run(button); });
-            ptools.append(button);
-            return button;
-        };
-        const setPaused = off => {
-            document.body.classList.toggle('pa-paused', off);
-            switchButton.classList.toggle('pa-absent', off);
-            switchButton.setAttribute('aria-checked', String(!off));
-            switchButton.title = off ? 'Turn paragraph interactions on' : 'Turn paragraph interactions off';
-            toolLabel.textContent = '';
-            if (!off) return;
-
-            ungist();
-            follow();
-            for (const paragraph of prose) paragraph.classList.remove('pa-focusing');
-        };
-        const switchButton = signifier('Paragraph interactions', () => {
-            setPaused(!paused());
-            localStorage.setItem('books-design-paragraphs', paused() ? 'off' : 'on');
-        });
-        switchButton.setAttribute('role', 'switch');
-        switchButton.addEventListener('mouseenter', () => { toolLabel.textContent = paused() ? 'Turn on' : 'Turn off'; });
-        const summarizeButton = ptool('summarize', 'Hold for summary', 'hold for a summary', () => {});
-        summarizeButton.addEventListener('pointerdown', event => {
-            if (event.button !== 0) return;
-            summarizeButton.setPointerCapture(event.pointerId);
-            peek(toolsOn);
-        });
-        summarizeButton.addEventListener('lostpointercapture', ungist);
-        summarizeButton.addEventListener('keydown', event => {
-            if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); peek(toolsOn); }
-        });
-        summarizeButton.addEventListener('keyup', ungist);
-        summarizeButton.addEventListener('blur', ungist);
-        const foldButton = ptool('fold', 'Fold', 'fold its figures, or unfold them', () => {
-            const own = groupsUnder(toolsOn);
-            const on = !own.every(one => one.bar.classList.contains('pa-folded'));
-            for (const group of own) fold(group, on);
-            refreshTools();
-        });
-        const focusButton = ptool('focus', 'Focus', 'focus on one sentence at a time, in every paragraph', () => {
-            const on = document.body.dataset.focus !== 'on';
-            document.body.dataset.focus = on ? 'on' : 'off';
-            localStorage.setItem('design-focus', on ? 'on' : 'off');
-            focusButton.classList.toggle('pa-on', on);
-        });
-        ptools.append(toolLabel);
-        ptools.addEventListener('mouseleave', () => { toolLabel.textContent = ''; });
-        const refreshTools = () => {
-            if (toolsOn === undefined) return;
-            if (enabled('switch') && prose.includes(toolsOn)) { if (!switchButton.isConnected) ptools.prepend(switchButton); }
-            else switchButton.remove();
-            summarizeButton.hidden = !enabled('hold') || !gists.has(toolsOn);
-            foldButton.hidden = !headings.includes(toolsOn) || groupsUnder(toolsOn).length === 0;
-            foldButton.classList.toggle('pa-on', !foldButton.hidden && groupsUnder(toolsOn).every(one => one.bar.classList.contains('pa-folded')));
-            focusButton.hidden = toolsOn.id !== 'books';
-            if (ptools.classList.contains('pa-shown')) placeTools(toolsOn);
-        };
-        document.body.dataset.focus = localStorage.getItem('design-focus') === 'on' ? 'on' : 'off';
-        focusButton.classList.toggle('pa-on', document.body.dataset.focus === 'on');
-        document.body.append(ptools);
-        const lastText = paragraph => {
-            const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-            let found = null;
-            for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) if (node.textContent.trim() !== '' && node.parentElement.closest('button, .pd-gist') === null) found = node;
-            return found;
-        };
-        const placeTools = paragraph => {
-            const margin = enabled('margin') && prose.includes(paragraph);
-            ptools.classList.toggle('pa-margin-tools', margin);
-            if (margin) {
-                const note = paragraph.querySelector(':scope > .pd-design-square').getBoundingClientRect();
-                ptools.style.left = note.left + note.width / 2 - 13 + scrollX + 'px';
-                ptools.style.top = note.bottom + scrollY + 'px';
-                return;
-            }
-            const node = lastText(paragraph);
-            if (node === null) return;
-            const range = document.createRange();
-            range.selectNodeContents(node);
-            const lines = [...range.getClientRects()].filter(one => one.width > 0);
-            const last = lines[lines.length - 1];
-            if (last === undefined) return;
-            if (enabled('switch') && prose.includes(paragraph) && last.right + 150 > paragraph.getBoundingClientRect().right) {
-                ptools.style.left = Math.max(4, paragraph.getBoundingClientRect().right - 150) + scrollX + 'px';
-                ptools.style.top = last.bottom + 2 + scrollY + 'px';
-                return;
-            }
-            ptools.style.left = last.right + 8 + scrollX + 'px';
-            ptools.style.top = last.top + (last.height - ptools.offsetHeight) / 2 + scrollY + 'px';
-        };
-        const showTools = paragraph => {
-            if (document.body.dataset.interactive !== 'on') return;
-            if (paused() && !prose.includes(paragraph)) { dismissTools(); return; }
-            if (overTools && toolsOn !== paragraph) return;
-            clearTimeout(hiding);
-            clearTimeout(showing);
-            if (toolsOn === paragraph && paragraph.classList.contains('pa-tools')) { positionTools(); return; }
-            showing = setTimeout(() => {
-                toolsOn?.classList.remove('pa-tools');
-                toolsOn = paragraph;
-                toolsOn.classList.add('pa-tools');
-                refreshTools();
-                placeTools(paragraph);
-                ptools.classList.toggle('pa-shown', !prose.includes(paragraph) || enabled('switch') || (enabled('hold') && gists.has(paragraph)));
-            }, toolsOn === paragraph ? 0 : 120);
-        };
-        const dismissTools = () => {
-            ptools.classList.remove('pa-shown');
-            toolsOn?.classList.remove('pa-tools');
-            toolLabel.textContent = '';
-        };
-        const hideTools = () => {
-            clearTimeout(showing);
-            clearTimeout(hiding);
-            hiding = setTimeout(() => { if (!overTools) dismissTools(); }, 400);
-        };
-        for (const paragraph of [titleNode, ...prose]) {
-            paragraph.addEventListener('mouseenter', () => showTools(paragraph));
-            paragraph.addEventListener('mouseleave', hideTools);
-        }
-        ptools.addEventListener('mouseenter', () => { overTools = true; clearTimeout(hiding); clearTimeout(showing); });
-        ptools.addEventListener('focusin', () => clearTimeout(hiding));
-        ptools.addEventListener('focusout', hideTools);
-        ptools.addEventListener('mouseleave', () => { overTools = false; hideTools(); });
-        const positionTools = () => {
-            if (ptools.classList.contains('pa-shown') && toolsOn !== undefined) {
-                if (toolsOn.offsetWidth) placeTools(toolsOn);
-                else dismissTools();
-            }
-        };
-        addEventListener('scroll', positionTools, { passive: true });
-        addEventListener('resize', positionTools);
-
-        ready = true;
-        const ribboned = groups.find(one => one.name === localStorage.getItem('design-bookmark'));
-        if (ribboned !== undefined) bookmark(ribboned);
-        syncSections();
-        gather();
+    const mount = () => {
+        const chapter = document.getElementById(design.chapter)?.closest('.pd-chapter') ?? document.querySelector('.pd-chapter');
+        const inFigure = element => element.closest('.pd-figure, .pd-drawing, .pd-wireframe, .pd-looks') !== null;
+        const prose = [...chapter.querySelectorAll('.pd-paragraph')].filter(one => !inFigure(one));
+        for (const one of prose) one.classList.add('pd-prose');
+        design.notes(chapter);
+        const expressed = new Map();
+        const valuesOf = (feature, state) => Object.fromEntries(feature.controls.map(control => [control.id, state[control.id] ?? control.value]));
+        const on = (feature, values) => feature.state === 'in' || feature.controls.some(control => values[control.id] !== control.value);
         return {
             apply: state => {
-                for (const control of knobs.controls) {
-                    const value = state[control.id];
-                    document.body.dataset[control.id] = control.type === 'toggle' ? (value ? 'on' : 'off') : value;
+                for (const feature of features) {
+                    const values = valuesOf(feature, state);
+                    const wanted = on(feature, values);
+                    const said = JSON.stringify(values);
+                    const now = expressed.get(feature);
+                    if (now !== undefined && (!wanted || now.said !== said)) {
+                        now.say.withdraw();
+                        expressed.delete(feature);
+                    }
+                    if (!wanted || expressed.has(feature)) continue;
+                    const say = design.say();
+                    feature.express({ chapter, prose, data: feature.data, template: () => design.template(feature.id) }, say, values);
+                    expressed.set(feature, { said, say });
                 }
-                syncSections();
-                ungist();
-                clearTimeout(showing);
-                dismissTools();
-                overTools = false;
-                switchButton.remove();
-                if (enabled('switch') || paused()) setPaused(state.interactive && enabled('switch') && localStorage.getItem('books-design-paragraphs') === 'off');
-                if (!state.thread) follow();
-                requestAnimationFrame(place);
-                requestAnimationFrame(() => { locate(); edges(); });
-            },
-            forget: () => {
-                bookmark();
-                for (const paragraph of prose) highlight(paragraph);
-                for (const group of groups) fold(group, false);
-                for (const section of sections) setSection(section, false);
-                ungist();
             },
         };
     };
@@ -2420,44 +1855,45 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
         adjust.append(make('p', 'pd-adjust-title', 'Adjust'));
         const whole = make('div', 'pd-adjust-whole', 'Design notes');
         adjust.append(whole);
-        noteable(whole, designName);
+        design.noteable(whole, name);
+        const settled = features.filter(one => one.state === 'in');
+        if (settled.length > 0) adjust.append(make('h4', '', 'In the design'));
+        for (const feature of settled) {
+            const row = make('div', 'pd-adjust-in');
+            row.append(make('span', '', feature.label), make('small', '', feature.note));
+            adjust.append(row);
+            design.noteable(row, `${name} / In: ${feature.label}`);
+        }
         const options = make('div', 'pd-adjust-options');
         const inputs = new Map();
-        const switches = make('div', 'pd-reading-controls');
-        const same = option => knobs.controls.every(control => state[control.id] === ({ ...defaults, ...option.set })[control.id]);
+        const offered = [{ id: 'as-it-stands', label: `${title} as it stands`, note: stands, set: {} }, ...features.filter(one => one.state === 'trial').flatMap(one => one.options)];
+        const same = option => controls.every(control => state[control.id] === ({ ...defaults, ...option.set })[control.id]);
         const show = () => {
-            switches.hidden = !state.interactive;
-            for (const button of options.querySelectorAll('button[data-option]')) button.setAttribute('aria-pressed', String(same(knobs.options.find(one => one.id === button.dataset.option))));
+            for (const button of options.querySelectorAll('button[data-option]')) button.setAttribute('aria-pressed', String(same(offered.find(one => one.id === button.dataset.option))));
             for (const [id, input] of inputs) {
                 if (input.type === 'checkbox') input.checked = Boolean(state[id]);
                 else input.value = state[id];
-                if (id === 'index') input.disabled = !state.sections;
-                if (id === 'hover') input.disabled = !state.thread;
-                if (id === 'shapes') input.disabled = !state.margin;
-                if (id === 'fine') input.disabled = !state.margin || !state.shapes;
             }
         };
         const set = next => { state = next; keep(state); page.apply(state); show(); };
-        let group;
-        for (const option of knobs.options) {
-            if (option.group !== group) { options.append(make('h4', '', option.group)); group = option.group; }
+        options.append(make('h4', '', 'The page'));
+        for (const option of offered) {
             const button = make('button', '', option.label);
             button.type = 'button';
             button.dataset.option = option.id;
             button.append(make('small', '', option.note));
             button.addEventListener('click', () => set({ ...defaults, ...option.set }));
-            const optionRow = make('div', 'pd-option-row');
-            optionRow.append(button);
-            options.append(optionRow);
-            noteable(optionRow, designName + ' / Option: ' + option.label);
-            if (option.id === 'reading') options.append(switches);
+            const row = make('div', 'pd-option-row');
+            row.append(button);
+            options.append(row);
+            design.noteable(row, `${name} / Option: ${option.label}`);
         }
-        adjust.append(options, make('h4', '', 'Controls'));
-        for (const control of knobs.controls) {
-            if (control.id === 'interactive') continue;
+        adjust.append(options);
+        if (controls.length > 0) adjust.append(make('h4', '', 'Controls'));
+        for (const control of controls) {
             const row = make('div', 'pd-adjust-control');
             const label = make('label', '', control.label);
-            label.htmlFor = 'adjust-' + control.id;
+            label.htmlFor = `adjust-${control.id}`;
             row.append(label);
             let input;
             if (control.type === 'toggle') {
@@ -2466,19 +1902,18 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
                 input.addEventListener('change', () => set({ ...state, [control.id]: input.checked }));
             } else {
                 input = make('select');
-                for (const [value, label] of control.choices) { const choice = make('option', '', label); choice.value = value; input.append(choice); }
+                for (const [value, said] of control.choices) { const choice = make('option', '', said); choice.value = value; input.append(choice); }
                 input.addEventListener('change', () => set({ ...state, [control.id]: input.value }));
             }
             input.id = label.htmlFor;
             inputs.set(control.id, input);
             row.append(input);
-            (control.type === 'toggle' ? switches : adjust).append(row);
-            noteable(row, designName + ' / Control: ' + control.label);
+            adjust.append(row);
+            design.noteable(row, `${name} / Control: ${control.label}`);
         }
         const actions = make('div', 'pd-adjust-actions');
         const action = (label, run) => { const button = make('button', '', label); button.type = 'button'; button.addEventListener('click', run); actions.append(button); };
         action('As it stands', () => set({ ...defaults }));
-        action('Forget my marks', () => page.forget());
         action('Copy settings', () => navigator.clipboard?.writeText(JSON.stringify(state)));
         adjust.append(actions);
         holder.append(adjust);
@@ -2487,7 +1922,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
     };
 
     if (framed) {
-        const page = setup();
+        const page = mount();
         window.designPage = page;
         page.apply({ ...defaults, ...kept() });
         addEventListener('keydown', event => window.parent.designPreviewKey?.(event));
@@ -2497,40 +1932,40 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
     const sizes = { desktop: [1536, 864], tablet: [820, 1180], phone: [390, 844] };
     let current = sizes[device] === undefined ? 'desktop' : device;
     let previewing = false;
-    document.documentElement.classList.add('pa-staged', 'pa-' + current);
+    document.documentElement.classList.add('pa-staged', `pa-${current}`);
     const bar = make('div', 'pd-stage-bar');
-    bar.append(make('span', 'pd-stage-name', 'Books, a design'));
+    bar.append(make('span', 'pd-stage-name', `${title}, a design`));
     const deviceGroup = make('span', 'pd-devices-bar');
     bar.append(deviceGroup);
     const stage = make('div', 'pd-stage');
     const inner = make('iframe');
     inner.title = 'the design';
-    inner.src = location.pathname + '?frame' + location.hash;
+    inner.src = `${location.pathname}?frame${location.hash}`;
     stage.append(inner);
     const hint = make('div', 'pd-escape', 'Esc to return to the design');
     const fit = () => {
         const full = previewing && current === 'desktop';
         const [width, height] = full ? [stage.clientWidth, stage.clientHeight] : sizes[current];
-        inner.style.width = width + 'px';
-        inner.style.height = height + 'px';
+        inner.style.width = `${width}px`;
+        inner.style.height = `${height}px`;
         const room = previewing ? 0 : 64;
         const scale = full ? 1 : Math.min(1, (stage.clientHeight - room) / height, (stage.clientWidth - room) / width);
-        inner.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+        inner.style.transform = `translate(-50%, -50%) scale(${scale})`;
     };
     const deviceButtons = [];
-    for (const name of ['desktop', 'tablet', 'phone']) {
-        const button = make('button', 'pd-device pd-' + name);
+    for (const one of ['desktop', 'tablet', 'phone']) {
+        const button = make('button', `pd-device pd-${one}`);
         button.type = 'button';
-        button.setAttribute('aria-label', name);
-        button.title = name[0].toUpperCase() + name.slice(1);
-        button.setAttribute('aria-pressed', String(name === current));
+        button.setAttribute('aria-label', one);
+        button.title = one[0].toUpperCase() + one.slice(1);
+        button.setAttribute('aria-pressed', String(one === current));
         button.addEventListener('click', () => {
-            document.documentElement.classList.remove('pa-' + current);
-            current = name;
-            document.documentElement.classList.add('pa-' + current);
-            for (const one of deviceButtons) one.setAttribute('aria-pressed', String(one === button));
+            document.documentElement.classList.remove(`pa-${current}`);
+            current = one;
+            document.documentElement.classList.add(`pa-${current}`);
+            for (const other of deviceButtons) other.setAttribute('aria-pressed', String(other === button));
             const next = new URL(location.href);
-            next.searchParams.set('device', name);
+            next.searchParams.set('device', one);
             history.replaceState(null, '', next.href);
             fit();
         });
@@ -2563,9 +1998,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
     let ready;
     const loaded = new Promise(done => { ready = done; });
     inner.addEventListener('load', () => ready());
-    panel({
-        apply: state => loaded.then(() => inner.contentWindow.designPage?.apply(state)),
-        forget: () => loaded.then(() => inner.contentWindow.designPage?.forget()),
-    }, document.body);
+    panel({ apply: state => loaded.then(() => inner.contentWindow.designPage?.apply(state)) }, document.body);
 })();
-</script></body></html>
+</script>
+</body></html>

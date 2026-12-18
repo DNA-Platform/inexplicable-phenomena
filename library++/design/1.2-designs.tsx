@@ -1,7 +1,8 @@
-import { Append, Means, Paragraph, Title } from '@dna-platform/public';
+import { Append, Heading, Means, Paragraph, Section, Title } from '@dna-platform/public';
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Hierarchy, ObjectModel } from '../reference/2.3.1-on-object-models~code.tsx';
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
+import { Drawing } from '../reference/2.3.3-on-abstractions~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -34,6 +35,27 @@ export const chapter = () => (
         <Paragraph>
             Design Book or Sketchbook, Sketch or Screen, Object Model or Class Hierarchy are open.
         </Paragraph>
+        <Section>
+            <Heading>How a Sketch Is Ordered</Heading>
+            <Drawing name="Sketch">
+                A Sketch, in the order it is written
+            </Drawing>
+            <Paragraph>
+                A Sketch is one HTML file beside the chapter it designs, ordered so that a feature can be finished, folded into the design or dropped without touching any other. The page comes first, captured from the library and never edited; then the core and the notes; then one block for each feature, in the order the features came; and last the stage, with its devices, its panel and its preview. The <Means>$[[ design of Books ]]( ./Books )</Means> is written this way and is the one to copy.
+            </Paragraph>
+            <Drawing name="Feature">
+                A feature, one block that can be withheld or deleted whole
+            </Drawing>
+            <Paragraph>
+                A feature is said of the page the way <Means>$[[ an annotation is said of its writing ]]( Public / A Type Draws Through a Layer or Its Note )</Means>, and never written into it. Every attribute, class, element and listener it adds goes through the core, which keeps a note of each, so a feature that is <Means>$[[ withheld ]]( Public / A Family Regulates by Expression )</Means> takes back all it said, and one that is deleted leaves nothing behind. Its rules are gated on what it says of the page, never on an off, since a rule that hides only on an off shows again the moment its control is gone. A feature listens at the document or below and the stage at the window, so a feature always hears a key first.
+            </Paragraph>
+            <Drawing name="Life">
+                A feature from its trial to its deletion
+            </Drawing>
+            <Paragraph>
+                A feature has a state. On trial, only its own option shows it. Once it is agreed its state becomes in, and every option shows it with no option of its own, which is all that agreeing changes. Built in the library, it reaches the design when the page is captured again, and its block is deleted. Features are built and tested one at a time, each driven against the same pages before the next is begun, which is far easier than finishing several at once.
+            </Paragraph>
+        </Section>
         <CodeAbstraction />
         <ObjectModel />
         <Append
