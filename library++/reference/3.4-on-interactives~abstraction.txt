@@ -5,6 +5,8 @@
   ▭    Summarize      fills with Doug's Highlighter Blue while it is held
   ▯    the bookmark   filled when it is set
   ⊟    the fold       a minus, and a plus once folded
+  ▭    the figures    a band with a minus, a plus once every figure beneath is folded
+  ◎    Focus          a dot that widens while one sentence at a time is read
   ◀▶   the turns      hollow when the next press goes round to the other end
   ↺    Reset          a dot that grows across its three presses
      each says what it does in a tooltip after a moment's pause

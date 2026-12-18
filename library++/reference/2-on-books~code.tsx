@@ -12,7 +12,8 @@ import { appendixOf } from './2.4.1-on-appendices~code.tsx';
 import { $Editor, $EditorMode, Editor as editor, EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 import { $Branch, $ContentCatalogue, $PartNavigation, Branch as branch, ContentCatalogue as contentCatalogue } from './2.4.2-on-content-catalogues~code.tsx';
 import { $Margin, margins, NavigatorInteractives, notes, withMargin, writings } from './1.7-on-margins~code.tsx';
-import { interactions, offsetOf, rangeOf } from './1.8-on-interactions~code.tsx';
+import { $Trace, interactions, offsetOf, rangeOf, textsOf } from './1.8-on-interactions~code.tsx';
+import { Interactive as interactive } from './3.4-on-interactives~code.tsx';
 import { $AnnotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
 
 const holds = (writing: $Writing, spot: string): boolean =>
@@ -25,6 +26,11 @@ export class $Book extends $PublicBook {
     protected _holding?: $Margin;
     protected _from?: [number, number];
     protected _quiet = false;
+    protected _focused?: string;
+    protected _lit?: string;
+    protected _over?: string;
+    protected _traced?: [string, { trails: Map<string, string[]>; marks: Map<string, [string, number, number][]> }];
+    following = '';
     get start() { return this.table; }
     get editing(): boolean { return this.annotations.expressed($Editor)?.editing === true; }
     get appendix() { return appendixOf(this); }
@@ -35,6 +41,14 @@ export class $Book extends $PublicBook {
     get catalogue(): $AnnotationCatalogue | undefined {
         return this.table?.annotations.expressed($ContentCatalogue)?.text.find($AnnotationCatalogue)[0];
     }
+    get followed(): { phrase: string; places: string[]; at: number } | undefined {
+        try {
+            return this.following === '' ? undefined : JSON.parse(this.following);
+        } catch {
+            return undefined;
+        }
+    }
+    get trail(): string[] | undefined { return this.followed?.places; }
     get sections(): $Section[] {
         const sections = this.table?.text.find($Section) ?? [];
         return sections.flatMap(section => [section, ...section.text.find($Section)]);
@@ -75,6 +89,7 @@ export class $Book extends $PublicBook {
                     start={this.start}
                 />
                 {this.pages()}
+                {this.chip()}
                 <Illustrator
                     chapter={this.cover}
                     popOut={(name: string) => this.popOut(name)}
@@ -92,6 +107,127 @@ export class $Book extends $PublicBook {
             const Chemical = $(chemical);
             return <Chemical key={index} />;
         });
+    }
+
+    chip(): ReactNode {
+        const followed = this.followed;
+        if (followed === undefined) return null;
+        const Interactive = $(interactive);
+        return (
+            <span className="pd-trace-chip">
+                <Interactive
+                    label="The paragraph before"
+                    press={() => this.walk(-1)}
+                />
+                <b className="pd-trace-name">
+                    {followed.phrase}
+                </b>
+                <span className="pd-trace-count">
+                    {`${followed.at + 1} of ${followed.places.length}`}
+                </span>
+                <Interactive
+                    label="The next paragraph"
+                    press={() => this.walk(1)}
+                />
+                <Interactive
+                    label="Stop tracing"
+                    press={() => this.follow()}
+                />
+            </span>
+        );
+    }
+
+    traced(): { trails: Map<string, string[]>; marks: Map<string, [string, number, number][]> } {
+        const chapter = this.bookmark ?? this.cover;
+        const key = chapter?.mention?.identifier ?? '';
+        if (this._traced?.[0] === key) return this._traced[1];
+        const phrases = chapter?.annotations.expressed($Trace)?.phrases ?? [];
+        const margins = (chapter === undefined ? [] : writings(chapter)).filter(one => one instanceof $Paragraph).flatMap(one => one.annotations.find($Margin));
+        const elements = new Map(margins.map(margin => [margin.$place, document.getElementById(String(margin.writing?.id.value ?? ''))]));
+        const texts = new Map([...elements].map(([place, element]) => [place, element === null ? '' : textsOf(element).map(one => one.data).join('')]));
+        const pattern = (phrase: string): RegExp => new RegExp(`\\b${phrase.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}`, 'iu');
+        const trails = new Map(phrases.map((phrase): [string, string[]] => [phrase, margins.filter(margin => pattern(phrase).test(texts.get(margin.$place) ?? '')).map(margin => margin.$place)]).filter(([, trail]) => trail.length > 1));
+        const marks = new Map<string, [string, number, number][]>();
+        for (const margin of margins) {
+            const element = elements.get(margin.$place);
+            const text = texts.get(margin.$place) ?? '';
+            const kept: [string, number, number][] = [];
+            for (const [phrase] of [...trails].filter(([, trail]) => trail.includes(margin.$place)).sort((a, b) => a[1].length - b[1].length)) {
+                if (kept.length === 2 || element === null || element === undefined) break;
+                const found = pattern(phrase).exec(text);
+                if (found === null) continue;
+                const range = rangeOf(element, found.index, found.index + phrase.length);
+                if (range === undefined || range.startContainer.parentElement?.closest('a') || range.endContainer.parentElement?.closest('a')) continue;
+                kept.push([phrase, found.index, found.index + phrase.length]);
+            }
+            marks.set(margin.$place, kept);
+        }
+        const traced = { trails, marks };
+        if (![...elements.values()].includes(null)) this._traced = [key, traced];
+        return traced;
+    }
+
+    traceAt(target: EventTarget | null): void {
+        const element = target instanceof Element ? target.closest('.pa-page .pd-paragraph.pa-margin') : null;
+        const over = element === null || interactions.plain ? undefined : element.id;
+        if (over === this._over) return;
+        this._over = over;
+        this.mark();
+    }
+
+    mark(): void {
+        const { marks } = this.traced();
+        const places = new Set(this.trail ?? []);
+        const hovered = this.margins.find(margin => this._over !== undefined && String(margin.writing?.id.value ?? '') === this._over);
+        if (hovered !== undefined) places.add(hovered.$place);
+        const ranges: StaticRange[] = [];
+        for (const margin of this.margins.filter(one => places.has(one.$place))) {
+            const element = document.getElementById(String(margin.writing?.id.value ?? ''));
+            if (element === null) continue;
+            for (const [, start, end] of marks.get(margin.$place) ?? []) {
+                const range = rangeOf(element, start, end);
+                if (range !== undefined) ranges.push(range);
+            }
+        }
+        if (ranges.length === 0) CSS.highlights.delete('pa-trace');
+        else CSS.highlights.set('pa-trace', new Highlight(...ranges));
+    }
+
+    followAt(event: MouseEvent): boolean {
+        if (interactions.plain) return false;
+        const margin = this.marginOf(event.target);
+        const element = document.getElementById(String(margin?.writing?.id.value ?? ''));
+        const caret = document.caretRangeFromPoint(event.clientX, event.clientY);
+        if (margin === undefined || element === null || caret === null || !(margin.writing instanceof $Paragraph) || !this.within(event, margin)) return false;
+        const at = offsetOf(element, caret.startContainer, caret.startOffset);
+        const mark = this.traced().marks.get(margin.$place)?.find(([, start, end]) => at >= start && at <= end);
+        if (mark === undefined) return false;
+        this.follow(mark[0], margin.$place);
+        return true;
+    }
+
+    follow(phrase?: string, from?: string): void {
+        CSS.highlights.delete('pa-trace-figure');
+        if (phrase === undefined) {
+            this.following = '';
+            this.mark();
+            return;
+        }
+        const places = this.traced().trails.get(phrase) ?? [];
+        this.following = JSON.stringify({ phrase, places, at: Math.max(0, from === undefined ? 0 : places.indexOf(from)) });
+        const key = (text: string): string => text.toLowerCase().replace(/[^a-z ]/gu, '').trim().replace(/s$/u, '');
+        const named = [...document.querySelectorAll('.pd-drawing :is(a, span), .pd-wireframe .pd-region-name')].filter(one => one.childElementCount === 0 && key(one.textContent ?? '') === key(phrase)).map(one => { const range = new Range(); range.selectNodeContents(one); return range; });
+        CSS.highlights.set('pa-trace-figure', new Highlight(...named));
+        this.mark();
+    }
+
+    walk(by: number): void {
+        const followed = this.followed;
+        if (followed === undefined || followed.places.length === 0) return;
+        const at = (followed.at + by + followed.places.length) % followed.places.length;
+        this.following = JSON.stringify({ ...followed, at });
+        const margin = this.margins.find(one => one.$place === followed.places[at]);
+        if (margin !== undefined) this.visit(margin, 'paragraph');
     }
 
     back(): void {
@@ -160,9 +296,51 @@ export class $Book extends $PublicBook {
     }
 
     move(event: PointerEvent): void {
+        this.focusAt(event);
         if (this._from === undefined || Math.hypot(event.clientX - this._from[0], event.clientY - this._from[1]) <= 4) return;
         clearTimeout(this._hold);
         this._from = undefined;
+    }
+
+    focusAt(event: PointerEvent): void {
+        if (!interactions.focus || interactions.plain) return;
+        const margin = this.marginOf(event.target);
+        const writing = margin?.writing;
+        const element = writing instanceof $Paragraph ? document.getElementById(String(writing.id.value ?? '')) : null;
+        const caret = element === null ? null : document.caretRangeFromPoint(event.clientX, event.clientY);
+        if (element === null || margin === undefined || caret === null || !this.within(event, margin)) {
+            if (this._focused !== undefined) CSS.highlights.delete('pa-unfocused');
+            this._focused = undefined;
+            return;
+        }
+        const at = offsetOf(element, caret.startContainer, caret.startOffset);
+        const text = textsOf(element).map(one => one.data).join('');
+        const bounds = [0, ...[...text.matchAll(/[.!?](?=\s+[A-Z\u201c"(])/gu)].map(one => (one.index ?? 0) + 1), text.length];
+        const after = bounds.findIndex((end, index) => index > 0 && at < end);
+        const end = bounds[after === -1 ? bounds.length - 1 : after];
+        const start = bounds[(after === -1 ? bounds.length - 1 : after) - 1];
+        const focused = `${element.id} ${start}`;
+        if (focused === this._focused) return;
+        this._focused = focused;
+        const ranges = [start > 0 ? rangeOf(element, 0, start) : undefined, end < text.length ? rangeOf(element, end, text.length) : undefined].filter((one): one is StaticRange => one !== undefined);
+        CSS.highlights.set('pa-unfocused', new Highlight(...ranges));
+    }
+
+    light(target: EventTarget | null): void {
+        const element = target instanceof Element ? target : null;
+        const doing = element?.closest('.pd-bookmark-interactive, .pd-catalogue-bookmark') ? 'Bookmark' : element?.closest('.pd-fold-interactive, .pd-figures-fold-interactive') ? 'Fold' : element?.closest('.pd-catalogue-highlight') ? 'Highlight' : element?.closest('.pd-summary-interactive, .pa-summarized') ? 'Summary' : element?.closest('.pd-canonical-interactive, .pd-catalogue-note') ? 'Note' : undefined;
+        const named = interactions.plain && element?.closest('.pa-page .pd-paragraph') ? null : element?.closest('.pa-page .pd-paragraph a, .pd-drawing .pd-n, .pd-drawing .pd-t, .pd-wireframe .pd-region-name');
+        const word = doing ?? named?.textContent?.trim();
+        const lit = word === undefined ? undefined : `${doing === undefined ? 'word' : 'doing'} ${word}`;
+        if (lit === this._lit) return;
+        this._lit = lit;
+        CSS.highlights.delete('pa-lit-figure');
+        CSS.highlights.delete('pa-lit-word');
+        if (word === undefined) return;
+        const key = (text: string): string => text.toLowerCase().replace(/[^a-z ]/gu, '').trim().replace(/s$/u, '');
+        const ranges = (selector: string, leaves: boolean): Range[] => [...document.querySelectorAll(selector)].filter(one => (!leaves || one.childElementCount === 0) && key(one.textContent ?? '') === key(word)).map(one => { const range = new Range(); range.selectNodeContents(one); return range; });
+        CSS.highlights.set('pa-lit-figure', new Highlight(...ranges('.pd-drawing :is(a, span), .pd-wireframe .pd-region-name', true)));
+        if (doing === undefined) CSS.highlights.set('pa-lit-word', new Highlight(...ranges('.pa-page.pa-open .pd-paragraph a', false)));
     }
 
     up(): void {
@@ -202,6 +380,11 @@ export class $Book extends $PublicBook {
         }
         const target = event.target instanceof Element ? event.target : null;
         if (target?.closest('button, textarea') !== null && target !== null) return;
+        if (this.followAt(event)) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+        }
         if (target?.closest('a.pa-self-reference')?.querySelector(':scope > .pd-heading:not(.pd-fold)')) {
             event.preventDefault();
             event.stopPropagation();
@@ -226,6 +409,22 @@ export class $Book extends $PublicBook {
         this.applyAt(interactions.change(places.map(place => [place, 'fold', folded ? undefined : place === margin.$place ? '' : margin.$place])));
     }
 
+    foldFigures(margin: $Margin): void {
+        const figures = margin.beneath;
+        const folding = !figures.every(one => one.folded);
+        const changes: [string, string, string | undefined][] = [];
+        for (const figure of figures) {
+            changes.push([figure.$place, 'fold', folding ? '' : undefined]);
+            for (const one of this.boundTo(figure)) changes.push([one.$place, 'fold', folding ? figure.$place : undefined]);
+        }
+        this.applyAt(interactions.change(changes));
+    }
+
+    focus(): void {
+        interactions.focus = !interactions.focus;
+        if (!interactions.focus) CSS.highlights.delete('pa-unfocused');
+    }
+
     bookmarkAt(margin: $Margin): void {
         const set = interactions.content(margin.$place, 'bookmark') !== undefined;
         const others = Object.keys(interactions.all).filter(place => place !== margin.$place && place.startsWith(this.placed) && interactions.content(place, 'bookmark') !== undefined);
@@ -247,6 +446,7 @@ export class $Book extends $PublicBook {
 
     read(): void {
         interactions.plain = !interactions.plain;
+        if (interactions.plain) this.follow();
     }
 
     applyAt(places: string[]): void {
@@ -359,6 +559,10 @@ export class $Book extends $PublicBook {
             cancelAnimationFrame(locating);
             locating = requestAnimationFrame(() => this.catalogue?.locate());
         };
+        const over = (event: PointerEvent): void => {
+            this.light(event.target);
+            this.traceAt(event.target);
+        };
         const moved = (event: Event): void => {
             if (!(event.target instanceof Element) || event.target.closest('.pd-annotation-catalogue') === null) this.catalogue?.release();
         };
@@ -366,6 +570,7 @@ export class $Book extends $PublicBook {
         for (const page of document.querySelectorAll('.pa-page')) pages.observe(page);
         document.fonts.addEventListener('loadingdone', place);
         addEventListener('scroll', scrolled, { passive: true });
+        addEventListener('pointerover', over);
         for (const kind of ['wheel', 'touchmove', 'keydown']) addEventListener(kind, moved, { passive: true });
         addEventListener('click', press);
         addEventListener('keydown', key);
@@ -379,6 +584,7 @@ export class $Book extends $PublicBook {
             pages.disconnect();
             document.fonts.removeEventListener('loadingdone', place);
             removeEventListener('scroll', scrolled);
+            removeEventListener('pointerover', over);
             for (const kind of ['wheel', 'touchmove', 'keydown']) removeEventListener(kind, moved);
             removeEventListener('click', press);
             removeEventListener('keydown', key);

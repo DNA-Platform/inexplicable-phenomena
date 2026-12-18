@@ -2,7 +2,7 @@ import { ElementType, Fragment, KeyboardEvent, MouseEvent, ReactElement, ReactNo
 import { $, $Atom, $check } from '@dna-platform/chemistry';
 import { $Annotation, $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section, $Summary, $Title, $Word, $Writing, AnnotationSpecification, html, identifier, specify } from '@dna-platform/public';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
-import { BookmarkInteractive as bookmarkInteractive, CanonicalInteractive as canonicalInteractive, FoldInteractive as foldInteractive, NotesInteractive as notesInteractive, ReadingInteractive as readingInteractive, RedoInteractive as redoInteractive, ResetInteractive as resetInteractive, SummaryInteractive as summaryInteractive, UndoInteractive as undoInteractive } from './3.4-on-interactives~code.tsx';
+import { BookmarkInteractive as bookmarkInteractive, CanonicalInteractive as canonicalInteractive, FiguresFoldInteractive as figuresFoldInteractive, FocusInteractive as focusInteractive, FoldInteractive as foldInteractive, NotesInteractive as notesInteractive, ReadingInteractive as readingInteractive, RedoInteractive as redoInteractive, ResetInteractive as resetInteractive, SummaryInteractive as summaryInteractive, UndoInteractive as undoInteractive } from './3.4-on-interactives~code.tsx';
 import type { $Book } from './2-on-books~code.tsx';
 import { interaction, interactions, rangeOf, SummaryInteraction as summaryInteraction, textsOf } from './1.8-on-interactions~code.tsx';
 
@@ -65,6 +65,12 @@ export class $Margin extends $Format {
     get highlighted(): [number, number] | undefined {
         const range = interactions.content(this.$place, 'highlight')?.split(' ').map(Number);
         return range === undefined ? undefined : [range[0], range[1]];
+    }
+    get beneath(): $Margin[] {
+        const writing = this.writing;
+        const scope = writing instanceof $Title ? writing.chapter : writing instanceof $Heading && writing.parent instanceof $Section ? writing.parent : undefined;
+        if (scope === undefined) return [];
+        return writings(scope).filter(one => one instanceof $Figure).flatMap(one => one.annotations.find($Margin));
     }
     get interactives(): ElementType {
         const writing = this.writing;
@@ -168,6 +174,8 @@ export class $Margin extends $Format {
         writing.classes.add(this, 'pa-margin');
         if (notes.shown && this.noted !== '') writing.classes.add(this, 'pa-noted');
         if (interactions.plain && writing instanceof $Paragraph) writing.classes.add(this, 'pa-paused');
+        const trail = (this.book as $Book | undefined)?.trail;
+        if (trail !== undefined && writing instanceof $Paragraph && !this.aside && !trail.includes(this.$place)) writing.classes.add(this, 'pa-off-trace');
         if (writing.id.value === undefined) writing.id.set(this, identifier.slug(this.$place));
     }
 
@@ -326,6 +334,33 @@ export class $Interactives extends $Word {
         );
     }
 
+    figuresFold(margin: $Margin, book: $Book): ReactNode {
+        const beneath = margin.beneath;
+        if (beneath.length === 0) return null;
+        const FiguresFoldInteractive = $(figuresFoldInteractive);
+        const folded = beneath.every(one => one.folded);
+        return (
+            <FiguresFoldInteractive
+                key="figures"
+                pressed={folded}
+                label={folded ? 'Unfold every figure beneath' : 'Fold every figure beneath'}
+                press={() => book.foldFigures(margin)}
+            />
+        );
+    }
+
+    focus(book: $Book): ReactNode {
+        const FocusInteractive = $(focusInteractive);
+        return (
+            <FocusInteractive
+                key="focus"
+                pressed={interactions.focus}
+                label={interactions.focus ? 'Read every sentence at once' : 'Focus on one sentence at a time'}
+                press={() => book.focus()}
+            />
+        );
+    }
+
     turns(book: $Book): ReactNode {
         const UndoInteractive = $(undoInteractive);
         const RedoInteractive = $(redoInteractive);
@@ -395,7 +430,7 @@ export class $FigureInteractives extends $Interactives {
 
 export class $HeadingInteractives extends $Interactives {
     override cells(margin: $Margin, book: $Book): ReactNode[] {
-        return [this.notes(), this.note(margin), this.fold(margin, book), this.turns(book), this.reset(margin, book)];
+        return [this.notes(), this.note(margin), this.fold(margin, book), this.figuresFold(margin, book), this.turns(book), this.reset(margin, book)];
     }
 
     protected override $Define(): void {
@@ -406,7 +441,7 @@ export class $HeadingInteractives extends $Interactives {
 
 export class $TitleInteractives extends $Interactives {
     override cells(margin: $Margin, book: $Book): ReactNode[] {
-        return [this.notes(), this.note(margin), this.turns(book), this.reset(margin, book)];
+        return [this.notes(), this.note(margin), this.figuresFold(margin, book), this.focus(book), this.turns(book), this.reset(margin, book)];
     }
 
     protected override $Define(): void {

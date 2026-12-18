@@ -7,6 +7,7 @@ export class $Interactions extends $Atom {
     history = '';
     resetting = '';
     plain = false;
+    focus = false;
     get all(): Record<string, string[][]> {
         try {
             return JSON.parse(this.kept || '{}');
@@ -269,6 +270,12 @@ function highlights(): Highlight {
     return made;
 }
 
+export class $Trace extends $Annotation {
+    $phrases = '';
+    get phrases(): string[] { return this.$phrases.split(';').map(one => one.trim()).filter(one => one !== ''); }
+}
+
+export const Trace = $($Trace);
 export const HighlightInteraction = $($HighlightInteraction);
 export const FoldInteraction = $($FoldInteraction);
 export const BookmarkInteraction = $($BookmarkInteraction);

@@ -3793,6 +3793,12 @@
     },
     {
      "kind": "getter",
+     "name": "beneath",
+     "signature": "get beneath(): $Margin[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
      "name": "interactives",
      "signature": "get interactives(): ElementType",
      "scope": "public"
@@ -3951,6 +3957,18 @@
      "kind": "method",
      "name": "fold",
      "signature": "fold(margin: $Margin, book: $Book): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "figuresFold",
+     "signature": "figuresFold(margin: $Margin, book: $Book): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "focus",
+     "signature": "focus(book: $Book): ReactNode",
      "scope": "public"
     },
     {
@@ -4155,6 +4173,12 @@
      "kind": "field",
      "name": "plain",
      "signature": "plain = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "focus",
+     "signature": "focus = false",
      "scope": "public"
     },
     {
@@ -4401,6 +4425,31 @@
    ]
   },
   {
+   "id": "manual/$Trace",
+   "name": "$Trace",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.8-on-interactions~code.tsx",
+   "chapter": "On Interactions",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$phrases",
+     "signature": "$phrases = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "phrases",
+     "signature": "get phrases(): string[]",
+     "scope": "public"
+    }
+   ]
+  },
+  {
    "id": "manual/$Summary",
    "name": "$Summary",
    "base": "$Summary",
@@ -4471,6 +4520,36 @@
      "scope": "protected"
     },
     {
+     "kind": "field",
+     "name": "_focused",
+     "signature": "_focused: string",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_lit",
+     "signature": "_lit: string",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_over",
+     "signature": "_over: string",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_traced",
+     "signature": "_traced: [string, { trails: Map<string, string[]>; marks: Map<string…",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "following",
+     "signature": "following = ''",
+     "scope": "public"
+    },
+    {
      "kind": "getter",
      "name": "start",
      "signature": "get start(): ",
@@ -4504,6 +4583,18 @@
      "kind": "getter",
      "name": "catalogue",
      "signature": "get catalogue(): $AnnotationCatalogue | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "followed",
+     "signature": "get followed(): { phrase: string; places: string[]; at: number } | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "trail",
+     "signature": "get trail(): string[] | undefined",
      "scope": "public"
     },
     {
@@ -4542,6 +4633,48 @@
      "kind": "method",
      "name": "pages",
      "signature": "pages(): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "chip",
+     "signature": "chip(): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "traced",
+     "signature": "traced(): { trails: Map<string, string[]>; marks:…",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "traceAt",
+     "signature": "traceAt(target: EventTarget | null): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "mark",
+     "signature": "mark(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "followAt",
+     "signature": "followAt(event: MouseEvent): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "follow",
+     "signature": "follow(phrase?: string, from?: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "walk",
+     "signature": "walk(by: number): void",
      "scope": "public"
     },
     {
@@ -4600,6 +4733,18 @@
     },
     {
      "kind": "method",
+     "name": "focusAt",
+     "signature": "focusAt(event: PointerEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "light",
+     "signature": "light(target: EventTarget | null): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "up",
      "signature": "up(): void",
      "scope": "public"
@@ -4620,6 +4765,18 @@
      "kind": "method",
      "name": "fold",
      "signature": "fold(margin: $Margin): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "foldFigures",
+     "signature": "foldFigures(margin: $Margin): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "focus",
+     "signature": "focus(): void",
      "scope": "public"
     },
     {
@@ -7751,6 +7908,12 @@
     },
     {
      "kind": "field",
+     "name": "lamplightBrass",
+     "signature": "lamplightBrass = '#d8c48e'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "writingInk",
      "signature": "writingInk = '#23407a'",
      "scope": "public"
@@ -8102,6 +8265,60 @@
   {
    "id": "manual/$FoldInteractive",
    "name": "$FoldInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$FiguresFoldInteractive",
+   "name": "$FiguresFoldInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$FocusInteractive",
+   "name": "$FocusInteractive",
    "base": "$Interactive",
    "baseId": "manual/$Interactive",
    "where": "manual",

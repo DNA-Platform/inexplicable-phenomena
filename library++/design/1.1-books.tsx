@@ -1,6 +1,7 @@
 import { Append, Heading, Means, Paragraph, Section, Title } from '@dna-platform/public';
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Summary } from '../reference/1.9-on-summaries~code.tsx';
+import { Trace } from '../reference/1.8-on-interactions~code.tsx';
 import { Wireframe } from '../reference/2.3.2-on-wireframes~code.tsx';
 import { Drawing } from '../reference/2.3.3-on-abstractions~code.tsx';
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
@@ -10,6 +11,7 @@ import { Quiet } from '../reference/3.5-on-references~code.tsx';
 
 export const chapter = () => (
     <Chapter>
+        <Trace phrases="three regions; said of a writing; parallel hierarchy; leaves behind; kept; bookmark; journey; subclass; composition; abstraction; annotation; theme; option; navigator; illustrator; margin" />
         <Title>
             [[ Books ]]
             <Subtitle>Everything Every Book Is Made Of</Subtitle>

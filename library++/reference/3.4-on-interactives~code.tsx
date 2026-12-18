@@ -110,6 +110,28 @@ export class $FoldInteractive extends $Interactive {
     }
 }
 
+export class $FiguresFoldInteractive extends $Interactive {
+    override write(): ReactNode {
+        return null;
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-figures-fold-interactive');
+    }
+}
+
+export class $FocusInteractive extends $Interactive {
+    override write(): ReactNode {
+        return null;
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-focus-interactive');
+    }
+}
+
 export class $BookmarkInteractive extends $Interactive {
     override write(): ReactNode {
         return null;
@@ -160,6 +182,8 @@ export const NotesInteractive = $($NotesInteractive);
 export const ReadingInteractive = $($ReadingInteractive);
 export const SummaryInteractive = $($SummaryInteractive);
 export const FoldInteractive = $($FoldInteractive);
+export const FiguresFoldInteractive = $($FiguresFoldInteractive);
+export const FocusInteractive = $($FocusInteractive);
 export const BookmarkInteractive = $($BookmarkInteractive);
 export const ResetInteractive = $($ResetInteractive);
 export const UndoInteractive = $($UndoInteractive);
