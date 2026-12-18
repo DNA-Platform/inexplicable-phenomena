@@ -4,9 +4,10 @@ import { $Chapter, $Heading, $Paragraph, $Section, $Writing, html } from '@dna-p
 import { $Margin, notes } from './1.7-on-margins~code.tsx';
 import { interactions, textsOf } from './1.8-on-interactions~code.tsx';
 import { Interactive as interactive } from './3.4-on-interactives~code.tsx';
+import { Label as label } from './1.5-on-running-heads~code.tsx';
 import type { $Book } from './2-on-books~code.tsx';
 
-export type Entry = { margin: $Margin; kind: string; text: string; section: string };
+export type Entry = { margin: $Margin; kind: string; text: string; section: string; figure?: string };
 
 export class $AnnotationCatalogue extends $Paragraph {
     here = -1;
@@ -28,7 +29,7 @@ export class $AnnotationCatalogue extends $Paragraph {
                 }
                 if (kind === 'bookmark') {
                     const number = Number((writing as unknown as { number?: number }).number ?? 0);
-                    entries.push({ margin, kind, text: number > 0 ? `Figure ${number}\n${words}` : words, section: '' });
+                    entries.push({ margin, kind, text: words, section: '', figure: number > 0 ? `Figure ${number}` : undefined });
                 }
             }
             if (noted !== '') entries.push({ margin, kind: 'note', text: noted, section });
@@ -40,12 +41,13 @@ export class $AnnotationCatalogue extends $Paragraph {
         const entries = this.entries;
         if (entries.length === 0) return null;
         const Interactive = $(interactive);
+        const Label = $(label);
         return (
             <>
                 <span className="pd-catalogue-head">
-                    <span className="pd-label">
-                        Annotation Catalogue
-                    </span>
+                    <Label>
+                        annotation catalogue
+                    </Label>
                     <span className="pd-turns">
                         <Interactive
                             label="The annotation before"
@@ -75,6 +77,11 @@ export class $AnnotationCatalogue extends $Paragraph {
                             >
                                 {entry.text}
                             </Interactive>
+                            {entry.figure === undefined ? null : (
+                                <span className="pd-catalogue-figure">
+                                    {entry.figure}
+                                </span>
+                            )}
                             {entry.kind === 'note' ? null : (
                                 <Interactive
                                     label="Remove"

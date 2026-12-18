@@ -273,6 +273,13 @@ export class $Book extends $PublicBook {
         for (const margin of this.margins) margin.apply();
     }
 
+    place(): void {
+        for (const margin of this.margins) {
+            const element = document.getElementById(String(margin.writing?.id.value ?? ''));
+            if (element !== null) margin.measure(element);
+        }
+    }
+
     marginOf(target: EventTarget | Node | null): $Margin | undefined {
         const element = target instanceof Element ? target : target instanceof Node ? target.parentElement : null;
         const writing = element?.closest('.pa-margin');
@@ -303,6 +310,10 @@ export class $Book extends $PublicBook {
         const up = (): void => this.up();
         const select = (): void => this.select();
         const guard = (event: MouseEvent): void => this.guard(event);
+        const place = (): void => this.place();
+        const pages = new ResizeObserver(place);
+        for (const page of document.querySelectorAll('.pa-page')) pages.observe(page);
+        document.fonts.addEventListener('loadingdone', place);
         addEventListener('click', press);
         addEventListener('keydown', key);
         addEventListener('pointerdown', down, true);
@@ -312,6 +323,8 @@ export class $Book extends $PublicBook {
         addEventListener('mouseup', select);
         addEventListener('click', guard, true);
         void this[next]('unmount').then(() => {
+            pages.disconnect();
+            document.fonts.removeEventListener('loadingdone', place);
             removeEventListener('click', press);
             removeEventListener('keydown', key);
             removeEventListener('pointerdown', down, true);

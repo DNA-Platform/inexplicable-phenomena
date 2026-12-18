@@ -4,7 +4,7 @@ import { $Annotation, $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section
 import { $Listing } from './2.4.4-on-listings~code.tsx';
 import { BookmarkInteractive as bookmarkInteractive, CanonicalInteractive as canonicalInteractive, FoldInteractive as foldInteractive, ReadingInteractive as readingInteractive, RedoInteractive as redoInteractive, ResetInteractive as resetInteractive, SummaryInteractive as summaryInteractive, UndoInteractive as undoInteractive } from './3.4-on-interactives~code.tsx';
 import type { $Book } from './2-on-books~code.tsx';
-import { interaction, interactions, SummaryInteraction as summaryInteraction } from './1.8-on-interactions~code.tsx';
+import { interaction, interactions, SummaryInteraction as summaryInteraction, textsOf } from './1.8-on-interactions~code.tsx';
 
 export class $Notes extends $Atom {
     notes = '';
@@ -51,28 +51,50 @@ export const notes = new $Notes();
 export class $Margin extends $Format {
     specification = new MarginSpecification();
     $place = '';
+    fitsAtTheEnd = true;
+    lastLine = 0;
+    cell = 24;
     protected draft?: string;
     protected _held = false;
     get noted(): string { return notes.of(this.$place); }
     get noting(): boolean { return notes.expands(this.$place); }
     get writing(): $Writing | undefined { return this.parent instanceof $Writing ? this.parent : undefined; }
+    get aside(): boolean { return this.writing === undefined || this.writing.parent instanceof $Annotation; }
     get summarizes(): boolean { return this.writing?.is($Summary) === true; }
+    get folded(): boolean { return interactions.content(this.$place, 'fold') !== undefined; }
     get highlighted(): [number, number] | undefined {
         const range = interactions.content(this.$place, 'highlight')?.split(' ').map(Number);
         return range === undefined ? undefined : [range[0], range[1]];
     }
+    get cells(): number {
+        const writing = this.writing;
+        if (this.aside) return 0;
+        const paragraph = writing instanceof $Paragraph;
+        if (interactions.plain) return paragraph ? 1 : 0;
+        return (paragraph ? 1 : 0) + (this.summarizes ? 1 : 0) + (writing instanceof $Figure ? 2 : 0) + 2;
+    }
+    get canonicalAt(): 'end' | 'margin' | 'list' {
+        const writing = this.writing;
+        if (this.aside) return 'end';
+        if (writing instanceof $Figure) return this.folded && this.cells > 0 ? 'list' : 'margin';
+        if (!(writing instanceof $Paragraph) || this.fitsAtTheEnd) return 'end';
+        return this.lastLine < this.cells * this.cell ? 'list' : 'margin';
+    }
 
     override note(): ReactNode {
         const noted = this.noted;
-        const CanonicalInteractive = $(canonicalInteractive);
+        const at = this.canonicalAt;
+        const lane = at === 'margin' && this.writing instanceof $Paragraph;
         return (
             <>
-                {notes.shown ? (
-                    <CanonicalInteractive
-                        pressed={this.noting}
-                        label={`a note on ${this.$place}`}
-                        press={event => this.press(event)}
-                    />
+                {notes.shown && at !== 'list' && !lane ? this.canonical() : null}
+                {notes.shown && lane ? (
+                    <span
+                        className="pd-canonical-lane"
+                        style={{ top: `${this.lastLine}px` }}
+                    >
+                        {this.canonical()}
+                    </span>
                 ) : null}
                 {notes.shown && this.noting ? (
                     <textarea
@@ -80,6 +102,7 @@ export class $Margin extends $Format {
                         aria-label={`the note on ${this.$place}`}
                         defaultValue={noted}
                         autoFocus
+                        onFocus={event => this.room(event.currentTarget)}
                         onClick={event => event.preventDefault()}
                         onChange={event => { this.draft = event.currentTarget.value; }}
                         onBlur={event => this.wrote(event.currentTarget.value)}
@@ -91,10 +114,21 @@ export class $Margin extends $Format {
         );
     }
 
+    canonical(): ReactNode {
+        const CanonicalInteractive = $(canonicalInteractive);
+        return (
+            <CanonicalInteractive
+                pressed={this.noting}
+                label={`a note on ${this.$place}`}
+                press={event => this.press(event)}
+            />
+        );
+    }
+
     interactives(): ReactNode {
         const writing = this.writing;
         const book = this.book as $Book | undefined;
-        if (writing === undefined || book === undefined || writing.parent instanceof $Annotation) return null;
+        if (writing === undefined || book === undefined || this.aside) return null;
         const ReadingInteractive = $(readingInteractive);
         const SummaryInteractive = $(summaryInteractive);
         const FoldInteractive = $(foldInteractive);
@@ -152,8 +186,33 @@ export class $Margin extends $Format {
                         </span>
                     </>
                 )}
+                {notes.shown && this.canonicalAt === 'list' ? this.canonical() : null}
             </span>
         );
+    }
+
+    measure(element: Element): void {
+        if (!(this.writing instanceof $Paragraph) || this.aside || element.getClientRects().length === 0) return;
+        let last: Text | undefined;
+        for (const text of textsOf(element)) if (text.data.trim() !== '') last = text;
+        const range = document.createRange();
+        if (last !== undefined) {
+            const end = last.data.trimEnd().length;
+            range.setStart(last, end - 1);
+            range.setEnd(last, end);
+        }
+        const content = last === undefined ? [...element.children].filter(child => !child.matches('.pd-interactives, .pd-canonical-interactive, .pd-canonical-lane, .pd-note, .pd-summary')).pop() : undefined;
+        const character = [...(last === undefined ? content?.getClientRects() ?? [] : range.getClientRects())].pop();
+        if (character === undefined) return;
+        const box = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        const gap = Number.parseFloat(style.columnGap) || 0;
+        const fits = box.right - character.right - gap >= Number.parseFloat(style.fontSize) * .4 + 13;
+        const line = Math.round(character.top - box.top);
+        const cell = element.querySelector(':scope > .pd-interactives > :not(.pd-canonical-interactive)')?.getBoundingClientRect().height;
+        if (fits !== this.fitsAtTheEnd) this.fitsAtTheEnd = fits;
+        if (line !== this.lastLine) this.lastLine = line;
+        if (cell !== undefined && cell > 0 && cell !== this.cell) this.cell = cell;
     }
 
     override defines(writing: $Writing): void {
@@ -174,6 +233,11 @@ export class $Margin extends $Format {
         const noting = this.noting;
         if (noting && this.draft !== undefined) this.wrote(this.draft);
         notes.expand(this.$place, !noting);
+    }
+
+    room(note: HTMLTextAreaElement): void {
+        const bottom = note.getBoundingClientRect().top + Number.parseFloat(getComputedStyle(note).maxHeight);
+        if (bottom > innerHeight) scrollBy({ top: bottom - innerHeight + 16, behavior: 'smooth' });
     }
 
     wrote(text: string): void {
