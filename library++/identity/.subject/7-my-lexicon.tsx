@@ -10,6 +10,9 @@ export const chapter = () => (
         <Paragraph>
             Most of the words I use are common ones. The less common ones are there because they matter to the meaning, and every word here is one I can see a way to formalize in terms of the others. That is what makes it a lexicon rather than a vocabulary, and it is why <Means>$[[ naming is the essence of code design ]]( ./My Semantics )</Means> in this library.
         </Paragraph>
+        <Paragraph>
+            The canonical forms come from the semantics of writing, from letters to libraries: a letter, a word, a sentence, a paragraph, a section, a chapter, a book, a library. Writing and books stand in the middle because they are the most relatable. A library is the space people live in, and it should be easy to find your way through.
+        </Paragraph>
         <Code
             identifier="primitives"
             type=".txt"

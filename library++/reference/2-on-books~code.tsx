@@ -9,7 +9,7 @@ import { Theme } from './3.2-on-themes~code.tsx';
 import { journey } from './3.1-on-journeys~code.tsx';
 import { Illustrator as illustrator, PoppedOut, tabsOf } from './2.4.4-on-listings~code.tsx';
 import { appendixOf } from './2.4.1-on-appendices~code.tsx';
-import { $Editor, $EditorMode, Editor as editor, PageMode as pageMode } from './2.4.3-on-editors~code.tsx';
+import { $Editor, $EditorMode, Editor as editor, EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 import { $Branch, $ContentTree, $PartNavigation, Branch as branch, ContentTree as contentTree } from './2.4.2-on-content-trees~code.tsx';
 import { $Margin, margins, withMargin, withNotesSwitch, writings } from './1.7-on-margins~code.tsx';
 import { interactions, offsetOf } from './1.8-on-interactions~code.tsx';
@@ -352,11 +352,11 @@ export class $Book extends $PublicBook {
         super.$Define();
         const Editor = $(editor);
         const Paginated = $(paginated);
-        const PageMode = $(pageMode);
+        const EditorMode = $(editorMode);
         this.annotations.add(this,
             <Editor />,
             <Paginated />,
-            <PageMode />
+            <EditorMode />
         );
     }
 
