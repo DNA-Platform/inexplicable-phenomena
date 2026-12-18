@@ -84,10 +84,21 @@ export class $Editor extends $Format {
         & > .pd-book.pa-editing > .pd-illustrator > .pd-illustrations { display: grid; grid-auto-rows: minmax(0, 1fr); min-height: 0; }
         & > .pd-book.pa-editing.pa-popped-out > .pd-illustrator { position: fixed; inset: 0; z-index: 40; height: 100vh; padding: 0; }
         .pd-illustrator, .pa-table-of-contents .pd-files, .pa-table-of-contents .pd-canonical-interactive, .pa-table-of-contents .pd-toggle { display: none; }
+        @media (${({ theme }) => theme.narrowWidth} < width <= ${({ theme }) => theme.mediumWidth}) {
+            &:has(> .pd-book.pa-editing), &:has(> .pd-book.pa-editing.pa-words-away) { grid-template-columns: 13rem minmax(0, 1fr); }
+            & > .pd-book.pa-editing > * { padding-inline: 1.5rem 2.25rem; }
+            & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { margin-inline-end: 1rem; }
+            & > .pd-book.pa-editing:not(.pa-popped-out) > .pd-illustrator { grid-column: 2; grid-row: 100; position: static; height: auto; padding: 0 2.25rem calc(2 * ${({ theme }) => theme.space}) 1.5rem; }
+            & > .pd-book.pa-editing > .pd-illustrator .pd-pane { max-height: 70vh; }
+            & > .pd-book.pa-editing :is(.pd-paragraph-interactives, .pd-figure-interactives) .pd-tip { inset-inline: auto calc(100% + 6px); }
+        }
         @media (max-width: ${({ theme }) => theme.narrowWidth}) {
             &:has(> .pd-book.pa-editing), &:has(> .pd-book.pa-editing.pa-words-away) { display: block; }
-            & > .pd-book.pa-editing { display: block; }
-            & > .pd-book.pa-editing > * { padding-inline: 0; }
+            & > .pd-book.pa-editing { display: block; margin-block: 0; }
+            & > .pd-book.pa-editing > * { padding-inline: 12px 34px; }
+            & > .pd-book.pa-editing :is(.pd-paragraph-interactives, .pd-figure-interactives) .pd-tip { inset-inline: auto calc(100% + 6px); }
+            & > .pd-book.pa-editing .pd-drawing { margin-inline: -12px 0; padding-inline: 8px; }
+            & > .pd-book.pa-editing > .pd-running-head { min-block-size: calc(${({ theme }) => theme.space} + ${({ theme }) => theme.band}); padding-block-start: ${({ theme }) => theme.space}; }
             & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { display: none; }
             & > .pd-book.pa-editing.pa-words-away > :not(.pd-illustrator):not(.pd-container:has(.pa-table-of-contents)) { display: revert; }
             & > .pd-book.pa-editing > .pd-illustrator { position: static; height: auto; padding: 0 0 ${({ theme }) => theme.space}; }

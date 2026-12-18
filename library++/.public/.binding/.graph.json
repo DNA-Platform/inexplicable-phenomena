@@ -2,37 +2,37 @@
   "books": [
     {
       "folder": ".public",
-      "digest": "c0dc0a2467bb17c0",
+      "digest": "a74cc6e945c443b9",
       "walked": 155
     },
     {
       "folder": ".subject",
-      "digest": "e6a65fc42c3a230f",
+      "digest": "9dda45abbe1898a3",
       "walked": 75
     },
     {
       "folder": "chemistry",
-      "digest": "2b1843c3ef0d07c0",
+      "digest": "699782a780f5c6a9",
       "walked": 137
     },
     {
       "folder": "design",
-      "digest": "8718a5f1943e5db6",
+      "digest": "85bca31893a7a20c",
       "walked": 235
     },
     {
       "folder": "identity/.subject",
-      "digest": "632af29906af4586",
+      "digest": "337398c7cef08fe0",
       "walked": 227
     },
     {
       "folder": "project",
-      "digest": "1c9800b8b3d3d3d3",
+      "digest": "73da36c7c8e7d90f",
       "walked": 42
     },
     {
       "folder": "reference",
-      "digest": "4ea3021aeb74f571",
+      "digest": "e6aff40a51c07f0b",
       "walked": 447
     }
   ]
