@@ -176,6 +176,17 @@ export class $RedoInteractive extends $Interactive {
     }
 }
 
+export class $SwapInteractive extends $Interactive {
+    override write(): ReactNode {
+        return null;
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-swap-interactive');
+    }
+}
+
 export const Interactive = $($Interactive);
 export const CanonicalInteractive = $($CanonicalInteractive);
 export const NotesInteractive = $($NotesInteractive);
@@ -188,3 +199,4 @@ export const BookmarkInteractive = $($BookmarkInteractive);
 export const ResetInteractive = $($ResetInteractive);
 export const UndoInteractive = $($UndoInteractive);
 export const RedoInteractive = $($RedoInteractive);
+export const SwapInteractive = $($SwapInteractive);

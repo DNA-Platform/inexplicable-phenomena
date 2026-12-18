@@ -9,6 +9,7 @@
   ◎    Focus          a dot that widens while one sentence at a time is read
   ◀▶   the turns      hollow when the next press goes round to the other end
   ↺    Reset          a dot that grows across its three presses
+  ▼▲   the swap       in each head of the Navigator, pointing where its catalogue will go
      each says what it does in a tooltip after a moment's pause
 
 [ Interactives ]

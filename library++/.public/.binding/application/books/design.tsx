@@ -10,6 +10,7 @@ import { chapter as Manuals } from '../../../../design/1.3-manuals';
 import { chapter as Libraries } from '../../../../design/1.4-libraries';
 import { chapter as Biographies } from '../../../../design/1.5-biographies';
 import { chapter as TheToolsOfThisBooko1 } from '../../../../design/o1-the-tools-of-this-book';
+import { chapter as TheTestsOfThisBooko2 } from '../../../../design/o2-the-tests-of-this-book';
 
 const Book = $($Book);
 
@@ -24,6 +25,7 @@ export const book = () => (
         {Libraries()}
         {Biographies()}
         {TheToolsOfThisBooko1()}
+        {TheTestsOfThisBooko2()}
     </Book>
 );
 

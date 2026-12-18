@@ -14,9 +14,12 @@ export class $DesignTheme extends $Theme {
             .pd-design.pa-phone-device .pd-viewer, .pd-viewer .pd-preview.pd-phone { --width: 390; --height: 844; --bezel: 16; --chin: 16; --radius: 58; --screen-radius: 44; --base: 0; --overhang: 0; }
             .pd-viewer .pd-preview.pd-desktop { --width: 1536; --height: 864; --bezel: 14; --chin: 14; --radius: 14; --screen-radius: 3; --base: 18; --overhang: 64; }
             .pd-viewer .pd-stage, .pd-viewer .pd-preview { --drawn-width: calc(var(--width) + 2 * var(--bezel) + 2 * var(--overhang)); --drawn-height: calc(var(--height) + var(--bezel) + var(--chin) + var(--base)); }
-            .pd-viewer .pd-stage { --s: min(tan(atan2(calc(100cqw - 2 * ${({ theme }) => theme.space}), calc(var(--drawn-width) * 1px))), tan(atan2(calc(100cqh - 2 * ${({ theme }) => theme.space}), calc(var(--drawn-height) * 1px)))); container-type: size; position: relative; overflow: hidden; min-height: 0; }
+            .pd-viewer .pd-stage { --s: min(tan(atan2(calc(100cqw - 4 * ${({ theme }) => theme.space}), calc(var(--drawn-width) * 1px))), tan(atan2(calc(100cqh - 4 * ${({ theme }) => theme.space}), calc(var(--drawn-height) * 1px)))); container-type: size; position: relative; overflow: hidden; min-height: 0; }
             .pd-book:not(.pa-editing) .pd-viewer .pd-stage { height: 70vh; }
-            .pd-viewer .pd-previews { --k: min(0.42, tan(atan2(calc(100cqw - 64px), 1692px))); --s: var(--k); grid-row: 1 / -1; container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 26px; overflow: auto; min-height: 0; padding: 28px 0 40px; }
+            .pd-viewer:has(> .pd-stage) > .pd-options { position: relative; z-index: 2; box-sizing: border-box; block-size: 0; min-height: 0; padding-block: 0; align-items: flex-start; overflow: visible; }
+            .pd-viewer:has(> .pd-stage) > .pd-options > * { translate: 0 8px; }
+            .pd-viewer .pd-previews { --k: min(0.42, tan(atan2(calc(100cqw - 64px), 1692px))); --s: var(--k); grid-row: 1 / -1; container-type: inline-size; display: grid; grid-template-columns: auto auto; justify-content: center; align-content: start; align-items: start; gap: 22px 26px; overflow: auto; min-height: 0; padding: 28px 0 40px; }
+            .pd-viewer .pd-previews > .pd-desktop { grid-column: 1 / -1; }
             .pd-viewer .pd-preview { display: flex; flex-direction: column; align-items: center; gap: 10px; }
             .pd-viewer .pd-caption { font: 400 11px/1 ${({ theme }) => theme.font}; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in oklch, var(--glow) 62%, transparent); }
             .pd-viewer .pd-preview:hover .pd-caption { color: var(--glow); }

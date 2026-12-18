@@ -1395,6 +1395,30 @@ design.feature('full-width', (page, say) => {
     say.attribute(document.body, 'data-full-width', '');
 });
 </script>
+<style data-feature="narrow">
+body[data-narrow] .pd-book.pa-editing > .pd-container:has(> .pd-chapter.pa-open) { padding-inline-end: 2.25rem; }
+@media (max-width: 40rem) {
+    body[data-narrow] .pd-book.pa-editing > .pd-container:has(> .pd-chapter.pa-open) { padding-inline: 12px 34px; }
+    body[data-narrow] .pd-book > .pd-container:has(.pa-table-of-contents) > :first-child { display: none; }
+}
+@media (40rem < width < 75rem) {
+    body[data-narrow] .pd-container:has(> .pd-book.pa-editing:not(.pa-words-away)) { grid-template-columns: 13rem minmax(0, 1fr); }
+    body[data-narrow] .pd-book.pa-editing:not(.pa-words-away, .pa-popped-out) > .pd-illustrator { grid-area: 100 / 2; position: static; }
+}
+</style>
+<script type="application/json" data-feature="narrow">
+{
+    "label": "The narrow devices",
+    "state": "in",
+    "implementation": "The library's editor layout gives these widths their own grid in the theme: under 75rem the Illustrator stands below the Page, and on a phone the page is padded for its Interactives and the Navigator's tree is put away behind its head.",
+    "note": "At medium widths the Illustrator stands below the Page; on a phone the page keeps room for the margin and the Navigator's tree is put away."
+}
+</script>
+<script data-feature="narrow">
+design.feature('narrow', (page, say) => {
+    say.attribute(document.body, 'data-narrow', '');
+});
+</script>
 <style data-feature="descriptions">
 .pd-legends { position: relative; display: none; }
 body[data-legend="changing"] .pd-legends { display: grid; }
@@ -1954,8 +1978,16 @@ design.feature('definitions', ({ chapter, data }, say, values) => {
         const [width, height] = full ? [stage.clientWidth, stage.clientHeight] : sizes[current];
         inner.style.width = `${width}px`;
         inner.style.height = `${height}px`;
-        const room = previewing ? 0 : 64;
-        const scale = full ? 1 : Math.min(1, (stage.clientHeight - room) / height, (stage.clientWidth - room) / width);
+        if (full) {
+            inner.style.top = '50%';
+            inner.style.transform = 'translate(-50%, -50%)';
+            return;
+        }
+        const bezel = current === 'desktop' ? 9 : 13;
+        const bar = previewing ? 0 : stage.offsetTop;
+        const room = previewing ? 16 : 32;
+        const scale = Math.min(1, (stage.clientHeight - bar - 2 * room) / (height + 2 * bezel), (stage.clientWidth - 2 * room) / (width + 2 * bezel));
+        inner.style.top = `${(stage.clientHeight - bar) / 2}px`;
         inner.style.transform = `translate(-50%, -50%) scale(${scale})`;
     };
     const deviceButtons = [];

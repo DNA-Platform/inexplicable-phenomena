@@ -3315,33 +3315,6 @@
    ]
   },
   {
-   "id": "manual/$Navigation",
-   "name": "$Navigation",
-   "base": "$Paragraph",
-   "baseId": "package/$Paragraph",
-   "where": "manual",
-   "file": "reference/1.3-on-navigations~code.tsx",
-   "chapter": "On Navigations",
-   "standing": "standing",
-   "says": [],
-   "members": [
-    {
-     "kind": "constructor",
-     "name": "$Define",
-     "signature": "$Define(): void",
-     "scope": "protected",
-     "override": true
-    },
-    {
-     "kind": "constructor",
-     "name": "$Bound",
-     "signature": "$Bound(): void",
-     "scope": "protected",
-     "override": true
-    }
-   ]
-  },
-  {
    "id": "manual/$Navigated",
    "name": "$Navigated",
    "base": "$Format",
@@ -5989,6 +5962,49 @@
    ]
   },
   {
+   "id": "manual/$Navigation",
+   "name": "$Navigation",
+   "base": "$Atom",
+   "baseId": "chemistry/$Atom",
+   "where": "manual",
+   "file": "reference/2.4.2-on-content-catalogues~code.tsx",
+   "chapter": "On Content Catalogues",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "split",
+     "signature": "split = 0",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "swapped",
+     "signature": "swapped = false",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "folded",
+     "signature": "folded = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "closed",
+     "signature": "get closed(): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "fold",
+     "signature": "fold(group: string, closed = !this.closed.includes(group)): void",
+     "scope": "public"
+    }
+   ]
+  },
+  {
    "id": "manual/$Leaf",
    "name": "$Leaf",
    "base": "$Word",
@@ -6244,6 +6260,12 @@
      "scope": "public"
     },
     {
+     "kind": "getter",
+     "name": "navigator",
+     "signature": "get navigator(): $ContentCatalogue | undefined",
+     "scope": "public"
+    },
+    {
      "kind": "method",
      "name": "write",
      "signature": "write(): ReactNode",
@@ -6286,6 +6308,36 @@
      "scope": "protected"
     },
     {
+     "kind": "field",
+     "name": "_element",
+     "signature": "_element: HTMLElement",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_dragging",
+     "signature": "_dragging = false",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "closed",
+     "signature": "get closed(): string[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "swapped",
+     "signature": "get swapped(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "share",
+     "signature": "get share(): number",
+     "scope": "public"
+    },
+    {
      "kind": "getter",
      "name": "parts",
      "signature": "get parts(): $Section[]",
@@ -6307,6 +6359,60 @@
      "kind": "getter",
      "name": "layer",
      "signature": "get layer(): ElementType",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "hold",
+     "signature": "hold(element: HTMLElement | null): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "arrange",
+     "signature": "arrange(split: number): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "swap",
+     "signature": "swap(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "fold",
+     "signature": "fold(group: string, closed?: boolean): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "grab",
+     "signature": "grab(event: PointerEvent<HTMLElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "drag",
+     "signature": "drag(event: PointerEvent<HTMLElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "drop",
+     "signature": "drop(event: PointerEvent<HTMLElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "nudge",
+     "signature": "nudge(event: KeyboardEvent<HTMLElement>): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "shareAt",
+     "signature": "shareAt(y: number): number",
      "scope": "protected"
     },
     {
@@ -7548,6 +7654,12 @@
     },
     {
      "kind": "getter",
+     "name": "navigator",
+     "signature": "get navigator(): $ContentCatalogue | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
      "name": "entries",
      "signature": "get entries(): Entry[]",
      "scope": "public"
@@ -8427,6 +8539,33 @@
   {
    "id": "manual/$RedoInteractive",
    "name": "$RedoInteractive",
+   "base": "$Interactive",
+   "baseId": "manual/$Interactive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$SwapInteractive",
+   "name": "$SwapInteractive",
    "base": "$Interactive",
    "baseId": "manual/$Interactive",
    "where": "manual",

@@ -3,15 +3,17 @@ import { $ } from '@dna-platform/chemistry';
 import { $Chapter, $Heading, $Paragraph, $Section, $Writing, html } from '@dna-platform/public';
 import { $Margin, notes } from './1.7-on-margins~code.tsx';
 import { interactions, rangeOf, textsOf } from './1.8-on-interactions~code.tsx';
-import { Interactive as interactive } from './3.4-on-interactives~code.tsx';
+import { Interactive as interactive, SwapInteractive as swapInteractive } from './3.4-on-interactives~code.tsx';
 import { Label as label } from './1.5-on-running-heads~code.tsx';
 import type { $Book } from './2-on-books~code.tsx';
+import type { $ContentCatalogue } from './2.4.2-on-content-catalogues~code.tsx';
 
-export type Entry = { margin: $Margin; kind: string; text: string; section: string; figure?: string };
+export type Entry = { margin: $Margin; kind: string; text: string; group: string; figure?: string };
 
 export class $AnnotationCatalogue extends $Paragraph {
     here = -1;
     protected _held = false;
+    get navigator(): $ContentCatalogue | undefined { return this.parent as $ContentCatalogue | undefined; }
     get entries(): Entry[] {
         const book = this.book as $Book | undefined;
         const entries: Entry[] = [];
@@ -22,18 +24,19 @@ export class $AnnotationCatalogue extends $Paragraph {
             const noted = notes.of(margin.$place).trim();
             if (kept.length === 0 && noted === '') continue;
             const words = html.copy(writing.text).replace(/\s+/gu, ' ').trim();
-            const section = sectionOf(writing);
+            const chapter = titleOf(writing);
+            const group = sectionOf(writing) || chapter;
             for (const [kind, content] of kept) {
                 if (kind === 'highlight') {
                     const [start, end] = content.split(' ').map(Number);
-                    entries.push({ margin, kind, text: wholeWords(shown(writing) ?? words, start, end) || words, section });
+                    entries.push({ margin, kind, text: wholeWords(shown(writing) ?? words, start, end) || words, group });
                 }
                 if (kind === 'bookmark') {
                     const number = Number((writing as unknown as { number?: number }).number ?? 0);
-                    entries.push({ margin, kind, text: words, section: '', figure: number > 0 ? `Figure ${number}` : undefined });
+                    entries.push({ margin, kind, text: words, group: chapter, figure: number > 0 ? `Figure ${number}` : undefined });
                 }
             }
-            if (noted !== '') entries.push({ margin, kind: 'note', text: noted, section });
+            if (noted !== '') entries.push({ margin, kind: 'note', text: noted, group });
         }
         return [...entries.filter(entry => entry.kind === 'bookmark'), ...entries.filter(entry => entry.kind !== 'bookmark')];
     }
@@ -41,7 +44,10 @@ export class $AnnotationCatalogue extends $Paragraph {
     override write(): ReactNode {
         const entries = this.entries;
         if (entries.length === 0) return null;
+        const closed = this.navigator?.closed ?? [];
+        const swapped = this.navigator?.swapped ?? false;
         const Interactive = $(interactive);
+        const SwapInteractive = $(swapInteractive);
         const Label = $(label);
         return (
             <>
@@ -59,31 +65,44 @@ export class $AnnotationCatalogue extends $Paragraph {
                             press={() => this.step(1)}
                         />
                     </span>
+                    <SwapInteractive
+                        label={swapped ? 'Move the annotations down' : 'Move the annotations up'}
+                        state={swapped ? 'down' : 'up'}
+                        press={() => this.navigator?.swap()}
+                    />
                 </span>
                 {entries.map((entry, at) => (
                     <Fragment key={`${entry.margin.$place} ${entry.kind}`}>
-                        {entry.section !== '' && entry.section !== entries[at - 1]?.section ? (
-                            <span className="pd-catalogue-section">
-                                {entry.section}
+                        {entry.group !== entries[at - 1]?.group ? (
+                            <span className="pd-catalogue-group">
+                                <Interactive
+                                    label={closed.includes(entry.group) ? `Open ${entry.group}` : `Close ${entry.group}`}
+                                    state={closed.includes(entry.group) ? 'closed' : 'open'}
+                                    press={() => this.navigator?.fold(entry.group)}
+                                >
+                                    {entry.group}
+                                </Interactive>
                             </span>
                         ) : null}
-                        <span className={`pd-catalogue-entry pd-catalogue-${entry.kind}${at === this.here ? ' pa-here' : ''}`}>
-                            <Interactive
-                                label={`Delete this ${entry.kind}`}
-                                press={() => this.remove(entry)}
-                            />
-                            <Interactive
-                                label={entry.text}
-                                press={() => this.visit(at)}
-                            >
-                                {entry.text}
-                            </Interactive>
-                            {entry.figure === undefined ? null : (
-                                <span className="pd-catalogue-figure">
-                                    {entry.figure}
-                                </span>
-                            )}
-                        </span>
+                        {closed.includes(entry.group) ? null : (
+                            <span className={`pd-catalogue-entry pd-catalogue-${entry.kind}${at === this.here ? ' pa-here' : ''}`}>
+                                <Interactive
+                                    label={`Delete this ${entry.kind}`}
+                                    press={() => this.remove(entry)}
+                                />
+                                <Interactive
+                                    label={entry.text}
+                                    press={() => this.visit(at)}
+                                >
+                                    {entry.text}
+                                </Interactive>
+                                {entry.figure === undefined ? null : (
+                                    <span className="pd-catalogue-figure">
+                                        {entry.figure}
+                                    </span>
+                                )}
+                            </span>
+                        )}
                     </Fragment>
                 ))}
             </>
@@ -95,6 +114,7 @@ export class $AnnotationCatalogue extends $Paragraph {
         if (entry === undefined) return;
         this.here = at;
         this._held = true;
+        this.navigator?.fold(entry.group, false);
         (this.book as $Book | undefined)?.visit(entry.margin, entry.kind);
     }
 
@@ -182,6 +202,10 @@ function boxOf(entry: Entry): DOMRect | undefined {
 function shown(writing: $Writing): string | undefined {
     const element = document.getElementById(String(writing.id.value ?? ''));
     return element === null ? undefined : textsOf(element).map(text => text.data).join('');
+}
+
+function titleOf(writing: $Writing): string {
+    return writing.chapter?.title?.name ?? '';
 }
 
 function sectionOf(writing: $Writing): string {

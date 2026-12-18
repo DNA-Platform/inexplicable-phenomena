@@ -21,7 +21,7 @@ export const chapter = () => (
             Every Interactive a shape, with a state on it
         </Drawing>
         <Paragraph>
-            Every Interactive is a shape with a state on it, since a control that is only a glyph does not feel like something to press. The switch is two circles, the left one filled while a paragraph's interactions are on; the notes are two squares, the front one blue while the notes show; Summarize is two lines in a box that fills with Doug's Highlighter Blue while it is held; the bookmark is a ribbon, filled when set; the fold is a square with a minus, a plus once folded; the turns are two triangles, hollow when the next press goes round to the other end; and Reset is a turning arrow with a dot that grows across its three presses. Each says what it does in a tooltip after a moment's pause.
+            Every Interactive is a shape with a state on it, since a control that is only a glyph does not feel like something to press. The switch is two circles, the left one filled while a paragraph's interactions are on; the notes are two squares, the front one blue while the notes show; Summarize is two lines in a box that fills with Doug's Highlighter Blue while it is held; the bookmark is a ribbon, filled when set; the fold is a square with a minus, a plus once folded; the turns are two triangles, hollow when the next press goes round to the other end; Reset is a turning arrow with a dot that grows across its three presses; and the swap is a triangle in each head of the Navigator, pointing where its catalogue will go. Each says what it does in a tooltip after a moment's pause.
         </Paragraph>
         <Drawing name="Interactives">
             The Interactives, and where each type of them goes

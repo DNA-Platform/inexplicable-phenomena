@@ -129,7 +129,7 @@ export class $Margin extends $Format {
         if (!(this.writing instanceof $Paragraph) || this.aside || element.getClientRects().length === 0) return;
         const box = element.getBoundingClientRect();
         const style = getComputedStyle(element);
-        const bands = this.band(element, box.top + Number.parseFloat(style.paddingTop), box, Math.round(Number.parseFloat(style.lineHeight)));
+        const bands = this.band(element, box.top + Number.parseFloat(style.paddingTop), box, Number.parseFloat(style.lineHeight));
         if (bands !== this.bands) this.bands = bands;
     }
 
@@ -165,7 +165,8 @@ export class $Margin extends $Format {
             const edge = first + Math.round((middle - first - line / 2) / line) * line;
             const top = snap(edge);
             const start = snap(left);
-            return [start - box.left, top - box.top, snap(right) - start, snap(edge + line) - top];
+            const bottom = snap(edge + Math.ceil(line));
+            return [start - box.left, top - box.top, snap(right) - start, bottom - top];
         }));
     }
 
