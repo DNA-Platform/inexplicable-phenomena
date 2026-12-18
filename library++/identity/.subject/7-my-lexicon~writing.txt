@@ -3,3 +3,4 @@ language         canonical         canonicals         representation
 analogy          metaphor          symbol             symbolism          symbolic
 literal          literally         literate           literature         symbolically
 dichotomy        relationship      expression         reflection         conclusion
+text             texture           context            contextual
