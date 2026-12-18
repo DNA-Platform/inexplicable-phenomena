@@ -18,6 +18,9 @@ export const chapter = () => (
                 <Content>$[[ ./On Covers ]]</Content>
             </Paragraph>
             <Paragraph>
+                <Content>$[[ ./On Interactions ]]</Content>
+            </Paragraph>
+            <Paragraph>
                 <Content>$[[ ./On Margins ]]</Content>
             </Paragraph>
             <Paragraph>
@@ -28,6 +31,9 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <Content>$[[ ./On Running Heads ]]</Content>
+            </Paragraph>
+            <Paragraph>
+                <Content>$[[ ./On Summaries ]]</Content>
             </Paragraph>
             <Paragraph>
                 <Content>$[[ ./On Synopses ]]</Content>
@@ -70,6 +76,9 @@ export const chapter = () => (
             </Section>
             <Section>
                 <Fold>$[[ ./On Manuals ]]</Fold>
+                <Paragraph>
+                    <Content>$[[ ./On Annotation Catalogues ]]</Content>
+                </Paragraph>
                 <Paragraph>
                     <Content>$[[ ./On Appendices ]]</Content>
                 </Paragraph>

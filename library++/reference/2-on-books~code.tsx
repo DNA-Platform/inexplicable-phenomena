@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { $, $Chemical, next } from '@dna-platform/chemistry';
-import { $Append, $Book as $PublicBook, $Chapter as $PublicChapter, $Cover, $Paragraph, $Referent, $Section, $TableOfContents, $Writing, Paginated as paginated, Theme as PublicTheme } from '@dna-platform/public';
+import { $Append, $Book as $PublicBook, $Chapter as $PublicChapter, $Cover, $Figure, $Paragraph, $Referent, $Section, $TableOfContents, $Writing, Paginated as paginated, Theme as PublicTheme } from '@dna-platform/public';
 import { $Chapter } from './1-on-chapters~code.tsx';
 import { $Fold } from './1.4-on-parts~code.tsx';
 import { Front as front } from './1.2-on-covers~code.tsx';
@@ -11,7 +11,8 @@ import { Illustrator as illustrator, PoppedOut, tabsOf } from './2.4.4-on-listin
 import { appendixOf } from './2.4.1-on-appendices~code.tsx';
 import { $Editor, $EditorMode, Editor as editor, PageMode as pageMode } from './2.4.3-on-editors~code.tsx';
 import { $Branch, $ContentTree, $PartNavigation, Branch as branch, ContentTree as contentTree } from './2.4.2-on-content-trees~code.tsx';
-import { margins, withMargin, withNotesSwitch } from './1.7-on-margins~code.tsx';
+import { $Margin, margins, withMargin, withNotesSwitch, writings } from './1.7-on-margins~code.tsx';
+import { interactions, offsetOf } from './1.8-on-interactions~code.tsx';
 
 const holds = (writing: $Writing, spot: string): boolean =>
     writing.annotations.expressed($Referent)?.identifier === spot
@@ -19,9 +20,17 @@ const holds = (writing: $Writing, spot: string): boolean =>
 
 export class $Book extends $PublicBook {
     protected _held?: [string, $PublicChapter | undefined];
+    protected _hold?: ReturnType<typeof setTimeout>;
+    protected _holding?: $Margin;
+    protected _from?: [number, number];
+    protected _quiet = false;
     get start() { return this.table; }
     get editing(): boolean { return this.annotations.expressed($Editor)?.editing === true; }
     get appendix() { return appendixOf(this); }
+    get placed(): string { return `${this.title?.name ?? ''} / `; }
+    get margins(): $Margin[] {
+        return this.text.find($Chapter).flatMap(chapter => writings(chapter)).flatMap(writing => writing.annotations.find($Margin));
+    }
     get sections(): $Section[] {
         const sections = this.table?.text.find($Section) ?? [];
         return sections.flatMap(section => [section, ...section.text.find($Section)]);
@@ -40,7 +49,10 @@ export class $Book extends $PublicBook {
 
     $Book(...chemicals: $Chemical[]) {
         super.$Book(...chemicals);
-        void this[next]('mount').then(() => this.listen());
+        void this[next]('mount').then(() => {
+            this.listen();
+            this.restore();
+        });
     }
 
     override write(): ReactNode {
@@ -128,6 +140,146 @@ export class $Book extends $PublicBook {
         open(this.$bookmark, '_blank');
     }
 
+    down(event: PointerEvent): void {
+        clearTimeout(this._hold);
+        this._quiet = false;
+        if (interactions.plain || event.button !== 0 || !event.isPrimary || !(event.target instanceof Element) || event.target.closest('button, textarea') !== null) return;
+        const margin = this.marginOf(event.target);
+        if (margin === undefined || !margin.summarizes) return;
+        this._from = [event.clientX, event.clientY];
+        this._hold = setTimeout(() => {
+            if (getSelection()?.isCollapsed === false) return;
+            this._holding = margin;
+            margin.hold(true);
+        }, 260);
+    }
+
+    move(event: PointerEvent): void {
+        if (this._from === undefined || Math.hypot(event.clientX - this._from[0], event.clientY - this._from[1]) <= 4) return;
+        clearTimeout(this._hold);
+        this._from = undefined;
+    }
+
+    up(): void {
+        clearTimeout(this._hold);
+        this._from = undefined;
+        if (this._holding === undefined) return;
+        this._holding.hold(false);
+        this._holding = undefined;
+        this._quiet = true;
+    }
+
+    select(): void {
+        const selection = getSelection();
+        if (interactions.plain || selection === null || selection.isCollapsed || selection.rangeCount === 0) return;
+        const range = selection.getRangeAt(0);
+        const margin = this.marginOf(range.startContainer);
+        const writing = margin?.writing;
+        if (margin === undefined || margin !== this.marginOf(range.endContainer) || !(writing instanceof $Paragraph)) return;
+        const element = document.getElementById(String(writing.id.value ?? ''));
+        if (element === null) return;
+        const start = offsetOf(element, range.startContainer, range.startOffset);
+        const end = offsetOf(element, range.endContainer, range.endOffset);
+        const now = margin.highlighted;
+        if (now !== undefined && now[0] === start && now[1] === end) margin.highlight();
+        else margin.highlight(start, end);
+        selection.removeAllRanges();
+        this._quiet = true;
+    }
+
+    guard(event: MouseEvent): void {
+        if (this._quiet) {
+            this._quiet = false;
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+        }
+        const target = event.target instanceof Element ? event.target : null;
+        if (target?.closest('button, textarea') !== null && target !== null) return;
+        if (target?.closest('a.pa-self-reference')?.querySelector(':scope > .pd-heading:not(.pd-fold)')) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+        }
+        const margin = this.marginOf(event.target);
+        const range = margin?.highlighted;
+        const element = document.getElementById(String(margin?.writing?.id.value ?? ''));
+        const caret = document.caretRangeFromPoint(event.clientX, event.clientY);
+        if (margin === undefined || range === undefined || element === null || caret === null) return;
+        const at = offsetOf(element, caret.startContainer, caret.startOffset);
+        if (at < range[0] || at > range[1]) return;
+        event.preventDefault();
+        event.stopPropagation();
+        margin.highlight();
+    }
+
+    fold(margin: $Margin): void {
+        const folded = interactions.content(margin.$place, 'fold') !== undefined;
+        const places = [margin.$place, ...this.boundTo(margin).map(one => one.$place)];
+        this.applyAt(interactions.change(places.map(place => [place, 'fold', folded ? undefined : place === margin.$place ? '' : margin.$place])));
+    }
+
+    bookmarkAt(margin: $Margin): void {
+        const set = interactions.content(margin.$place, 'bookmark') !== undefined;
+        const others = Object.keys(interactions.all).filter(place => place !== margin.$place && place.startsWith(this.placed) && interactions.content(place, 'bookmark') !== undefined);
+        this.applyAt(interactions.change([...others.map((place): [string, string, undefined] => [place, 'bookmark', undefined]), [margin.$place, 'bookmark', set ? undefined : '']]));
+    }
+
+    reset(margin: $Margin): void {
+        const bound = this.boundTo(margin).map(one => one.$place);
+        this.applyAt(interactions.reset((place, kind, content) => place === margin.$place || (bound.includes(place) && kind === 'fold' && content === margin.$place), this.placed));
+    }
+
+    undo(): void {
+        this.applyAt(interactions.undo());
+    }
+
+    redo(): void {
+        this.applyAt(interactions.redo());
+    }
+
+    read(): void {
+        interactions.plain = !interactions.plain;
+    }
+
+    applyAt(places: string[]): void {
+        for (const margin of this.margins)
+            if (places.includes(margin.$place)) margin.apply();
+    }
+
+    boundTo(margin: $Margin): $Margin[] {
+        const writing = margin.writing;
+        const chapter = writing?.chapter;
+        if (!(writing instanceof $Figure) || chapter === undefined) return [];
+        const order = writings(chapter);
+        const bound: $Margin[] = [];
+        for (const one of order.slice(order.indexOf(writing) + 1)) {
+            if (!(one instanceof $Paragraph)) break;
+            bound.push(...one.annotations.find($Margin));
+        }
+        return bound;
+    }
+
+    visit(margin: $Margin): void {
+        const figure = interactions.content(margin.$place, 'fold');
+        if (figure !== undefined && figure !== '') {
+            const folded = this.margins.find(one => one.$place === figure);
+            if (folded !== undefined) this.fold(folded);
+        }
+        requestAnimationFrame(() => document.getElementById(String(margin.writing?.id.value ?? ''))?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+    }
+
+    restore(): void {
+        for (const margin of this.margins) margin.apply();
+    }
+
+    marginOf(target: EventTarget | Node | null): $Margin | undefined {
+        const element = target instanceof Element ? target : target instanceof Node ? target.parentElement : null;
+        const writing = element?.closest('.pa-margin');
+        if (writing === null || writing === undefined || writing.id === '') return undefined;
+        return this.margins.find(margin => String(margin.writing?.id.value ?? '') === writing.id);
+    }
+
     protected typing(event: KeyboardEvent): boolean {
         const target = event.target as Element | null;
         return target?.nodeType === Node.ELEMENT_NODE && target.closest('input, textarea, select, [contenteditable]') !== null;
@@ -146,11 +298,28 @@ export class $Book extends $PublicBook {
     protected listen(): void {
         const press = (event: MouseEvent): void => this.press(event);
         const key = (event: KeyboardEvent): void => this.key(event);
+        const down = (event: PointerEvent): void => this.down(event);
+        const move = (event: PointerEvent): void => this.move(event);
+        const up = (): void => this.up();
+        const select = (): void => this.select();
+        const guard = (event: MouseEvent): void => this.guard(event);
         addEventListener('click', press);
         addEventListener('keydown', key);
+        addEventListener('pointerdown', down, true);
+        addEventListener('pointermove', move);
+        addEventListener('pointerup', up, true);
+        addEventListener('pointercancel', up, true);
+        addEventListener('mouseup', select);
+        addEventListener('click', guard, true);
         void this[next]('unmount').then(() => {
             removeEventListener('click', press);
             removeEventListener('keydown', key);
+            removeEventListener('pointerdown', down, true);
+            removeEventListener('pointermove', move);
+            removeEventListener('pointerup', up, true);
+            removeEventListener('pointercancel', up, true);
+            removeEventListener('mouseup', select);
+            removeEventListener('click', guard, true);
         });
     }
 

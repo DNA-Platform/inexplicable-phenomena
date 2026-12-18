@@ -12,6 +12,8 @@ import { chapter as OnParts } from '../../../../reference/1.4-on-parts';
 import { chapter as OnRunningHeads } from '../../../../reference/1.5-on-running-heads';
 import { chapter as OnSynopses } from '../../../../reference/1.6-on-synopses';
 import { chapter as OnMargins } from '../../../../reference/1.7-on-margins';
+import { chapter as OnInteractions } from '../../../../reference/1.8-on-interactions';
+import { chapter as OnSummaries } from '../../../../reference/1.9-on-summaries';
 import { chapter as OnBooks2 } from '../../../../reference/2-on-books';
 import { chapter as OnAutobiographies } from '../../../../reference/2.1-on-autobiographies';
 import { chapter as OnBiographies } from '../../../../reference/2.2-on-biographies';
@@ -27,6 +29,7 @@ import { chapter as OnEditors } from '../../../../reference/2.4.3-on-editors';
 import { chapter as OnListings } from '../../../../reference/2.4.4-on-listings';
 import { chapter as OnSpecifications } from '../../../../reference/2.4.5-on-specifications';
 import { chapter as OnSwitches } from '../../../../reference/2.4.6-on-switches';
+import { chapter as OnAnnotationCatalogues } from '../../../../reference/2.4.7-on-annotation-catalogues';
 import { chapter as OnSubjectCatalogues } from '../../../../reference/2.5-on-subject-catalogues';
 import { chapter as OnSubjects } from '../../../../reference/2.6-on-subjects';
 import { chapter as OnLibraries3 } from '../../../../reference/3-on-libraries';
@@ -54,6 +57,8 @@ export const book = () => (
         {OnRunningHeads()}
         {OnSynopses()}
         {OnMargins()}
+        {OnInteractions()}
+        {OnSummaries()}
         {OnBooks2()}
         {OnAutobiographies()}
         {OnBiographies()}
@@ -69,6 +74,7 @@ export const book = () => (
         {OnListings()}
         {OnSpecifications()}
         {OnSwitches()}
+        {OnAnnotationCatalogues()}
         {OnSubjectCatalogues()}
         {OnSubjects()}
         {OnLibraries3()}

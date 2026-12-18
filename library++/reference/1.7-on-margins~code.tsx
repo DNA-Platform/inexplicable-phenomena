@@ -1,8 +1,10 @@
-import { KeyboardEvent, MouseEvent, ReactNode } from 'react';
+import { KeyboardEvent, MouseEvent, ReactElement, ReactNode } from 'react';
 import { $, $Atom, $check } from '@dna-platform/chemistry';
-import { $Annotation, $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section, $Title, $Writing, AnnotationSpecification, html, specify } from '@dna-platform/public';
+import { $Annotation, $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section, $Summary, $Title, $Writing, AnnotationSpecification, html, identifier, specify } from '@dna-platform/public';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
-import { CanonicalInteractive as canonicalInteractive } from './3.4-on-interactives~code.tsx';
+import { BookmarkInteractive as bookmarkInteractive, CanonicalInteractive as canonicalInteractive, FoldInteractive as foldInteractive, ReadingInteractive as readingInteractive, RedoInteractive as redoInteractive, ResetInteractive as resetInteractive, SummaryInteractive as summaryInteractive, UndoInteractive as undoInteractive } from './3.4-on-interactives~code.tsx';
+import type { $Book } from './2-on-books~code.tsx';
+import { interaction, interactions, SummaryInteraction as summaryInteraction } from './1.8-on-interactions~code.tsx';
 
 export class $Notes extends $Atom {
     notes = '';
@@ -50,21 +52,29 @@ export class $Margin extends $Format {
     specification = new MarginSpecification();
     $place = '';
     protected draft?: string;
+    protected _held = false;
     get noted(): string { return notes.of(this.$place); }
     get noting(): boolean { return notes.expands(this.$place); }
+    get writing(): $Writing | undefined { return this.parent instanceof $Writing ? this.parent : undefined; }
+    get summarizes(): boolean { return this.writing?.is($Summary) === true; }
+    get highlighted(): [number, number] | undefined {
+        const range = interactions.content(this.$place, 'highlight')?.split(' ').map(Number);
+        return range === undefined ? undefined : [range[0], range[1]];
+    }
 
     override note(): ReactNode {
-        if (!notes.shown) return null;
         const noted = this.noted;
         const CanonicalInteractive = $(canonicalInteractive);
         return (
             <>
-                <CanonicalInteractive
-                    pressed={this.noting}
-                    label={`a note on ${this.$place}`}
-                    press={event => this.press(event)}
-                />
-                {this.noting ? (
+                {notes.shown ? (
+                    <CanonicalInteractive
+                        pressed={this.noting}
+                        label={`a note on ${this.$place}`}
+                        press={event => this.press(event)}
+                    />
+                ) : null}
+                {notes.shown && this.noting ? (
                     <textarea
                         className="pd-note"
                         aria-label={`the note on ${this.$place}`}
@@ -76,7 +86,67 @@ export class $Margin extends $Format {
                         onKeyDown={event => this.key(event)}
                     />
                 ) : null}
+                {this.interactives()}
             </>
+        );
+    }
+
+    interactives(): ReactNode {
+        const writing = this.writing;
+        const book = this.book as $Book | undefined;
+        if (writing === undefined || book === undefined || writing.parent instanceof $Annotation) return null;
+        const ReadingInteractive = $(readingInteractive);
+        const SummaryInteractive = $(summaryInteractive);
+        const FoldInteractive = $(foldInteractive);
+        const BookmarkInteractive = $(bookmarkInteractive);
+        const ResetInteractive = $(resetInteractive);
+        const UndoInteractive = $(undoInteractive);
+        const RedoInteractive = $(redoInteractive);
+        const plain = interactions.plain;
+        return (
+            <span className="pd-interactives">
+                <ReadingInteractive
+                    pressed={!plain}
+                    label={plain ? 'Interactive reading is off' : 'Interactive reading'}
+                    press={() => book.read()}
+                />
+                {plain ? null : (
+                    <>
+                        {this.summarizes ? (
+                            <SummaryInteractive
+                                label="Hold for the summary"
+                                hold={(held: boolean) => this.hold(held)}
+                            />
+                        ) : null}
+                        {writing instanceof $Figure || writing instanceof $Heading ? (
+                            <FoldInteractive
+                                pressed={interactions.content(this.$place, 'fold') !== undefined}
+                                label="Fold"
+                                press={() => book.fold(this)}
+                            />
+                        ) : null}
+                        {writing instanceof $Figure ? (
+                            <BookmarkInteractive
+                                pressed={interactions.content(this.$place, 'bookmark') !== undefined}
+                                label="Bookmark"
+                                press={() => book.bookmarkAt(this)}
+                            />
+                        ) : null}
+                        <ResetInteractive
+                            label={['Reset this', 'Reset all', 'As it was'][interactions.stage]}
+                            press={() => book.reset(this)}
+                        />
+                        <UndoInteractive
+                            label="Undo"
+                            press={() => book.undo()}
+                        />
+                        <RedoInteractive
+                            label="Redo"
+                            press={() => book.redo()}
+                        />
+                    </>
+                )}
+            </span>
         );
     }
 
@@ -84,10 +154,12 @@ export class $Margin extends $Format {
         super.defines(writing);
         writing.classes.add(this, 'pa-margin');
         if (notes.shown && this.noted !== '') writing.classes.add(this, 'pa-noted');
+        if (writing.id.value === undefined) writing.id.set(this, identifier.slug(this.$place));
     }
 
     override erase(writing: $Writing): void {
         writing.classes.revert(this);
+        writing.id.revert(this);
         super.erase(writing);
     }
 
@@ -107,6 +179,26 @@ export class $Margin extends $Format {
         if (event.key !== 'Escape') return;
         event.currentTarget.blur();
         notes.expand(this.$place, false);
+    }
+
+    apply(): void {
+        const writing = this.writing;
+        if (writing === undefined) return;
+        const SummaryInteraction = $(summaryInteraction);
+        const said = interactions.of(this.$place).map(([kind, content]) => interaction(kind, content)).filter((given): given is ReactElement => given !== undefined);
+        writing.$is = this._held ? [...said, <SummaryInteraction />] : said;
+    }
+
+    hold(held: boolean): void {
+        if (held === this._held) return;
+        this._held = held;
+        this.apply();
+    }
+
+    highlight(start?: number, end?: number): void {
+        if (start === undefined || end === undefined || end <= start) interactions.unsay(this.$place, 'highlight');
+        else interactions.say(this.$place, 'highlight', `${start} ${end}`);
+        this.apply();
     }
 }
 

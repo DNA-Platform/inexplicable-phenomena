@@ -24,7 +24,7 @@ export class $Theme extends $PublicTheme {
     // Hofstadter Black: the cover of Gödel, Escher, Bach, twentieth anniversary edition, read off the
     // publisher's cover file. A dedication. Not pure black.
     hofstadtersBlack = '#060709';
-    // Doug's Tiffany blue: Tiffany Blue as Tiffany's own press material gives it.
+    // Doug's Tiffany Blue, also Doug's Favorite Color: Tiffany Blue as Tiffany's own press material gives it.
     dougsTiffanyBlue = '#81d8d0';
     // Doug's Teaser Turquoise: the outline that fades in around the title of his teaser of May 2026.
     dougsOpalescentTurquoise = '#64d2d2';
@@ -46,7 +46,7 @@ export class $Theme extends $PublicTheme {
     dougsOpalescentHoney = '#feefc9';
     // The tinge: how much of Doug's Tiffany blue the ink carries, and the measure the Navigator's tints are halved from.
     tinge = '7%';
-    // The ink: the text. Pencil grey with the least Tiffany blue that can be seen, the tinge of it.
+    // Font Blue: the ink of the text, Pencil Grey 9B with the least of Doug's Favorite Color that can be seen, the tinge of it.
     ink = `color-mix(in oklch, ${this.pencilGrey}, ${this.dougsTiffanyBlue} ${this.tinge})`;
     // The slate: the headings. A little short of the ink and a little bluer, so size and colour mark a heading
     // and weight never does.
@@ -63,13 +63,13 @@ export class $Theme extends $PublicTheme {
     link = '#1f4e79';
     // The night: the ground of every illustration while the illustrations are dark. A slate with a little blue in it.
     night = 'oklch(0.294 0.028 222.6)';
-    // Doug's Annotation Blue Dark: the paper of a note on the dark ground of an illustration, the night with 28 parts
+    // Doug's Annotation Dark Blue: the paper of a note on the dark ground of an illustration, the night with 28 parts
     // in 100 of Doug's Tiffany blue.
-    dougsAnnotationBlueDark = `color-mix(in oklch, ${this.night} 72%, ${this.dougsTiffanyBlue})`;
-    // Doug's Annotation Blue Light: the paper of a note on the white page, a metamer of the eye's making. The canonical's
+    dougsAnnotationDarkBlue = `color-mix(in oklch, ${this.night} 72%, ${this.dougsTiffanyBlue})`;
+    // Doug's Annotation Light Blue: the paper of a note on the white page, a metamer of the eye's making. The canonical's
     // outline is a line of Doug's Tiffany blue one pixel wide, and a line that fine keeps most of its lightness and loses
     // most of its colour, so the paper that reads as the same blue keeps 55 parts in 100 of Tiffany's depth and 45 of its colour.
-    dougsAnnotationBlueLight = `oklch(from ${this.dougsTiffanyBlue} calc(1 - (1 - l) * 0.55) calc(c * 0.45) h)`;
+    dougsAnnotationLightBlue = `oklch(from ${this.dougsTiffanyBlue} calc(1 - (1 - l) * 0.55) calc(c * 0.45) h)`;
     // The writing's ink: a navy, the light listing's colour for a name, worn in a diagram by a class a chapter is made of.
     writingInk = '#23407a';
     // The type's ink: Doug's opalescent honey darkened until it reads on paper, worn by a type said of a writing.
@@ -217,17 +217,46 @@ export class $Theme extends $PublicTheme {
             .pd-notes-switch > button.pd-canonical-interactive::after { inset: 3px 2px; border: 0; background: linear-gradient(currentColor, currentColor) top left / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) bottom left / 60% 1px no-repeat; opacity: 1; }
             .pd-notes-switch > button.pd-canonical-interactive[aria-pressed='true'] { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-notes-switch > button.pd-canonical-interactive[aria-pressed='true']::after { opacity: 0; }
-            .pa-margin > .pd-note { display: block; box-sizing: border-box; width: 100%; margin-block: .5em 0; padding: 4px 10px; border: 1px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: ${({ theme }) => theme.dougsAnnotationBlueLight}; font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: ${({ theme }) => theme.ink}; caret-color: ${({ theme }) => theme.ink}; white-space: pre-wrap; overflow-anchor: none; }
+            .pa-margin > .pd-note { display: block; box-sizing: border-box; width: 100%; margin-block: .5em 0; padding: 4px 10px; border: 1px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: ${({ theme }) => theme.dougsAnnotationLightBlue}; font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: ${({ theme }) => theme.ink}; caret-color: ${({ theme }) => theme.ink}; white-space: pre-wrap; overflow-anchor: none; }
             .pa-margin > textarea.pd-note { field-sizing: content; min-height: 3lh; padding-block: 8px 10px; overflow: hidden; outline: 0; resize: none; }
             .pd-title.pa-margin { display: flex; flex-wrap: wrap; align-items: baseline; }
             .pd-title.pa-margin > .pa-subtitle { order: 1; flex-basis: 100%; }
             .pd-title.pa-margin > .pd-note { order: 2; }
+            :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin { position: relative; }
+            .pd-interactives { position: absolute; inset-block-start: 0; inset-inline-start: calc(100% + 1.1em); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; visibility: hidden; transition: opacity .18s ease ${({ theme }) => theme.linger}, visibility 0s linear calc(${({ theme }) => theme.linger} + .18s); }
+            .pd-figure.pa-margin > .pd-interactives { inset-inline-start: calc(100% + .6em); }
+            .pa-margin:hover > .pd-interactives, .pd-interactives:focus-within { opacity: 1; visibility: visible; transition: opacity .18s ease .12s, visibility 0s linear 0s; }
+            .pd-interactives > .pd-interactive { position: relative; width: 14px; height: 14px; padding: 0; border: 0; background: none; font: 400 12px/14px ${({ theme }) => theme.font}; color: color-mix(in srgb, ${({ theme }) => theme.ink} 58%, ${({ theme }) => theme.paper}); cursor: pointer; }
+            .pd-interactives > .pd-interactive:is(:hover, :focus-visible) { color: ${({ theme }) => theme.ink}; }
+            .pd-interactives > .pd-interactive::before, .pd-interactives > .pd-interactive::after { content: none; position: absolute; box-sizing: border-box; }
+            .pd-interactives > .pd-fold-interactive::before { content: ''; inset: 2px; border: 1px solid currentColor; }
+            .pd-interactives > .pd-fold-interactive::after { content: ''; inset: 6.5px 4px auto; height: 1px; background: currentColor; }
+            .pd-interactives > .pd-bookmark-interactive::before { content: ''; inset: 1px 3px; background: currentColor; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
+            .pd-interactives > .pd-bookmark-interactive::after { content: ''; inset: 2px 4px 3.5px; background: ${({ theme }) => theme.paper}; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%); }
+            .pd-interactives > .pd-bookmark-interactive[aria-pressed='true'] { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
+            .pd-interactives > .pd-bookmark-interactive[aria-pressed='true']::after { content: none; }
+            .pd-interactives > .pd-summary-interactive::before { content: ''; inset: 3.5px 2px auto; height: 1px; background: currentColor; box-shadow: 0 3px 0 currentColor; }
+            .pd-interactives > .pd-summary-interactive::after { content: ''; inset: 9.5px auto auto 2px; width: 5px; height: 1px; background: currentColor; }
+            .pd-interactives > .pd-reading-interactive::before { content: ''; inset: 4px auto auto 0; width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }
+            .pd-interactives > .pd-reading-interactive::after { content: ''; inset: 4px 0 auto auto; width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; background: currentColor; }
+            .pd-interactives > .pd-reading-interactive[aria-pressed='false']::after { background: none; }
+            .pd-paragraph.pa-folded { display: none; }
+            .pd-fold-bar { display: none; }
+            .pd-figure.pa-folded > :not(.pd-fold-bar, .pd-interactives, .pd-canonical-interactive, .pd-note) { display: none; }
+            .pd-figure.pa-folded > .pd-fold-bar { display: flex; align-items: center; min-height: 34px; padding: 0 16px; background: ${({ theme }) => theme.night}; font: italic 400 ${({ theme }) => theme.size}/1.4 ${({ theme }) => theme.font}; color: #d6e1e3; }
+            .pd-section:has(> .pd-heading.pa-folded:first-child) > :not(:first-child), .pd-section:has(> :first-child > .pd-heading.pa-folded) > :not(:first-child) { display: none; }
+            ::highlight(pa-highlight) { background-color: ${({ theme }) => theme.dougsAnnotationLightBlue}; }
+            .pd-summary { display: none; }
+            .pd-paragraph.pa-summarized { position: relative; }
+            .pd-paragraph.pa-summarized { color: color-mix(in srgb, ${({ theme }) => theme.ink} 30%, ${({ theme }) => theme.paper}); }
+            .pd-paragraph.pa-summarized :not(.pd-summary, .pd-summary *, .pd-note, .pd-canonical-interactive) { color: inherit; }
+            .pd-paragraph.pa-summarized > .pd-summary { position: absolute; inset: 0; z-index: 1; display: block; overflow: hidden; pointer-events: none; color: ${({ theme }) => theme.ink}; background: linear-gradient(${({ theme }) => theme.paper}, ${({ theme }) => theme.paper}) left top / 100% var(--above, 0px) no-repeat, linear-gradient(to right, ${({ theme }) => theme.paper} var(--through, 0px), transparent calc(var(--through, 0px) + 3em)) left var(--above, 0px) / 100% 1lh no-repeat; }
         `;
     }
 
     protected listing(): RuleSet {
         return css`
-            .pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator, .pd-drawing { --night: ${({ theme }) => theme.night}; --note: ${({ theme }) => theme.dougsAnnotationBlueDark}; --dusk-top: oklch(0.414 0.026 219.3); --dusk: oklch(0.334 0.030 219.3); --bar-line: oklch(0.472 0.042 183.1); --glow: #d6e1e3; --dim: oklch(0.508 0.053 170.2); --brass: #d8c48e; --keyword: #8ad7ff; --string: #ffd48a; --name: #9be3d6; --comment: #5f8a86; --toward: 0%; }
+            .pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator, .pd-drawing { --night: ${({ theme }) => theme.night}; --note: ${({ theme }) => theme.dougsAnnotationDarkBlue}; --dusk-top: oklch(0.414 0.026 219.3); --dusk: oklch(0.334 0.030 219.3); --bar-line: oklch(0.472 0.042 183.1); --glow: #d6e1e3; --dim: oklch(0.508 0.053 170.2); --brass: #d8c48e; --keyword: #8ad7ff; --string: #ffd48a; --name: #9be3d6; --comment: #5f8a86; --toward: 0%; }
             .pd-listing { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); min-width: 0; margin-block: ${({ theme }) => theme.space}; background: var(--night); color: var(--glow); }
             .pd-book.pa-light-code :is(.pd-listing, .pd-code, .pd-svg, .pd-hierarchy, .pd-wireframe, .pd-note, .pd-illustrator, .pd-drawing) { --night: #f6f7f4; --note: color-mix(in oklch, var(--night) 72%, ${({ theme }) => theme.dougsTiffanyBlue}); --dusk-top: oklch(0.952 0.007 90); --dusk: #eceee8; --bar-line: oklch(0.912 0.027 90); --glow: #2b363c; --dim: oklch(0.738 0.033 88.3); --brass: #5d4a16; --keyword: #5a4fa8; --string: #2f7f6e; --name: #23407a; --comment: #8a94a3; --toward: 60%; }
             .pd-book.pa-light-code .pd-listing { box-shadow: inset 0 0 0 1px color-mix(in srgb, ${({ theme }) => theme.ink} 12%, transparent); }
@@ -397,7 +426,7 @@ export class $Theme extends $PublicTheme {
             a.pa-reference:has(> .pa-cited) { color: ${({ theme }) => theme.pencilGrey}; text-decoration-color: currentColor; }
             .pa-self-reference { color: inherit; text-decoration: none; }
             .pd-heading.pa-self-reference { color: ${({ theme }) => theme.slate}; }
-            a.pa-self-reference:has(> .pd-heading:not(.pd-fold)) { pointer-events: none; }
+            a.pa-self-reference:has(> .pd-heading:not(.pd-fold)) { cursor: text; }
             .pa-referent { scroll-margin-block-start: ${({ theme }) => theme.space}; }
             .pd-title.pa-referent { scroll-margin-block-start: 100vh; }
             .pa-content { color: inherit; }
