@@ -20,7 +20,7 @@ export class $AnnotationCatalogue extends $Paragraph {
             for (const [kind, content] of interactions.of(margin.$place)) {
                 if (kind === 'highlight') {
                     const [start, end] = content.split(' ').map(Number);
-                    entries.push({ margin, kind, text: words.slice(start, end).trim() || words });
+                    entries.push({ margin, kind, text: wholeWords(words, start, end) || words });
                 }
                 if (kind === 'bookmark' || (kind === 'fold' && content === '')) entries.push({ margin, kind, text: words || 'Figure' });
             }
@@ -103,6 +103,14 @@ export class $AnnotationCatalogue extends $Paragraph {
         super.$Define();
         this.classes.add(this, 'pd-annotation-catalogue');
     }
+}
+
+function wholeWords(words: string, start: number, end: number): string {
+    let from = Math.max(0, start);
+    let to = Math.min(words.length, end);
+    while (from > 0 && words[from - 1] !== ' ') from -= 1;
+    while (to < words.length && words[to] !== ' ') to += 1;
+    return words.slice(from, to).trim();
 }
 
 export const AnnotationCatalogue = $($AnnotationCatalogue);

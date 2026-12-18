@@ -41,11 +41,24 @@ export const chapter = () => (
         <Paragraph>
             It is, I think, a genuinely professional answer to a real layout problem, and it came from crossing the aesthetics of a book with the aesthetics of a code editor.
         </Paragraph>
+        <Image
+            identifier="metamer"
+            type=".png"
+        />
+        <Paragraph>
+            Two colours can be one colour. The square that opens a note is drawn in a single pixel of Tiffany blue, and a line that fine keeps nearly all of its lightness and gives up most of its colour on the way to the eye. Fill the note with Tiffany and the box shouts over the little square that opened it; fill it with <Means>$[[ Doug's Annotation Light Blue ]]( Public Reference Manual / On Themes )</Means>, paler and quieter on paper, and the box and its hairline are seen as one blue. Side by side on a card they are plainly two colours, and in their places the difference disappears: a metamer of the eye's making rather than the retina's. On the night of an illustration the problem runs the other way, so a note there keeps its darker blue.
+        </Paragraph>
         <Append
             identifier="the-book"
             type=".png"
         >
             ![[ the-book.png ]]
+        </Append>
+        <Append
+            identifier="metamer"
+            type=".png"
+        >
+            ![[ metamer.png ]]
         </Append>
     </Chapter>
 );
