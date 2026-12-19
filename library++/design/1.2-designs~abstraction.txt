@@ -35,7 +35,7 @@
       ├── ◆ has one ── Page      captured from the library, never edited
       ├── ◆ has one ── Core      says a feature of the page, and takes it back
       ├── ◆ has many ─ Feature   one block each, in the order they came
-      └── ◆ has one ── Stage     the devices, the panel, the notes, the preview
+      └── ◆ has one ── Stage     the devices, the questions, the notes, the preview
      in that order, top to bottom; the stage runs last
 
 [ Feature ]
@@ -43,7 +43,7 @@
   │ Feature │  state: trial or in
   └────┬────┘
        ├── its style      gated on what it says of the page, never on an off
-       ├── its knobs      its state, a note, controls, options, data,
+       ├── its words      its state, its question, its choices, its data,
        │                  and how the library's abstractions would build it
        ├── its template   the markup it adds, if any
        └── its script     says attributes, classes, elements, listeners
@@ -51,6 +51,6 @@
 
 [ Life ]
   trial ───▶ in ───▶ built ───▶ captured ───▶ deleted
-  its        every    in the     the page       its block
-  option     option   library    brings it      goes
+  asks a     always   in the     the page       its block
+  question   drawn    library    brings it      goes
      one feature at a time, each driven before the next

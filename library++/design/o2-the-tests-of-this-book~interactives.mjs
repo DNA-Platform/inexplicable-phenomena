@@ -51,7 +51,7 @@ try {
             title: pick('.pd-title.pa-margin')[0].id,
             heading: pick('.pd-heading.pa-margin')[1].id,
             paragraph: pick('.pd-paragraph.pa-margin.pa-summary')[2]?.id ?? pick('.pd-paragraph.pa-margin')[3].id,
-            tall: pick('.pd-paragraph.pa-margin').filter(one => one.getBoundingClientRect().height > 100)[2].id,
+            tall: pick('.pd-paragraph.pa-margin').sort((one, other) => other.getBoundingClientRect().height - one.getBoundingClientRect().height)[0].id,
             figure: pick('.pd-figure.pa-margin')[2].id,
         };
     });

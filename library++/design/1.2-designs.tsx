@@ -41,7 +41,7 @@ export const chapter = () => (
                 A Sketch, in the order it is written
             </Drawing>
             <Paragraph>
-                A Sketch is one HTML file beside the chapter it designs, ordered so that a feature can be finished, folded into the design or dropped without touching any other. The page comes first, captured from the library and never edited; then the core and the notes; then one block for each feature, in the order the features came; and last the stage, with its devices, its panel and its preview. The <Means>$[[ design of Books ]]( ./Books )</Means> is written this way and is the one to copy.
+                A Sketch is one HTML file beside the chapter it designs, ordered so that a feature can be finished, folded into the design or dropped without touching any other. The page comes first, captured from the library and never edited; then the core and the notes; then one block for each feature, in the order the features came; and last the stage, with its devices, its panel and its preview. The <Means>$[[ design of Books ]]( ./Books )</Means> is written this way and is the one to copy. A design of something the library doesn't have yet has no page to capture, so it begins from <Means>$[[ the template ]]( ./The Template of This Book )</Means> in the appendix, which has the page already.
             </Paragraph>
             <Drawing name="Feature">
                 A feature, one block that can be withheld or deleted whole
@@ -53,10 +53,10 @@ export const chapter = () => (
                 A feature from its trial to its deletion
             </Drawing>
             <Paragraph>
-                A feature has a state. On trial, only its own option shows it. Once it is agreed its state becomes in, and every option shows it with no option of its own, which is all that agreeing changes. Built in the library, it reaches the design when the page is captured again, and its block is deleted. A Sketch is never retired: its features leave one by one as they are built, and where one cannot be taken out cleanly a little dormant code is tolerated.
+                A feature has a state. On trial, it asks one question, in words a reader would use. Its choices are drawn small beside their names, the first of them always the page as it is today, and a press on one goes to the place and shows it working. Once a choice is agreed its state becomes in, the question goes, and the page is drawn with it, which is all that agreeing changes. Built in the library, it reaches the design when the page is captured again, and its block is deleted. A Sketch is never retired: its features leave one by one as they are built, and where one cannot be taken out cleanly a little dormant code is tolerated.
             </Paragraph>
             <Paragraph>
-                Features compose. Any of them can be on at once, so an option turns its own feature on or off and leaves the others as they stand, and a feature that cannot be laid over the rest is resolved before a new one is added. Each feature is written with a note on how the library's abstractions would build it, so building begins from a plan rather than a guess; and features are built and tested one at a time, each driven against the same pages before the next is begun, which is far easier than finishing several at once.
+                Features compose. Any of them can be on at once, so a choice changes its own feature and leaves the others as they stand, and a feature that cannot be laid over the rest is resolved before a new one is added. Each feature is written with a note on how the library's abstractions would build it, so building begins from a plan rather than a guess; and features are built and tested one at a time, each driven against the same pages before the next is begun, which is far easier than finishing several at once.
             </Paragraph>
         </Section>
         <CodeAbstraction />

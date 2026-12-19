@@ -53,6 +53,9 @@ export const chapter = () => (
             <Paragraph>
                 <Content>$[[ ./The Tests of This Book ]]</Content>
             </Paragraph>
+            <Paragraph>
+                <Content>$[[ ./The Template of This Book ]]</Content>
+            </Paragraph>
         </Section>
     </Chapter>
 );

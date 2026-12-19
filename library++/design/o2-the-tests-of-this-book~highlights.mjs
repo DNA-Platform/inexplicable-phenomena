@@ -23,19 +23,27 @@ const differing = (before, after) => page.evaluate(async (before, after) => {
     return count;
 }, before, after);
 
-const select = async (index, through) => {
+const chosen = [];
+const select = async through => {
     await page.mouse.click(5, 400);
-    const id = await page.evaluate(index => {
-        const one = [...document.querySelectorAll('.pa-page.pa-open .pd-paragraph.pa-margin')][index];
+    const id = await page.evaluate((chosen, through) => {
+        const words = one => {
+            const walker = document.createTreeWalker(one, NodeFilter.SHOW_TEXT);
+            let longest = 0;
+            while (walker.nextNode()) if (walker.currentNode.parentElement.closest('a, button, .pd-summary') === null) longest = Math.max(longest, walker.currentNode.length);
+            return longest;
+        };
+        const one = [...document.querySelectorAll('.pa-page.pa-open .pd-paragraph.pa-margin')].find(each => !chosen.includes(each.id) && words(each) > through + 2);
         one.scrollIntoView({ block: 'center' });
         return one.id;
-    }, index);
+    }, chosen, through);
+    chosen.push(id);
     await settle(500);
     const spot = await page.evaluate((id, through) => {
         const one = document.getElementById(id);
         const walker = document.createTreeWalker(one, NodeFilter.SHOW_TEXT);
         let text = walker.nextNode();
-        while (text !== null && (text.parentElement.closest('a, button') !== null || text.data.length < through + 2)) text = walker.nextNode();
+        while (text !== null && (text.parentElement.closest('a, button, .pd-summary') !== null || text.data.length < through + 2)) text = walker.nextNode();
         const range = document.createRange();
         range.setStart(text, 10);
         range.setEnd(text, 11);
@@ -60,11 +68,11 @@ const select = async (index, through) => {
 };
 
 try {
-    const one = await select(2, 50);
+    const one = await select(50);
     check('a highlight of one line is left in the exact form the selection had', one.kept > 0 && one.lines === 1 && one.differ < 150, one);
-    const two = await select(5, 150);
+    const two = await select(150);
     check('and of two lines too', two.kept > 0 && two.lines === 2 && two.differ < 150, two);
-    const three = await select(7, 190);
+    const three = await select(215);
     check('and of three', three.kept > 0 && three.lines === 3 && three.differ < 150, three);
     const ink = await page.evaluate(() => {
         const style = getComputedStyle(document.querySelector('.pa-page.pa-open .pd-paragraph'), '::selection');

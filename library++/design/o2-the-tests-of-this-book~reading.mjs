@@ -65,7 +65,7 @@ try {
     const spot = await page.evaluate(id => {
         const walker = document.createTreeWalker(document.getElementById(id), NodeFilter.SHOW_TEXT);
         let text = walker.nextNode();
-        while (text !== null && text.parentElement.closest('a, button') !== null) text = walker.nextNode();
+        while (text !== null && (text.parentElement.closest('a, button') !== null || text.length < 12)) text = walker.nextNode();
         const range = new Range();
         range.setStart(text, 5);
         range.setEnd(text, 6);

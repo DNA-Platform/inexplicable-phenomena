@@ -50,6 +50,8 @@ for (const one of tabs) {
     if (process.argv.includes('--open-notes')) for (const place of state.places ?? []) console.log(`    ${place}`);
 }
 console.log('');
+const chosen = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(name => /-design-(answers|settings)$/u.test(name)).map(name => [name, localStorage.getItem(name)])));
+for (const [name, choices] of Object.entries(chosen)) console.log(`## ${name}\n\n${choices}\n`);
 if (names.length === 0) console.log('no notes');
 for (const name of names) console.log(`## ${name}\n\n${notes[name]}\n`);
 
