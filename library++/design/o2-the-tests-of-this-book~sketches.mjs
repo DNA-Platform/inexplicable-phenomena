@@ -51,6 +51,26 @@ const text = selector => page.evaluate(selector => [...document.querySelectorAll
 const count = selector => page.evaluate(selector => [...document.querySelectorAll(selector)].filter(each => each.getClientRects().length > 0).length, selector);
 const now = () => page.evaluate(() => ({ ...kept.now, steps: kept.steps.length, at: kept.at }));
 
+const navigator = (place, selectors) => place.evaluate(selectors => {
+    const drawn = (selector, ...styles) => {
+        const one = [...document.querySelectorAll(selector)].find(each => each.getClientRects().length > 0);
+        if (one === undefined) return null;
+        const { x, width, height } = one.getBoundingClientRect();
+        const style = getComputedStyle(one);
+        return [Math.round(x), Math.round(width), Math.round(height), ...styles.map(name => style[name])].join(' ');
+    };
+    const under = (above, below) => { const [one, other] = [above, below].map(selector => [...document.querySelectorAll(selector)].find(each => each.getClientRects().length > 0)?.getBoundingClientRect()); return one === undefined || other === undefined ? null : Math.round(other.top - one.bottom); };
+    return {
+        outline: drawn(selectors.navigator, 'borderTopColor', 'borderRightColor'),
+        head: drawn(selectors.head, 'backgroundColor', 'boxShadow'),
+        annotations: drawn(selectors.annotations, 'backgroundColor', 'boxShadow'),
+        group: drawn(selectors.group, 'color', 'fontSize', 'lineHeight'),
+        divider: under(selectors.lastRow, selectors.annotations) === null ? null : under(selectors.lastRow, selectors.annotations) < 40,
+    };
+}, selectors);
+const inLibrary = { navigator: 'nav.pd-container', head: 'nav .pd-parts', annotations: '.pd-annotation-catalogue > .pd-catalogue-head', group: '.pd-catalogue-group > .pd-interactive', lastRow: 'nav .pd-section:last-of-type' };
+const inSketch = { navigator: '.pd-navigator', head: '.pd-contents > .pd-catalogue-head', annotations: '.pd-annotations > .pd-catalogue-head', group: '.pd-annotations .pa-group', lastRow: '.pd-contents .pd-row:last-child' };
+
 const sketches = {
     '1.1-books~interactives.html': ['icons', 'interactions', 'composition', 'color', 'examples'],
     'o3-the-template-of-this-book~template.html': ['begin', 'writing', 'drawing'],
@@ -60,6 +80,9 @@ try {
     const regions = { navigator: 'nav.pd-container', page: '.pd-chapter.pa-open.pd-canonical', illustrator: '.pd-illustrations' };
     const type = { title: '.pd-chapter.pa-open.pd-canonical .pd-title', subtitle: '.pd-chapter.pa-open.pd-canonical .pa-subtitle', paragraph: '.pd-chapter.pa-open.pd-canonical > .pd-paragraph', heading: '.pd-chapter.pa-open.pd-canonical .pd-heading' };
     const library = { ...await measured(regions), ...await measured(type) };
+    await page.evaluate(() => document.querySelector('.pa-page.pa-open .pd-figure .pd-bookmark-interactive').click());
+    await settle(600);
+    const beside = await navigator(page, inLibrary);
     const drawn = { navigator: '.pd-navigator', page: '.pd-page .pd-title', illustrator: '.pd-illustrations', title: '.pd-page .pd-title', subtitle: '.pd-page .pa-subtitle', paragraph: '.pd-page .pd-paragraph', heading: '.pd-page .pd-heading' };
 
     for (const [file, chapters] of Object.entries(sketches)) {
@@ -69,6 +92,8 @@ try {
         const seen = await measured(drawn);
         check(`${name} has the library's three regions, to the pixel`, Object.keys(regions).every(one => seen[one].x === library[one].x && seen[one].width === library[one].width), Object.fromEntries(Object.keys(regions).map(one => [one, [seen[one].x, seen[one].width, library[one].x, library[one].width]])));
         check(`${name} is set in the library's own type`, Object.keys(type).every(one => seen[one] === null || seen[one].type === library[one].type), Object.keys(type).filter(one => seen[one] !== null && seen[one].type !== library[one].type).map(one => [one, seen[one].type, library[one].type]));
+        const standing = await navigator(page, inSketch);
+        check(`${name} has the library's Navigator, Annotations right beneath the contents, every line in its own grey`, beside.annotations !== null && JSON.stringify(standing) === JSON.stringify(beside), [standing, beside]);
         const wide = [];
         for (const [wide_, tall] of [[1280, 800], [820, 1100], [390, 844]]) {
             await page.setViewport({ width: wide_, height: tall });
@@ -85,6 +110,20 @@ try {
     await page.setViewport({ width, height });
     await page.evaluate(() => localStorage.clear());
     await visit('1.1-books~interactives.html', 'icons');
+    check('Annotations is there when the page is first opened, with a bookmark and a highlight in it', await count('.pd-annotations .pd-row:not(.pa-nothing)') === 3, await text('.pd-annotations .pd-rows'));
+    const stepped = [];
+    for (const press of [1, 1, 1]) {
+        await page.evaluate(() => document.querySelectorAll('.pd-annotations .pd-catalogue-head .pd-pair button')[1].click());
+        await settle(60);
+        stepped.push(await page.evaluate(() => document.querySelector('.pd-annotations .pa-here .pd-words')?.textContent));
+    }
+    check('its arrows step from one annotation to the next, and go round', stepped[0] === 'The Set' && stepped[1] !== stepped[0] && stepped[2] === stepped[0], stepped);
+    await page.evaluate(() => document.querySelector('.pd-annotations .pa-group').click());
+    const closed = await count('.pd-annotations .pd-row:not(.pa-nothing)');
+    await page.evaluate(() => document.querySelector('.pd-annotations .pa-group').click());
+    check('a chapter in it folds and unfolds', closed === 1 && await count('.pd-annotations .pd-row:not(.pa-nothing)') === 3, closed);
+    await page.evaluate(() => { kept.change({ ...kept.empty }); scrollTo(0, 0); });
+    check('and it stays when nothing is left in it', await count('.pd-annotations > .pd-catalogue-head') === 1 && (await text('.pd-annotations .pd-rows')) === 'Nothing yet', await text('.pd-annotations .pd-rows'));
 
     const icons = await page.evaluate(() => design.interactives.map(one => {
         const cell = [...document.querySelectorAll('[data-figure="set"] .pd-set > div')].find(each => each.textContent === one.name);
@@ -137,21 +176,21 @@ try {
     await page.mouse.up();
     await settle(60);
     check('words dragged across are highlighted and listed', (await now()).highlights.length === 1 && await page.evaluate(() => ink.size) === 1, (await now()).highlights);
-    check('the annotations are the bookmark, the highlight and the note', await count('.pd-annotations .pd-row') === 4, await text('.pd-annotations .pd-rows'));
+    check('the annotations are the bookmark, the highlight and the note', await count('.pd-annotations .pd-row:not(.pa-nothing)') === 4, await text('.pd-annotations .pd-rows'));
     await page.reload({ waitUntil: 'networkidle0' });
-    check('all three are there after a reload', await count('.pd-annotations .pd-row') === 4, await text('.pd-annotations .pd-rows'));
+    check('all three are there after a reload', await count('.pd-annotations .pd-row:not(.pa-nothing)') === 4, await text('.pd-annotations .pd-rows'));
     await over('.pd-annotations .pd-row .pd-mark', 0);
     const red = await page.evaluate(() => document.querySelector('.pd-annotations .pd-row .pd-mark:not([hidden])').getAttribute('aria-label'));
     await page.mouse.down();
     await page.mouse.up();
     await settle(60);
-    check('pointing at a mark in the list offers to delete it, and a press does', red === 'Delete this' && await count('.pd-annotations .pd-row') === 3, [red, await count('.pd-annotations .pd-row')]);
+    check('pointing at a mark in the list offers to delete it, and a press does', red === 'Delete this' && await count('.pd-annotations .pd-row:not(.pa-nothing)') === 3, [red, await count('.pd-annotations .pd-row:not(.pa-nothing)')]);
     await margin('.pd-page .pd-title', 'Undo');
-    check('undo brings it back', await count('.pd-annotations .pd-row') === 4, await now());
+    check('undo brings it back', await count('.pd-annotations .pd-row:not(.pa-nothing)') === 4, await now());
     const stages = [];
     for (const name of ['Reset this', 'Reset everything', 'Put it all back']) {
         await margin('.pd-page .pd-paragraph', name);
-        stages.push(await count('.pd-annotations .pd-row'));
+        stages.push(await count('.pd-annotations .pd-row:not(.pa-nothing)'));
     }
     check('reset clears the paragraph, then everything, then puts it all back', stages.join() === '2,0,4', stages);
     await margin('.pd-page .pd-title', 'One sentence');
@@ -263,6 +302,8 @@ try {
     const asked = await page.evaluate(() => ({ questions: document.querySelectorAll('.pd-question').length, today: [...document.querySelectorAll('.pd-choices')].every(one => one.firstElementChild.getAttribute('aria-pressed') === 'true'), room: document.querySelector('.pd-adjust').scrollHeight - document.querySelector('.pd-adjust').clientHeight }));
     check('the design of Books asks three questions, each beginning from today, and all of them fit', asked.questions === 3 && asked.today && asked.room <= 0, asked);
     check('nothing is kept as an answer until a choice is pressed', await page.evaluate(() => localStorage.getItem('books-design-answers')) === null, await page.evaluate(() => localStorage.getItem('books-design-answers')));
+    const pictured = await navigator(frame, inLibrary);
+    check('the Books it shows has its Annotations too', pictured.annotations !== null && pictured.group !== null && pictured.outline === beside.outline, pictured);
     const shown = {
         1: () => document.querySelectorAll('.pd-legend.pa-current').length === 1 && document.querySelector('.pd-legend.pa-current').dataset.state === 'Page',
         2: () => document.querySelectorAll('.pd-legend').length === 5 && getComputedStyle(document.querySelector('.pd-legend.pa-current')).backgroundColor !== 'rgba(0, 0, 0, 0)',

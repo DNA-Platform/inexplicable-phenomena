@@ -161,6 +161,11 @@ try {
     await settle(600);
     const after = await page.evaluate(() => document.querySelectorAll('.pd-catalogue-entry').length);
     check('a press there deletes the note', after === before - 1, { before, after });
+    await seed(page, { notes: 0, shown: false });
+    await page.evaluate(() => document.querySelector('.pa-page.pa-open .pd-wireframe .pd-bookmark-interactive').click());
+    await settle(600);
+    const named = await page.evaluate(() => document.querySelector('.pd-catalogue-bookmark > .pd-interactive:nth-child(2)')?.firstChild?.textContent);
+    check('a bookmark on the regions figure is listed by the name of the figure', named === 'The Three Regions', named);
 } finally {
     await seed(page, { notes: 0, shown: false }).catch(() => undefined);
     report();

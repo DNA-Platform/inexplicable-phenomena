@@ -30,6 +30,8 @@ export class $Wireframe extends $Figure {
         }
     }
 
+    get name(): string { return this.plan.title; }
+
     $Wireframe(...chemicals: $Chemical[]) {
         this.$Writing(...chemicals);
         this.containers.replace(this, 'span', 'div');

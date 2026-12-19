@@ -32,8 +32,8 @@ export class $AnnotationCatalogue extends $Paragraph {
                     entries.push({ margin, kind, text: wholeWords(shown(writing) ?? words, start, end) || words, group });
                 }
                 if (kind === 'bookmark') {
-                    const number = Number((writing as unknown as { number?: number }).number ?? 0);
-                    entries.push({ margin, kind, text: words, group: chapter, figure: number > 0 ? `Figure ${number}` : undefined });
+                    const { name = '', number = 0 } = writing as unknown as { name?: string; number?: number };
+                    entries.push({ margin, kind, text: words || name, group: chapter, figure: number > 0 ? `Figure ${number}` : undefined });
                 }
             }
             if (noted !== '') entries.push({ margin, kind: 'note', text: noted, group });

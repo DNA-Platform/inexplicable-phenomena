@@ -107,30 +107,41 @@ h1, h2, h3, p, figure, pre { margin: 0; font-weight: 400; }
 .pd-running-head .pd-mark:first-child { margin-inline-start: -4px; }
 .pd-running-head .pd-mark:last-child { margin-inline-end: -3px; }
 
-.pd-navigator { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 40px; display: flex; flex-direction: column; height: calc(100vh - 60px); margin: 40px 32px 20px 0; overflow: hidden; border: 1px solid var(--hairline); border-inline-start: 0; background: var(--pale-tint); --ground: var(--pale-tint); font-size: 13.76px; line-height: 22px; }
+.pd-navigator { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 40px; display: flex; flex-direction: column; height: calc(100vh - 60px); margin: 40px 32px 20px 0; overflow: hidden; border: 1px solid var(--hairline); border-inline-start: 0; background: var(--pale-tint); --ground: var(--pale-tint); color: color-mix(in srgb, var(--ink) 78%, var(--paper)); font-size: 13px; line-height: 22px; }
 .pd-pane { display: flex; flex-direction: column; min-height: 0; }
-.pd-pane > .pd-rows { min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 10px 12px 10px 24px; }
-.pd-contents { flex: 1 1 60%; }
-.pd-annotations { flex: 0 1 auto; max-height: 60%; }
-.pd-book.pa-swapped .pd-contents { order: 3; }
+.pd-pane > .pd-rows { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 10px 12px 14px 24px; }
+.pd-annotations > .pd-rows { padding-block: 6px 10px; }
+.pd-contents { flex: 0 1 auto; max-height: 60%; }
+.pd-annotations { flex: 1 1 0; }
+.pd-book.pa-swapped .pd-contents { order: 3; flex: 1 1 0; max-height: none; }
 .pd-book.pa-swapped .pd-divider { order: 2; }
-.pd-navigator[style*='--split'] .pd-contents { flex: 1 1 0; }
-.pd-navigator[style*='--split'] .pd-annotations { flex: 0 0 calc((1 - var(--split)) * 100%); max-height: none; }
-.pd-catalogue-head { display: flex; flex: none; align-items: center; height: 33px; padding: 0 8px 0 24px; border-block-end: 1px solid color-mix(in srgb, var(--ink) 9%, var(--paper)); background: var(--tint); --ground: var(--tint); color: var(--quiet); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
-.pd-catalogue-head .pd-label { flex: 1; }
-.pd-catalogue-head .pd-mark { min-width: 17px; min-height: 22px; }
-.pd-divider { flex: none; position: relative; height: 9px; margin-block: -4px; z-index: 1; cursor: row-resize; touch-action: none; }
-.pd-divider::before { content: ''; position: absolute; inset: 4px 0; height: 1px; background: color-mix(in srgb, var(--ink) 14%, var(--paper)); transition: background .15s ease; }
+.pd-book.pa-swapped .pd-annotations { flex: 0 0 50%; }
+.pd-navigator[style*='--split'] > .pd-pane { flex: 1 1 0; max-height: none; }
+.pd-book:not(.pa-swapped) > .pd-navigator[style*='--split'] > .pd-contents, .pd-book.pa-swapped > .pd-navigator[style*='--split'] > .pd-annotations { flex: 0 0 calc(var(--split) * 100%); }
+.pd-catalogue-head { display: flex; flex: none; align-items: center; min-height: 33px; padding: 0 10px 0 24px; background: var(--tint); --ground: var(--tint); box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+.pd-catalogue-head .pd-label { flex: 1; color: color-mix(in srgb, var(--ink) 70%, var(--paper)); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.pd-catalogue-head .pd-mark { width: 13px; height: 22px; }
+.pd-catalogue-head .pd-interactives .pd-mark { width: 26px; height: 24px; }
+.pd-catalogue-head > .pd-swap { width: 16px; margin-inline: 6px -4px; }
+.pd-divider { flex: none; position: relative; height: 9px; cursor: row-resize; touch-action: none; }
+.pd-divider::before { content: ''; position: absolute; inset: 4px 0; height: 1px; background: color-mix(in srgb, var(--ink) 9%, var(--paper)); transition: background .15s ease; }
 .pd-divider::after { content: ''; position: absolute; inset-block-start: 3px; inset-inline-start: calc(50% - 14px); width: 28px; height: 3px; background: color-mix(in srgb, var(--ink) 32%, var(--paper)); opacity: 0; transition: opacity .15s ease; }
-.pd-divider:is(:hover, :focus-visible)::before { background: var(--dougs-tiffany-blue); }
-.pd-divider:is(:hover, :focus-visible)::after { opacity: 1; }
-.pd-row { position: relative; display: flex; align-items: center; width: 100%; height: 22px; white-space: nowrap; }
+.pd-divider:is(:hover, :focus-visible, :active)::before { background: color-mix(in srgb, var(--dougs-tiffany-blue) 65%, var(--paper)); }
+.pd-divider:is(:hover, :focus-visible, :active)::after { opacity: 1; }
+.pd-row { position: relative; display: flex; align-items: center; width: 100%; height: 22px; color: var(--ink); white-space: nowrap; }
 .pd-row > .pd-words { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.pd-row .pd-mark { min-width: 14px; min-height: 22px; margin-inline-end: 3px; }
-.pd-row.pa-in { padding-inline-start: 12px; }
-.pd-row.pa-deeper { padding-inline-start: 30px; color: var(--quiet); }
-.pd-row.pa-here::before { content: ''; position: absolute; inset: 0 auto 0 -24px; width: 2px; background: var(--link); }
+.pd-row .pd-mark { width: 16px; height: 22px; }
+.pd-row.pa-in { padding-inline-start: 9.6px; }
+button.pd-row.pa-in { --line: color-mix(in srgb, var(--ink) 45%, var(--paper)); }
+.pd-row.pa-deeper { padding-inline-start: 38px; color: color-mix(in srgb, var(--ink) 70%, var(--paper)); }
+.pd-row.pa-group { padding-inline-start: 16px; }
+.pd-row.pa-group::before { content: ''; position: absolute; inset-block-start: 6px; inset-inline-start: 5px; width: 6px; height: 6px; border: solid color-mix(in srgb, var(--ink) 55%, var(--paper)); border-width: 0 1.2px 1.2px 0; transform: rotate(45deg); }
+.pd-row.pa-group.pa-closed::before { inset-block-start: 8px; inset-inline-start: 3px; transform: rotate(-45deg); }
+.pd-row.pa-group:hover::before { border-color: var(--ink); }
+.pd-row.pa-here::after { content: ''; position: absolute; inset: 0 auto 0 -24px; width: 2px; background: var(--link); }
+.pd-row.pa-nothing { color: color-mix(in srgb, var(--ink) 55%, var(--paper)); font-style: italic; }
 button.pd-row:hover, .pd-row > button:hover { color: var(--link); }
+button.pd-row:focus-visible, .pd-row > button:focus-visible { outline: 0; color: var(--link); }
 
 .pd-page { grid-column: 2; min-width: 0; padding: 10px 24px 96px; }
 .pd-title { display: flex; flex-wrap: wrap; align-items: baseline; margin-block-end: 20px; font-size: 22.5px; line-height: 33.75px; }
@@ -213,8 +224,8 @@ button.pd-row:hover, .pd-row > button:hover { color: var(--link); }
     .pd-navigator { position: static; height: auto; margin: 0; border: 0; border-block-end: 1px solid var(--hairline); }
     .pd-navigator .pd-catalogue-head { padding-inline-start: 12px; }
     .pd-pane > .pd-rows { padding: 8px 12px; }
-    .pd-annotations { max-height: none; }
-    .pd-row.pa-here::before { inset-inline-start: -12px; }
+    .pd-pane, .pd-book.pa-swapped .pd-pane { flex: none; max-height: none; }
+    .pd-row.pa-here::after { inset-inline-start: -12px; }
     .pd-page { padding: 10px 34px 20px 12px; }
     .pd-plate { padding-inline: 12px; }
     :is(.pd-title, .pd-heading) > .pd-interactives { position: absolute; inset-block-end: 0; inset-inline-end: -8px; background: var(--paper); }
@@ -273,6 +284,7 @@ button.pd-mark:is(:hover, :focus-visible) { --line: var(--pointed); outline: 0; 
 .pa-brief > .pd-long { opacity: .25; }
 .pa-brief > .pd-brief { opacity: 1; }
 .pd-sheet .pd-row { height: 26px; margin-inline-start: -4px; }
+.pd-sheet .pd-row .pd-mark { width: 24px; }
 .pd-drag { touch-action: none; cursor: text; user-select: none; -webkit-user-select: none; }
 .pd-drag > span { padding: 2px 0 3px; }
 .pd-drag > .pa-lit { background: var(--dougs-highlighter-blue); }
@@ -358,7 +370,18 @@ html.pa-screen body { display: grid; grid-template-columns: repeat(4, 1fr); grid
     "name": "Interactives design",
     "title": "Interactives",
     "home": "../public-designs/#books",
-    "homeName": "The .Public Designs"
+    "homeName": "The .Public Designs",
+    "begins": {
+        "bookmark": "icons/the-set",
+        "highlights": [
+            {
+                "writing": "icons/the-outline-says-what-an",
+                "from": 0,
+                "to": 41,
+                "text": "The outline says what an interactive is."
+            }
+        ]
+    }
 }
 </script>
 <script data-part="core">
@@ -433,7 +456,7 @@ const kept = {
         design.refresh();
     },
 };
-kept.steps = [{ ...stored(`${design.slug}-kept`, kept.empty), notes: Object.fromEntries(places()) }];
+kept.steps = [{ ...stored(`${design.slug}-kept`, { ...kept.empty, ...design.begins }), notes: Object.fromEntries(places()) }];
 </script>
 <script data-part="canon">
 design.interactives = [
@@ -692,7 +715,7 @@ const chapters = [...page.querySelectorAll('.pd-chapter')].map(element => ({ id:
 const slugged = text => text.toLowerCase().replace(/\W+/gu, '-').replace(/^-|-$/gu, '');
 const words = text => make('span', 'pd-words', text);
 
-const here = { chapter: chapters[0].id, file: '', writing: '', stage: 0, before: null, summary: '', open: [], slid: false };
+const here = { chapter: chapters[0].id, file: '', writing: '', stage: 0, before: null, summary: '', open: [], slid: false, annotation: '' };
 const chapterOf = id => chapters.find(one => one.id === id);
 const writings = chapters.flatMap(chapter => [...chapter.element.querySelectorAll('.pd-title, .pd-heading, .pd-figure, .pd-paragraph')].map(element => {
     const kind = element.matches('.pd-title') ? 'title' : element.matches('.pd-heading') ? 'section' : element.matches('.pd-figure') ? 'figure' : 'paragraph';
@@ -875,25 +898,44 @@ const removable = (id, state, take, then, text) => {
     name.addEventListener('click', then);
     return make('div', 'pd-row pa-in', sign, red, name);
 };
-const headed = (pane, name, way) => {
-    const swapping = mark('arrows', { press: () => design.set({ swapped: !design.settings.swapped }), tip: () => `Move the ${name} ${way()}` }, () => ({ way: way() }));
-    design.live(swapping, () => { swapping.hidden = annotations.hidden; });
+const leavingsOf = chapter => writings.filter(one => one.chapter === chapter).flatMap(writing => [
+    ...(now().bookmark === writing.id ? [{ sign: 'bookmark', state: 1, text: writing.name, writing, take: () => ({ bookmark: '' }) }] : []),
+    ...(now().notes[writing.place] ? [{ sign: 'note', state: 2, text: now().notes[writing.place], writing, take: () => ({ notes: cleared(writing).notes }) }] : []),
+    ...now().highlights.filter(one => one.writing === writing.id).map(one => ({ sign: 'highlight', state: 1, text: one.text, writing, take: () => ({ highlights: now().highlights.filter(each => each !== one) }) })),
+]);
+const keyOf = entry => `${entry.sign} ${entry.writing.id} ${entry.text}`;
+const visit = entry => {
+    here.annotation = keyOf(entry);
+    if (entry.sign === 'note' && !now().shown) change({ shown: true });
+    go(entry.writing.id);
+    arrive();
+};
+const step = by => {
+    const entries = chapters.flatMap(leavingsOf);
+    if (entries.length === 0) return;
+    const at = entries.findIndex(one => keyOf(one) === here.annotation);
+    const next = entries[at < 0 ? (by > 0 ? 0 : entries.length - 1) : cycle(at, by, entries.length)];
+    design.settings.closed = without(design.settings.closed ?? [], next.writing.chapter.id);
+    visit(next);
+};
+const headed = (pane, name, way, turns, tips, ...more) => {
     const rows = make('div', 'pd-rows');
-    pane.append(make('div', 'pd-catalogue-head', make('span', 'pd-label', name), pair(() => turn(-1), () => turn(1), ['The chapter before', 'The next chapter']), swapping), rows);
+    const swapping = mark('arrows', { className: 'pd-swap', press: () => design.set({ swapped: !design.settings.swapped }), tip: () => `Move the ${name} ${way()}` }, () => ({ way: way() }));
+    pane.append(make('div', 'pd-catalogue-head pd-noted', make('span', 'pd-label', name), pair(...turns, tips), ...more, swapping), rows);
     return rows;
 };
-const tree = headed(contents, 'contents', () => design.settings.swapped ? 'up' : 'down');
-const leavings = headed(annotations, 'annotations', () => design.settings.swapped ? 'down' : 'up');
+const tree = headed(contents, 'contents', () => design.settings.swapped ? 'up' : 'down', [() => turn(-1), () => turn(1)], ['The chapter before', 'The next chapter'], make('span', 'pd-interactives', design.tools.notes()));
+const leavings = headed(annotations, 'annotations', () => design.settings.swapped ? 'down' : 'up', [() => step(-1), () => step(1)], ['The annotation before', 'The next annotation']);
 let treed = '';
 design.live(tree, () => {
     if (treed === here.chapter) return;
     treed = here.chapter;
-    tree.replaceChildren(...chapters.flatMap(chapter => {
-        const row = make('button', `pd-row${chapter.id === here.chapter ? ' pa-here' : ''}`, mark('note', {}, { state: 0 }), words(chapter.name));
+    tree.replaceChildren(make('div', 'pd-row', words('Chapters')), ...chapters.flatMap(chapter => {
+        const row = make('button', `pd-row pa-in${chapter.id === here.chapter ? ' pa-here' : ''}`, mark('note', {}, () => ({ state: 0, n: Math.round(8 * devicePixelRatio / pixel()) })), words(chapter.name));
         row.addEventListener('click', () => go(chapter.id));
         const parts = chapter.id !== here.chapter ? [] : writings.filter(one => one.chapter === chapter && one.kind === 'figure').map(one => {
             const part = make('button', 'pd-row pa-deeper', words(one.name));
-            part.addEventListener('click', () => { location.hash = one.id; arrive(); });
+            part.addEventListener('click', () => { go(one.id); arrive(); });
             return part;
         });
         return [row, ...parts];
@@ -901,38 +943,39 @@ design.live(tree, () => {
 });
 let left = '';
 design.live(annotations, () => {
-    const all = chapters.map(chapter => {
-        const own = writings.filter(one => one.chapter === chapter);
-        const entries = own.flatMap(writing => [
-            ...(now().bookmark === writing.id ? [{ sign: 'bookmark', state: 1, text: writing.name, writing, take: () => ({ bookmark: '' }) }] : []),
-            ...(now().notes[writing.place] ? [{ sign: 'note', state: 2, text: now().notes[writing.place], writing, take: () => ({ notes: cleared(writing).notes }) }] : []),
-            ...now().highlights.filter(one => one.writing === writing.id).map(one => ({ sign: 'highlight', state: 1, text: one.text, writing, take: () => ({ highlights: now().highlights.filter(each => each !== one) }) })),
-        ]);
-        return { chapter, entries };
-    }).filter(({ entries }) => entries.length > 0);
-    annotations.hidden = all.length === 0;
-    divider.hidden = all.length === 0;
-    const signature = JSON.stringify(all.map(({ chapter, entries }) => [chapter.id, entries.map(one => [one.sign, one.text, one.writing.id])]));
+    const closed = design.settings.closed ?? [];
+    const groups = chapters.map(chapter => ({ chapter, entries: leavingsOf(chapter) })).filter(({ entries }) => entries.length > 0);
+    const signature = JSON.stringify([groups.map(({ chapter, entries }) => [chapter.id, entries.map(keyOf)]), closed, here.annotation]);
     if (signature === left) return;
     left = signature;
-    leavings.replaceChildren(...all.flatMap(({ chapter, entries }) => [
-        make('div', 'pd-row', words(chapter.name)),
-        ...entries.map(({ sign, state, text, writing, take }) => removable(sign, state, () => { here.open = without(here.open, writing.id); change(take()); }, () => { location.hash = writing.id; arrive(); }, text)),
-    ]));
+    if (groups.length === 0) {
+        leavings.replaceChildren(make('div', 'pd-row pa-nothing', words('Nothing yet')));
+        return;
+    }
+    leavings.replaceChildren(...groups.flatMap(({ chapter, entries }) => {
+        const group = make('button', `pd-row pa-group${closed.includes(chapter.id) ? ' pa-closed' : ''}`, words(chapter.name));
+        group.setAttribute('aria-expanded', String(!closed.includes(chapter.id)));
+        group.addEventListener('click', () => design.set({ closed: toggle(closed, chapter.id) }));
+        return [group, ...(closed.includes(chapter.id) ? [] : entries.map(entry => {
+            const row = removable(entry.sign, entry.state, () => { here.open = without(here.open, entry.writing.id); change(entry.take()); }, () => visit(entry), entry.text);
+            row.classList.toggle('pa-here', keyOf(entry) === here.annotation);
+            return row;
+        }))];
+    }));
 });
 divider.addEventListener('pointerdown', event => {
     event.preventDefault();
     const box = document.querySelector('.pd-navigator').getBoundingClientRect();
     const follow = move => {
         const down = (move.clientY - box.top) / box.height;
-        design.set({ split: Math.min(.85, Math.max(.15, design.settings.swapped ? 1 - down : down)) });
+        design.set({ split: Math.min(.85, Math.max(.15, down)) });
     };
     addEventListener('pointermove', follow);
     addEventListener('pointerup', () => removeEventListener('pointermove', follow), { once: true });
 });
 design.live(divider, () => {
     const navigator = document.querySelector('.pd-navigator');
-    if (design.settings.split === undefined || annotations.hidden) navigator.style.removeProperty('--split');
+    if (design.settings.split === undefined) navigator.style.removeProperty('--split');
     else navigator.style.setProperty('--split', design.settings.split);
 });
 

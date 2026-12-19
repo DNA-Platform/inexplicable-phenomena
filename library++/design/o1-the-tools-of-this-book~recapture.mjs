@@ -14,11 +14,24 @@ const browser = await puppeteer.launch({ headless: true, defaultViewport: { widt
 const page = await browser.newPage();
 await page.goto(`http://localhost:5173/inexplicable-phenomena/public-designs/#${chapter}`, { waitUntil: 'networkidle0' });
 await page.evaluate(() => document.fonts.ready);
+await page.evaluate(() => document.querySelector('.pa-page.pa-open .pd-figure .pd-bookmark-interactive')?.click());
+const words = await page.evaluate(() => {
+    const paragraph = document.querySelector('.pa-page.pa-open > .pd-paragraph.pa-margin');
+    const range = new Range();
+    range.setStart(paragraph.firstChild, 0);
+    range.setEnd(paragraph.firstChild, 52);
+    const { left, right, top, height } = range.getBoundingClientRect();
+    return { left, right, y: top + height / 2 };
+});
+await page.mouse.move(words.left + 1, words.y);
+await page.mouse.down();
+await page.mouse.move(words.right, words.y, { steps: 8 });
+await page.mouse.up();
 await page.evaluate(() => [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].find(one => one.textContent.includes('abstraction'))?.click());
 await new Promise(resolve => setTimeout(resolve, 1500));
 
 const { css, body } = await page.evaluate(() => {
-    const working = '.pd-interactives, textarea, .pd-summary, .pd-annotation-catalogue, .pd-divider, .pd-swap-interactive, .pd-trace-chip, .pd-tip, #root script';
+    const working = '.pd-interactives, textarea, .pd-summary, .pd-trace-chip, .pd-tip, #root script';
     for (const one of document.querySelectorAll(working)) one.remove();
     const passing = /([\w\])*-])?(?:::?(?:hover|focus-visible|focus-within|focus|active|before|after|first-letter|first-line|selection|placeholder|marker|-webkit-[\w-]+|-moz-[\w-]+)(?:\([^)]*\))?(?![\w-])|\[(?:aria|data)-[^\]]*\]|\.pd-covered(?![\w-]))+/gu;
     const stands = selector => {
