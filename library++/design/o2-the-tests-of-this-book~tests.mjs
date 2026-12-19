@@ -6,7 +6,7 @@ import { photos } from './o2-the-tests-of-this-book~reader.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const prefix = 'o2-the-tests-of-this-book~';
-const helpers = ['run', 'reader'];
+const helpers = ['tests', 'reader'];
 const only = process.argv.slice(2);
 const tests = readdirSync(here)
     .filter(name => name.startsWith(prefix) && name.endsWith('.mjs'))
@@ -32,5 +32,6 @@ for (const test of tests) {
     if (failed) console.log(lines.filter(line => line.trim() !== '').slice(-6).map(line => `    ${line}`).join('\n'));
     if (misses.length > 0 || failed) missed.push(test);
 }
-console.log(`\n${kept} of ${made} promises kept in ${tests.length} tests${missed.length === 0 ? '' : `; broken: ${missed.join(', ')}`}. Photographs in ${photos}`);
+console.log(`\nPhotographs in ${photos}`);
+console.log(`${kept} of ${made} promises kept in ${tests.length} tests${missed.length === 0 ? '' : `; broken: ${missed.join(', ')}`}`);
 process.exitCode = missed.length === 0 ? 0 : 1;

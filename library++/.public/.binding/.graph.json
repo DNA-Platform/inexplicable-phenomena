@@ -17,8 +17,9 @@
     },
     {
       "folder": "design",
-      "digest": "23d73f3a8b136d44",
-      "walked": 237
+      "digest": "610e909353a7ec8f",
+      "walked": 237,
+      "tested": "84f8bf21bf0ddc8d"
     },
     {
       "folder": "identity/.subject",

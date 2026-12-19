@@ -45,8 +45,11 @@ export const atOnce = async <Order, Answer>(orders: Order[], parallel: number, r
 // library sets `batch`, `budget` and `parallel` on a number rather than a guess.
 export type Closed = { status: number | null; out: string };
 
-export const opened = (binding: string, args: string[], env: NodeJS.ProcessEnv): Promise<Closed> => new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, args, { cwd: binding, stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, ...env, [handedPlaces]: placesOf(binding) } });
+export const opened = (binding: string, args: string[], env: NodeJS.ProcessEnv): Promise<Closed> =>
+    heard(process.execPath, args, binding, { ...process.env, ...env, [handedPlaces]: placesOf(binding) });
+
+export const heard = (program: string, args: string[], cwd: string, env: NodeJS.ProcessEnv): Promise<Closed> => new Promise((resolve, reject) => {
+    const child = spawn(program, args, { cwd, stdio: ['ignore', 'pipe', 'inherit'], env });
     let out = '';
     child.stdout.setEncoding('utf8');
     child.stdout.on('data', (chunk: string) => { out += chunk; });

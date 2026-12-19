@@ -18,6 +18,12 @@
     "batch": 4,
     "parallel": 2
   },
+  "testing": {
+    "runners": {
+      ".mjs": "node",
+      ".ts": "node --import tsx"
+    }
+  },
   "compilation": {
     "folder": ".public/.public"
   }

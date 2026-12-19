@@ -1,4 +1,5 @@
 import type { Configuration } from '../configuration/configuration';
+import { isTests } from './filenames';
 import type { Diagnostic, Library } from './library';
 
 // EVERY FILE IN A LIBRARY IS ACCOUNTED FOR, AND THIS IS WHERE THAT IS DECIDED. A file standing in a
@@ -20,6 +21,7 @@ export const faults = {
     stale: 'STALE-EXEMPTION',
     unaccounted: 'UNACCOUNTED',
     clashing: 'CLASHING-IDENTIFIER',
+    runnerless: 'NO-RUNNER',
 };
 
 export const misaccounted = (found: Library, chosen: Configuration): Diagnostic[] => {
@@ -54,6 +56,11 @@ export const misaccounted = (found: Library, chosen: Configuration): Diagnostic[
     for (const book of found.books)
         for (const one of book.clashing)
             wrong.push({ fault: faults.clashing, at: book.folder, file: `${book.folder}/${one.file}`, says: `accompanies ${one.writing} as "${one.identifier}" of type ${one.type}, which another file already does — identifiers are unique per type, so give one of them another identifier` });
+
+    for (const book of found.books)
+        for (const one of [...book.resources.values()].flat().filter(isTests))
+            if (!(one.type in chosen.testing.runners))
+                wrong.push({ fault: faults.runnerless, at: book.folder, file: `${book.folder}/${one.file}`, says: `its name ends in tests, so the binder runs it, and nothing says what runs a ${one.type}: name that in .pubconfig testing.runners` });
 
     return wrong;
 };

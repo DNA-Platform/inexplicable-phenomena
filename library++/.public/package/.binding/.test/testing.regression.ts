@@ -1,0 +1,65 @@
+import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { bound, pulled } from './galleys';
+
+const words = ['configure', 'inventory', 'catalogue', 'assemble', 'resolve', 'specify', 'test'];
+
+describe('a book that carries its tests', () => {
+    const galley = pulled();
+    afterAll(() => { galley.remove(); });
+
+    const bind = (): string => {
+        try {
+            return bound(galley, words);
+        } catch (error) {
+            const { stdout, stderr } = error as { stdout?: string; stderr?: string };
+            return `${stdout ?? ''}\n${stderr ?? ''}`;
+        }
+    };
+    const chapter = join(galley.library, 'paper', '1-the-argument.tsx');
+    const tests = join(galley.library, 'paper', '1-the-argument~tests.mjs');
+    const settings = join(galley.binding, '.pubconfig');
+    const promise = (path: string): string => `const answer = await fetch(new URL('${path}', process.env.BINDING_ADDRESS));
+const words = await answer.text();
+const kept = answer.ok && words.includes('What was found, written as the persona writes');
+console.log(kept ? 'PASS the evidence is served' : 'MISS the evidence is served');
+console.log(kept ? '1 of 1 promises kept' : '0 of 1 promises kept');
+process.exitCode = kept ? 0 : 1;
+`;
+
+    it('is tested against the library as it stands, and not again until it changes', () => {
+        const text = readFileSync(chapter, 'utf8');
+        const named = text.replace('import { Bold,', 'import { Append, Bold,').replace('        <Catchword />', '        <Append identifier="tests" type=".mjs">![[ tests.mjs ]]</Append>\n        <Catchword />');
+        expect(named).not.toBe(text);
+        writeFileSync(chapter, named);
+        writeFileSync(tests, promise(`/@fs/${galley.library.replaceAll('\\', '/')}/paper/2-the-evidence.tsx`));
+        expect(bind()).toMatch(/^test +1 book tested · 0 unchanged · paper: 1 of 1 promises kept/mu);
+        expect(bind()).toMatch(/^test +0 books tested · 1 unchanged \(/mu);
+    });
+
+    it('refuses the bind when a promise is broken, says everything the tests said, and tests it again until it is kept', () => {
+        writeFileSync(tests, promise('nowhere.tsx'));
+        for (const output of [bind(), bind()]) {
+            expect(output).toMatch(/^test +FAILED/mu);
+            expect(output).toMatch(/^MISS the evidence is served/mu);
+            expect(output).toMatch(/1-the-argument~tests\.mjs\(1,1\): error BROKEN-PROMISE: paper — 0 of 1 promises kept/u);
+            expect(output).toMatch(/the library breaks its promises: 1 file of tests in paper/u);
+        }
+    });
+
+    it('is refused at the inventory when nothing says what runs its type, and run by what .pubconfig says', () => {
+        const other = tests.replace(/\.mjs$/u, '.cjs');
+        renameSync(tests, other);
+        writeFileSync(other, "console.log('run by what .pubconfig says');\n");
+        writeFileSync(chapter, readFileSync(chapter, 'utf8').replace('type=".mjs">![[ tests.mjs ]]', 'type=".cjs">![[ tests.cjs ]]'));
+        const refused = bind();
+        expect(refused).toMatch(/^inventory +FAILED/mu);
+        expect(refused).toMatch(/error NO-RUNNER: paper/u);
+        writeFileSync(settings, JSON.stringify({ ...JSON.parse(readFileSync(settings, 'utf8')), testing: { runners: { '.cjs': 'node' } } }, null, 2));
+        expect(bind()).toMatch(/^test +1 book tested · 0 unchanged · paper: run by what \.pubconfig says/mu);
+        writeFileSync(settings, JSON.stringify({ ...JSON.parse(readFileSync(settings, 'utf8')), testing: { runners: { '.cjs': 'no-such-program' } } }, null, 2));
+        writeFileSync(other, "console.log('changed');\n");
+        expect(bind()).toMatch(/no-such-program could not be started/u);
+    });
+});

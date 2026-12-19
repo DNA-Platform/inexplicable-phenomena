@@ -44,6 +44,8 @@ export const accompanies = (base: string, name: string, least = 0): boolean =>
 // extension) and type (extension like .tsx), that can be passed as props to the annotation."
 export type Accompanying = { file: string; identifier: string; type: string };
 
+export const isTests = ({ identifier }: Accompanying): boolean => /(?:^|[^\p{L}\p{N}])tests$/u.test(identifier);
+
 // TWO FILES UNDER ONE IDENTIFIER AND TYPE, named for the diagnostic that refuses them.
 export type Clashing = Accompanying & { writing: string };
 

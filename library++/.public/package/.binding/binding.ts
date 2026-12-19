@@ -17,7 +17,7 @@ import { books } from './assembly/books';
 import { routes } from './assembly/routes';
 import { stylesheets } from './assembly/stylesheets';
 import { specifying } from './specification/specifying';
-import { placesOf } from './children';
+import { lastLine, placesOf } from './children';
 import { running } from './specification/running';
 import { proof } from './specification/proof';
 import { graph, type Graph } from './manifest/graph';
@@ -25,6 +25,7 @@ import { keepable, rendering, type Drawing, type Drawn, type Kept } from './rend
 import { manifest, type Manifest, type Page } from './manifest/manifest';
 import { departed, removal } from './manifest/removal';
 import { bundling } from './bundling/bundling';
+import { testing } from './testing/testing';
 import type { App, Chunk, Shared } from './manifest/manifest';
 
 // THE BINDER IS A COMPILER: a sequence of named tasks, each run in order, each saying what it
@@ -271,6 +272,17 @@ export const tasks: Task[] = [
         return `${plural(pages.length, 'page')} read back as the browser will build them`;
     } },
     { name: 'record', run: state => recorded(state, state.pages, state.rendered) },
+    { name: 'test', run: async state => {
+        const found = need(state.found, 'test');
+        const scope = state.scope.length ? state.scope : found.books.map(book => book.folder);
+        const { tested, unchanged, answers, failures } = await testing(state.binding, found, scope, state.fresh, need(state.chosen, 'test'), binderDigest(state.binding));
+        if (failures.length) {
+            for (const answer of answers.filter(one => !one.kept)) console.error(`\n${answer.out.trim()}\n`);
+            for (const failure of failures) console.error(problem(failure));
+            throw new Error(`the library breaks its promises: ${plural(failures.length, 'file')} of tests in ${[...new Set(failures.map(one => one.at))].join(', ')}`);
+        }
+        return `${plural(tested.length, 'book')} tested · ${unchanged.length} unchanged${answers.map(answer => ` · ${answer.suite.folder}: ${lastLine(answer.out) || 'passed'}`).join('')}`;
+    } },
 ];
 
 // WHAT A BIND LEAVES BEHIND, for the pages it is given: the manifest from the bind's state, the files the source

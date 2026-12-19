@@ -6,7 +6,7 @@ import { join } from 'node:path';
 const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer');
 
-export const workbench = 'http://localhost:5173/inexplicable-phenomena';
+export const library = process.env.BINDING_ADDRESS ?? 'http://localhost:5173/inexplicable-phenomena/';
 export const photos = join(tmpdir(), 'the-tests-of-this-book');
 mkdirSync(photos, { recursive: true });
 
@@ -16,7 +16,7 @@ export async function read(address = 'public-designs/#books', { width = 1540, he
     const browser = await puppeteer.launch({ headless: true, protocolTimeout: 120000 });
     const page = await browser.newPage();
     await page.setViewport({ width, height, deviceScaleFactor: scale });
-    await arrive(page, `${workbench}/${address}`);
+    await arrive(page, `${library}${address}`);
     return { browser, page };
 }
 
