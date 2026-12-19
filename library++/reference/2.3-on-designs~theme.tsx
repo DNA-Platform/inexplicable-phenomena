@@ -19,10 +19,8 @@ export class $DesignTheme extends $Theme {
             .pd-book:not(.pa-editing) .pd-viewer .pd-stage { height: 70vh; }
             .pd-viewer:has(> .pd-stage) > .pd-options { position: relative; z-index: 2; box-sizing: border-box; block-size: 0; min-height: 0; padding-block: 0; align-items: flex-start; overflow: visible; }
             .pd-viewer:has(> .pd-stage) > .pd-options > * { translate: 0 8px; }
-            .pd-viewer .pd-previews { --k: min(0.42, tan(atan2(calc(100cqw - 64px), 1692px))); --s: var(--k); grid-row: 1 / -1; container-type: inline-size; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto 1fr; justify-content: center; align-content: start; align-items: start; gap: 22px 26px; overflow: auto; min-height: 0; padding: 28px 0 40px; }
-            .pd-viewer .pd-previews > .pd-desktop { grid-column: 1 / -1; }
-            .pd-viewer .pd-previews > .pd-tablet { grid-row: 2 / span 2; }
-            .pd-viewer .pd-previews > .pd-screens { display: grid; grid-column: 2; grid-row: 3; align-content: start; gap: 22px; }
+            .pd-viewer .pd-previews { --k: min(0.42, tan(atan2(calc(100cqw - 64px), 1692px))); --s: var(--k); grid-row: 1 / -1; container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 26px; overflow: auto; min-height: 0; padding: 28px 0 40px; }
+            .pd-viewer .pd-previews > .pd-screens { display: flex; flex-direction: column; align-items: center; gap: 26px; }
             .pd-viewer .pd-screen-preview .pd-lens { display: none; }
             .pd-viewer .pd-screen-preview .pd-base { border-radius: 0; background: linear-gradient(var(--frame-line), var(--frame-line)) bottom / 150px 5px no-repeat, linear-gradient(var(--frame), var(--frame)) top / 46px 100% no-repeat; outline: 0; }
             .pd-viewer .pd-screen-preview .pd-base::before { content: none; }

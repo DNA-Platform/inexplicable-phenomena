@@ -22,10 +22,12 @@
     --dougs-opalescent-honey: #feefc9;
     --dougs-highlighter-blue: oklch(from var(--dougs-tiffany-blue) calc(1 - (1 - l) * .42) calc(c * .55) h);
     --dougs-annotation-light-blue: oklch(from var(--dougs-tiffany-blue) calc(1 - (1 - l) * .55) calc(c * .45) h);
+    --dougs-annotation-blue: color-mix(in oklch, oklch(.294 .028 222.6) 72%, var(--dougs-tiffany-blue));
     --visual-studio-code-red: #f75c66;
     --visual-studio-code-red-light: oklch(from var(--visual-studio-code-red) calc(l - .1) calc(c * 1.16) h);
     --lamplight-brass: #d8c48e;
     --ink: color-mix(in oklch, var(--pencil-grey), var(--dougs-tiffany-blue) 7%);
+    --highlighted-font-blue: rgb(from var(--ink) calc(r * 196 / 255) calc(g * 241 / 255) calc(b * 236 / 255));
     --slate: #3b4a55;
     --link: #1f4e79;
     --holding-teal: #1f8a80;
@@ -74,7 +76,7 @@
     background: var(--paper);
     color: var(--ink);
 }
-.pa-light-code .pd-illustrator {
+.night.pa-light, .pa-light-code .pd-illustrator {
     --night: #f6f7f4;
     --dusk: #eceee8;
     --dusk-top: oklch(.952 .007 90);
@@ -148,12 +150,15 @@ button.pd-row:focus-visible, .pd-row > button:focus-visible { outline: 0; color:
 .pd-heading { display: flex; align-items: center; margin-block: 34px 0; color: var(--slate); font-size: 17.25px; line-height: 1.5; }
 .pd-paragraph { margin-block: 20px; }
 .pd-figure { display: block; margin-block: 20px; }
-.pd-plate { position: relative; padding: 14px 18px 16px; overflow: hidden; }
+.pd-plate { position: relative; padding: 8px 14px 9px; overflow: hidden; }
 .pd-plate.day { box-shadow: inset 0 0 0 1px var(--hairline); }
-.pd-plate-head { display: flex; align-items: center; justify-content: space-between; min-height: 22px; margin-block-end: 12px; color: var(--quiet); font-size: 13px; line-height: 22px; letter-spacing: .08em; text-transform: uppercase; }
+.pd-plate.night.pa-light { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); }
+.pd-plate.night.pa-light .day { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+.pa-near .pd-code { font-size: 15px; line-height: 24px; }
+.pd-plate-head { display: flex; align-items: center; justify-content: space-between; min-height: 22px; margin-block-end: 6px; color: var(--quiet); font-size: 12px; line-height: 22px; letter-spacing: .08em; text-transform: uppercase; }
 .pd-plate-head .pd-controls { display: flex; align-items: center; }
 .pd-plate-head .pd-controls .pd-mark { min-width: 22px; min-height: 22px; }
-.pd-caption { min-height: 20px; margin-block-start: 14px; color: var(--quiet); font-size: 13px; font-style: italic; line-height: 20px; text-align: center; }
+.pd-caption { min-height: 18px; margin-block-start: 8px; color: var(--quiet); font-size: 12.5px; font-style: italic; line-height: 18px; text-align: center; }
 .pd-figure.pa-folded .pd-plate > :not(.pd-plate-head) { display: none; }
 .pd-figure.pa-folded .pd-plate { padding-block: 5px; }
 .pd-figure.pa-folded .pd-plate-head { margin: 0; }
@@ -227,7 +232,8 @@ button.pd-row:focus-visible, .pd-row > button:focus-visible { outline: 0; color:
     .pd-row.pa-here::after { inset-inline-start: -12px; }
     .pd-page { padding: 10px 34px 20px 12px; }
     .pd-plate { padding-inline: 12px; }
-    :is(.pd-title, .pd-heading) > .pd-interactives { position: absolute; inset-block-end: 0; inset-inline-end: -8px; background: var(--paper); }
+    :is(.pd-title, .pd-heading) > .pd-interactives { position: absolute; inset-block-end: 0; inset-inline-end: -8px; }
+    :is(.pd-title, .pd-heading):hover > .pd-interactives { background: var(--paper); }
     .pd-title > .pd-interactives { inset-block: 5px auto; }
     .pd-illustrator { padding: 0 0 24px; }
     .pd-illustration { padding: 16px 14px 24px; }
@@ -254,8 +260,8 @@ button.pd-mark:is(:hover, :focus-visible) { --line: var(--pointed); outline: 0; 
 }
 </style>
 <style data-part="reading">
-::highlight(kept) { background-color: oklch(from #81d8d0 calc(1 - (1 - l) * .42) calc(c * .55) h); }
-::selection { background: oklch(from #81d8d0 calc(1 - (1 - l) * .42) calc(c * .55) h); }
+::highlight(kept) { color: rgb(from color-mix(in oklch, #303030, #81d8d0 7%) calc(r * 196 / 255) calc(g * 241 / 255) calc(b * 236 / 255)); background-color: oklch(from #81d8d0 calc(1 - (1 - l) * .42) calc(c * .55) h); }
+::selection { color: rgb(from color-mix(in oklch, #303030, #81d8d0 7%) calc(r * 196 / 255) calc(g * 241 / 255) calc(b * 236 / 255)); background: oklch(from #81d8d0 calc(1 - (1 - l) * .42) calc(c * .55) h); }
 .pd-summary { display: none; }
 .pd-paragraph.pa-summed > .pd-words { color: var(--faint); }
 .pd-paragraph.pa-summed > .pd-summary { display: block; position: absolute; inset-block-start: 0; inset-inline: 0; }
@@ -334,11 +340,13 @@ const design = {
         return element;
     },
     refresh() {
-        for (const one of [...this.updates]) {
+        const before = new Set(this.updates);
+        for (const one of before) {
             if (one.element.isConnected) one.seen = true;
             if (one.seen && !one.element.isConnected) one.gone = true;
             else one.update();
         }
+        for (const one of this.updates) if (!before.has(one)) one.update();
         this.updates = this.updates.filter(one => !one.gone);
     },
 };
@@ -396,6 +404,7 @@ design.interactives = [
     { id: 'reset', name: 'Reset', says: 'Clears this, then everything, then puts it back.', states: 3, words: ['Nothing cleared', 'This is cleared', 'Everything is cleared'], fits: ['title', 'section', 'figure', 'paragraph'], shared: true },
     { id: 'remove', name: 'Delete', says: 'What a mark turns into when you point at it in the list.', states: 2, words: ['At rest', 'About to go'], fits: ['annotation'] },
     { id: 'light', name: 'Light', says: 'Puts the illustrations in the light.', states: 2, words: ['In the dark', 'In the light'], fits: ['illustration'] },
+    { id: 'size', name: 'Size', says: 'Shows the illustrations at their own size, or closer.', states: 2, words: ['Actual size', 'Zoomed in'], fits: ['illustration'] },
     { id: 'out', name: 'Pop Out', says: 'Opens an illustration in a tab of its own.', states: 2, words: ['In the page', 'In its own tab'], fits: ['illustration'] },
     { id: 'slide', name: 'Slide', says: 'Slides the Illustrator over the words.', states: 2, words: ['Beside the words', 'Over the words'], fits: ['illustration'] },
 ];
@@ -413,7 +422,7 @@ design.colours = {
     pencil: { name: 'Pencil Grey', token: '--pencil-grey', value: 'color-mix(in srgb, var(--pointed) 30%, var(--ground))', line: 'var(--pointed)' },
     red: { name: 'Visual Studio Code Red', token: '--visual-studio-code-red', value: 'color-mix(in srgb, var(--visual-studio-code-red) 28%, var(--ground))', line: 'var(--visual-studio-code-red)' },
 };
-design.meaning = { bookmark: 'tiffany', note: 'tiffany', highlight: 'highlighter', summary: 'honey', fold: 'sky', figures: 'sky', focus: 'honey', notes: 'tiffany', arrows: 'sky', reading: 'lilac', reset: 'lilac', remove: 'red', light: 'honey', out: 'sky', slide: 'sky' };
+design.meaning = { bookmark: 'tiffany', note: 'tiffany', highlight: 'highlighter', summary: 'honey', fold: 'sky', figures: 'sky', focus: 'honey', notes: 'tiffany', arrows: 'sky', reading: 'lilac', reset: 'lilac', remove: 'red', light: 'honey', size: 'honey', out: 'sky', slide: 'sky' };
 design.colourOf = id => design.meaning[id];
 const four = ['notes', 'arrows', 'reading', 'reset'];
 design.standard = {
@@ -481,6 +490,9 @@ Object.assign(design.shapes, {
     light: [
         n => ({ line: `${square(n)}M${n / 2} .5V${n - .5}`, area: rect(.5, .5, n / 2, n - .5) }),
     ],
+    size: [
+        (n, state) => { const corner = state === 1 ? n - third(n) : third(n); return { line: `${square(n)}M.5 ${corner}H${corner}V.5`, area: rect(.5, .5, corner, corner) }; },
+    ],
     out: [
         n => ({ under: `M${n / 2 - 1} 4.5H.5V${n - .5}H${n - 4.5}V${n / 2 + 1}`, line: rect(n / 2 - 1, .5, n - .5, n / 2 + 1), area: rect(n / 2 - 1, .5, n - .5, n / 2 + 1) }),
     ],
@@ -508,6 +520,14 @@ const colourOf = id => design.colours[design.colourOf?.(id) ?? 'tiffany'];
 const deep = colour => colour.line ?? `oklch(from ${colour.value} var(--depth, .58) max(c, .085) h)`;
 const pick = id => Math.min(design.settings.picks?.[id] ?? 0, design.shapes[id].length - 1);
 let clips = 0;
+const views = {};
+const lightOf = name => design.settings.lights?.[name] ?? views[name]?.ground === 'day';
+const nearOf = name => design.settings.nears?.[name] ?? views[name]?.near === true;
+const near = element => {
+    if (element.closest('.pd-plate-head, .pd-illustrator-bar') !== null) return false;
+    const view = element.closest('[data-view]');
+    return view !== null && nearOf(view.dataset.view);
+};
 
 const draw = (id, { state = 0, option = pick(id), way = 'left', times = 1, n = grid(), inside = design.settings.inside ?? 'filled', outline = design.settings.outline ?? 'deep', colour = colourOf(id), layers = 'outline inside sign' } = {}) => {
     const { line, area, sign = '', under = '' } = design.shapes[id][option](n, state, way);
@@ -550,7 +570,7 @@ const holding = (one, hold) => {
     });
 };
 
-const mark = (id, { press, hold, link, tip = () => named[id].name, className = '', times = 1 } = {}, how = {}) => {
+const mark = (id, { press, hold, link, tip = () => named[id].name, className = '', zoomed = 2 } = {}, how = {}) => {
     const pressed = press !== undefined || hold !== undefined;
     const one = make(link !== undefined ? 'a' : pressed ? 'button' : 'span', ['pd-mark', named[id].way ? 'pa-moves' : '', className].filter(Boolean).join(' '));
     if (link !== undefined) one.href = link;
@@ -559,7 +579,7 @@ const mark = (id, { press, hold, link, tip = () => named[id].name, className = '
     const says = make('span', 'pd-tip');
     let before = '';
     return design.live(one, () => {
-        const now = { times, state: 0, option: pick(id), inside: design.settings.inside, outline: design.settings.outline, colour: colourOf(id), ...(typeof how === 'function' ? how() : how) };
+        const now = { times: near(one) ? zoomed : 1, state: 0, option: pick(id), inside: design.settings.inside, outline: design.settings.outline, colour: colourOf(id), ...(typeof how === 'function' ? how() : how) };
         const words = typeof tip === 'function' ? tip() : tip;
         const signature = JSON.stringify([now, words, devicePixelRatio]);
         if (signature === before) return;
@@ -577,6 +597,23 @@ const pair = (back, on, tips = ['Back', 'On'], options = {}) => make('span', 'pd
     mark('arrows', { press: back, tip: () => tips[0], ...options }, { way: 'left' }),
     mark('arrows', { press: on, tip: () => tips[1], ...options }, { way: 'right' }));
 const cycle = (value, by, count) => (value + by + count) % count;
+const outlined = (path, { zoomed = 2, stroke } = {}) => {
+    const one = make('span');
+    return design.live(one, () => {
+        const n = grid();
+        const size = n * pixel() * (near(one) ? zoomed : 1) / devicePixelRatio;
+        const drawn = svg('svg', { class: 'pd-drawn', viewBox: `0 0 ${n} ${n}`, width: size, height: size, 'aria-hidden': 'true' }, svg('path', { class: 'line', d: path(n) }));
+        if (stroke !== undefined) drawn.style.setProperty('--stroke', stroke);
+        one.replaceChildren(drawn);
+    });
+};
+const looking = seen => {
+    const turn = (kind, value) => design.set({ [kind]: { ...design.settings[kind], [seen()]: value } });
+    return {
+        size: mark('size', { press: () => turn('nears', !nearOf(seen())), tip: () => nearOf(seen()) ? 'Actual size' : 'Zoom in' }, () => ({ state: Number(nearOf(seen())) })),
+        light: mark('light', { press: () => turn('lights', !lightOf(seen())), tip: () => lightOf(seen()) ? 'In the dark' : 'In the light' }, () => ({ state: Number(lightOf(seen())) })),
+    };
+};
 let ratio = devicePixelRatio;
 addEventListener('resize', () => { if (ratio !== devicePixelRatio) { ratio = devicePixelRatio; design.refresh(); } });
 </script>
@@ -862,9 +899,20 @@ head.append(
 );
 design.live(head, () => { head.querySelector('.pd-label').textContent = `Chapter ${chapters.findIndex(one => one.id === here.chapter) + 1}`; });
 
-const plate = (figure, { ground = 'night', controls = [], caption, body }) => {
+const plate = (figure, { ground = 'night', near = false, controls = [], caption, body }) => {
+    const name = figure.dataset.figure;
+    views[name] = { ground, near };
+    const { size, light } = looking(() => name);
     const says = make('figcaption', 'pd-caption');
-    const one = make('div', `pd-plate ${ground}`, make('div', 'pd-plate-head', words(figure.dataset.name), make('span', 'pd-controls', ...controls)), ...body, says);
+    const one = make('div', 'pd-plate', make('div', 'pd-plate-head', words(figure.dataset.name), make('span', 'pd-controls', ...controls, size, light)), ...body, says);
+    one.dataset.view = name;
+    design.live(one, () => {
+        const day = ground === 'day' && lightOf(name);
+        one.classList.toggle('day', day);
+        one.classList.toggle('night', !day);
+        one.classList.toggle('pa-light', ground !== 'day' && lightOf(name));
+        one.classList.toggle('pa-near', nearOf(name));
+    });
     design.live(says, () => { says.textContent = caption(); });
     figure.prepend(one);
     return one;
@@ -876,7 +924,9 @@ const ready = () => {
     for (const one of design.illustrations) {
         one.tab = make('button', 'pd-tab', one.name);
         one.tab.addEventListener('click', () => { here.file = one.name; design.refresh(); });
+        views[one.name] = { near: one.near };
         one.element = make('section', 'pd-illustration');
+        one.element.dataset.view = one.name;
         one.build(one.element);
         bar.append(one.tab);
         illustrations.append(one.element);
@@ -886,11 +936,13 @@ const ready = () => {
             one.tab.hidden = !offered;
             one.tab.setAttribute('aria-pressed', String(open));
             one.element.hidden = !open;
+            one.element.classList.toggle('pa-near', nearOf(one.name));
         });
     }
     const slide = mark('slide', { press: () => { here.slid = !here.slid; design.refresh(); }, tip: () => here.slid ? 'Bring the words back' : 'Over the words' }, () => ({ state: Number(here.slid) }));
     slide.classList.add('pa-wide');
     bar.append(make('span', 'pd-controls',
+        looking(() => here.file).size,
         mark('light', { press: () => design.set({ light: !design.settings.light }), tip: () => design.settings.light ? 'In the dark' : 'In the light' }, () => ({ state: Number(design.settings.light === true) })),
         mark('out', { press: () => alone ? close() : open(`${location.pathname}?alone${location.hash}`), tip: () => alone ? 'Close this tab' : 'In a tab of its own' }, () => ({ state: Number(alone) })),
         ...(alone ? [] : [slide])));

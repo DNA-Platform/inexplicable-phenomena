@@ -1,4 +1,4 @@
-import { Append, Heading, Means, Paragraph, Section, Title } from '@dna-platform/public';
+import { Append, Heading, Means, Paragraph, Parenthetical, Section, Title } from '@dna-platform/public';
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Summary } from '../reference/1.9-on-summaries~code.tsx';
 import { Trace } from '../reference/1.8-on-interactions~code.tsx';
@@ -16,6 +16,22 @@ export const chapter = () => (
             [[ Books ]]
             <Subtitle>Everything Every Book Is Made Of</Subtitle>
         </Title>
+        <Paragraph>
+            <Parenthetical />
+            On a laptop the Navigator is 240 wide, the words are 656 with 56 of white on either side, and the Illustrator is 496.
+        </Paragraph>
+        <Paragraph>
+            <Parenthetical />
+            The page is white, and every illustration is dark.
+        </Paragraph>
+        <Paragraph>
+            <Parenthetical />
+            The title, The Three Regions and the first paragraph fill the first screen, and nothing pushes them down.
+        </Paragraph>
+        <Paragraph>
+            <Parenthetical />
+            The Three Regions answers a press on a region and a press on a device.
+        </Paragraph>
         <Wireframe
             identifier="regions"
             type=".json"
@@ -29,6 +45,10 @@ export const chapter = () => (
         <Drawing name="Regions">
             The Book, laid out in three regions
         </Drawing>
+        <Paragraph>
+            <Parenthetical />
+            Every drawing is light characters on a dark ground in a border of its own, and a press on it in the Illustrator turns the page to it.
+        </Paragraph>
         <Paragraph>
             The library is <Means>$[[ dedicated to Douglas Hofstadter ]]( Public Identity / My Dedication )</Means>. Its fixed points, this chapter among them, are an homage to Gödel, Escher, Bach, a book that has never been digitized, reflected here in the mirror of metaphorical media.
             <Summary>
@@ -118,6 +138,10 @@ export const chapter = () => (
         </Section>
         <Section>
             <Heading>The Navigator</Heading>
+            <Paragraph>
+                <Parenthetical />
+                Annotations stands right beneath the Contents once something is left on the page, and one grey draws the line around the Navigator and the line under the running head.
+            </Paragraph>
             <Drawing name="Navigator">
                 The Contents, as a reader moves through them
             </Drawing>
@@ -137,6 +161,22 @@ export const chapter = () => (
         </Section>
         <Section>
             <Heading>The Illustrator</Heading>
+            <Paragraph>
+                <Parenthetical />
+                The devices run down one column, the desktop, the tablet, the phone and then any other design, each centered under the one before.
+            </Paragraph>
+            <Paragraph>
+                <Parenthetical />
+                Every device shows the page itself, on white, with none of the design's own panel.
+            </Paragraph>
+            <Paragraph>
+                <Parenthetical />
+                In interactives.html, the pixel grid an icon is drawn on keeps its size, whatever else is made smaller.
+            </Paragraph>
+            <Paragraph>
+                <Parenthetical />
+                In design.html, the page is centered in its device on a dark ground, with the questions beside it and never over it.
+            </Paragraph>
             <Drawing name="Illustrator">
                 One Illustrator, composed of its Illustrations
             </Drawing>
@@ -191,6 +231,10 @@ export const chapter = () => (
         </Section>
         <Section>
             <Heading>What a Book Keeps</Heading>
+            <Paragraph>
+                <Parenthetical />
+                The squares beside a writing come within a fifth of a second, even from its margin, and take their time leaving.
+            </Paragraph>
             <Drawing name="Kept">
                 What survives a refresh, said of a writing
             </Drawing>

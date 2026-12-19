@@ -1,4 +1,4 @@
-import { Append, Paragraph, Part, Title } from '@dna-platform/public';
+import { Append, Means, Paragraph, Part, Title } from '@dna-platform/public';
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Listing } from '../reference/2.4.4-on-listings~code.tsx';
 
@@ -10,7 +10,7 @@ export const chapter = () => (
             <Subtitle>Promises Read in a Browser</Subtitle>
         </Title>
         <Paragraph>
-            Each test opens the Books chapter in a browser of its own, reads it the way a reader would, and keeps its promises in numbers, a promise being a sentence about what a reader sees beside what was measured. The Navigator, the Interactives, the catalogue of annotations, the reading, the highlights, the devices, the widths and the sketches each have a test. Reader opens the page, plants the annotations a test needs and keeps the count. The five that read a chapter are kept by its design too, which the same tests open in place of the chapter, so neither can lose what the other has. Run runs every test, one at a time, since a test sharing the machine with another misses its timings, and names each promise broken. The workbench must be running, and the photographs a test takes are left in the computer's temporary folder.
+            A promise is a sentence about what a reader sees, and what was measured stands beside it. The promises that matter most are said in the chapters themselves, each beside the thing it protects, in a paragraph marked <Means>$[[ Parenthetical ]]( Public Reference Manual / On Public )</Means>, which is read and never drawn. Promises reads them out of the chapters and keeps them, and it fails on a promise nobody checks and on a check nobody promised, so neither can go stale without the other. One that begins with the name of a design's file is kept by eye, since a design is a place to try things and only a book is tested. The Navigator, the Interactives, the catalogue of annotations, the reading, the highlights, the devices and the widths each have a test of their own. Run runs them all, Promises first and one at a time. The workbench must be running, and the photographs are left in the computer's temporary folder.
         </Paragraph>
         <Listing />
         <Append
@@ -24,6 +24,12 @@ export const chapter = () => (
             type=".mjs"
         >
             ![[ reader.mjs ]]
+        </Append>
+        <Append
+            identifier="promises"
+            type=".mjs"
+        >
+            ![[ promises.mjs ]]
         </Append>
         <Append
             identifier="navigator"
@@ -66,12 +72,6 @@ export const chapter = () => (
             type=".mjs"
         >
             ![[ widths.mjs ]]
-        </Append>
-        <Append
-            identifier="sketches"
-            type=".mjs"
-        >
-            ![[ sketches.mjs ]]
         </Append>
     </Chapter>
 );
