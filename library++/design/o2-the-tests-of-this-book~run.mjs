@@ -7,18 +7,21 @@ import { photos } from './o2-the-tests-of-this-book~reader.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const prefix = 'o2-the-tests-of-this-book~';
 const helpers = ['run', 'reader'];
+const both = ['catalogue', 'highlights', 'interactives', 'navigator', 'reading'];
 const only = process.argv.slice(2);
 const tests = readdirSync(here)
     .filter(name => name.startsWith(prefix) && name.endsWith('.mjs'))
     .map(name => name.slice(prefix.length, -'.mjs'.length))
     .filter(name => !helpers.includes(name))
-    .filter(name => only.length === 0 || only.includes(name));
+    .filter(name => only.length === 0 || only.includes(name))
+    .flatMap(name => both.includes(name) ? [[name], [name, '--design']] : [[name]]);
 
 let kept = 0;
 let made = 0;
 const missed = [];
-for (const test of tests) {
-    const ran = spawnSync(process.execPath, [join(here, `${prefix}${test}.mjs`)], { encoding: 'utf8', timeout: 600000 });
+for (const [name, ...where] of tests) {
+    const test = where.length === 0 ? name : `${name}, in the design`;
+    const ran = spawnSync(process.execPath, [join(here, `${prefix}${name}.mjs`), ...where], { encoding: 'utf8', timeout: 600000 });
     const lines = `${ran.stdout ?? ''}${ran.stderr ?? ''}`.split('\n');
     const passes = lines.filter(line => line.startsWith('PASS')).length;
     const misses = lines.filter(line => line.startsWith('MISS'));

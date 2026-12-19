@@ -10,13 +10,21 @@ export const workbench = 'http://localhost:5173/inexplicable-phenomena';
 export const photos = join(tmpdir(), 'the-tests-of-this-book');
 mkdirSync(photos, { recursive: true });
 
+export const designed = process.argv.includes('--design');
+const bare = { kept: {}, steps: [{}], shown: false };
+const begin = (page, state = bare) => page.evaluate(state => localStorage.setItem('books-design-reading', JSON.stringify(state)), state);
+
 export const settle = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export async function read(address = 'public-designs/#books', { width = 1540, height = 884, scale = 1 } = {}) {
     const browser = await puppeteer.launch({ headless: true, protocolTimeout: 120000 });
     const page = await browser.newPage();
     await page.setViewport({ width, height, deviceScaleFactor: scale });
-    await arrive(page, `${workbench}/${address}`);
+    await arrive(page, `${workbench}/${designed ? 'design/1.1-books~design.html?frame' : address}`);
+    if (designed) {
+        await begin(page);
+        await reload(page);
+    }
     return { browser, page };
 }
 
@@ -38,10 +46,12 @@ export async function reload(page) {
     await page.reload({ waitUntil: 'networkidle0' });
     await page.waitForSelector('.pd-book', { timeout: 60000 });
     await settle(2000);
+    if (designed) await page.evaluate(() => scrollTo(0, 0));
 }
 
 export async function forget(page) {
     await page.evaluate(() => localStorage.clear());
+    if (designed) await begin(page);
     await reload(page);
 }
 
@@ -52,6 +62,12 @@ export async function seed(page, { notes = 0, kept = {}, shown = true } = {}) {
     });
     await settle(900);
     const places = await page.evaluate(() => [...document.querySelectorAll('.pa-page.pa-open .pd-canonical-interactive')].map(one => one.getAttribute('aria-label').replace('a note on ', '')).slice(1));
+    if (designed) {
+        await page.evaluate((places, notes) => localStorage.setItem('design-notes', JSON.stringify(Object.fromEntries(places.slice(0, notes).map((place, at) => [place, `A note number ${at + 1}, long enough to run past the edge of the row`])))), places, notes);
+        await begin(page, { ...bare, kept, steps: [kept], shown });
+        await reload(page);
+        return places;
+    }
     await page.evaluate((places, notes, kept, shown) => {
         const held = JSON.parse(localStorage.getItem('$Chemistry.hydration') ?? '{}');
         const atoms = Object.values(held);

@@ -10,7 +10,7 @@ export const chapter = () => (
             <Subtitle>Promises Read in a Browser</Subtitle>
         </Title>
         <Paragraph>
-            Each test opens the Books chapter in a browser of its own, reads it the way a reader would, and keeps its promises in numbers, a promise being a sentence about what a reader sees beside what was measured. The Navigator, the Interactives, the catalogue of annotations, the reading, the highlights, the devices, the widths and the sketches each have a test. Reader opens the page, plants the annotations a test needs and keeps the count. Run runs every test, one at a time, since a test sharing the machine with another misses its timings, and names each promise broken. The workbench must be running, and the photographs a test takes are left in the computer's temporary folder.
+            Each test opens the Books chapter in a browser of its own, reads it the way a reader would, and keeps its promises in numbers, a promise being a sentence about what a reader sees beside what was measured. The Navigator, the Interactives, the catalogue of annotations, the reading, the highlights, the devices, the widths and the sketches each have a test. Reader opens the page, plants the annotations a test needs and keeps the count. The five that read a chapter are kept by its design too, which the same tests open in place of the chapter, so neither can lose what the other has. Run runs every test, one at a time, since a test sharing the machine with another misses its timings, and names each promise broken. The workbench must be running, and the photographs a test takes are left in the computer's temporary folder.
         </Paragraph>
         <Listing />
         <Append

@@ -133,7 +133,6 @@ h1, h2, h3, p, figure, pre { margin: 0; font-weight: 400; }
 .pd-row .pd-mark { width: 16px; height: 22px; }
 .pd-row.pa-in { padding-inline-start: 9.6px; }
 button.pd-row.pa-in { --line: color-mix(in srgb, var(--ink) 45%, var(--paper)); }
-.pd-row.pa-deeper { padding-inline-start: 38px; color: color-mix(in srgb, var(--ink) 70%, var(--paper)); }
 .pd-row.pa-group { padding-inline-start: 16px; }
 .pd-row.pa-group::before { content: ''; position: absolute; inset-block-start: 6px; inset-inline-start: 5px; width: 6px; height: 6px; border: solid color-mix(in srgb, var(--ink) 55%, var(--paper)); border-width: 0 1.2px 1.2px 0; transform: rotate(45deg); }
 .pd-row.pa-group.pa-closed::before { inset-block-start: 8px; inset-inline-start: 3px; transform: rotate(-45deg); }
@@ -930,15 +929,10 @@ let treed = '';
 design.live(tree, () => {
     if (treed === here.chapter) return;
     treed = here.chapter;
-    tree.replaceChildren(make('div', 'pd-row', words('Chapters')), ...chapters.flatMap(chapter => {
+    tree.replaceChildren(make('div', 'pd-row', words('Chapters')), ...chapters.map(chapter => {
         const row = make('button', `pd-row pa-in${chapter.id === here.chapter ? ' pa-here' : ''}`, mark('note', {}, () => ({ state: 0, n: Math.round(8 * devicePixelRatio / pixel()) })), words(chapter.name));
         row.addEventListener('click', () => go(chapter.id));
-        const parts = chapter.id !== here.chapter ? [] : writings.filter(one => one.chapter === chapter && one.kind === 'figure').map(one => {
-            const part = make('button', 'pd-row pa-deeper', words(one.name));
-            part.addEventListener('click', () => { go(one.id); arrive(); });
-            return part;
-        });
-        return [row, ...parts];
+        return row;
     }));
 });
 let left = '';

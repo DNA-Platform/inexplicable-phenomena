@@ -299,14 +299,15 @@ try {
     await page.evaluate(() => localStorage.clear());
     await page.goto(`${workbench}/design/1.1-books~design.html?device=desktop`, { waitUntil: 'networkidle0' });
     const frame = page.frames().find(one => one.url().includes('?frame'));
-    const asked = await page.evaluate(() => ({ questions: document.querySelectorAll('.pd-question').length, today: [...document.querySelectorAll('.pd-choices')].every(one => one.firstElementChild.getAttribute('aria-pressed') === 'true'), room: document.querySelector('.pd-adjust').scrollHeight - document.querySelector('.pd-adjust').clientHeight }));
-    check('the design of Books asks three questions, each beginning from today, and all of them fit', asked.questions === 3 && asked.today && asked.room <= 0, asked);
+    const asked = await page.evaluate(() => ({ questions: document.querySelectorAll('.pd-question').length, today: [...document.querySelectorAll('.pd-choices')].every(one => one.firstElementChild.getAttribute('aria-pressed') === 'true'), room: innerHeight - [...document.querySelectorAll('.pd-choice')].at(-1).getBoundingClientRect().bottom, settled: [...document.querySelectorAll('.pd-adjust-in > span')].map(one => one.textContent) }));
+    check('the design of Books asks three questions, each beginning from today, and all of them fit', asked.questions === 3 && asked.today && asked.room >= 0, asked);
+    check('it says what is already in the design, Interactive Reading among it', asked.settled.join() === 'The Three Regions,Interactive Reading,Full-width figures,The narrow devices', asked.settled);
     check('nothing is kept as an answer until a choice is pressed', await page.evaluate(() => localStorage.getItem('books-design-answers')) === null, await page.evaluate(() => localStorage.getItem('books-design-answers')));
     const pictured = await navigator(frame, inLibrary);
     check('the Books it shows has its Annotations too', pictured.annotations !== null && pictured.group !== null && pictured.outline === beside.outline, pictured);
     const shown = {
         1: () => document.querySelectorAll('.pd-legend.pa-current').length === 1 && document.querySelector('.pd-legend.pa-current').dataset.state === 'Page',
-        2: () => document.querySelectorAll('.pd-legend').length === 5 && getComputedStyle(document.querySelector('.pd-legend.pa-current')).backgroundColor !== 'rgba(0, 0, 0, 0)',
+        2: () => document.querySelectorAll('.pd-legend').length === 5 && getComputedStyle(document.querySelector('.pd-legend.pa-current')).textDecorationColor !== getComputedStyle(document.querySelector('.pd-legend:not(.pa-current)')).textDecorationColor,
         4: () => document.querySelectorAll('.pd-key').length > 10 && document.querySelectorAll('.pd-key-row.pa-lit-key').length === 1,
         6: () => document.querySelectorAll('.pd-in-place').length === 1,
         7: () => document.querySelector('.pd-definition.pa-shown')?.textContent.startsWith('Cover') === true,
@@ -319,7 +320,7 @@ try {
     }
     check('and pressing a choice goes to the place and shows it working', unseen.length === 0, unseen);
     const answered = await page.evaluate(() => localStorage.getItem('books-design-answers'));
-    check('what was pressed is kept for whoever asked', answered === JSON.stringify({ descriptions: 'lit', keys: 'yes', definitions: 'beneath' }), answered);
+    check('what was pressed is kept for whoever asked', answered === JSON.stringify({ descriptions: 'lit', marker: 'line', accent: 'underline', keys: 'yes', definitions: 'beneath' }), answered);
     await page.evaluate(() => document.querySelector('.pd-back-to-today').click());
     await settle(200);
     check('and putting it back leaves nothing behind', await frame.evaluate(() => document.querySelectorAll('.pd-legends, .pd-key, .pd-definition, .pd-glossary, .pd-in-place').length) === 0, await frame.evaluate(() => document.querySelectorAll('.pd-legends, .pd-key, .pd-definition, .pd-glossary, .pd-in-place').length));
