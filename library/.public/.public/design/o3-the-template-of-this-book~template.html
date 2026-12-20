@@ -39,6 +39,9 @@
     --hairline: color-mix(in srgb, var(--ink) 30%, var(--paper));
     --faint: color-mix(in srgb, var(--ink) 16%, var(--paper));
     --quiet: color-mix(in srgb, var(--ink) 68%, var(--paper));
+    --lilac-on-the-page: color-mix(in srgb, var(--dougs-opalescent-lilac) 60%, var(--paper));
+    --lilac-in-the-dark: color-mix(in srgb, var(--dougs-opalescent-lilac) 45%, oklch(.294 .028 222.6));
+    --share: 60%;
     --ground: var(--paper);
     --line: color-mix(in srgb, var(--ink) 70%, var(--paper));
     --pointed: var(--ink);
@@ -57,6 +60,7 @@
     --linger: .4s;
 }
 .night {
+    --share: 45%;
     --ground: var(--night);
     --line: color-mix(in oklch, var(--glow) 72%, var(--night));
     --pointed: white;
@@ -67,6 +71,7 @@
     color: var(--glow);
 }
 .day {
+    --share: 60%;
     --ground: var(--paper);
     --line: color-mix(in srgb, var(--ink) 70%, var(--paper));
     --pointed: var(--ink);
@@ -77,6 +82,7 @@
     color: var(--ink);
 }
 .night.pa-light, .pa-light-code .pd-illustrator {
+    --share: 60%;
     --night: #f6f7f4;
     --dusk: #eceee8;
     --dusk-top: oklch(.952 .007 90);
@@ -160,7 +166,7 @@ button.pd-row:focus-visible, .pd-row > button:focus-visible { outline: 0; color:
 .pd-plate-head .pd-controls .pd-mark { min-width: 22px; min-height: 22px; }
 .pd-caption { min-height: 18px; margin-block-start: 8px; color: var(--quiet); font-size: 12.5px; font-style: italic; line-height: 18px; text-align: center; }
 .pd-figure.pa-folded .pd-plate > :not(.pd-plate-head) { display: none; }
-.pd-figure.pa-folded .pd-plate { padding-block: 5px; }
+.pd-figure.pa-folded .pd-plate { padding-block: 8px; }
 .pd-figure.pa-folded .pd-plate-head { margin: 0; }
 .pd-link { color: var(--link); text-decoration: none; }
 .pd-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -172,13 +178,19 @@ button.pd-row:focus-visible, .pd-row > button:focus-visible { outline: 0; color:
 :is(.pd-paragraph, .pd-figure).pd-noted::after { inset-inline-start: 100%; width: 34px; }
 .pd-interactives { display: flex; z-index: 2; pointer-events: none; }
 :is(.pd-paragraph, .pd-figure) > .pd-interactives { position: absolute; inset-block-start: -1px; inset-inline-start: calc(100% + 4px); flex-direction: column; width: 26px; }
-.pd-figure > .pd-interactives { inset-block-start: 0; }
+.pd-figure > .pd-interactives { inset-block-start: 7px; }
+.pd-corner.pd-mark { position: absolute; inset-block-start: 0; inset-inline-end: calc(100% + 4px); }
+.pd-figure > .pd-interactives > .pd-corner > .pd-tip { inset-inline: auto calc(100% + 2px); }
+.pd-figure:has(> .pd-plate.night:not(.pa-light)) .pd-corner { --ground: var(--night); --line: color-mix(in oklch, var(--glow) 72%, var(--night)); --pointed: white; --depth: .84; --share: 45%; }
+.pd-figure > .pd-plate > .pd-plate-head { margin-inline-end: 14px; }
+.pd-figure.pa-folded > .pd-interactives > :is(.pd-corner, .pd-mark:nth-child(2)) { opacity: 1; visibility: visible; }
+.pd-figure.pa-folded > .pd-interactives > :not(.pd-corner, :nth-child(2), :nth-child(3)) { display: none; }
 :is(.pd-title, .pd-heading) > .pd-interactives { align-self: center; margin-inline-start: 5px; }
 .pd-interactives > * { pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity calc(var(--arrive) * 2) ease var(--linger), visibility 0s linear calc(var(--linger) + var(--arrive) * 2); }
 .pd-interactives .pd-mark { width: 26px; height: 24px; }
 .pd-interactives .pd-pair .pd-mark { width: 13px; }
-.pd-noted:hover > .pd-interactives > *, .pd-interactives:focus-within > *, .pd-interactives > .pa-stays { opacity: 1; visibility: visible; transition: opacity var(--arrive) ease .06s, visibility 0s linear .06s; }
-.pd-page:has(.pd-noted:hover) .pd-noted:not(:hover) > .pd-interactives:not(:focus-within) > :not(.pa-stays) { transition: opacity 0s linear .06s, visibility 0s linear .06s; }
+.pd-noted:hover > .pd-interactives > *, .pd-interactives:has(:focus-visible) > *, .pd-interactives > .pa-stays { opacity: 1; visibility: visible; transition: opacity var(--arrive) ease .06s, visibility 0s linear .06s; }
+.pd-page:has(.pd-noted:hover) .pd-noted:not(:hover) > .pd-interactives:not(:has(:focus-visible)) > :not(.pa-stays) { transition: opacity 0s linear .06s, visibility 0s linear .06s; }
 .pd-pair { display: flex; }
 
 .pd-note { display: block; width: 100%; min-height: 3lh; max-height: min(45vh, 12lh); margin: 8px 0 0; padding: 8px 10px 10px; overflow-y: auto; border: 0; border-inline-start: 2px solid var(--dougs-tiffany-blue); border-radius: 0; background: var(--dougs-annotation-light-blue); color: #2b3231; font: 400 15px/21.75px var(--font); letter-spacing: 0; text-transform: none; resize: none; outline: 0; field-sizing: content; scrollbar-width: thin; }
@@ -243,6 +255,7 @@ button.pd-row:focus-visible, .pd-row > button:focus-visible { outline: 0; color:
 .pd-mark { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; color: inherit; text-decoration: none; touch-action: none; }
 .pd-drawn { display: block; overflow: visible; }
 .pd-drawn .line { fill: none; stroke: var(--stroke, var(--line)); stroke-miterlimit: 10; transition: stroke .12s ease; }
+.pd-drawn .sign { stroke: oklch(from var(--on) .46 max(c, .085) h); }
 .pd-drawn .wash { fill: var(--on); opacity: 0; transition: opacity .12s ease; }
 button.pd-mark:is(:hover, :focus-visible) .wash { opacity: .42; }
 button.pd-mark:active .wash { opacity: 1; }
@@ -422,13 +435,13 @@ design.colours = {
     pencil: { name: 'Pencil Grey', token: '--pencil-grey', value: 'color-mix(in srgb, var(--pointed) 30%, var(--ground))', line: 'var(--pointed)' },
     red: { name: 'Visual Studio Code Red', token: '--visual-studio-code-red', value: 'color-mix(in srgb, var(--visual-studio-code-red) 28%, var(--ground))', line: 'var(--visual-studio-code-red)' },
 };
-design.meaning = { bookmark: 'tiffany', note: 'tiffany', highlight: 'highlighter', summary: 'honey', fold: 'sky', figures: 'sky', focus: 'honey', notes: 'tiffany', arrows: 'sky', reading: 'lilac', reset: 'lilac', remove: 'red', light: 'honey', size: 'honey', out: 'sky', slide: 'sky' };
+design.meaning = { bookmark: 'tiffany', note: 'lilac', highlight: 'highlighter', summary: 'honey', fold: 'sky', figures: 'brass', focus: 'honey', notes: 'tiffany', arrows: 'sky', reading: 'lilac', reset: 'lilac', remove: 'red', light: 'honey', size: 'honey', out: 'sky', slide: 'sky' };
 design.colourOf = id => design.meaning[id];
 const four = ['notes', 'arrows', 'reading', 'reset'];
 design.standard = {
     title: ['note', 'figures', 'focus', ...four],
     section: ['note', 'fold', ...four],
-    figure: ['bookmark', 'note', 'fold', ...four],
+    figure: ['fold', 'bookmark', 'note', ...four],
     paragraph: ['note', 'highlight', 'summary', ...four],
 };
 design.lists = Object.fromEntries(Object.entries(design.standard).map(([kind, list]) => [kind, design.settings.lists?.[kind] ?? list]));
@@ -473,7 +486,7 @@ Object.assign(design.shapes, {
         n => ({ line: `${square(n)}M.5 ${third(n)}H${n - .5}M.5 ${n - third(n)}H${n - .5}`, area: rect(.5, third(n), n - .5, n - third(n)) }),
     ],
     notes: [
-        n => ({ under: `M4.5 3.5V.5H${n - .5}V${n - 4.5}H${n - 3.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5) }),
+        n => ({ back: rect(4.5, .5, n - .5, n - 4.5), under: `M4.5 3.5V.5H${n - .5}V${n - 4.5}H${n - 3.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5) }),
     ],
     arrows: [
         (n, state, way) => { const path = `${arrow(n, way, n - 1)}Z`; return { line: path, area: path }; },
@@ -494,7 +507,7 @@ Object.assign(design.shapes, {
         (n, state) => { const corner = state === 1 ? n - third(n) : third(n); return { line: `${square(n)}M.5 ${corner}H${corner}V.5`, area: rect(.5, .5, corner, corner) }; },
     ],
     out: [
-        n => ({ under: `M${n / 2 - 1} 4.5H.5V${n - .5}H${n - 4.5}V${n / 2 + 1}`, line: rect(n / 2 - 1, .5, n - .5, n / 2 + 1), area: rect(n / 2 - 1, .5, n - .5, n / 2 + 1) }),
+        n => ({ back: rect(.5, 4.5, n - 4.5, n - .5), under: `M${n / 2 - 1} 4.5H.5V${n - .5}H${n - 4.5}V${n / 2 + 1}`, line: rect(n / 2 - 1, .5, n - .5, n / 2 + 1), area: rect(n / 2 - 1, .5, n - .5, n / 2 + 1) }),
     ],
     slide: [
         (n, state) => { const x = state === 1 ? third(n) : n - third(n); return { line: `${square(n)}M${x} .5V${n - .5}`, area: rect(x, .5, n - .5, n - .5) }; },
@@ -519,6 +532,8 @@ const level = (id, state) => named[id].way ? 0 : named[id].fills?.[state] ?? sta
 const colourOf = id => design.colours[design.colourOf?.(id) ?? 'tiffany'];
 const deep = colour => colour.line ?? `oklch(from ${colour.value} var(--depth, .58) max(c, .085) h)`;
 const pick = id => Math.min(design.settings.picks?.[id] ?? 0, design.shapes[id].length - 1);
+const edge = (id, colour) => id === 'bookmark' && colour === design.colours.tiffany ? colour.value : deep(colour);
+const share = colour => `color-mix(in srgb, ${colour.value} var(--share), transparent)`;
 let clips = 0;
 const views = {};
 const lightOf = name => design.settings.lights?.[name] ?? views[name]?.ground === 'day';
@@ -529,16 +544,19 @@ const near = element => {
     return view !== null && nearOf(view.dataset.view);
 };
 
-const draw = (id, { state = 0, option = pick(id), way = 'left', times = 1, n = grid(), inside = design.settings.inside ?? 'filled', outline = design.settings.outline ?? 'deep', colour = colourOf(id), layers = 'outline inside sign' } = {}) => {
-    const { line, area, sign = '', under = '' } = design.shapes[id][option](n, state, way);
+const draw = (id, { state = 0, option = pick(id), way = 'left', times = 1, n = grid(), inside = design.settings.inside ?? 'filled', outline = design.settings.outline ?? 'deep', colour = colourOf(id), layers = 'outline inside sign', rest = share(colour) } = {}) => {
+    const { line, area, sign = '', under = '', back = '', whole = line.startsWith(square(n)) ? square(n) : area } = design.shapes[id][option](n, state, way);
+    const left = named[id].way || level(id, state) === 0 ? '' : rest;
     const size = n * pixel() * times / devicePixelRatio;
     const on = level(id, state);
     const clip = `clip-${clips += 1}`;
     const drawn = svg('svg', { class: 'pd-drawn', viewBox: `0 0 ${n} ${n}`, width: size, height: size, 'aria-hidden': 'true' });
     drawn.style.setProperty('--on', colour.value);
-    if (on > 0 && outline !== 'grey') drawn.style.setProperty('--stroke', deep(colour));
+    if (on > 0 && outline !== 'grey') drawn.style.setProperty('--stroke', edge(id, colour));
+    if (layers.includes('inside') && left !== '' && back !== '') drawn.append(svg('path', { class: 'rest', d: back, fill: left }));
     if (layers.includes('outline') && under !== '') drawn.append(svg('path', { class: 'line', d: under }), svg('path', { d: area, fill: 'var(--ground)' }));
     if (layers.includes('inside')) {
+        if (left !== '') drawn.append(svg('path', { class: 'rest', d: whole, fill: left }));
         drawn.append(svg('clipPath', { id: clip }, svg('path', { d: area, 'clip-rule': 'evenodd' })));
         const within = svg('g', { 'clip-path': `url(#${clip})` });
         if (on > 0) {
@@ -549,7 +567,7 @@ const draw = (id, { state = 0, option = pick(id), way = 'left', times = 1, n = g
         drawn.append(within);
     }
     if (layers.includes('outline') && (outline !== 'gone' || on < 1)) drawn.append(svg('path', { class: 'line', d: line }));
-    if (layers.includes('sign') && sign !== '') drawn.append(svg('path', { class: 'line', d: sign }));
+    if (layers.includes('sign') && sign !== '') drawn.append(svg('path', { class: on > 0 ? 'line sign' : 'line', d: sign }));
     return drawn;
 };
 
@@ -586,7 +604,7 @@ const mark = (id, { press, hold, link, tip = () => named[id].name, className = '
         before = signature;
         one.replaceChildren(draw(id, now), ...(words === '' || (!pressed && link === undefined) ? [] : [says]));
         one.style.setProperty('--on', now.colour.value);
-        one.style.setProperty('--deep', deep(now.colour));
+        one.style.setProperty('--deep', edge(id, now.colour));
         if (!pressed && link === undefined) return;
         says.textContent = words;
         one.setAttribute('aria-label', words === '' ? named[id].name : words);
@@ -681,7 +699,7 @@ const toggle = (list, id) => list.includes(id) ? without(list, id) : [...list, i
 Object.assign(design.tools, {
     bookmark: writing => mark('bookmark', { press: () => change({ bookmark: now().bookmark === writing.id ? '' : writing.id }), tip: () => now().bookmark === writing.id ? 'Take the bookmark out' : 'Bookmark this' }, () => ({ state: Number(now().bookmark === writing.id) })),
     note: writing => mark('note', { press: () => writeOn(writing), tip: () => here.open.includes(writing.id) ? 'Close the note' : 'Write a note' }, () => ({ state: now().notes[writing.place] ? 2 : Number(here.open.includes(writing.id)) })),
-    fold: writing => mark('fold', { press: () => change({ folded: toggle(now().folded, writing.id) }), tip: () => `${now().folded.includes(writing.id) ? 'Unfold' : 'Fold'} this ${writing.kind}` }, () => ({ state: Number(now().folded.includes(writing.id)) })),
+    fold: writing => mark('fold', { className: writing.kind === 'figure' ? 'pd-corner' : '', press: () => change({ folded: toggle(now().folded, writing.id) }), tip: () => `${now().folded.includes(writing.id) ? 'Unfold' : 'Fold'} this ${writing.kind}` }, () => ({ state: Number(now().folded.includes(writing.id)) })),
     figures: writing => {
         const all = writings.filter(one => one.kind === 'figure' && one.chapter === writing.chapter).map(one => one.id);
         const away = () => all.every(one => now().folded.includes(one));
@@ -921,7 +939,7 @@ const plate = (figure, { ground = 'night', near = false, controls = [], caption,
 const alone = new URLSearchParams(location.search).has('alone');
 const ready = () => {
     for (const [name, build] of Object.entries(design.figures)) build(document.querySelector(`.pd-figure[data-figure="${name}"]`));
-    for (const one of design.illustrations) {
+    for (const one of [...design.illustrations].sort((one, other) => Number(one.chapter === undefined) - Number(other.chapter === undefined))) {
         one.tab = make('button', 'pd-tab', one.name);
         one.tab.addEventListener('click', () => { here.file = one.name; design.refresh(); });
         views[one.name] = { near: one.near };

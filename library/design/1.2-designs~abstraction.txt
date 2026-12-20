@@ -20,7 +20,7 @@
     the same illustration stands in the Illustrator
 
 [ Design ]
-  as a class                         as a type said of it
+  planned as a class                 or as a type said of it
   ┌─────────────┐                    ┌──────────────────┐
   │ Design      │                    │ Sketch           │  ‹Design›
   └──────┬──────┘                    └──────────────────┘

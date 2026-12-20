@@ -1,6 +1,6 @@
 import { ElementType, ReactNode } from 'react';
 import { $, selection } from '@dna-platform/chemistry';
-import { $Annotation, $Append, $Book, $Cover, $Format, $Synopsis, $TableOfContents, $Writing, ContainerProps, Given } from '@dna-platform/public';
+import { $Annotation, $Append, $Book, $Cover, $Format, $TableOfContents, $Writing, ContainerProps, Given } from '@dna-platform/public';
 import { appendixOf } from './2.4.1-on-appendices~code.tsx';
 import { $Option, $Switch, OfABookSpecification } from './2.4.6-on-switches~code.tsx';
 
@@ -99,7 +99,7 @@ export class $Editor extends $Format {
             & > .pd-book.pa-editing { display: block; margin-block: 0; }
             & > .pd-book.pa-editing > * { padding-inline: 12px 34px; }
             & > .pd-book.pa-editing :is(.pd-paragraph-interactives, .pd-figure-interactives) .pd-tip { inset-inline: auto calc(100% + 6px); }
-            & > .pd-book.pa-editing .pd-drawing { margin-inline: -12px 0; padding-inline: 8px; }
+            & > .pd-book.pa-editing .pd-drawing { margin-inline: -12px 0; padding: 25px 8px 16px; }
             & > .pd-book.pa-editing .pd-drawing { container-type: inline-size; }
             & > .pd-book.pa-editing .pd-drawing :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); }
             & > .pd-book.pa-editing > .pd-running-head { min-block-size: calc(${({ theme }) => theme.space} + ${({ theme }) => theme.band}); padding-block-start: ${({ theme }) => theme.space}; }
@@ -113,7 +113,7 @@ export class $Editor extends $Format {
         const book = this.book;
         if (book === undefined) return false;
         const open = book.bookmark ?? book.cover;
-        if (open === undefined || open.is($Cover) || open.is($Synopsis) || open.is($TableOfContents)) return false;
+        if (open === undefined || open.is($Cover) || open === book.synopsis || open.is($TableOfContents)) return false;
         if (book.is($EditorMode)) return true;
         return ![book.$is].flat().includes(PageMode) && appendixOf(book).includes(open);
     }

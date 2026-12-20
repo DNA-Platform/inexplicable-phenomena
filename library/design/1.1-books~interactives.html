@@ -39,6 +39,9 @@
     --hairline: color-mix(in srgb, var(--ink) 30%, var(--paper));
     --faint: color-mix(in srgb, var(--ink) 16%, var(--paper));
     --quiet: color-mix(in srgb, var(--ink) 68%, var(--paper));
+    --lilac-on-the-page: color-mix(in srgb, var(--dougs-opalescent-lilac) 60%, var(--paper));
+    --lilac-in-the-dark: color-mix(in srgb, var(--dougs-opalescent-lilac) 45%, oklch(.294 .028 222.6));
+    --share: 60%;
     --ground: var(--paper);
     --line: color-mix(in srgb, var(--ink) 70%, var(--paper));
     --pointed: var(--ink);
@@ -57,6 +60,7 @@
     --linger: .4s;
 }
 .night {
+    --share: 45%;
     --ground: var(--night);
     --line: color-mix(in oklch, var(--glow) 72%, var(--night));
     --pointed: white;
@@ -67,6 +71,7 @@
     color: var(--glow);
 }
 .day {
+    --share: 60%;
     --ground: var(--paper);
     --line: color-mix(in srgb, var(--ink) 70%, var(--paper));
     --pointed: var(--ink);
@@ -77,6 +82,7 @@
     color: var(--ink);
 }
 .night.pa-light, .pa-light-code .pd-illustrator {
+    --share: 60%;
     --night: #f6f7f4;
     --dusk: #eceee8;
     --dusk-top: oklch(.952 .007 90);
@@ -160,7 +166,7 @@ button.pd-row:focus-visible, .pd-row > button:focus-visible { outline: 0; color:
 .pd-plate-head .pd-controls .pd-mark { min-width: 22px; min-height: 22px; }
 .pd-caption { min-height: 18px; margin-block-start: 8px; color: var(--quiet); font-size: 12.5px; font-style: italic; line-height: 18px; text-align: center; }
 .pd-figure.pa-folded .pd-plate > :not(.pd-plate-head) { display: none; }
-.pd-figure.pa-folded .pd-plate { padding-block: 5px; }
+.pd-figure.pa-folded .pd-plate { padding-block: 8px; }
 .pd-figure.pa-folded .pd-plate-head { margin: 0; }
 .pd-link { color: var(--link); text-decoration: none; }
 .pd-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -172,13 +178,19 @@ button.pd-row:focus-visible, .pd-row > button:focus-visible { outline: 0; color:
 :is(.pd-paragraph, .pd-figure).pd-noted::after { inset-inline-start: 100%; width: 34px; }
 .pd-interactives { display: flex; z-index: 2; pointer-events: none; }
 :is(.pd-paragraph, .pd-figure) > .pd-interactives { position: absolute; inset-block-start: -1px; inset-inline-start: calc(100% + 4px); flex-direction: column; width: 26px; }
-.pd-figure > .pd-interactives { inset-block-start: 0; }
+.pd-figure > .pd-interactives { inset-block-start: 7px; }
+.pd-corner.pd-mark { position: absolute; inset-block-start: 0; inset-inline-end: calc(100% + 4px); }
+.pd-figure > .pd-interactives > .pd-corner > .pd-tip { inset-inline: auto calc(100% + 2px); }
+.pd-figure:has(> .pd-plate.night:not(.pa-light)) .pd-corner { --ground: var(--night); --line: color-mix(in oklch, var(--glow) 72%, var(--night)); --pointed: white; --depth: .84; --share: 45%; }
+.pd-figure > .pd-plate > .pd-plate-head { margin-inline-end: 14px; }
+.pd-figure.pa-folded > .pd-interactives > :is(.pd-corner, .pd-mark:nth-child(2)) { opacity: 1; visibility: visible; }
+.pd-figure.pa-folded > .pd-interactives > :not(.pd-corner, :nth-child(2), :nth-child(3)) { display: none; }
 :is(.pd-title, .pd-heading) > .pd-interactives { align-self: center; margin-inline-start: 5px; }
 .pd-interactives > * { pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity calc(var(--arrive) * 2) ease var(--linger), visibility 0s linear calc(var(--linger) + var(--arrive) * 2); }
 .pd-interactives .pd-mark { width: 26px; height: 24px; }
 .pd-interactives .pd-pair .pd-mark { width: 13px; }
-.pd-noted:hover > .pd-interactives > *, .pd-interactives:focus-within > *, .pd-interactives > .pa-stays { opacity: 1; visibility: visible; transition: opacity var(--arrive) ease .06s, visibility 0s linear .06s; }
-.pd-page:has(.pd-noted:hover) .pd-noted:not(:hover) > .pd-interactives:not(:focus-within) > :not(.pa-stays) { transition: opacity 0s linear .06s, visibility 0s linear .06s; }
+.pd-noted:hover > .pd-interactives > *, .pd-interactives:has(:focus-visible) > *, .pd-interactives > .pa-stays { opacity: 1; visibility: visible; transition: opacity var(--arrive) ease .06s, visibility 0s linear .06s; }
+.pd-page:has(.pd-noted:hover) .pd-noted:not(:hover) > .pd-interactives:not(:has(:focus-visible)) > :not(.pa-stays) { transition: opacity 0s linear .06s, visibility 0s linear .06s; }
 .pd-pair { display: flex; }
 
 .pd-note { display: block; width: 100%; min-height: 3lh; max-height: min(45vh, 12lh); margin: 8px 0 0; padding: 8px 10px 10px; overflow-y: auto; border: 0; border-inline-start: 2px solid var(--dougs-tiffany-blue); border-radius: 0; background: var(--dougs-annotation-light-blue); color: #2b3231; font: 400 15px/21.75px var(--font); letter-spacing: 0; text-transform: none; resize: none; outline: 0; field-sizing: content; scrollbar-width: thin; }
@@ -243,6 +255,7 @@ button.pd-row:focus-visible, .pd-row > button:focus-visible { outline: 0; color:
 .pd-mark { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; color: inherit; text-decoration: none; touch-action: none; }
 .pd-drawn { display: block; overflow: visible; }
 .pd-drawn .line { fill: none; stroke: var(--stroke, var(--line)); stroke-miterlimit: 10; transition: stroke .12s ease; }
+.pd-drawn .sign { stroke: oklch(from var(--on) .46 max(c, .085) h); }
 .pd-drawn .wash { fill: var(--on); opacity: 0; transition: opacity .12s ease; }
 button.pd-mark:is(:hover, :focus-visible) .wash { opacity: .42; }
 button.pd-mark:active .wash { opacity: 1; }
@@ -326,7 +339,7 @@ html.pa-screen body { display: grid; grid-template-columns: repeat(4, 1fr); grid
         <article class="pd-chapter" data-chapter="icons">
             <h1 class="pd-title">Icons<span class="pa-subtitle">A Square, a Triangle and a Line</span></h1>
             <figure class="pd-figure" data-figure="set" data-name="The Set"></figure>
-            <p class="pd-paragraph" data-summary="The outline says what it is, and the inside says how it is.">The outline says what an interactive is. The inside says how it is: empty when it's off, colored when it's on. So nothing needs a second mark to say it was pressed.</p>
+            <p class="pd-paragraph" data-summary="The outline says what it is, and the inside says how it is.">The outline says what an interactive is. The inside says how it is: empty when it's off, and when it's on the whole of it changes, part of it to its color and the rest to the same color, seen through.</p>
             <h2 class="pd-heading">What They Are Made Of</h2>
             <figure class="pd-figure" data-figure="parts" data-name="The Parts"></figure>
             <p class="pd-paragraph" data-summary="Three parts, one size, one thin line.">Every icon is made from three parts. They are all one size and drawn with one thin line, so a list of them is as quiet as a line of text. <span class="ink" data-ink="shown" data-part="triangle">Triangles</span> that move you somewhere are always hollow, because moving never stays on.</p>
@@ -355,7 +368,7 @@ html.pa-screen body { display: grid; grid-template-columns: repeat(4, 1fr); grid
             <p class="pd-paragraph" data-summary="The font stays the same, and only the color speaks.">The words keep the same font, the same size and the same weight. Only their color changes, and only when a word does something more than be read.</p>
             <h2 class="pd-heading">The Same Colors on the Icons</h2>
             <figure class="pd-figure" data-figure="wear" data-name="What the Icons Wear"></figure>
-            <p class="pd-paragraph" data-summary="A color means the same thing in a word and on an icon.">A color means the same thing in a word and on an icon. What you leave behind is Tiffany, a closer look is honey, and red is always about to go. Choose a row and the whole page wears it.</p>
+            <p class="pd-paragraph" data-summary="A color means the same thing in a word and on an icon.">A color means the same thing in a word and on an icon. A place you keep is Tiffany, a closer look is honey, and red is always about to go. Choose a row and the whole page wears it.</p>
             <h2 class="pd-heading">Two Colors Seen as One</h2>
             <figure class="pd-figure" data-figure="metamers" data-name="The Metamers"></figure>
             <p class="pd-paragraph" data-summary="To look the same in two places, a color has to be two colors.">To look the same in two places, a color has to be two colors. A thin line loses its color on the way to your eye, and a dark page changes whatever is set on it. So these colors come in pairs, and each half is made for its own place.</p>
@@ -503,13 +516,13 @@ design.colours = {
     pencil: { name: 'Pencil Grey', token: '--pencil-grey', value: 'color-mix(in srgb, var(--pointed) 30%, var(--ground))', line: 'var(--pointed)' },
     red: { name: 'Visual Studio Code Red', token: '--visual-studio-code-red', value: 'color-mix(in srgb, var(--visual-studio-code-red) 28%, var(--ground))', line: 'var(--visual-studio-code-red)' },
 };
-design.meaning = { bookmark: 'tiffany', note: 'tiffany', highlight: 'highlighter', summary: 'honey', fold: 'sky', figures: 'sky', focus: 'honey', notes: 'tiffany', arrows: 'sky', reading: 'lilac', reset: 'lilac', remove: 'red', light: 'honey', size: 'honey', out: 'sky', slide: 'sky' };
+design.meaning = { bookmark: 'tiffany', note: 'lilac', highlight: 'highlighter', summary: 'honey', fold: 'sky', figures: 'brass', focus: 'honey', notes: 'tiffany', arrows: 'sky', reading: 'lilac', reset: 'lilac', remove: 'red', light: 'honey', size: 'honey', out: 'sky', slide: 'sky' };
 design.colourOf = id => design.meaning[id];
 const four = ['notes', 'arrows', 'reading', 'reset'];
 design.standard = {
     title: ['note', 'figures', 'focus', ...four],
     section: ['note', 'fold', ...four],
-    figure: ['bookmark', 'note', 'fold', ...four],
+    figure: ['fold', 'bookmark', 'note', ...four],
     paragraph: ['note', 'highlight', 'summary', ...four],
 };
 design.lists = Object.fromEntries(Object.entries(design.standard).map(([kind, list]) => [kind, design.settings.lists?.[kind] ?? list]));
@@ -558,7 +571,7 @@ Object.assign(design.shapes, {
     figures: [
         n => ({ line: `${square(n)}M.5 ${n - third(n)}H${n - .5}`, area: rect(.5, .5, n - .5, n - third(n)) }),
         n => { const path = `${rect(.5, .5, n - .5, n / 2 - 1)}${rect(.5, n / 2 + 1, n - .5, n - .5)}`; return { line: path, area: path }; },
-        (n, state) => ({ under: `M4.5 3.5V.5H${n - .5}V${n - 4.5}H${n - 3.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5), sign: `M3 ${n / 2 + 2}H${n - 7}${state === 1 ? `M${n / 2 - 2} 7V${n - 3}` : ''}` }),
+        (n, state) => ({ back: rect(4.5, .5, n - .5, n - 4.5), under: `M4.5 3.5V.5H${n - .5}V${n - 4.5}H${n - 3.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5), sign: `M3 ${n / 2 + 2}H${n - 7}${state === 1 ? `M${n / 2 - 2} 7V${n - 3}` : ''}` }),
     ],
     summary: [
         n => { const path = `M.5 .5H${n - .5}V${n - third(n)}H${n / 2}V${n - .5}H.5Z`; return { line: path, area: path }; },
@@ -570,13 +583,13 @@ Object.assign(design.shapes, {
         n => ({ line: `${square(n)}M.5 ${third(n)}H${n - .5}M.5 ${n - third(n)}H${n - .5}`, area: rect(.5, third(n), n - .5, n - third(n)) }),
         n => ({ line: `${rect(.5, third(n), n - .5, n - third(n))}M2.5 .5H${n - 2.5}M2.5 ${n - .5}H${n - 2.5}`, area: rect(.5, third(n), n - .5, n - third(n)) }),
         n => ({ line: `${square(n)}${rect(third(n), third(n), n - third(n), n - third(n))}`, area: rect(third(n), third(n), n - third(n), n - third(n)) }),
-        n => { const a = third(n) - 1; const r = n - .5; return { line: `M${a} .5H.5V${a}M${n - a} .5H${r}V${a}M${a} ${r}H.5V${n - a}M${n - a} ${r}H${r}V${n - a}`, area: rect(third(n), third(n), n - third(n), n - third(n)) }; },
+        n => { const a = third(n) - 1; const r = n - .5; return { line: `M${a} .5H.5V${a}M${n - a} .5H${r}V${a}M${a} ${r}H.5V${n - a}M${n - a} ${r}H${r}V${n - a}`, whole: square(n), area: rect(third(n), third(n), n - third(n), n - third(n)) }; },
     ],
     notes: [
-        n => ({ under: `M4.5 3.5V.5H${n - .5}V${n - 4.5}H${n - 3.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5) }),
+        n => ({ back: rect(4.5, .5, n - .5, n - 4.5), under: `M4.5 3.5V.5H${n - .5}V${n - 4.5}H${n - 3.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5) }),
         n => { const a = n / 2 - 1; const b = n / 2 + 1; const r = n - .5; const path = `${rect(.5, .5, a, a)}${rect(b, .5, r, a)}${rect(.5, b, a, r)}${rect(b, b, r, r)}`; return { line: path, area: path }; },
         n => ({ line: `${square(n)}M${n / 2} .5V${n - .5}M.5 ${n / 2}H${n - .5}`, area: square(n) }),
-        n => ({ under: `M2.5 2.5H${n - 2.5}V${n - 2.5}M4.5 .5H${n - .5}V${n - 4.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5) }),
+        n => ({ back: rect(4.5, .5, n - .5, n - 4.5), under: `M2.5 2.5H${n - 2.5}V${n - 2.5}M4.5 .5H${n - .5}V${n - 4.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5) }),
     ],
     arrows: [
         (n, state, way) => { const path = `${arrow(n, way, n - 1)}Z`; return { line: path, area: path }; },
@@ -617,7 +630,7 @@ Object.assign(design.shapes, {
         n => ({ line: `${square(n)}M.5 ${n / 2}H${n / 2}V.5`, area: square(n) }),
     ],
     out: [
-        n => ({ under: `M${n / 2 - 1} 4.5H.5V${n - .5}H${n - 4.5}V${n / 2 + 1}`, line: rect(n / 2 - 1, .5, n - .5, n / 2 + 1), area: rect(n / 2 - 1, .5, n - .5, n / 2 + 1) }),
+        n => ({ back: rect(.5, 4.5, n - 4.5, n - .5), under: `M${n / 2 - 1} 4.5H.5V${n - .5}H${n - 4.5}V${n / 2 + 1}`, line: rect(n / 2 - 1, .5, n - .5, n / 2 + 1), area: rect(n / 2 - 1, .5, n - .5, n / 2 + 1) }),
         n => ({ line: `${square(n)}M${n / 2} .5L${n - .5} ${n / 2}`, area: `M${n / 2} .5H${n - .5}V${n / 2}Z` }),
         n => ({ line: `${square(n)}M${n / 2} .5V${n / 2}H${n - .5}`, area: rect(n / 2, .5, n - .5, n / 2) }),
     ],
@@ -646,6 +659,8 @@ const level = (id, state) => named[id].way ? 0 : named[id].fills?.[state] ?? sta
 const colourOf = id => design.colours[design.colourOf?.(id) ?? 'tiffany'];
 const deep = colour => colour.line ?? `oklch(from ${colour.value} var(--depth, .58) max(c, .085) h)`;
 const pick = id => Math.min(design.settings.picks?.[id] ?? 0, design.shapes[id].length - 1);
+const edge = (id, colour) => id === 'bookmark' && colour === design.colours.tiffany ? colour.value : deep(colour);
+const share = colour => `color-mix(in srgb, ${colour.value} var(--share), transparent)`;
 let clips = 0;
 const views = {};
 const lightOf = name => design.settings.lights?.[name] ?? views[name]?.ground === 'day';
@@ -656,16 +671,19 @@ const near = element => {
     return view !== null && nearOf(view.dataset.view);
 };
 
-const draw = (id, { state = 0, option = pick(id), way = 'left', times = 1, n = grid(), inside = design.settings.inside ?? 'filled', outline = design.settings.outline ?? 'deep', colour = colourOf(id), layers = 'outline inside sign' } = {}) => {
-    const { line, area, sign = '', under = '' } = design.shapes[id][option](n, state, way);
+const draw = (id, { state = 0, option = pick(id), way = 'left', times = 1, n = grid(), inside = design.settings.inside ?? 'filled', outline = design.settings.outline ?? 'deep', colour = colourOf(id), layers = 'outline inside sign', rest = share(colour) } = {}) => {
+    const { line, area, sign = '', under = '', back = '', whole = line.startsWith(square(n)) ? square(n) : area } = design.shapes[id][option](n, state, way);
+    const left = named[id].way || level(id, state) === 0 ? '' : rest;
     const size = n * pixel() * times / devicePixelRatio;
     const on = level(id, state);
     const clip = `clip-${clips += 1}`;
     const drawn = svg('svg', { class: 'pd-drawn', viewBox: `0 0 ${n} ${n}`, width: size, height: size, 'aria-hidden': 'true' });
     drawn.style.setProperty('--on', colour.value);
-    if (on > 0 && outline !== 'grey') drawn.style.setProperty('--stroke', deep(colour));
+    if (on > 0 && outline !== 'grey') drawn.style.setProperty('--stroke', edge(id, colour));
+    if (layers.includes('inside') && left !== '' && back !== '') drawn.append(svg('path', { class: 'rest', d: back, fill: left }));
     if (layers.includes('outline') && under !== '') drawn.append(svg('path', { class: 'line', d: under }), svg('path', { d: area, fill: 'var(--ground)' }));
     if (layers.includes('inside')) {
+        if (left !== '') drawn.append(svg('path', { class: 'rest', d: whole, fill: left }));
         drawn.append(svg('clipPath', { id: clip }, svg('path', { d: area, 'clip-rule': 'evenodd' })));
         const within = svg('g', { 'clip-path': `url(#${clip})` });
         if (on > 0) {
@@ -676,7 +694,7 @@ const draw = (id, { state = 0, option = pick(id), way = 'left', times = 1, n = g
         drawn.append(within);
     }
     if (layers.includes('outline') && (outline !== 'gone' || on < 1)) drawn.append(svg('path', { class: 'line', d: line }));
-    if (layers.includes('sign') && sign !== '') drawn.append(svg('path', { class: 'line', d: sign }));
+    if (layers.includes('sign') && sign !== '') drawn.append(svg('path', { class: on > 0 ? 'line sign' : 'line', d: sign }));
     return drawn;
 };
 
@@ -713,7 +731,7 @@ const mark = (id, { press, hold, link, tip = () => named[id].name, className = '
         before = signature;
         one.replaceChildren(draw(id, now), ...(words === '' || (!pressed && link === undefined) ? [] : [says]));
         one.style.setProperty('--on', now.colour.value);
-        one.style.setProperty('--deep', deep(now.colour));
+        one.style.setProperty('--deep', edge(id, now.colour));
         if (!pressed && link === undefined) return;
         says.textContent = words;
         one.setAttribute('aria-label', words === '' ? named[id].name : words);
@@ -808,7 +826,7 @@ const toggle = (list, id) => list.includes(id) ? without(list, id) : [...list, i
 Object.assign(design.tools, {
     bookmark: writing => mark('bookmark', { press: () => change({ bookmark: now().bookmark === writing.id ? '' : writing.id }), tip: () => now().bookmark === writing.id ? 'Take the bookmark out' : 'Bookmark this' }, () => ({ state: Number(now().bookmark === writing.id) })),
     note: writing => mark('note', { press: () => writeOn(writing), tip: () => here.open.includes(writing.id) ? 'Close the note' : 'Write a note' }, () => ({ state: now().notes[writing.place] ? 2 : Number(here.open.includes(writing.id)) })),
-    fold: writing => mark('fold', { press: () => change({ folded: toggle(now().folded, writing.id) }), tip: () => `${now().folded.includes(writing.id) ? 'Unfold' : 'Fold'} this ${writing.kind}` }, () => ({ state: Number(now().folded.includes(writing.id)) })),
+    fold: writing => mark('fold', { className: writing.kind === 'figure' ? 'pd-corner' : '', press: () => change({ folded: toggle(now().folded, writing.id) }), tip: () => `${now().folded.includes(writing.id) ? 'Unfold' : 'Fold'} this ${writing.kind}` }, () => ({ state: Number(now().folded.includes(writing.id)) })),
     figures: writing => {
         const all = writings.filter(one => one.kind === 'figure' && one.chapter === writing.chapter).map(one => one.id);
         const away = () => all.every(one => now().folded.includes(one));
@@ -1048,7 +1066,7 @@ const plate = (figure, { ground = 'night', near = false, controls = [], caption,
 const alone = new URLSearchParams(location.search).has('alone');
 const ready = () => {
     for (const [name, build] of Object.entries(design.figures)) build(document.querySelector(`.pd-figure[data-figure="${name}"]`));
-    for (const one of design.illustrations) {
+    for (const one of [...design.illustrations].sort((one, other) => Number(one.chapter === undefined) - Number(other.chapter === undefined))) {
         one.tab = make('button', 'pd-tab', one.name);
         one.tab.addEventListener('click', () => { here.file = one.name; design.refresh(); });
         views[one.name] = { near: one.near };
@@ -1190,8 +1208,9 @@ design.illustrations.push({
         let before = '';
         design.live(bench, () => {
             const id = design.settings.chosen;
-            if (before === id) return;
-            before = id;
+            const now = `${id} ${pick(id)}`;
+            if (before === now) return;
+            before = now;
             const one = named[id];
             const state = at => one.way ? { way: ways[at] } : { state: at };
             const large = make('div', 'pd-grid');
@@ -1723,6 +1742,20 @@ design.figures.wear = figure => plate(figure, {
 .pd-scenery > .pa-white { background: #fff; color: #303838; }
 .pd-scenery .pd-paper { padding: 0 9px; background: var(--fill); box-shadow: inset 2px 0 0 var(--dougs-tiffany-blue); line-height: 20px; }
 .pd-scenery .pd-marked { padding: 2px 0 3px; color: var(--highlighted-font-blue); background: var(--dougs-highlighter-blue); }
+.pd-twice { min-height: 36px; margin-block-end: 10px; color: var(--quiet); font-size: 13px; font-style: italic; line-height: 18px; }
+.pd-metamer { display: block; width: 100%; margin-block-end: 13px; color: var(--quiet); }
+.pd-fields { display: grid; grid-template-columns: 1fr 1fr; }
+.pd-fields > span { display: flex; align-items: center; justify-content: center; height: 72px; font-size: 19px; line-height: 28px; }
+.pd-fields > .pa-dark { background: oklch(.294 .028 222.6); color: #d6e1e3; --ground: oklch(.294 .028 222.6); --line: color-mix(in oklch, #d6e1e3 72%, oklch(.294 .028 222.6)); --depth: .84; box-shadow: inset 0 0 0 1px color-mix(in oklch, #d6e1e3 18%, oklch(.294 .028 222.6)); }
+.pd-fields > .pa-white { background: #fff; color: #303838; --ground: #fff; --line: color-mix(in srgb, #303838 70%, #fff); --depth: .58; }
+.pd-fields .pd-paper { padding: 0 14px 0 12px; background: var(--fill); box-shadow: inset 2px 0 0 var(--dougs-tiffany-blue); }
+.pd-fields .pd-marked { padding: 3px 0 4px; background: var(--dougs-highlighter-blue); }
+.pd-strip-of-two { display: grid; grid-template-columns: 1fr 1fr; height: 9px; }
+.pd-strip-of-two > i { background: var(--swatch); }
+.pd-two-names { display: grid; grid-template-columns: 1fr 1fr; margin-block-start: 3px; font-size: 12px; line-height: 16px; text-align: center; }
+.pd-metamer:is(:hover, :focus-visible, [aria-pressed='true']) { outline: 0; color: var(--glow); }
+.pd-metamer[aria-pressed='true'] .pd-two-names > :last-child { opacity: .35; text-decoration: line-through; }
+@media (width <= 40rem) { .pd-fields > span { font-size: 16px; } }
 .pd-both { display: grid; grid-template-columns: 1fr 1fr; height: 20px; }
 .pd-both > i { background: var(--swatch); }
 .pa-near .pd-scenery { font-size: 17px; line-height: 32px; }
@@ -1743,24 +1776,77 @@ const metamers = [
     {
         pair: [["Doug's Tiffany Blue", '--dougs-tiffany-blue'], ["Doug's Annotation Light Blue", '--dougs-annotation-light-blue']],
         says: 'A thin line, and a wide sheet of paper.',
+        alone: 'Tiffany in both, and now the paper shouts over the line.',
+        places: [['pa-white', 'line'], ['pa-white', 'note']],
         scene: () => [make('span', 'pa-white pa-whole', line('note', 'var(--dougs-tiffany-blue)'), paper('var(--dougs-annotation-light-blue)', 'Say this first.'))],
     },
     {
         pair: [["Doug's Annotation Blue", '--dougs-annotation-blue'], ["Doug's Annotation Light Blue", '--dougs-annotation-light-blue']],
         says: 'A note in the dark, and a note on the page.',
+        alone: 'The dark one in both, and it is not the same note anymore.',
+        places: [['pa-dark', 'note'], ['pa-white', 'note']],
         scene: () => [make('span', 'pa-dark', paper('var(--dougs-annotation-blue)', 'A note')), make('span', 'pa-white', paper('var(--dougs-annotation-light-blue)', 'A note'))],
     },
     {
         pair: [['Font Blue', '--ink'], ['Highlighted Font Blue', '--highlighted-font-blue']],
         says: 'The words, and the words under the highlighter.',
+        alone: 'The ink of the page in both, and the highlighter turns it warm.',
+        places: [['pa-white', 'plain'], ['pa-white', 'marked']],
         scene: () => [make('span', 'pa-white pa-whole', make('span', '', 'Plain and ', make('span', 'pd-marked', 'highlighted')))],
     },
     {
         pair: [['Visual Studio Code Red', '--visual-studio-code-red'], ['Visual Studio Code Red Light', '--visual-studio-code-red-light']],
         says: 'Delete in the dark, and delete on the page.',
+        alone: 'The red of the dark in both, and it fades on the page.',
+        places: [['pa-dark', 'gone'], ['pa-white', 'gone']],
         scene: () => [make('span', 'pa-dark', line('remove', 'var(--visual-studio-code-red)')), make('span', 'pa-white', line('remove', 'var(--visual-studio-code-red-light)'))],
     },
+    {
+        pair: [['Lilac at 45 in 100', '--lilac-in-the-dark'], ['Lilac at 60 in 100', '--lilac-on-the-page']],
+        says: 'The see-through half of an icon, in the dark and on the page.',
+        alone: 'The dark one in both, and on the page it turns to slate.',
+        places: [['pa-dark', 'rest'], ['pa-white', 'rest']],
+        scene: () => [make('span', 'pa-dark night', mark('reading', {}, { state: 1 })), make('span', 'pa-white day', mark('reading', {}, { state: 1 }))],
+    },
 ];
+const pictured = {
+    line: colour => outlined(n => design.shapes.note[0](n, 0, 'left').line, { stroke: colour, zoomed: 3 }),
+    gone: colour => outlined(n => design.shapes.remove[pick('remove')](n, 0, 'left').line, { stroke: colour, zoomed: 3 }),
+    note: colour => paper(colour, 'Say this first.'),
+    plain: colour => inWords(colour, 'the words', ''),
+    marked: colour => inWords(colour, 'the words', 'pd-marked'),
+    rest: colour => mark('reading', { zoomed: 4 }, { state: 1, rest: colour }),
+};
+const inWords = (colour, text, name) => {
+    const one = make('span', name, text);
+    one.style.color = colour;
+    return one;
+};
+const single = { at: '' };
+design.illustrations.push({
+    name: 'metamers.svg',
+    near: true,
+    build(place) {
+        const says = make('p', 'pd-twice');
+        design.live(says, () => { says.textContent = single.at === '' ? 'Each pair is seen as one color. Press one to use a single color in both places.' : metamers[Number(single.at)].alone; });
+        place.append(says, ...metamers.map(({ pair: both, places }, at) => {
+            const fields = make('span', 'pd-fields');
+            const strip = make('span', 'pd-strip-of-two', make('i'), make('i'));
+            const row = make('button', 'pd-metamer', fields, strip, make('span', 'pd-two-names', words(both[0][0]), words(both[1][0])));
+            row.addEventListener('click', () => { single.at = single.at === String(at) ? '' : String(at); design.refresh(); });
+            let before = null;
+            return design.live(row, () => {
+                const alone = single.at === String(at);
+                row.setAttribute('aria-pressed', String(alone));
+                if (before === alone) return;
+                before = alone;
+                const colours = both.map(([, token]) => `var(${alone ? both[0][1] : token})`);
+                fields.replaceChildren(...places.map(([ground, drawn], half) => make('span', ground, pictured[drawn](colours[half]))));
+                [...strip.children].forEach((half, side) => half.style.setProperty('--swatch', colours[side]));
+            });
+        }));
+    },
+});
 const paired = { at: -1 };
 design.figures.metamers = figure => plate(figure, {
     caption: () => paired.at < 0 ? 'In its place each pair looks like one color. Beside it, the same two, touching.' : metamers[paired.at].says,

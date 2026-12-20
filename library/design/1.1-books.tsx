@@ -47,6 +47,14 @@ export const chapter = () => (
         </Drawing>
         <Paragraph>
             <Parenthetical />
+            The fold stands alone in the corner of its figure, level with the bookmark, and a folded figure is a band where the figure was, with the fold still under the pointer and no word on it that the figure did not have.
+        </Paragraph>
+        <Paragraph>
+            <Parenthetical />
+            An interactive that is on changes whole, part of it to its color and the rest to the same color, seen through.
+        </Paragraph>
+        <Paragraph>
+            <Parenthetical />
             Every drawing is light characters on a dark ground in a border of its own, and a press on it in the Illustrator turns the page to it.
         </Paragraph>
         <Paragraph>
@@ -63,11 +71,15 @@ export const chapter = () => (
         </Paragraph>
         <Section>
             <Heading>The Book and Its Types</Heading>
+            <Paragraph>
+                <Parenthetical />
+                Every book opens at its first chapter, with the Navigator beside it as the table of contents.
+            </Paragraph>
             <Drawing name="Book">
                 The Book, what it has one of and what it holds
             </Drawing>
             <Paragraph>
-                A Book has one <Means><Quiet />$[[ Cover ]]( Public Reference Manual / On Covers )</Means>, one <Means><Quiet />$[[ Synopsis ]]( Public Reference Manual / On Synopses )</Means>, one table of <Means><Quiet />$[[ Contents ]]( Public Reference Manual / On Contents )</Means> and one Theme, and it holds its <Means><Quiet />$[[ Chapters ]]( Public Reference Manual / On Chapters )</Means>. Those are the parts anyone would name if asked what a book is. <Means>$[[ The right abstraction affords the discovery of its own missing pieces ]]( Public Identity / My Semantics )</Means>, so a book without one of them looks unfinished to anyone who has ever held a book.
+                A Book has one <Means><Quiet />$[[ Cover ]]( Public Reference Manual / On Covers )</Means>, one <Means><Quiet />$[[ Synopsis ]]( Public Reference Manual / On Synopses )</Means>, one table of <Means><Quiet />$[[ Contents ]]( Public Reference Manual / On Contents )</Means> and one Theme, and it holds its <Means><Quiet />$[[ Chapters ]]( Public Reference Manual / On Chapters )</Means>. Those are the parts anyone would name if asked what a book is. It opens at its first chapter, with the Navigator beside it as the table of contents. <Means>$[[ The right abstraction affords the discovery of its own missing pieces ]]( Public Identity / My Semantics )</Means>, so a book without one of them looks unfinished to anyone who has ever held a book.
                 <Summary>
                     A book is its cover, its synopsis, its contents, its theme and its chapters, and anyone who has held a book can see when one is missing.
                 </Summary>
@@ -124,7 +136,7 @@ export const chapter = () => (
                 What is said of a writing, sorted by what it does
             </Drawing>
             <Paragraph>
-                An Annotation is anything said of a writing, and it confers one property, the one its class is named for. A Format lends a layer and a look, as a Theme or a <Means>$[[ Margin ]]( Public Reference Manual / On Margins )</Means> does. A Note holds what was noted of its writing, and draws it.
+                An Annotation is anything said of a writing, and it confers one property, the one its class is named for. A Format lends a layer and a look, as a Theme or a <Means>$[[ Margin ]]( Public Reference Manual / On Margins )</Means> does. A Note holds what was noted of its writing. A Subtitle or a Summary holds a line of its own and draws it, and a Note is to stand above them all.
                 <Summary>
                     An annotation gives a writing one property, the one it is named for. A Format gives it a look, and a Note holds what was noted of it.
                 </Summary>
@@ -172,6 +184,14 @@ export const chapter = () => (
             <Paragraph>
                 <Parenthetical />
                 In interactives.html, the pixel grid an icon is drawn on keeps its size, whatever else is made smaller.
+            </Paragraph>
+            <Paragraph>
+                <Parenthetical />
+                In interactives.html, the palette keeps its twelve colors as they are, Tiffany, Highlighter, Turquoise, Mint, Ice, Sky, Lilac, Rose, Honey, Brass, Pencil Grey and Code Red.
+            </Paragraph>
+            <Paragraph>
+                <Parenthetical />
+                In interactives.html, every icon keeps its shape.
             </Paragraph>
             <Paragraph>
                 <Parenthetical />
@@ -263,9 +283,9 @@ export const chapter = () => (
                 </Summary>
             </Paragraph>
             <Paragraph>
-                The names in the drawings are never remembered. A tool in the <Means>$[[ appendix ]]( ./The Tools of This Book )</Means> captures every class off the code, and a name the code does not hold is drawn plain, which is exactly how a drawing catches a part of a design that still needs one.
+                The names in the drawings are never remembered. A tool in the <Means>$[[ appendix ]]( ./The Tools of This Book )</Means> captures every class off the code, so a name that is only planned is drawn in italics, and one the code has never heard of is drawn plain, which is exactly how a drawing catches a part of a design that still needs a name.
                 <Summary>
-                    The names in the drawings are checked against the code. One the code does not know is drawn plain, which is how a missing name gets noticed.
+                    The names in the drawings are checked against the code. A planned one is in italics, and one the code does not know is drawn plain.
                 </Summary>
             </Paragraph>
         </Section>

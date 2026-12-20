@@ -16,7 +16,7 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A Design is a <Means>$[[ Book ]]( ./On Books )</Means> of the designs of Books, its own first. A chapter of it is one design, and beside the chapter stand its versions. A Design is a type of <Means>$[[ Reference Manual ]]( ./On Manuals )</Means>, so it reads and looks as the manual does, its <Means>$[[ Parts ]]( ./On Parts )</Means> in a <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means>.
+            A Design is a <Means>$[[ Book ]]( ./On Books )</Means> of the designs of Books, its own first. A chapter of it is one design, and beside the chapter stand its versions. It reads and looks as a <Means>$[[ Reference Manual ]]( ./On Manuals )</Means> does, with its chapters in a <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means>, and stands beside the manual rather than beneath it, since a design needs no <Means>$[[ Parts ]]( ./On Parts )</Means>.
         </Paragraph>
         <Paragraph>
             A Book is a Design by the one line above, which says its class.
@@ -42,7 +42,7 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            In the code, Design is the Book, a type of Reference Manual. Design Alone is what a reader has pressed, an annotation as a Device is. The Viewer is a Listing that shows a design where a Listing shows code: its previews when it stands in the Illustrator, and one device when the Illustrator stands alone. The Design Theme is the manual's <Means>$[[ Theme ]]( ./On Themes )</Means> with the Viewer's rules added, and it is the Theme of a Design by a registration, as <Means>$[[ On $Chemistry ]]( ./On Chemistry )</Means> shows.
+            In the code, Design is the Book. Design Alone is what a reader has pressed, an annotation as a Device is. The Viewer is a Listing that shows a design where a Listing shows code: its previews when it stands in the Illustrator, and one device when the Illustrator stands alone. The Design Theme is the manual's <Means>$[[ Theme ]]( ./On Themes )</Means> with the Viewer's rules added, and it is the Theme of a Design by a registration, as <Means>$[[ On $Chemistry ]]( ./On Chemistry )</Means> shows.
         </Paragraph>
         <Paragraph>
             A design begins as a snapshot. The tool beside this chapter opens a Book in a browser and writes what is drawn there, with its rules, into one file that the Viewer can show and a hand can change.

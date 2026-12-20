@@ -13,7 +13,7 @@ import { $Editor, $EditorMode, Editor as editor, EditorMode as editorMode } from
 import { $Branch, $ContentCatalogue, $PartNavigation, Branch as branch, ContentCatalogue as contentCatalogue } from './2.4.2-on-content-catalogues~code.tsx';
 import { $Margin, margins, NavigatorInteractives, notes, withMargin, writings } from './1.7-on-margins~code.tsx';
 import { $Trace, interactions, offsetOf, rangeOf, textsOf } from './1.8-on-interactions~code.tsx';
-import { Interactive as interactive } from './3.4-on-interactives~code.tsx';
+import { ArrowInteractive as arrowInteractive, Interactive as interactive } from './3.4-on-interactives~code.tsx';
 import { $AnnotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
 
 const holds = (writing: $Writing, spot: string): boolean =>
@@ -31,7 +31,10 @@ export class $Book extends $PublicBook {
     protected _over?: string;
     protected _traced?: [string, { trails: Map<string, string[]>; marks: Map<string, [string, number, number][]> }];
     following = '';
-    get start() { return this.table; }
+    get start(): $PublicChapter | undefined {
+        const around = [this.cover, this.synopsis, this.table];
+        return this.text.find($PublicChapter).find(chapter => !around.includes(chapter)) ?? this.table;
+    }
     get editing(): boolean { return this.annotations.expressed($Editor)?.editing === true; }
     get appendix() { return appendixOf(this); }
     get placed(): string { return `${this.title?.name ?? ''} / `; }
@@ -113,9 +116,11 @@ export class $Book extends $PublicBook {
         const followed = this.followed;
         if (followed === undefined) return null;
         const Interactive = $(interactive);
+        const ArrowInteractive = $(arrowInteractive);
         return (
             <span className="pd-trace-chip">
-                <Interactive
+                <ArrowInteractive
+                    state="left"
                     label="The paragraph before"
                     press={() => this.walk(-1)}
                 />
@@ -125,14 +130,17 @@ export class $Book extends $PublicBook {
                 <span className="pd-trace-count">
                     {`${followed.at + 1} of ${followed.places.length}`}
                 </span>
-                <Interactive
+                <ArrowInteractive
+                    state="right"
                     label="The next paragraph"
                     press={() => this.walk(1)}
                 />
                 <Interactive
                     label="Stop tracing"
                     press={() => this.follow()}
-                />
+                >
+                    ×
+                </Interactive>
             </span>
         );
     }

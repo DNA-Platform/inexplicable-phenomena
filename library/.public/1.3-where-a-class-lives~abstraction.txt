@@ -11,5 +11,5 @@
   └───────────┬───────────┘
               │
   ┌───────────┴───────────┐
-  │ a book, or its appendix│ what one book alone needs
+  │ a book or an appendix │  what one book alone needs
   └───────────────────────┘

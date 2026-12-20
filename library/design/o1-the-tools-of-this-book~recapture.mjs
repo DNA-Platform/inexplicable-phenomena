@@ -20,7 +20,7 @@ await new Promise(resolve => setTimeout(resolve, 1500));
 const { css, body } = await page.evaluate(() => {
     for (const one of document.querySelectorAll('#root script')) one.remove();
     for (const one of document.querySelectorAll('.pd-interactives')) one.replaceChildren();
-    const reading = /pd-interactive|pd-tip|pd-note|pd-catalogue|pd-annotation|pd-trace|pd-bands|pd-fold-bar|pd-summary|pd-divider|pd-swap|pa-(folded|noted|paused|off-trace|summarized|bookmarked|highlighted)|data-(swapped|split)|::highlight|::selection/u;
+    const reading = /-interactive|pd-shape|pd-tip|pd-note|pd-catalogue|pd-annotation|pd-trace|pd-bands|pd-summary|pd-divider|pd-swap|pa-(folded|noted|paused|off-trace|summarized|bookmarked|highlighted)|data-(swapped|split)|::highlight|::selection/u;
     const passing = /([\w\])*-])?(?:::?(?:hover|focus-visible|focus-within|focus|active|before|after|first-letter|first-line|selection|placeholder|marker|-webkit-[\w-]+|-moz-[\w-]+)(?:\([^)]*\))?(?![\w-])|\[(?:aria|data)-[^\]]*\]|\.pd-covered(?![\w-]))+/gu;
     const stands = selector => {
         if (reading.test(selector)) return true;

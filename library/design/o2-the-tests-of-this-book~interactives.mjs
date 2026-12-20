@@ -90,10 +90,10 @@ try {
         await settle(400);
         const held = await page.evaluate(id => {
             const cell = document.getElementById(id).querySelector('.pd-summary-interactive');
-            return { pressed: cell.getAttribute('aria-pressed'), fill: getComputedStyle(cell, '::before').backgroundColor, summarized: document.getElementById(id).classList.contains('pa-summarized') };
+            return { pressed: cell.getAttribute('aria-pressed'), fill: getComputedStyle(cell.querySelector('.pd-shape-area')).fill, summarized: document.getElementById(id).classList.contains('pa-summarized') };
         }, ids.paragraph);
         await page.mouse.up();
-        check('held, Summarize fills with Doug\'s Highlighter Blue and the summary shows', held.pressed === 'true' && held.summarized && /0\.92|196|0\.77/u.test(held.fill), held);
+        check('held, Summarize fills with Doug\'s Opalescent Honey and the summary shows', held.pressed === 'true' && held.summarized && held.fill === 'rgb(254, 239, 201)', held);
     }
 
     await centre(ids.heading);
@@ -125,7 +125,7 @@ try {
     await settle(600);
     const folded = await page.evaluate(([id, after]) => ({
         hidden: after.map(one => document.getElementById(one)?.getClientRects().length === 0),
-        plus: getComputedStyle(document.getElementById(id).querySelector('.pd-fold-interactive'), '::after').backgroundImage.split('linear-gradient').length - 1,
+        plus: document.getElementById(id).querySelector('.pd-fold-interactive .pd-shape-sign').getAttribute('d').split('M').length - 1,
     }), [ids.figure, after]);
     check('folding a figure folds it and the paragraphs after it, and its square shows a plus', folded.hidden.length > 0 && folded.hidden.every(Boolean) && folded.plus === 2, folded);
     await page.evaluate(id => document.getElementById(id).querySelector('.pd-fold-interactive').click(), ids.figure);
@@ -205,6 +205,8 @@ try {
     check('the Navigator\'s head holds Navigator Interactives', navigator.includes('pd-navigator-interactives'), navigator);
     const illustrator = await page.evaluate(() => [...document.querySelector('.pd-illustrator-bar > .pd-interactives')?.classList ?? []]);
     check('the Illustrator\'s bar holds Illustrator Interactives', illustrator.includes('pd-illustrator-interactives'), illustrator);
+    const hollow = await page.evaluate(() => [...document.querySelectorAll('.pd-arrow-interactive .pd-shape')].filter(one => one.classList.contains('pa-on')).length);
+    check('every arrow is hollow', hollow === 0, { filled: hollow });
     check('no script errors', errors.length === 0, errors);
 } finally {
     report();

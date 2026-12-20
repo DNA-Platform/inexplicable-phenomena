@@ -152,7 +152,8 @@ try {
     await settle(700);
     const deleting = await page.evaluate(() => {
         const one = document.querySelector('.pd-catalogue-note > .pd-interactive:first-child');
-        return { symbol: getComputedStyle(one, '::before').opacity, cross: getComputedStyle(one, '::after').opacity, tip: one.querySelector('.pd-tip').textContent };
+        const [symbol, cross] = [...one.querySelectorAll('.pd-shape')].map(each => getComputedStyle(each).opacity);
+        return { symbol, cross, tip: one.querySelector('.pd-tip').textContent };
     });
     check('pointing at a note\'s mark turns it into an × in a square, in Visual Studio Code Red Light', deleting.symbol === '0' && deleting.cross === '1' && deleting.tip === 'Delete this note', deleting);
     const before = await page.evaluate(() => document.querySelectorAll('.pd-catalogue-entry').length);

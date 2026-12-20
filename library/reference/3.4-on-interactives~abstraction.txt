@@ -1,15 +1,16 @@
 [ Shapes ]
-  ●○   the switch     the left one filled while a paragraph's interactions are on
-  ⧉    the notes      the front square blue while the notes show
-  □    the note       a square inside while it is open, filled once it is written
-  ▭    Summarize      fills with Doug's Highlighter Blue while it is held
-  ▯    the bookmark   filled when it is set
+  □    the note       a square inside while open, its color once written
+  ⧉    the notes      two squares, on while the notes show
+  ◩    the switch     cut corner to corner, on while reading is interactive
+  ▭    Summarize      a paragraph with a short last line, on while held
+  ▯    the bookmark   a square with a notch, Doug's Tiffany Blue to its edge
   ⊟    the fold       a minus, and a plus once folded
-  ▭    the figures    a band with a minus, a plus once every figure beneath is folded
-  ◎    Focus          a dot that widens while one sentence at a time is read
-  ◀▶   the turns      hollow when the next press goes round to the other end
-  ↺    Reset          a dot that grows across its three presses
-  ▼▲   the swap       in each head of the Navigator, pointing where its catalogue will go
+  ▢    the figures    a line near its foot, on once they are all folded
+  ▤    Focus          three lines, the middle one lit
+  ◁▷   the arrows     always hollow, since moving never stays on
+  ◁    Reset          against a line, filling across its three presses
+     on, a shape changes whole: part to its color,
+     and the rest to the same color, seen through
      each says what it does in a tooltip after a moment's pause
 
 [ Interactives ]

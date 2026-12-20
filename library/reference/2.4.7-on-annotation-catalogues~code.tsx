@@ -3,7 +3,7 @@ import { $ } from '@dna-platform/chemistry';
 import { $Chapter, $Heading, $Paragraph, $Section, $Writing, html } from '@dna-platform/public';
 import { $Margin, notes } from './1.7-on-margins~code.tsx';
 import { interactions, rangeOf, textsOf } from './1.8-on-interactions~code.tsx';
-import { Interactive as interactive, SwapInteractive as swapInteractive } from './3.4-on-interactives~code.tsx';
+import { ArrowInteractive as arrowInteractive, Interactive as interactive, RemoveInteractive as removeInteractive, SwapInteractive as swapInteractive } from './3.4-on-interactives~code.tsx';
 import { Label as label } from './1.5-on-running-heads~code.tsx';
 import type { $Book } from './2-on-books~code.tsx';
 import type { $ContentCatalogue } from './2.4.2-on-content-catalogues~code.tsx';
@@ -47,6 +47,8 @@ export class $AnnotationCatalogue extends $Paragraph {
         const closed = this.navigator?.closed ?? [];
         const swapped = this.navigator?.swapped ?? false;
         const Interactive = $(interactive);
+        const ArrowInteractive = $(arrowInteractive);
+        const RemoveInteractive = $(removeInteractive);
         const SwapInteractive = $(swapInteractive);
         const Label = $(label);
         return (
@@ -56,11 +58,13 @@ export class $AnnotationCatalogue extends $Paragraph {
                         annotations
                     </Label>
                     <span className="pd-turns">
-                        <Interactive
+                        <ArrowInteractive
+                            state="left"
                             label="The annotation before"
                             press={() => this.step(-1)}
                         />
-                        <Interactive
+                        <ArrowInteractive
+                            state="right"
                             label="The next annotation"
                             press={() => this.step(1)}
                         />
@@ -86,7 +90,8 @@ export class $AnnotationCatalogue extends $Paragraph {
                         ) : null}
                         {closed.includes(entry.group) ? null : (
                             <span className={`pd-catalogue-entry pd-catalogue-${entry.kind}${at === this.here ? ' pa-here' : ''}`}>
-                                <Interactive
+                                <RemoveInteractive
+                                    state={entry.kind}
                                     label={`Delete this ${entry.kind}`}
                                     press={() => this.remove(entry)}
                                 />

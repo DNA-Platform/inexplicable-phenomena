@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { photograph, promises, read, settle } from './o2-the-tests-of-this-book~reader.mjs';
+import { arrive, library, photograph, promises, read, settle } from './o2-the-tests-of-this-book~reader.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const promised = readdirSync(here)
@@ -73,6 +73,76 @@ const checks = {
         await page.evaluate(() => drawn('.pd-wireframe .pd-device')[0].click());
         await settle(900);
         return [region.says !== rest.says && device.places !== rest.places, { rest, region, device }];
+    },
+    'Every book opens at its first chapter, with the Navigator beside it as the table of contents.': async () => {
+        const reading = await browser.newPage();
+        await reading.setViewport({ width, height });
+        const opened = async address => {
+            await arrive(reading, address);
+            await reading.evaluate(() => document.querySelector('.pd-front > .pd-board').click());
+            await reading.waitForSelector('.pd-book.pa-editing', { timeout: 20000 }).catch(() => undefined);
+            await settle(700);
+            return reading.evaluate(() => {
+                const navigator = document.querySelector('nav.pd-container');
+                const links = navigator === null ? [] : [...navigator.querySelectorAll('.pd-section a[href]')].filter(one => one.getClientRects().length > 0 && !one.contains(document.getElementById(one.hash.slice(1))));
+                const chapters = links.filter(one => one.pathname === location.pathname && !['', '#synopsis', '#table-of-contents'].includes(one.hash));
+                return { at: location.hash, first: chapters[0]?.hash, navigator: Math.round(navigator?.getBoundingClientRect().width ?? 0), books: [...new Set(links.filter(one => one.hash === '').map(one => one.href))] };
+            });
+        };
+        const shelf = await opened(`${library}public-library/`);
+        const seen = { library: shelf };
+        for (const address of shelf.books) seen[address.slice(library.length, -1)] = await opened(address);
+        await reading.close();
+        const all = Object.values(seen);
+        return [all.length >= 7 && all.every(one => one.at !== '' && one.at === one.first && one.navigator > 200), Object.fromEntries(Object.entries(seen).map(([name, { at, first, navigator }]) => [name, [at, first, navigator]]))];
+    },
+    'The fold stands alone in the corner of its figure, level with the bookmark, and a folded figure is a band where the figure was, with the fold still under the pointer and no word on it that the figure did not have.': async () => {
+        const seen = {};
+        const folding = await browser.newPage();
+        await folding.setViewport({ width, height });
+        for (const place of ['public-designs/#books', 'public-designs/#designs', 'public-reference-manual/#on-books']) {
+            await arrive(folding, `${library}${place}`);
+            const figures = await folding.evaluate(() => [...document.querySelectorAll('.pa-page.pa-open .pd-figure.pa-margin')].map(one => one.id));
+            seen[place] = [figures.length, 0];
+            for (const id of figures) {
+                const facts = () => folding.evaluate(id => {
+                    const figure = document.getElementById(id);
+                    const [box, fold, mark] = [figure, figure.querySelector('.pd-fold-interactive'), figure.querySelector('.pd-bookmark-interactive')].map(one => { const { left, top, right, bottom, height } = one.getBoundingClientRect(); return { left, top, right, bottom, height }; });
+                    const walker = document.createTreeWalker(figure, NodeFilter.SHOW_TEXT);
+                    const words = [];
+                    while (walker.nextNode()) if (walker.currentNode.parentElement.closest('.pd-interactives') === null && walker.currentNode.parentElement.checkVisibility()) words.push(...walker.currentNode.data.trim().split(/\s+/u).filter(Boolean));
+                    return { box, fold, mark, words };
+                }, id);
+                const press = async () => {
+                    await folding.evaluate(id => document.getElementById(id).querySelector('.pd-fold-interactive').click(), id);
+                    await settle(150);
+                };
+                const open = await facts();
+                await press();
+                const shut = await facts();
+                await press();
+                const corner = open.fold.right <= open.box.right + 1 && open.fold.right > open.box.right - 4 && open.fold.top - open.box.top < 4 && Math.abs(open.fold.top - open.mark.top) < 1 && open.mark.left > open.box.right;
+                const still = Math.abs(shut.fold.top - shut.box.top - open.fold.top + open.box.top) < 1 && Math.abs(shut.fold.left - open.fold.left) < 1;
+                const band = shut.box.height < 40 && Math.abs(shut.box.left - open.box.left) < 1 && Math.abs(shut.box.right - open.box.right) < 1;
+                if (corner && still && band && shut.words.length > 0 && shut.words.every(one => open.words.includes(one))) seen[place][1] += 1;
+                else seen[id] = { corner, still, band, words: shut.words };
+            }
+        }
+        await folding.close();
+        await page.bringToFront();
+        return [Object.keys(seen).length === 3 && Object.values(seen).every(([of, kept]) => of > 0 && kept === of), seen];
+    },
+    'An interactive that is on changes whole, part of it to its color and the rest to the same color, seen through.': async () => {
+        await page.evaluate(() => { document.querySelector('.pa-page.pa-open .pd-title .pd-notes-interactive').click(); document.querySelector('.pa-page.pa-open .pd-title .pd-focus-interactive').click(); });
+        await settle(600);
+        const seen = await page.evaluate(() => Object.fromEntries(['reading', 'notes', 'focus'].map(name => {
+            const shape = [...document.querySelectorAll(`.pa-page.pa-open .pd-${name}-interactive .pd-shape`)].find(one => one.getClientRects().length > 0);
+            const depth = fill => fill === 'none' ? 0 : Number(/[/,] ?([\d.]+)\)$/u.exec(fill.startsWith('rgb(') ? 'rgba(0, 0, 0, 1)' : fill)?.[1] ?? 1);
+            return [name, { on: shape.classList.contains('pa-on'), area: depth(getComputedStyle(shape.querySelector('.pd-shape-area')).fill), rest: depth(getComputedStyle(shape.querySelector('.pd-shape-rest')).fill) }];
+        })));
+        await page.evaluate(() => { document.querySelector('.pa-page.pa-open .pd-title .pd-notes-interactive').click(); document.querySelector('.pa-page.pa-open .pd-title .pd-focus-interactive').click(); });
+        await settle(400);
+        return [Object.values(seen).every(one => one.on && one.area === 1 && one.rest > .4 && one.rest < .8), seen];
     },
     'Every drawing is light characters on a dark ground in a border of its own, and a press on it in the Illustrator turns the page to it.': async () => {
         await tab('abstraction');

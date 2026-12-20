@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-18",
+ "captured": "2026-12-20",
  "classes": [
   {
    "id": "package/$Annotation",
@@ -4316,13 +4316,6 @@
    "members": [
     {
      "kind": "method",
-     "name": "note",
-     "signature": "note(): ReactNode",
-     "scope": "public",
-     "override": true
-    },
-    {
-     "kind": "method",
      "name": "defines",
      "signature": "defines(writing: $Writing): void",
      "scope": "public",
@@ -4525,7 +4518,7 @@
     {
      "kind": "getter",
      "name": "start",
-     "signature": "get start(): ",
+     "signature": "get start(): $PublicChapter | undefined",
      "scope": "public"
     },
     {
@@ -5093,8 +5086,8 @@
     },
     {
      "kind": "getter",
-     "name": "address",
-     "signature": "get address(): string",
+     "name": "screens",
+     "signature": "get screens(): $Append[]",
      "scope": "public"
     },
     {
@@ -5115,6 +5108,18 @@
      "signature": "write(): ReactNode",
      "scope": "public",
      "override": true
+    },
+    {
+     "kind": "method",
+     "name": "screen",
+     "signature": "screen(file: $Append): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "address",
+     "signature": "address(file: $Append): string",
+     "scope": "public"
     },
     {
      "kind": "method",
@@ -5498,6 +5503,12 @@
      "kind": "getter",
      "name": "plan",
      "signature": "get plan(): Plan",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "name",
+     "signature": "get name(): string",
      "scope": "public"
     },
     {
@@ -5910,13 +5921,6 @@
     "every chapter of a reference manual stands in a part"
    ],
    "members": [
-    {
-     "kind": "getter",
-     "name": "start",
-     "signature": "get start(): ",
-     "scope": "public",
-     "override": true
-    },
     {
      "kind": "constructor",
      "name": "$Define",
@@ -7840,6 +7844,12 @@
     },
     {
      "kind": "field",
+     "name": "mediumWidth",
+     "signature": "mediumWidth = '75rem'",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
      "name": "space",
      "signature": "space = '1.25rem'",
      "scope": "public"
@@ -8234,8 +8244,8 @@
    ]
   },
   {
-   "id": "manual/$CanonicalInteractive",
-   "name": "$CanonicalInteractive",
+   "id": "manual/$ShapedInteractive",
+   "name": "$ShapedInteractive",
    "base": "$Interactive",
    "baseId": "manual/$Interactive",
    "where": "manual",
@@ -8245,6 +8255,58 @@
    "says": [],
    "members": [
     {
+     "kind": "getter",
+     "name": "level",
+     "signature": "get level(): number",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "draw",
+     "signature": "draw(shape: (size: number) => Shape): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$CanonicalInteractive",
+   "name": "$CanonicalInteractive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "level",
+     "signature": "get level(): number",
+     "scope": "public",
+     "override": true
+    },
+    {
      "kind": "method",
      "name": "container",
      "signature": "container(props: ContainerProps): ReactNode",
@@ -8253,8 +8315,8 @@
     },
     {
      "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
      "scope": "public",
      "override": true
     },
@@ -8270,8 +8332,8 @@
   {
    "id": "manual/$NotesInteractive",
    "name": "$NotesInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
@@ -8280,8 +8342,8 @@
    "members": [
     {
      "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
      "scope": "public",
      "override": true
     },
@@ -8297,8 +8359,8 @@
   {
    "id": "manual/$ReadingInteractive",
    "name": "$ReadingInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
@@ -8307,8 +8369,8 @@
    "members": [
     {
      "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
      "scope": "public",
      "override": true
     },
@@ -8324,8 +8386,8 @@
   {
    "id": "manual/$SummaryInteractive",
    "name": "$SummaryInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
@@ -8347,8 +8409,8 @@
     },
     {
      "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
      "scope": "public",
      "override": true
     },
@@ -8377,8 +8439,8 @@
   {
    "id": "manual/$FoldInteractive",
    "name": "$FoldInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
@@ -8387,8 +8449,8 @@
    "members": [
     {
      "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
      "scope": "public",
      "override": true
     },
@@ -8404,8 +8466,8 @@
   {
    "id": "manual/$FiguresFoldInteractive",
    "name": "$FiguresFoldInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
@@ -8414,8 +8476,8 @@
    "members": [
     {
      "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
      "scope": "public",
      "override": true
     },
@@ -8431,8 +8493,8 @@
   {
    "id": "manual/$FocusInteractive",
    "name": "$FocusInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
@@ -8441,8 +8503,8 @@
    "members": [
     {
      "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
      "scope": "public",
      "override": true
     },
@@ -8458,8 +8520,8 @@
   {
    "id": "manual/$BookmarkInteractive",
    "name": "$BookmarkInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
@@ -8468,8 +8530,55 @@
    "members": [
     {
      "kind": "method",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$RemoveInteractive",
+   "name": "$RemoveInteractive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "getter",
+     "name": "level",
+     "signature": "get level(): number",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
      "name": "write",
      "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "kept",
+     "signature": "kept(size: number): Shape",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
      "scope": "public",
      "override": true
     },
@@ -8485,8 +8594,8 @@
   {
    "id": "manual/$ResetInteractive",
    "name": "$ResetInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
@@ -8494,9 +8603,57 @@
    "says": [],
    "members": [
     {
+     "kind": "getter",
+     "name": "level",
+     "signature": "get level(): number",
+     "scope": "public",
+     "override": true
+    },
+    {
      "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$ArrowInteractive",
+   "name": "$ArrowInteractive",
+   "base": "$ShapedInteractive",
+   "baseId": "manual/$ShapedInteractive",
+   "where": "manual",
+   "file": "reference/3.4-on-interactives~code.tsx",
+   "chapter": "On Interactives",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$state",
+     "signature": "$state = 'left'",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "level",
+     "signature": "get level(): number",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "shape",
+     "signature": "shape(size: number): Shape",
      "scope": "public",
      "override": true
     },
@@ -8512,21 +8669,14 @@
   {
    "id": "manual/$UndoInteractive",
    "name": "$UndoInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ArrowInteractive",
+   "baseId": "manual/$ArrowInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
    "standing": "standing",
    "says": [],
    "members": [
-    {
-     "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
-     "scope": "public",
-     "override": true
-    },
     {
      "kind": "constructor",
      "name": "$Define",
@@ -8539,8 +8689,8 @@
   {
    "id": "manual/$RedoInteractive",
    "name": "$RedoInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ArrowInteractive",
+   "baseId": "manual/$ArrowInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
@@ -8548,9 +8698,9 @@
    "says": [],
    "members": [
     {
-     "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
+     "kind": "field",
+     "name": "$state",
+     "signature": "$state = 'right'",
      "scope": "public",
      "override": true
     },
@@ -8566,21 +8716,14 @@
   {
    "id": "manual/$SwapInteractive",
    "name": "$SwapInteractive",
-   "base": "$Interactive",
-   "baseId": "manual/$Interactive",
+   "base": "$ArrowInteractive",
+   "baseId": "manual/$ArrowInteractive",
    "where": "manual",
    "file": "reference/3.4-on-interactives~code.tsx",
    "chapter": "On Interactives",
    "standing": "standing",
    "says": [],
    "members": [
-    {
-     "kind": "method",
-     "name": "write",
-     "signature": "write(): ReactNode",
-     "scope": "public",
-     "override": true
-    },
     {
      "kind": "constructor",
      "name": "$Define",

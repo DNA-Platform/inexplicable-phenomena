@@ -111,11 +111,25 @@ export class $Theme extends $PublicTheme {
 
     protected squares(): RuleSet {
         return css`
-            button.pd-canonical-interactive { position: relative; display: inline-block; width: 10px; height: 10px; padding: 0; border: 0; background: none; line-height: 0; color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); cursor: pointer; }
-            button.pd-canonical-interactive::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border: 1px solid currentColor; }
-            button.pd-canonical-interactive::after { content: ''; position: absolute; inset: 3px; box-sizing: border-box; border: 1px solid currentColor; opacity: 0; }
-            button.pd-canonical-interactive[aria-pressed='true']::after { opacity: 1; }
+            button.pd-canonical-interactive { position: relative; display: inline-grid; place-items: center; width: 10px; height: 10px; padding: 0; border: 0; background: none; line-height: 0; color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); cursor: pointer; }
             button.pd-canonical-interactive:hover { color: ${({ theme }) => theme.ink}; }
+            .pd-interactive { --on: ${({ theme }) => theme.dougsTiffanyBlue}; --share: 60%; --depth: .58; }
+            .pd-trace-chip > .pd-interactive, .pd-book:not(.pa-light-code) :is(.pd-figure-interactives > .pd-fold-interactive, .pd-illustrator .pd-interactive) { --share: 45%; --depth: .84; }
+            :is(.pd-canonical-interactive, .pd-reading-interactive, .pd-reset-interactive, .pd-remove-interactive[data-state='note']) { --on: ${({ theme }) => theme.dougsOpalescentLilac}; }
+            :is(.pd-summary-interactive, .pd-focus-interactive) { --on: ${({ theme }) => theme.dougsOpalescentHoney}; }
+            :is(.pd-fold-interactive, .pd-arrow-interactive) { --on: ${({ theme }) => theme.dougsOpalescentSky}; }
+            .pd-figures-fold-interactive { --on: ${({ theme }) => theme.lamplightBrass}; }
+            .pd-remove-interactive[data-state='highlight'] { --on: ${({ theme }) => theme.dougsHighlighterBlue}; }
+            .pd-shape { --deep: oklch(from var(--on) var(--depth) max(c, .085) h); display: block; flex: none; overflow: visible; pointer-events: none; }
+            .pd-bookmark-interactive > .pd-shape, .pd-remove-interactive[data-state='bookmark'] > .pd-shape:first-child { --deep: var(--on); }
+            .pd-shape > path { fill: none; }
+            .pd-shape > .pd-shape-line { stroke: currentColor; stroke-miterlimit: 10; }
+            .pd-shape.pa-on > .pd-shape-rest { fill: color-mix(in srgb, var(--on) var(--share), transparent); }
+            .pd-shape.pa-on > .pd-shape-area { fill: var(--on); }
+            .pd-shape.pa-on > .pd-shape-line, .pd-arrow-interactive:is(:hover, :focus-visible) > .pd-shape > .pd-shape-line { stroke: var(--deep); }
+            .pd-shape.pa-on > .pd-shape-sign { stroke: oklch(from var(--on) .46 max(c, .085) h); }
+            .pd-interactive:not(.pd-arrow-interactive):is(:hover, :focus-visible) > .pd-shape:not(.pa-on) > .pd-shape-area { fill: color-mix(in srgb, var(--on) 42%, transparent); }
+            .pd-remove-interactive > .pd-shape + .pd-shape { --on: color-mix(in srgb, ${({ theme }) => theme.visualStudioCodeRed} 28%, ${({ theme }) => theme.paper}); --deep: ${({ theme }) => theme.visualStudioCodeRedLight}; }
         `;
     }
 
@@ -240,65 +254,35 @@ export class $Theme extends $PublicTheme {
             :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin { position: relative; }
             .pd-interactives { display: flex; color: color-mix(in srgb, ${({ theme }) => theme.ink} 74%, ${({ theme }) => theme.paper}); pointer-events: none; }
             .pd-paragraph-interactives, .pd-figure-interactives { position: absolute; inset-block-start: -1px; inset-inline-start: calc(100% + 4px); z-index: 2; flex-direction: column; width: 26px; }
-            .pd-figure-interactives { inset-block-start: 0; }
+            .pd-figure-interactives { inset-block-start: 1px; }
             .pd-title-interactives, .pd-heading-interactives { position: relative; z-index: 2; display: inline-flex; vertical-align: middle; margin-inline-start: .3em; }
             .pd-interactives > * { pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity .18s ease ${({ theme }) => theme.linger}, visibility 0s linear calc(${({ theme }) => theme.linger} + .18s); }
-            .pa-margin:hover > .pd-interactives > *, .pd-interactives:focus-within > *, .pd-figure.pa-folded > .pd-interactives > :is(.pd-fold-interactive, .pd-bookmark-interactive[aria-pressed='true']), .pa-margin.pa-noted > .pd-interactives > .pd-canonical-interactive, .pd-interactives > :is(.pd-canonical-interactive, .pd-summary-interactive)[aria-pressed='true'] { opacity: 1; visibility: visible; transition: opacity .09s ease .06s, visibility 0s linear .06s; }
-            .pa-page:has(.pa-margin:hover) .pa-margin:not(:hover, .pa-folded) > .pd-interactives:not(:focus-within) > * { transition: opacity 0s linear .06s, visibility 0s linear .06s; }
-            .pd-interactives .pd-interactive { position: relative; display: block; box-sizing: border-box; width: 26px; height: 24px; margin: 0; padding: 0; border: 0; background: none; font: 400 16px/21px ${({ theme }) => theme.font}; text-align: center; color: inherit; cursor: pointer; }
+            .pa-margin:hover > .pd-interactives > *, .pd-interactives:has(:focus-visible) > *, .pd-figure.pa-folded > .pd-interactives > :is(.pd-fold-interactive, .pd-bookmark-interactive[aria-pressed='true']), .pa-margin.pa-noted > .pd-interactives > .pd-canonical-interactive, .pd-interactives > :is(.pd-canonical-interactive, .pd-summary-interactive)[aria-pressed='true'] { opacity: 1; visibility: visible; transition: opacity .09s ease .06s, visibility 0s linear .06s; }
+            .pa-page:has(.pa-margin:hover) .pa-margin:not(:hover, .pa-folded) > .pd-interactives:not(:has(:focus-visible)) > * { transition: opacity 0s linear .06s, visibility 0s linear .06s; }
+            .pd-interactives .pd-interactive { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 26px; height: 24px; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
             .pd-interactives .pd-interactive:is(:hover, :focus-visible, :active) { color: ${({ theme }) => theme.ink}; }
-            .pd-interactives .pd-interactive::before, .pd-interactives .pd-interactive::after { content: none; position: absolute; box-sizing: border-box; }
-            .pd-interactives > .pd-notes-interactive::before { content: ''; inset-block-start: 5px; inset-inline-start: 9px; width: 10px; height: 10px; border: 1px solid currentColor; }
-            .pd-interactives > .pd-notes-interactive::after { content: ''; inset-block-start: 8px; inset-inline-start: 6px; width: 10px; height: 10px; border: 1px solid currentColor; background: ${({ theme }) => theme.paper}; }
-            .pd-interactives > .pd-notes-interactive[aria-pressed='true'] { color: color-mix(in oklch, ${({ theme }) => theme.holdingInk} 68%, ${({ theme }) => theme.dougsTiffanyBlue}); }
-            .pd-interactives > .pd-notes-interactive[aria-pressed='true']::after { background: ${({ theme }) => theme.dougsAnnotationLightBlue}; }
-            .pd-interactives > .pd-notes-interactive[aria-pressed='true']:is(:hover, :focus-visible) { color: ${({ theme }) => theme.holdingInk}; }
-            .pd-interactives > .pd-canonical-interactive { color: color-mix(in oklch, ${({ theme }) => theme.holdingInk} 68%, ${({ theme }) => theme.dougsTiffanyBlue}); }
-            .pd-interactives > .pd-canonical-interactive:is(:hover, :focus-visible) { color: ${({ theme }) => theme.holdingInk}; }
-            .pd-interactives > .pd-canonical-interactive::before { content: ''; inset: 5.5px 6.5px; border: 1px solid currentColor; }
-            .pd-interactives > .pd-canonical-interactive::after { content: ''; inset: 8.5px 9.5px; border: 1px solid currentColor; opacity: 0; }
-            .pd-interactives > .pd-canonical-interactive[aria-pressed='true']::after { opacity: 1; }
-            .pa-margin.pa-noted > .pd-interactives > .pd-canonical-interactive::after { opacity: 1; border-color: ${({ theme }) => theme.dougsTiffanyBlue}; background: ${({ theme }) => theme.dougsTiffanyBlue}; }
-            .pd-interactives > .pd-reading-interactive { display: flex; align-items: center; justify-content: center; gap: 4px; }
-            .pd-interactives > .pd-reading-interactive::before, .pd-interactives > .pd-reading-interactive::after { content: ''; position: static; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; background: ${({ theme }) => theme.paper}; }
-            .pd-interactives > .pd-reading-interactive[aria-pressed='true']::before, .pd-interactives > .pd-reading-interactive[aria-pressed='false']::after { background: currentColor; }
             .pd-interactives > .pd-summary-interactive { touch-action: none; }
-            .pd-interactives > .pd-summary-interactive::before { content: ''; inset-block-start: 6px; inset-inline-start: 5px; width: 16px; height: 12px; border: 1px solid currentColor; border-radius: 3px; }
-            .pd-interactives > .pd-summary-interactive::after { content: ''; inset-block-start: 9px; inset-inline-start: 8px; width: 10px; height: 6px; background: linear-gradient(currentColor, currentColor) top left / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) bottom left / 60% 1px no-repeat; }
-            .pd-interactives > .pd-summary-interactive:is(:active, [aria-pressed='true']) { color: ${({ theme }) => theme.ink}; }
-            .pd-interactives > .pd-summary-interactive:is(:active, [aria-pressed='true'])::before { border-color: ${({ theme }) => theme.holdingInk}; background: ${({ theme }) => theme.dougsHighlighterBlue}; }
-            .pd-interactives > .pd-bookmark-interactive { color: color-mix(in oklch, ${({ theme }) => theme.holdingInk} 68%, ${({ theme }) => theme.dougsTiffanyBlue}); }
-            .pd-interactives > .pd-bookmark-interactive:is(:hover, :focus-visible) { color: ${({ theme }) => theme.holdingInk}; }
-            .pd-interactives > .pd-bookmark-interactive::before, .pd-interactives > .pd-bookmark-interactive::after { content: ''; inset: 0 4px; -webkit-mask: var(--ribbon) center / 100% 100% no-repeat; mask: var(--ribbon) center / 100% 100% no-repeat; }
-            .pd-interactives > .pd-bookmark-interactive::before { --ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M1.5 1.2h9v13.2L6 11.2l-4.5 3.2z'/%3E%3C/svg%3E"); background: ${({ theme }) => theme.dougsTiffanyBlue}; opacity: 0; }
-            .pd-interactives > .pd-bookmark-interactive::after { --ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M1.5 1.2h9v13.2L6 11.2l-4.5 3.2z' fill='none' stroke='%23000' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E"); background: currentColor; }
-            .pd-interactives > .pd-bookmark-interactive[aria-pressed='true']::before { opacity: 1; }
-            .pd-interactives > .pd-fold-interactive::before { content: ''; inset-block-start: 5px; inset-inline-start: 6px; width: 13px; height: 13px; border: 1px solid currentColor; }
-            .pd-interactives > .pd-fold-interactive::after { content: ''; inset-block-start: 6px; inset-inline-start: 7px; width: 11px; height: 11px; background: linear-gradient(currentColor, currentColor) center / 7px 1px no-repeat; }
-            .pd-interactives > .pd-fold-interactive[aria-pressed='true']::after { background: linear-gradient(currentColor, currentColor) center / 7px 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px 7px no-repeat; }
             .pd-interactives > .pd-turns { display: flex; width: 26px; height: 24px; }
             .pd-interactives .pd-turns > .pd-interactive { width: 13px; }
-            .pd-interactives .pd-turns > .pd-interactive::before { content: ''; inset-block-start: 7px; inset-inline-start: 3px; width: 8px; height: 10px; background: currentColor; -webkit-mask: var(--turn) center / 8px 10px no-repeat; mask: var(--turn) center / 8px 10px no-repeat; }
-            .pd-interactives .pd-turns > .pd-undo-interactive::before { --turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M7 1L1.5 5L7 9z'/%3E%3C/svg%3E"); }
-            .pd-interactives .pd-turns > .pd-redo-interactive::before { --turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M1 1L6.5 5L1 9z'/%3E%3C/svg%3E"); }
-            .pd-interactives .pd-turns > .pd-undo-interactive[data-state='wraps']::before { --turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M7 1L1.5 5L7 9z' fill='none' stroke='%23000' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-            .pd-interactives .pd-turns > .pd-redo-interactive[data-state='wraps']::before { --turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M1 1L6.5 5L1 9z' fill='none' stroke='%23000' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-            .pd-interactives > .pd-reset-interactive::before { content: ''; inset-block-start: 5px; inset-inline-start: 6px; width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--reset) center / 14px 14px no-repeat; mask: var(--reset) center / 14px 14px no-repeat; --reset: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M11.6 8.6A4.8 4.8 0 1 1 9.4 2.8' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M8.2 0.9L11 2.6L8.6 4.9' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-            .pd-interactives > .pd-reset-interactive:is([data-state='all'], [data-state='as-it-was'])::after { content: ''; inset-block-start: 11px; inset-inline-start: 12px; width: 2px; height: 2px; border-radius: 50%; background: currentColor; }
-            .pd-interactives > .pd-reset-interactive[data-state='as-it-was']::after { inset-block-start: 10px; inset-inline-start: 11px; width: 4px; height: 4px; }
+            .pd-figure-interactives > .pd-fold-interactive { position: absolute; inset-block-start: 0; inset-inline-end: calc(100% + 4px); color: color-mix(in oklch, var(--glow) 72%, var(--night)); }
+            .pd-figure-interactives > .pd-fold-interactive:is(:hover, :focus-visible, :active) { color: var(--glow); }
             .pd-tip { display: none; }
             :is(.pd-interactives, .pd-catalogue-head, .pd-parts, .pd-trace-chip) .pd-tip { display: block; position: absolute; z-index: 6; padding: 3px 8px 4px; border: 1px solid ${({ theme }) => theme.hairline}; border-radius: 3px; background: ${({ theme }) => theme.paper}; color: ${({ theme }) => theme.ink}; font: 400 12px/1.35 ${({ theme }) => theme.font}; letter-spacing: 0; text-transform: none; white-space: nowrap; box-shadow: 0 8px 18px -10px rgb(0 0 0 / .4); opacity: 0; pointer-events: none; transition: opacity .1s ease; }
             :is(.pd-paragraph-interactives, .pd-figure-interactives) .pd-tip { inset-inline-start: calc(100% + 6px); inset-block-start: 50%; transform: translateY(-50%); }
+            .pd-figure-interactives > .pd-fold-interactive > .pd-tip { inset-inline: auto calc(100% + 2px); }
             :is(.pd-title-interactives, .pd-heading-interactives, .pd-navigator-interactives, .pd-illustrator-interactives, .pd-catalogue-head, .pd-parts) .pd-tip { inset-block-start: calc(100% + 6px); inset-inline-start: 50%; transform: translateX(-50%); }
             .pd-trace-chip .pd-tip { inset-block-end: calc(100% + 10px); inset-inline-start: 50%; transform: translateX(-50%); }
             :is(.pd-interactives, .pd-catalogue-head, .pd-parts, .pd-trace-chip) .pd-interactive:is(:hover, :focus-visible) > .pd-tip { opacity: 1; transition-delay: .45s; }
             .pd-catalogue-entry > .pd-interactive:first-child > .pd-tip { display: block; position: absolute; z-index: 6; inset-block-start: 50%; inset-inline-start: calc(100% + 4px); transform: translateY(-50%); padding: 3px 8px 4px; border: 1px solid ${({ theme }) => theme.hairline}; border-radius: 3px; background: ${({ theme }) => theme.paper}; color: ${({ theme }) => theme.visualStudioCodeRedLight}; font: 400 12px/1.35 ${({ theme }) => theme.font}; white-space: nowrap; box-shadow: 0 8px 18px -10px rgb(0 0 0 / .4); opacity: 0; pointer-events: none; transition: opacity .1s ease; }
             .pd-catalogue-entry > .pd-interactive:first-child:is(:hover, :focus-visible) > .pd-tip { opacity: 1; transition-delay: .45s; }
             .pd-paragraph.pa-folded { display: none; }
-            .pd-fold-bar { display: none; }
-            .pd-figure.pa-folded { display: block; min-height: 0; padding: 0; background: none; box-shadow: none; }
-            .pd-figure.pa-folded > :not(.pd-fold-bar, .pd-interactives, .pd-canonical-interactive, .pd-note) { display: none; }
-            .pd-figure.pa-folded > .pd-fold-bar { display: flex; align-items: center; min-height: 2.5rem; padding: 0; background: none; font: italic 400 ${({ theme }) => theme.size}/1.4 ${({ theme }) => theme.font}; color: ${({ theme }) => theme.slate}; }
+            .pd-book .pd-figure.pa-folded.pa-folded { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0; min-height: 26px; padding-block: 0; }
+            .pd-figure.pa-folded > :not(.pd-interactives, .pd-note, .pd-plate, .pd-wireframe-head, .pd-card, code), .pd-figure.pa-folded > .pd-card ~ .pd-card, .pd-figure.pa-folded > .pd-card > :not(.pd-card-head), .pd-figure.pa-folded > .pd-plate > :not(.pd-caption), .pd-figure.pa-folded > .pd-wireframe-head > :not(.pd-wireframe-title) { display: none; }
+            .pd-figure.pa-folded > .pd-plate { width: auto; padding: 0; border: 0; background: none; box-shadow: none; }
+            .pd-figure.pa-folded > .pd-plate > .pd-caption { margin: 0; line-height: 26px; }
+            .pd-figure.pa-folded > .pd-wireframe-head { margin: 0; line-height: 26px; }
+            .pd-figure.pa-folded > .pd-card > .pd-card-head > .pd-fold { visibility: hidden; }
+            .pd-figure.pa-folded > code { height: 26px; line-height: 26px; overflow: clip; }
             .pd-section:has(> .pd-heading.pa-folded:first-child) > :not(:first-child), .pd-section:has(> :first-child > .pd-heading.pa-folded) > :not(:first-child) { display: none; }
             .pa-margin > .pd-bands { position: absolute; inset: 0; z-index: 0; pointer-events: none; mix-blend-mode: multiply; }
             .pa-margin > .pd-bands > span { position: absolute; background: ${({ theme }) => theme.dougsHighlighterBlue}; }
@@ -308,22 +292,11 @@ export class $Theme extends $PublicTheme {
             .pa-page .pd-paragraph.pa-off-trace { opacity: .16; transition: opacity .3s ease; }
             .pd-trace-chip { position: fixed; z-index: 50; inset-block-end: 18px; inset-inline-start: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 14px; background: ${({ theme }) => theme.night}; color: ${({ theme }) => theme.tint}; font: 400 12px/1 ${({ theme }) => theme.font}; box-shadow: 0 10px 24px -12px rgb(0 0 0 / .5); }
             .pd-trace-chip > .pd-trace-name { font-weight: 400; color: ${({ theme }) => theme.dougsTiffanyBlue}; }
-            .pd-trace-chip > .pd-interactive { position: relative; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-            .pd-trace-chip > .pd-interactive::before { content: ''; position: absolute; inset-block-start: 4px; inset-inline-start: 3px; width: 8px; height: 10px; background: currentColor; -webkit-mask: var(--turn) center / 8px 10px no-repeat; mask: var(--turn) center / 8px 10px no-repeat; }
-            .pd-trace-chip > .pd-interactive:nth-child(1)::before { --turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M7 1L1.5 5L7 9z'/%3E%3C/svg%3E"); }
-            .pd-trace-chip > .pd-interactive:nth-child(4)::before { --turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M1 1L6.5 5L1 9z'/%3E%3C/svg%3E"); }
-            .pd-trace-chip > .pd-interactive:nth-child(5)::before { inset-block-start: 4px; inset-inline-start: 2px; width: 10px; height: 10px; -webkit-mask: none; mask: none; background: linear-gradient(45deg, transparent calc(50% - .6px), currentColor calc(50% - .6px), currentColor calc(50% + .6px), transparent calc(50% + .6px)), linear-gradient(-45deg, transparent calc(50% - .6px), currentColor calc(50% - .6px), currentColor calc(50% + .6px), transparent calc(50% + .6px)); }
+            .pd-trace-chip > .pd-interactive { position: relative; display: grid; place-items: center; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
             .pd-trace-chip > .pd-interactive:is(:hover, :focus-visible) { color: ${({ theme }) => theme.paper}; }
             ::highlight(pa-unfocused) { color: color-mix(in srgb, ${({ theme }) => theme.ink} 40%, ${({ theme }) => theme.paper}); }
             ::highlight(pa-lit-figure) { color: #ffffff; text-shadow: 0 0 6px ${({ theme }) => theme.lamplightBrass}; }
             ::highlight(pa-lit-word) { background-color: color-mix(in oklch, ${({ theme }) => theme.lamplightBrass} 35%, ${({ theme }) => theme.paper}); }
-            .pd-interactives > .pd-figures-fold-interactive::before { content: ''; inset-block-start: 7px; inset-inline-start: 5px; width: 16px; height: 10px; border: 1px solid currentColor; border-radius: 1px; }
-            .pd-interactives > .pd-figures-fold-interactive::after { content: ''; inset-block-start: 8px; inset-inline-start: 6px; width: 14px; height: 8px; background: linear-gradient(currentColor, currentColor) center / 6px 1px no-repeat; }
-            .pd-interactives > .pd-figures-fold-interactive[aria-pressed='true']::after { background: linear-gradient(currentColor, currentColor) center / 6px 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px 6px no-repeat; }
-            .pd-interactives > .pd-focus-interactive::before { content: ''; inset-block-start: 5px; inset-inline-start: 6px; width: 14px; height: 14px; border: 1px solid currentColor; border-radius: 50%; }
-            .pd-interactives > .pd-focus-interactive::after { content: ''; inset-block-start: 11px; inset-inline-start: 12px; width: 2px; height: 2px; border-radius: 50%; background: currentColor; }
-            .pd-interactives > .pd-focus-interactive[aria-pressed='true'] { color: color-mix(in oklch, ${({ theme }) => theme.holdingInk} 68%, ${({ theme }) => theme.dougsTiffanyBlue}); }
-            .pd-interactives > .pd-focus-interactive[aria-pressed='true']::after { inset-block-start: 9px; inset-inline-start: 10px; width: 6px; height: 6px; }
             .pa-page .pd-paragraph.pa-margin:not(.pa-paused)::selection, .pa-page .pd-paragraph.pa-margin:not(.pa-paused) ::selection { background-color: ${({ theme }) => theme.dougsHighlighterBlue}; color: ${({ theme }) => theme.highlightedFontBlue}; }
             .pd-summary { display: none; }
             .pd-paragraph.pa-summarized { position: relative; }
@@ -366,7 +339,6 @@ export class $Theme extends $PublicTheme {
             .pd-illustrator-bar.pa-margin > .pd-illustrator-interactives { flex: none; align-self: center; margin-inline: 6px 2px; color: color-mix(in oklch, var(--glow) 70%, var(--night)); }
             .pd-illustrator-bar.pa-margin:hover > .pd-illustrator-interactives > * { opacity: 1; visibility: visible; transition: opacity .09s ease .06s, visibility 0s linear .06s; }
             .pd-illustrator-interactives .pd-interactive:is(:hover, :focus-visible, :active) { color: var(--glow); }
-            .pd-illustrator-interactives > .pd-notes-interactive::after { background: var(--night); }
             .pd-illustrator-bar.pa-margin > .pd-note { position: absolute; inset-block-start: 100%; inset-inline: 0; z-index: 4; width: auto; margin: 0; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--note); color: var(--glow); caret-color: var(--glow); }
             .pd-illustrator-bar > .pd-file-tab { flex: 0 1 auto; min-width: 0; overflow: hidden; }
             .pd-tab-count { flex: none; align-self: center; box-sizing: border-box; inline-size: 22px; block-size: 22px; margin-inline-start: 6px; padding: 0; border: 1px solid color-mix(in oklch, var(--glow) 32%, transparent); border-radius: 3px; background: none; font: 500 11px/20px ${({ theme }) => theme.codeFont}; color: color-mix(in oklch, var(--glow) 72%, var(--night)); text-align: center; cursor: pointer; }
@@ -563,6 +535,8 @@ export class $Theme extends $PublicTheme {
     protected insets(): RuleSet {
         return css`
             .pd-code { margin-block: ${({ theme }) => theme.space}; padding: calc(0.9 * ${({ theme }) => theme.space}) ${({ theme }) => theme.space}; border: 0; background: var(--night); color: var(--glow); font: 400 12px/20.4px ${({ theme }) => theme.codeFont}; white-space: pre; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
+            .pd-code.pa-margin { overflow: visible; }
+            .pd-code.pa-margin > code { display: block; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
             .pa-light-code .pd-code { box-shadow: inset 0 0 0 1px color-mix(in srgb, ${({ theme }) => theme.ink} 12%, transparent); }
         `;
     }

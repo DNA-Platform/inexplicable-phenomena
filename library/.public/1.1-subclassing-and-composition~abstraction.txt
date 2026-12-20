@@ -3,17 +3,14 @@
   ┌─────────────┐                            ┌─────────────┐
   │ Book        │  the library's, once       │ Chapter     │  ‹Cover›¹  ‹Synopsis›¹
   └──────┬──────┘                            └─────────────┘  ‹Contents›¹  ‹Part›
-         △ is a                                               ‹Part Cover›  ‹Index›¹
-  ┌──────┴───────────┐
-  │ Reference Manual │  a type of book       ┌─────────────┐
-  └──────┬───────────┘                       │ Sprint      │  the same types, with
-         △ is a                              └─────────────┘  no line written
-  ┌──────┴──────┐
-  │ Design      │  a type of that            ‹Appendix›  said of a part of the
-  └─────────────┘                                        table of contents
+         △ is a                                               ‹Part Cover›  ‹Append›
+         ├── Reference Manual   its parts
+         └── Design             its devices  ┌─────────────┐
+                                             │ Sprint      │  the same types, with
+                                             └─────────────┘  no line written
   ┌─────────────┐
-  │ Chapter     │  the library's, once
-  └──────┬──────┘
+  │ Chapter     │  the library's, once       ‹Appendix›  said of a part of the
+  └──────┬──────┘                                        table of contents
          △ is a
          ├── Entry     in a textbook
          ├── Sprint    in a project

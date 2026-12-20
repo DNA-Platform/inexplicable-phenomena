@@ -1,6 +1,6 @@
-import { ReactElement, ReactNode } from 'react';
+import { ReactElement } from 'react';
 import { $, $Atom } from '@dna-platform/chemistry';
-import { $Annotation, $Figure, $Writing, html } from '@dna-platform/public';
+import { $Annotation, $Writing, html } from '@dna-platform/public';
 
 export class $Interactions extends $Atom {
     kept = '';
@@ -158,16 +158,6 @@ export class $HighlightInteraction extends $Annotation {
 }
 
 export class $FoldInteraction extends $Annotation {
-    override note(): ReactNode {
-        const writing = this.parent;
-        if (!(writing instanceof $Figure)) return null;
-        return (
-            <span className="pd-fold-bar">
-                {html.copy(writing.text).trim() || 'Figure'}
-            </span>
-        );
-    }
-
     override defines(writing: $Writing): void {
         writing.classes.add(this, 'pa-folded');
     }

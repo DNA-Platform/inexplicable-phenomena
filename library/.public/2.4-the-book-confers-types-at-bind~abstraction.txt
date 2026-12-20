@@ -3,5 +3,7 @@
   └──────┬──────┘
          │ ◆ holds many
   ┌──────┴──────┐
-  │ Chapter     │  ‹Navigated›  ‹Margin›
-  └─────────────┘  ‹Content Tree› of its table
+  │ Chapter     │  ‹Content Catalogue›  said of its table
+  └──────┬──────┘  ‹Navigated›  said by the chapter of itself
+         │ ◆ holds many
+     Paragraph  ‹Margin›  and of every title, heading and figure

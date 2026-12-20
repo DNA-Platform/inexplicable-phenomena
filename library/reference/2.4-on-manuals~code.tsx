@@ -6,9 +6,6 @@ import { EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 
 export class $ReferenceManual extends $Book {
     override specification = new ReferenceManualSpecification();
-    override get start() {
-        return this.text.find($Chapter).find(chapter => chapter.part !== undefined) ?? super.start;
-    }
 
     protected override $Define(): void {
         super.$Define();

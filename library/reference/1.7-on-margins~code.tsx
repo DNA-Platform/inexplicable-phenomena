@@ -118,6 +118,7 @@ export class $Margin extends $Format {
         return (
             <CanonicalInteractive
                 pressed={this.noting}
+                state={this.noted === '' ? '' : 'written'}
                 label={`a note on ${this.$place}`}
                 tip={this.noting ? 'Close the note' : this.noted === '' ? 'Write a note' : 'Open the note'}
                 press={event => this.press(event)}
@@ -372,13 +373,11 @@ export class $Interactives extends $Word {
                 className="pd-turns"
             >
                 <UndoInteractive
-                    state={wraps.back ? 'wraps' : ''}
                     label="Undo"
                     tip={wraps.back ? 'Undo, back round to all of them' : 'Undo'}
                     press={() => book.undo()}
                 />
                 <RedoInteractive
-                    state={wraps.next ? 'wraps' : ''}
                     label="Redo"
                     tip={wraps.next ? 'Redo, back round to none of them' : 'Redo'}
                     press={() => book.redo()}
@@ -420,6 +419,7 @@ export class $ParagraphInteractives extends $Interactives {
 
 export class $FigureInteractives extends $Interactives {
     override cells(margin: $Margin, book: $Book): ReactNode[] {
+        if (margin.folded) return [this.fold(margin, book), this.bookmark(margin, book), margin.noted === '' ? null : this.note(margin)];
         return [this.fold(margin, book), this.bookmark(margin, book), this.notes(), this.note(margin), this.turns(book), this.reset(margin, book)];
     }
 

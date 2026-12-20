@@ -19,6 +19,9 @@ export const chapter = () => (
             A <Means>$[[ Book ]]( ./On Books )</Means> is a composition of different types of <Means>$[[ Chapters ]]( ./On Chapters )</Means>, and it is a Book by the one line above, which names its class. Book and Chapter are <Mention>[[[ subclassed once, at the base ]]]</Mention>, and every kind of chapter follows.
         </Paragraph>
         <Paragraph>
+            A Book opens at its first Chapter, the one after its <Means>$[[ Cover ]]( ./On Covers )</Means>, its <Means>$[[ Synopsis ]]( ./On Synopses )</Means> and its <Means>$[[ Table of Contents ]]( ./On Contents )</Means>, and the <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means> beside it holds the same contents. On a phone, where the catalogue is put away, the square between the turns goes to them.
+        </Paragraph>
+        <Paragraph>
             A Book hears its reader's keys and presses <Mention>[[[ once it is on the page ]]]</Mention>, and lets them go when it leaves.
         </Paragraph>
         <Paragraph>

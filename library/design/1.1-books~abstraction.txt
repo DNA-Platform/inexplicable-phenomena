@@ -1,12 +1,12 @@
 [ Regions ]
   ┌──────┐
-  │ Book │  ‹Layout›  three regions, side by side
+  │ Book │  ‹Editor›  three regions, side by side on a laptop
   └──┬───┘
      ├── ◆ has one ── Navigator     shows the Contents
      ├── ◆ has one ── Page          shows the open Chapter
      └── ◆ has one ── Illustrator   shows what that chapter illustrates
      a chapter is viewed on the Page, scrolled and never turned;
-     a Cover, a Synopsis and the Contents are shown across all three
+     a Cover, the Contents and the Book's own Synopsis stand alone
 
 [ Book ]
   ┌──────────┐
@@ -15,8 +15,10 @@
        │ ◆ holds many
   ┌────┴─────┐
   │ Chapter  │  ‹Cover›¹  ‹Synopsis›¹  ‹Contents›¹
-  └──────────┘  each with an illustration of its own
+  └──────────┘
      ¹ one of each in a book
+     a press on the cover opens the first chapter, with the
+     Navigator beside it as the table of contents
 
 [ Manual ]
   ┌──────────────────┐  is a △   ┌──────┐
@@ -27,11 +29,11 @@
   │ Chapter          │  ‹Part Cover›  ‹Part›
   └──────────────────┘
      every chapter stands in a part,
-     and the book opens at its first
+     and every part has a cover
 
 [ Writing ]
   ┌─────────────┐
-  │ Book        │  ‹Theme›  ‹Paginated›
+  │ Book        │  ‹Theme›  ‹Paginated›  ‹Editor›
   └──────┬──────┘
          │ ◆ holds many
   ┌──────┴──────┐
@@ -43,14 +45,16 @@
   └──────┬──────┘
          │ ◆
      Paragraph ◆ Sentence ◆ Word ◆ Letter
+     a writing may skip a level, and a Figure is a Letter,
+     so a Chapter or a Section can hold one
 
 [ Chapter ]
   ┌─────────────┐   ◆ has one   ┌───────┐
   │ Chapter     │ ────────────▶ │ Title │  ‹Subtitle›
   └──────┬──────┘               └───────┘
          │  ‹Cover›¹  ‹Synopsis›¹  ‹Contents›¹  ‹Part›  ‹Append›
-         │  ‹Part Cover›  ‹Navigated›   turns by Next · Previous
-         │  ‹Index›   the ideas it comes back to
+         │  ‹Part Cover›  ‹Navigated›   the turns at its foot
+         │  ‹Trace›   the phrases it comes back to
          │ ◆ holds many
   ┌──────┴──────┐
   │ Section     │ ◆ has one ── Heading
@@ -68,8 +72,8 @@
   └─────────────┘
 
   ┌─────────────┐
-  │ Front       │ ─── the Book draws its cover as a front
-  └─────────────┘
+  │ Front       │ ─── the Book draws its cover as a front,
+  └─────────────┘     and a press on it opens the first chapter
 
 [ Annotation ]
   ┌────────────┐
@@ -77,25 +81,22 @@
   └──┬─────────┘
      △
      ├── Format       lends its writing a layer and a look
-     │     △── Cover · Synopsis · Contents · Theme · Margin · Index
+     │     △── Cover · Synopsis · Contents · Theme · Margin · Editor
+     ├── Option       said of a book, when a Switch is pressed
      ├── Note         holds what was noted of its writing
-     │     △── Thought · Subtitle · Tagline · Summary
+     │     planned above Thought · Subtitle · Tagline · Summary
      ├── Biography  △── Autobiography
      ├── Part         said of a chapter
      └── Append       said of a chapter
 
 [ Navigator ]
   ┌──────────────┐
-  │ Navigator    │  how a reader finds their way; it is to
-  └──────┬───────┘  open out into the Contents, a catalogue
-         │ ◆ has one
-  ┌──────┴───────┐
-  │ Content Tree │  the Contents, drawn the way a code
+  │ Contents     │  ‹Content Catalogue›  drawn the way a code
   └──────┬───────┘  editor draws its file tree
          │ ◆ holds many
   ┌──────┴───────┐
-  │ Part         │  opens and shuts
-  └──────┬───────┘
+  │ Part         │  opens and shuts; only the part being
+  └──────┬───────┘  read stays open
          │ ◆ holds many
   ┌──────┴───────┐
   │ Chapter      │  opens to the files its listing shows
@@ -107,19 +108,29 @@
     the file tree is the inspiration for the control,
     and the library is what it holds
 
+  ┌───────────────────┐
+  │ Content Catalogue │  what makes the Contents the Navigator
+  └──┬────────────────┘
+     ├── ◆ has one ── Part Navigation        the turns, above
+     └── ◆ has one ── Annotation Catalogue   what a reader
+                                             leaves, beneath
+     planned: a Navigator, one class for the region
+
 [ Illustrator ]
   ┌─────────────┐
   │ Illustrator │  beside the Page, or slid over it
   └──────┬──────┘
          │ ◆ holds many
-  ┌──────┴───────┐
-  │ Illustration │  what the Illustrator shows
-  └──┬───────────┘
+  ┌──────┴──────┐
+  │ Listing     │  the files of a chapter, as code
+  └──┬──────────┘
      △
-     ├── Listing        code, and the Abstraction
-     ├── Design         a Sketch or an Object Model, a design book's
-     ├── Picture        a photograph or a painting
-     └── Frontispiece   the front, beside the title
+     ├── Abstraction    drawn in characters
+     │     △── Code Abstraction   its names checked off the code
+     ├── Viewer         the sketch of a page, on its devices
+     └── Object Model   the classes of a codebase
+     planned: an Illustration above them all, and beside the
+     Listing a Picture and a Frontispiece
 
   ┌─────────┐   ◆ has one   ┌─────────────┐
   │ Drawing │ ────────────▶ │ Abstraction │  its plate, in the Illustrator
@@ -132,53 +143,58 @@
 [ Test ]
   asked of each kind in order; the first yes decides
 
-  Margin        any   a title, a heading, a paragraph, a figure   a type
-  Kept          any   a book, a note, an option                   a type
-  Part Cover    many  covers a part and stands in one             a type
-  Content Tree  late  said by the Book at bind                    a type
-  Option        late  said when a Switch is pressed               a type
-  Navigator     is    writes the tree and the turns               a class
-  Illustration  is    writes what it shows                        a class
-  Drawing       is    writes one drawing, captioned               a class
+  Margin             any   a title, a heading, a figure       a type
+  Part Cover         many  covers a part and stands in one    a type
+  Content Catalogue  late  said by the Book at bind           a type
+  Option             late  said when a Switch is pressed      a type
+  Part Navigation    is    writes the turns of the Navigator  a class
+  Listing            is    writes the files of its chapter    a class
+  Drawing            is    writes one drawing, captioned      a class
+  Kept               any   planned: a book, a note, an option a type
 
 [ Theme ]
   ┌───────┐
   │ Theme │  said of a Book: one paper, one ink, one type
   └──┬────┘
      △
-     ├── Library Theme
-     └── Identity Theme
+     ├── Design Theme     the design book's
+     ├── Library Theme    planned
+     └── Identity Theme   planned
 
   ┌───────────────┐   ◆ has one   ┌───────┐
   │ Chapter Theme │ ────────────▶ │ Theme │  extends its Book's
   └───────────────┘               └───────┘
-     a Format said of a Chapter, one level down
+     planned: a Format said of a Chapter, one level down
 
 [ Kept ]
   ┌──────┐
-  │ Kept │  said of a writing, it survives a refresh
+  │ Kept │  planned: said of a writing, it survives a refresh
   └──────┘
   Book       ‹Kept›   its bookmark, where it was left open
   Note       ‹Kept›   by its place
   Option     ‹Kept›   whether it is said
 
-  what a reader leaves, each ‹Kept› by its place
-  Highlight  said of a paragraph   the words a reader chose
-  Bookmark   said of a figure      one a book, set by hand
-  Fold       said of a figure      with the words that follow it
+  what a reader leaves, each by its place
+  a highlight  said of a paragraph   the words a reader chose
+  a bookmark   said of a figure      one a book, set by hand
+  a fold       said of a figure      with the words that follow it,
+               or of a heading       with its section
 
-  ┌───────┐   ┌─────────┐
-  │ Notes │   │ Journey │  atoms today; Kept replaces Notes
-  └───────┘   └─────────┘
+  ┌───────┐   ┌──────────────┐   ┌─────────┐
+  │ Notes │   │ Interactions │   │ Journey │  today, an atom each
+  └───────┘   └──────────────┘   └─────────┘
+  what was    highlights, folds  the path
+  written     and the bookmark   taken
+     and one more keeps how the Navigator is shared
 
 [ Names ]
   a name says what a thing is, in a word anyone uses
 
-  viewer           Illustrator    holds whatever illustrates a point
-  sidebar          Content Tree   a table of contents, not a place
-  folder · file    Part · Chapter · Append
-                                  the file tree lends the look only
-  diagram          Abstraction    an illustration drawn in characters
-  figure           Drawing        one drawing of a plate, in the text
-  reader           Kept           what a reader leaves behind
-  page · editor    three regions  one way to read, so no mode
+  viewer         Illustrator        whatever illustrates a point
+  sidebar        Content Catalogue  a table of contents, not a place
+  folder · file  Part · Chapter · Append
+                                    the file tree lends the look only
+  diagram        Abstraction        drawn in characters
+  figure         Drawing            one drawing of a plate, in the text
+  reader         Kept               planned: what a reader leaves
+  page · editor  three regions      planned: one way to read, no mode

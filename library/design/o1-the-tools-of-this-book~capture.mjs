@@ -167,7 +167,12 @@ const referenceOf = one => {
     const chapter = one.chapter !== '' ? one.chapter : one.where === 'package' ? 'On Public' : '';
     return chapter === '' ? '' : `$[[ ${chapter} ]]( ${booksOf[one.where]} / ${chapter} )`;
 };
-const entries = classes.map(one => `    { name: ${quoted(one.name)}, where: ${quoted(one.where)}, chapter: ${quoted(one.chapter)}, typed: ${typed(one)}, planned: ${one.where === 'planned' || one.standing === 'planned'}, says: ${quoted(one.says[0] ?? '')}, reference: ${quoted(referenceOf(one))} },`);
+const drawn = classes.flatMap(one => {
+    const later = one.where === 'planned' || one.standing === 'planned' || one.standing === 'renamed';
+    const now = one.was === undefined ? [] : [{ one, name: one.was, later: false }];
+    return [...now, { one, name: one.name, later }];
+});
+const entries = drawn.map(({ one, name, later }) => `    { name: ${quoted(name)}, where: ${quoted(one.where)}, chapter: ${quoted(one.chapter)}, typed: ${typed(one)}, planned: ${later}, says: ${quoted(one.says[0] ?? '')}, reference: ${quoted(referenceOf(one))} },`);
 writeFileSync(resolve(here, '../reference/2.3.4-on-code-abstractions~glossary.tsx'), `import type { Entry } from './2.3.3-on-abstractions~code.tsx';\n\nexport const glossary: Entry[] = [\n${entries.join('\n')}\n];\n`);
 
 const counts = Object.fromEntries(Object.keys(order).map(where => [where, classes.filter(one => one.where === where).length]));
