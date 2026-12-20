@@ -27,7 +27,7 @@ const read = async (binding: string, entry: string, batch: Book[]): Promise<Hear
 // WHAT THE BINDING ITSELF IS, AS BYTES: the two packages every book is written against, read where
 // this binding resolves them. A published bump — or an edit to a checkout a binding is linked to —
 // changes them, and every book is read again.
-const fixed = (binding: string): string[] => {
+export const fixed = (binding: string): string[] => {
     const asked = createRequire(join(binding, 'package.json'));
 
     return ['@dna-platform/public', '@dna-platform/chemistry'].map(name => {

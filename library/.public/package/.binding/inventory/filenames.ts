@@ -44,6 +44,8 @@ export const accompanies = (base: string, name: string, least = 0): boolean =>
 // extension) and type (extension like .tsx), that can be passed as props to the annotation."
 export type Accompanying = { file: string; identifier: string; type: string };
 
+export const isTests = ({ identifier }: Accompanying): boolean => /(?:^|[^\p{L}\p{N}])tests$/u.test(identifier);
+
 // TWO FILES UNDER ONE IDENTIFIER AND TYPE, named for the diagnostic that refuses them.
 export type Clashing = Accompanying & { writing: string };
 
@@ -64,14 +66,18 @@ export const isDeclaration = (file: string): boolean => file.endsWith('.d.ts');
 
 // WHICH RESOURCES ARE SERVED AS THEMSELVES, AT AN ADDRESS, AND WHAT A SERVER SENDS WITH EACH: a
 // picture since Sprint 89, and a document since Sprint 125 — Doug, 2026-11-10: "Yes we need the
-// paper in the library. We need to be able to read it." Imported as the bundler emits them, an
-// address, copied into the face beside the book's pages, and read by nobody for references, since
-// their bytes are not writing. Every other resource is text and is inserted where a literal names it.
+// paper in the library. We need to be able to read it." And a sketch since 2026-12-15, the HTML a
+// design book keeps beside a chapter, so that one file can be opened at a device its address names —
+// Doug: "a served html page is a perfectly good resource that the binder can serve". Imported as the
+// bundler emits them, an address, copied into the face beside the book's pages, and read by nobody
+// for references, since their bytes are not writing. Every other resource is text and is inserted
+// where a literal names it.
 export const contentTypes: Record<string, string> = {
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
     '.pdf': 'application/pdf',
+    '.html': 'text/html; charset=utf-8',
 };
 export const byAddress = (type: string): boolean => type in contentTypes;
 

@@ -3,6 +3,7 @@ import type { Plugin, ViteDevServer } from 'vite';
 import type { Configuration } from '../configuration/configuration';
 import type { Book, Library } from '../inventory/library';
 import { around } from '../inventory/library';
+import { reads } from '../inventory/walk';
 import type { Inventory } from '../inventory/retaken';
 import { assembled as assembledBook } from './book';
 import { assembled as assembledBooks } from './books';
@@ -26,7 +27,8 @@ const forward = (path: string): string => path.split(sep).join('/');
 
 export const serving = (binding: string, chosen: Configuration, held: Inventory): Plugin => {
     const application = forward(join(binding, 'application'));
-    const { face, library } = around(binding);
+    const { library } = around(binding);
+    const read = reads(library, chosen);
 
     // THE ID KEEPS ITS EXTENSION, and that is not decoration. Vite decides whether to run TypeScript
     // over a module by looking at the id, so `\0binding:routes` arrived at the parser as JavaScript
@@ -128,8 +130,7 @@ export const serving = (binding: string, chosen: Configuration, held: Inventory)
             server.watcher.add(library);
             for (const event of ['add', 'unlink', 'addDir', 'unlinkDir'] as const)
                 server.watcher.on(event, (path: string) => {
-                    const at = forward(path);
-                    if (!at.startsWith(`${forward(library)}/`) || at.startsWith(`${forward(face)}/`)) return;
+                    if (!read(path)) return;
                     void told(server, path);
                 });
         },

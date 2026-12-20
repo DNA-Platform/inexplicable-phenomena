@@ -7,21 +7,18 @@ name: Release the public library
 # Doug's "We also need releases to happen on commit so that Zenodo is triggered".
 #
 # THE TRIGGER IS THE PAGES WORKFLOW'S: a push to main that changes the committed site, so a release is
-# the site a reader sees and nothing else; the binding, the package and the branch library do not
-# release. The tag is the commit's day and its hash, v2026.11.12-23be18e, unique and traceable; the
-# title is the tag; the notes are the commit's whole message, which is the sprint's own record of
-# the change. On a push, a tag that already exists is left alone. A run by hand on a released commit makes
-# a second release of it with the run's number on the tag, v2026.11.12-23be18e-r12, so that an archive that
-# failed on Zenodo's side can be retried without a commit made for nothing; added 2026-11-12 after four
-# releases failed there with "401 Bad credentials" while its linked account's token was dead.
+# the site a reader sees and nothing else; the binding and the package do not release. The tag is the
+# commit's day and its hash, v2026.11.12-23be18e, unique and traceable; the title is the tag; the notes
+# are the commit's whole message, which is the sprint's own record of the change. On a push, a tag that
+# already exists is left alone. A run by hand on a released commit makes a second release of it with the
+# run's number on the tag, v2026.11.12-23be18e-r12, so that an archive that failed on Zenodo's side can
+# be retried without a commit made for nothing; added 2026-11-12 after four releases failed there with
+# "401 Bad credentials" while its linked account's token was dead.
 on:
   push:
     branches: [main]
     paths:
-      - 'library/.public/**'
-      - '!library/.public/.binding/**'
-      - '!library/.public/package/**'
-      - '!library/.public/.lib/**'
+      - 'library/.public/.public/**'
   workflow_dispatch:
 
 permissions:

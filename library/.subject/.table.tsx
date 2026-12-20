@@ -1,5 +1,6 @@
-import { Chapter, Content, Heading, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
-import { TableOfContents } from '../.reference/4-the-faces~code.tsx';
+import { Content, Heading, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
+import { Chapter } from '../reference/1-on-chapters~code.tsx';
+import { TableOfContents } from '../reference/1.1-on-contents~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -11,71 +12,50 @@ export const chapter = () => (
             <Heading>Contents</Heading>
             <Paragraph>
                 <Word>
-                    <Content>$[[ ./Our Team ]]</Content>
+                    <Content>$[[ .Doug ]]( ./Public Identity )</Content>
                 </Word> <Word>
-                    <Content>[[ ▷ ]]( Our Team )**</Content>
+                    <Content>[[ ▷ ]]( Public Identity )**</Content>
                 </Word>
             </Paragraph>
             <Paragraph>
                 <Word>
-                    <Content>$[[ ./Dictionary ]]</Content>
+                    <Content>$[[ The .Public Reference Manual ]]( ./Public Reference Manual )</Content>
                 </Word> <Word>
-                    <Content>[[ ▷ ]]( Dictionary )**</Content>
+                    <Content>[[ ▷ ]]( Public Reference Manual )**</Content>
                 </Word>
             </Paragraph>
             <Paragraph>
                 <Word>
-                    <Content>$[[ ./Chemistry ]]</Content>
+                    <Content>$[[ The .Public Project ]]( ./Public Project )</Content>
+                </Word> <Word>
+                    <Content>[[ ▷ ]]( Public Project )**</Content>
+                </Word>
+            </Paragraph>
+            <Paragraph>
+                <Word>
+                    <Content>$[[ The .Public Designs ]]( ./Public Designs )</Content>
+                </Word> <Word>
+                    <Content>[[ ▷ ]]( Public Designs )**</Content>
+                </Word>
+            </Paragraph>
+            <Paragraph>
+                <Word>
+                    <Content>$[[ Inexplicable .Publication ]]( ./Public )</Content>
+                </Word> <Word>
+                    <Content>[[ ▷ ]]( Public )**</Content>
+                </Word>
+            </Paragraph>
+            <Paragraph>
+                <Word>
+                    <Content>$[[ Inexplicably $Reactive ]]( ./Chemistry )</Content>
                 </Word> <Word>
                     <Content>[[ ▷ ]]( Chemistry )**</Content>
                 </Word>
             </Paragraph>
             <Paragraph>
-                <Word>
-                    <Content>$[[ Subjective Mathematics ]]( ./Our Math )</Content>
-                </Word> <Word>
-                    <Content>[[ ▷ ]]( Our Math )**</Content>
-                </Word>
-            </Paragraph>
-            <Paragraph>
-                <Word>
-                    <Content>$[[ ./Neuroscience ]]</Content>
-                </Word> <Word>
-                    <Content>[[ ▷ ]]( Neuroscience )**</Content>
-                </Word>
-            </Paragraph>
-            <Paragraph>
-                <Word>
-                    <Content>$[[ ./Philosophy ]]</Content>
-                </Word> <Word>
-                    <Content>[[ ▷ ]]( Philosophy )**</Content>
-                </Word>
-            </Paragraph>
-            <Paragraph>
-                <Word>
-                    <Content>$[[ ./Physics ]]</Content>
-                </Word> <Word>
-                    <Content>[[ ▷ ]]( Physics )**</Content>
-                </Word>
-            </Paragraph>
-            <Paragraph>
-                <Word>
-                    <Content>$[[ Subjective Reference ]]( ./Our Reference )</Content>
-                </Word> <Word>
-                    <Content>[[ ▷ ]]( Our Reference )**</Content>
-                </Word>
-            </Paragraph>
-            <Paragraph>
-                <Word>
-                    <Content>$[[ ./The Design ]]</Content>
-                </Word> <Word>
-                    <Content>[[ ▷ ]]( The Design )**</Content>
-                </Word>
-            </Paragraph>
-            <Paragraph>
                 <Parenthetical />
                 <Word>
-                    <Content>$[[ Our Library ]]</Content>
+                    <Content>$[[ Public Library ]]</Content>
                 </Word>
                 <Word>
                     <Content>$[[ ./Synopsis ]]</Content>

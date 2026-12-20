@@ -1,13 +1,17 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../opened';
-import $Book from '../../../../.design/.book';
-import { chapter as Cover } from '../../../../.design/.cover';
-import { chapter as Synopsis } from '../../../../.design/.synopsis';
-import { chapter as Table } from '../../../../.design/.table';
-import { chapter as TheTopPage1 } from '../../../../.design/1-the-top-page';
-import { chapter as TheManualsPage2 } from '../../../../.design/2-the-manuals-page';
-import { chapter as TheProjectsPage3 } from '../../../../.design/3-the-projects-page';
-import { chapter as TheSketchsTools4 } from '../../../../.design/4-the-sketchs-tools';
+import $Book from '../../../../design/.book';
+import { chapter as Cover } from '../../../../design/.cover';
+import { chapter as Synopsis } from '../../../../design/.synopsis';
+import { chapter as Table } from '../../../../design/.table';
+import { chapter as Books } from '../../../../design/1.1-books';
+import { chapter as Designs } from '../../../../design/1.2-designs';
+import { chapter as Manuals } from '../../../../design/1.3-manuals';
+import { chapter as Libraries } from '../../../../design/1.4-libraries';
+import { chapter as Biographies } from '../../../../design/1.5-biographies';
+import { chapter as TheToolsOfThisBooko1 } from '../../../../design/o1-the-tools-of-this-book';
+import { chapter as TheTestsOfThisBooko2 } from '../../../../design/o2-the-tests-of-this-book';
+import { chapter as TheTemplateOfThisBooko3 } from '../../../../design/o3-the-template-of-this-book';
 
 const Book = $($Book);
 
@@ -16,10 +20,14 @@ export const book = () => (
         {Cover()}
         {Synopsis()}
         {Table()}
-        {TheTopPage1()}
-        {TheManualsPage2()}
-        {TheProjectsPage3()}
-        {TheSketchsTools4()}
+        {Books()}
+        {Designs()}
+        {Manuals()}
+        {Libraries()}
+        {Biographies()}
+        {TheToolsOfThisBooko1()}
+        {TheTestsOfThisBooko2()}
+        {TheTemplateOfThisBooko3()}
     </Book>
 );
 

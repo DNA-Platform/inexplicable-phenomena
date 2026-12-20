@@ -44,13 +44,19 @@ export type Manifest = {
     written: string[];
     rendered: string[];
     bundled: string[];
+    // WHAT A BIND PLACES IN THE FACE BESIDES ITS PAGES AND ITS BUNDLE: the sheets its pages link and the
+    // files copied beside a book's pages. Unrecorded until 2026-12-14, so neither was ever removed.
+    placed: string[];
+    // THE FACE THESE RECORDS WERE WRITTEN TO, from the library's root, so a bind whose face has moved
+    // knows where the last site stands. A record without one was written when the face was the host.
+    face?: string;
     pages: Record<string, Page>;
     chunks: Record<string, Chunk>;
     shared?: Shared;
     app?: App;
 };
 
-const empty = (): Manifest => ({ assembled: [], written: [], rendered: [], bundled: [], pages: {}, chunks: {} });
+const empty = (): Manifest => ({ assembled: [], written: [], rendered: [], bundled: [], placed: [], pages: {}, chunks: {} });
 
 export const manifest = {
     at: (binding: string): string => join(binding, '.manifest.json'),
@@ -71,9 +77,5 @@ export const manifest = {
         const current: Manifest = { ...parts };
         writeFileSync(manifest.at(binding), JSON.stringify(current, null, 2) + '\n', 'utf8');
         return current;
-    },
-
-    all(one: Manifest): string[] {
-        return [...one.assembled, ...one.written, ...one.rendered, ...one.bundled];
     },
 };

@@ -12,6 +12,7 @@ export type Entry = {
     folder: string;
     digest: string;
     walked: number;
+    tested?: string;
 };
 
 export type Graph = { books: Entry[] };

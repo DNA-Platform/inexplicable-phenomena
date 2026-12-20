@@ -1,0 +1,2032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactives, a design</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style data-part="theme">
+:root {
+    --font: Georgia, 'Times New Roman', serif;
+    --code-font: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    --size: 15px;
+    --paper: #ffffff;
+    --pencil-grey: #303030;
+    --dougs-tiffany-blue: #81d8d0;
+    --dougs-opalescent-turquoise: #64d2d2;
+    --dougs-opalescent-ice: #c8f4fb;
+    --dougs-opalescent-mint: #c1f5e8;
+    --dougs-opalescent-sky: #d4eef8;
+    --dougs-opalescent-lilac: #e2d7fd;
+    --dougs-opalescent-rose: #f2d4f0;
+    --dougs-opalescent-honey: #feefc9;
+    --dougs-highlighter-blue: oklch(from var(--dougs-tiffany-blue) calc(1 - (1 - l) * .42) calc(c * .55) h);
+    --dougs-annotation-light-blue: oklch(from var(--dougs-tiffany-blue) calc(1 - (1 - l) * .55) calc(c * .45) h);
+    --dougs-annotation-blue: color-mix(in oklch, oklch(.294 .028 222.6) 72%, var(--dougs-tiffany-blue));
+    --visual-studio-code-red: #f75c66;
+    --visual-studio-code-red-light: oklch(from var(--visual-studio-code-red) calc(l - .1) calc(c * 1.16) h);
+    --lamplight-brass: #d8c48e;
+    --ink: color-mix(in oklch, var(--pencil-grey), var(--dougs-tiffany-blue) 7%);
+    --highlighted-font-blue: rgb(from var(--ink) calc(r * 196 / 255) calc(g * 241 / 255) calc(b * 236 / 255));
+    --slate: #3b4a55;
+    --link: #1f4e79;
+    --holding-teal: #1f8a80;
+    --type-honey: #8a5a0b;
+    --manual-plum: #8e3f7f;
+    --kind-violet: #5a4fa8;
+    --tint: color-mix(in oklch, var(--paper), var(--dougs-tiffany-blue) 3.5%);
+    --pale-tint: color-mix(in oklch, var(--paper), var(--dougs-tiffany-blue) .875%);
+    --hairline: color-mix(in srgb, var(--ink) 30%, var(--paper));
+    --faint: color-mix(in srgb, var(--ink) 16%, var(--paper));
+    --quiet: color-mix(in srgb, var(--ink) 68%, var(--paper));
+    --ground: var(--paper);
+    --line: color-mix(in srgb, var(--ink) 70%, var(--paper));
+    --pointed: var(--ink);
+    --depth: .58;
+    --night: oklch(.294 .028 222.6);
+    --dusk: oklch(.334 .03 219.3);
+    --dusk-top: oklch(.414 .026 219.3);
+    --bar-line: oklch(.472 .042 183.1);
+    --glow: #d6e1e3;
+    --dim: oklch(.508 .053 170.2);
+    --brass: #d8c48e;
+    --keyword: #8ad7ff;
+    --string: #ffd48a;
+    --name: #9be3d6;
+    --arrive: .09s;
+    --linger: .4s;
+}
+.night {
+    --ground: var(--night);
+    --line: color-mix(in oklch, var(--glow) 72%, var(--night));
+    --pointed: white;
+    --depth: .84;
+    --faint: color-mix(in oklch, var(--glow) 18%, var(--night));
+    --quiet: color-mix(in oklch, var(--glow) 72%, var(--night));
+    background: var(--night);
+    color: var(--glow);
+}
+.day {
+    --ground: var(--paper);
+    --line: color-mix(in srgb, var(--ink) 70%, var(--paper));
+    --pointed: var(--ink);
+    --depth: .58;
+    --faint: color-mix(in srgb, var(--ink) 16%, var(--paper));
+    --quiet: color-mix(in srgb, var(--ink) 68%, var(--paper));
+    background: var(--paper);
+    color: var(--ink);
+}
+.night.pa-light, .pa-light-code .pd-illustrator {
+    --night: #f6f7f4;
+    --dusk: #eceee8;
+    --dusk-top: oklch(.952 .007 90);
+    --bar-line: oklch(.912 .027 90);
+    --glow: #2b363c;
+    --dim: oklch(.738 .033 88.3);
+    --brass: #5d4a16;
+    --keyword: #5a4fa8;
+    --string: #2f7f6e;
+    --name: #23407a;
+    --pointed: black;
+    --depth: .58;
+}
+</style>
+<style data-part="shell">
+* { box-sizing: border-box; }
+@font-face { font-family: 'Figure Mono'; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Regular.woff2') format('woff2'); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--size)/1.5 var(--font); }
+button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer; }
+h1, h2, h3, p, figure, pre { margin: 0; font-weight: 400; }
+[hidden] { display: none !important; }
+
+.pd-book { display: grid; grid-template-columns: 17rem minmax(0, 44rem) minmax(34rem, 1fr); align-items: start; min-height: 100vh; transition: grid-template-columns .25s ease; }
+.pd-book.pa-words-away { grid-template-columns: 17rem 0 minmax(34rem, 1fr); }
+.pd-book.pa-words-away > :is(.pd-running-head, .pd-page) { display: none; }
+
+.pd-running-head { grid-column: 2; display: flex; align-items: center; gap: 4px; min-height: 72px; margin-inline: 0; padding: 40px 24px 0; border-block-end: 1px solid var(--hairline); color: var(--quiet); font-size: 13px; line-height: 20px; letter-spacing: .08em; text-transform: uppercase; }
+.pd-running-head .pd-book-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pd-running-head .pd-mark { min-width: 16px; min-height: 20px; }
+.pd-running-head .pd-mark:first-child { margin-inline-start: -4px; }
+.pd-running-head .pd-mark:last-child { margin-inline-end: -3px; }
+
+.pd-navigator { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 40px; display: flex; flex-direction: column; height: calc(100vh - 60px); margin: 40px 32px 20px 0; overflow: hidden; border: 1px solid var(--hairline); border-inline-start: 0; background: var(--pale-tint); --ground: var(--pale-tint); color: color-mix(in srgb, var(--ink) 78%, var(--paper)); font-size: 13px; line-height: 22px; }
+.pd-pane { display: flex; flex-direction: column; min-height: 0; }
+.pd-pane > .pd-rows { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 10px 12px 14px 24px; }
+.pd-annotations > .pd-rows { padding-block: 6px 10px; }
+.pd-contents { flex: 0 1 auto; max-height: 60%; }
+.pd-annotations { flex: 1 1 0; }
+.pd-book.pa-swapped .pd-contents { order: 3; flex: 1 1 0; max-height: none; }
+.pd-book.pa-swapped .pd-divider { order: 2; }
+.pd-book.pa-swapped .pd-annotations { flex: 0 0 50%; }
+.pd-navigator[style*='--split'] > .pd-pane { flex: 1 1 0; max-height: none; }
+.pd-book:not(.pa-swapped) > .pd-navigator[style*='--split'] > .pd-contents, .pd-book.pa-swapped > .pd-navigator[style*='--split'] > .pd-annotations { flex: 0 0 calc(var(--split) * 100%); }
+.pd-catalogue-head { display: flex; flex: none; align-items: center; min-height: 33px; padding: 0 10px 0 24px; background: var(--tint); --ground: var(--tint); box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+.pd-catalogue-head .pd-label { flex: 1; color: color-mix(in srgb, var(--ink) 70%, var(--paper)); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.pd-catalogue-head .pd-mark { width: 13px; height: 22px; }
+.pd-catalogue-head .pd-interactives .pd-mark { width: 26px; height: 24px; }
+.pd-catalogue-head > .pd-swap { width: 16px; margin-inline: 6px -4px; }
+.pd-divider { flex: none; position: relative; height: 9px; cursor: row-resize; touch-action: none; }
+.pd-divider::before { content: ''; position: absolute; inset: 4px 0; height: 1px; background: color-mix(in srgb, var(--ink) 9%, var(--paper)); transition: background .15s ease; }
+.pd-divider::after { content: ''; position: absolute; inset-block-start: 3px; inset-inline-start: calc(50% - 14px); width: 28px; height: 3px; background: color-mix(in srgb, var(--ink) 32%, var(--paper)); opacity: 0; transition: opacity .15s ease; }
+.pd-divider:is(:hover, :focus-visible, :active)::before { background: color-mix(in srgb, var(--dougs-tiffany-blue) 65%, var(--paper)); }
+.pd-divider:is(:hover, :focus-visible, :active)::after { opacity: 1; }
+.pd-row { position: relative; display: flex; align-items: center; width: 100%; height: 22px; color: var(--ink); white-space: nowrap; }
+.pd-row > .pd-words { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pd-row .pd-mark { width: 16px; height: 22px; }
+.pd-row.pa-in { padding-inline-start: 9.6px; }
+button.pd-row.pa-in { --line: color-mix(in srgb, var(--ink) 45%, var(--paper)); }
+.pd-row.pa-group { padding-inline-start: 16px; }
+.pd-row.pa-group::before { content: ''; position: absolute; inset-block-start: 6px; inset-inline-start: 5px; width: 6px; height: 6px; border: solid color-mix(in srgb, var(--ink) 55%, var(--paper)); border-width: 0 1.2px 1.2px 0; transform: rotate(45deg); }
+.pd-row.pa-group.pa-closed::before { inset-block-start: 8px; inset-inline-start: 3px; transform: rotate(-45deg); }
+.pd-row.pa-group:hover::before { border-color: var(--ink); }
+.pd-row.pa-here::after { content: ''; position: absolute; inset: 0 auto 0 -24px; width: 2px; background: var(--link); }
+.pd-row.pa-nothing { color: color-mix(in srgb, var(--ink) 55%, var(--paper)); font-style: italic; }
+button.pd-row:hover, .pd-row > button:hover { color: var(--link); }
+button.pd-row:focus-visible, .pd-row > button:focus-visible { outline: 0; color: var(--link); }
+
+.pd-page { grid-column: 2; min-width: 0; padding: 10px 24px 96px; }
+.pd-title { display: flex; flex-wrap: wrap; align-items: baseline; margin-block-end: 20px; font-size: 22.5px; line-height: 33.75px; }
+.pa-subtitle { order: 1; flex-basis: 100%; margin-block-start: 6px; color: color-mix(in srgb, var(--slate) 82%, var(--paper)); font-size: 15px; font-style: italic; line-height: 21px; }
+.pd-heading { display: flex; align-items: center; margin-block: 34px 0; color: var(--slate); font-size: 17.25px; line-height: 1.5; }
+.pd-paragraph { margin-block: 20px; }
+.pd-figure { display: block; margin-block: 20px; }
+.pd-plate { position: relative; padding: 8px 14px 9px; overflow: hidden; }
+.pd-plate.day { box-shadow: inset 0 0 0 1px var(--hairline); }
+.pd-plate.night.pa-light { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); }
+.pd-plate.night.pa-light .day { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+.pa-near .pd-code { font-size: 15px; line-height: 24px; }
+.pd-plate-head { display: flex; align-items: center; justify-content: space-between; min-height: 22px; margin-block-end: 6px; color: var(--quiet); font-size: 12px; line-height: 22px; letter-spacing: .08em; text-transform: uppercase; }
+.pd-plate-head .pd-controls { display: flex; align-items: center; }
+.pd-plate-head .pd-controls .pd-mark { min-width: 22px; min-height: 22px; }
+.pd-caption { min-height: 18px; margin-block-start: 8px; color: var(--quiet); font-size: 12.5px; font-style: italic; line-height: 18px; text-align: center; }
+.pd-figure.pa-folded .pd-plate > :not(.pd-plate-head) { display: none; }
+.pd-figure.pa-folded .pd-plate { padding-block: 5px; }
+.pd-figure.pa-folded .pd-plate-head { margin: 0; }
+.pd-link { color: var(--link); text-decoration: none; }
+.pd-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.pd-noted { position: relative; }
+.pd-title.pd-noted, .pd-heading.pd-noted { position: relative; }
+:is(.pd-paragraph, .pd-figure).pd-noted::before, :is(.pd-paragraph, .pd-figure).pd-noted::after { content: ''; position: absolute; inset-block: 0; }
+:is(.pd-paragraph, .pd-figure).pd-noted::before { inset-inline-end: 100%; width: 24px; }
+:is(.pd-paragraph, .pd-figure).pd-noted::after { inset-inline-start: 100%; width: 34px; }
+.pd-interactives { display: flex; z-index: 2; pointer-events: none; }
+:is(.pd-paragraph, .pd-figure) > .pd-interactives { position: absolute; inset-block-start: -1px; inset-inline-start: calc(100% + 4px); flex-direction: column; width: 26px; }
+.pd-figure > .pd-interactives { inset-block-start: 0; }
+:is(.pd-title, .pd-heading) > .pd-interactives { align-self: center; margin-inline-start: 5px; }
+.pd-interactives > * { pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity calc(var(--arrive) * 2) ease var(--linger), visibility 0s linear calc(var(--linger) + var(--arrive) * 2); }
+.pd-interactives .pd-mark { width: 26px; height: 24px; }
+.pd-interactives .pd-pair .pd-mark { width: 13px; }
+.pd-noted:hover > .pd-interactives > *, .pd-interactives:focus-within > *, .pd-interactives > .pa-stays { opacity: 1; visibility: visible; transition: opacity var(--arrive) ease .06s, visibility 0s linear .06s; }
+.pd-page:has(.pd-noted:hover) .pd-noted:not(:hover) > .pd-interactives:not(:focus-within) > :not(.pa-stays) { transition: opacity 0s linear .06s, visibility 0s linear .06s; }
+.pd-pair { display: flex; }
+
+.pd-note { display: block; width: 100%; min-height: 3lh; max-height: min(45vh, 12lh); margin: 8px 0 0; padding: 8px 10px 10px; overflow-y: auto; border: 0; border-inline-start: 2px solid var(--dougs-tiffany-blue); border-radius: 0; background: var(--dougs-annotation-light-blue); color: #2b3231; font: 400 15px/21.75px var(--font); letter-spacing: 0; text-transform: none; resize: none; outline: 0; field-sizing: content; scrollbar-width: thin; }
+.pd-note::placeholder { color: color-mix(in srgb, #2b3231 45%, transparent); font-style: italic; }
+.pd-title > .pd-note { order: 2; }
+.pd-heading:has(> .pd-note:not([hidden])) { flex-wrap: wrap; }
+
+.pd-illustrator { grid-column: 3; grid-row: 1 / span 9; position: sticky; top: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; padding: 40px 32px 20px; background: var(--paper); }
+.pd-illustrator-bar { display: flex; align-items: center; height: 33px; padding-inline-end: 8px; background: linear-gradient(var(--dusk-top), var(--dusk)); border-block-end: 1px solid var(--bar-line); --ground: var(--dusk); }
+.pd-tab { display: flex; align-items: center; gap: 7px; height: 100%; padding: 0 14px; border-block-start: 2px solid transparent; color: color-mix(in oklch, var(--glow) 58%, var(--night)); font: 400 12.5px/1 var(--code-font); white-space: nowrap; }
+.pd-tab::before { content: '<>'; color: color-mix(in oklch, var(--glow) 45%, var(--night)); font-size: 10px; letter-spacing: -1px; }
+.pd-tab:hover { color: var(--glow); }
+.pd-tab[aria-pressed='true'] { border-color: var(--brass); background: var(--night); color: var(--glow); font-weight: 500; }
+.pd-tab[aria-pressed='true']::before { color: var(--brass); }
+.pd-illustrator-bar .pd-controls { display: flex; margin-inline-start: auto; }
+.pd-illustrator-bar .pd-mark { min-width: 28px; min-height: 30px; }
+.pd-illustrations { min-height: 0; overflow: auto; background: var(--night); scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.pd-illustrations:hover { scrollbar-color: color-mix(in oklch, var(--glow) 30%, transparent) transparent; }
+.pd-illustration { padding: 20px 24px 28px; }
+.pd-caps { margin: 22px 0 8px; color: var(--quiet); font-size: 12px; line-height: 18px; letter-spacing: .1em; text-transform: uppercase; }
+.pd-code { margin: 0; color: color-mix(in oklch, var(--glow) 62%, var(--night)); font: 400 12.5px/20px 'Figure Mono', 'Cascadia Mono', Consolas, monospace; white-space: pre-wrap; tab-size: 4; font-variant-ligatures: none; }
+.pd-code :is(b, i) { font-style: normal; font-weight: 400; }
+.pd-code .name { color: var(--name); }
+.pd-code .keyword { color: var(--keyword); }
+.pd-code .string { color: var(--string); }
+.pd-code .bright { color: var(--glow); }
+.pd-code .brass { color: var(--brass); }
+
+.pd-book.pa-alone { display: block; }
+.pd-book.pa-alone > :not(.pd-illustrator) { display: none; }
+.pd-book.pa-alone > .pd-illustrator { padding: 0; }
+
+@media (width <= 75rem) {
+    .pd-book, .pd-book.pa-words-away { grid-template-columns: 13rem minmax(0, 44rem); }
+    .pd-book.pa-words-away > :is(.pd-running-head, .pd-page) { display: revert; }
+    .pd-book.pa-words-away > .pd-running-head { display: flex; }
+    .pd-running-head { padding-inline: 24px 36px; }
+    .pd-page { padding: 10px 36px 24px 24px; }
+    .pd-navigator { margin-inline-end: 16px; }
+    .pd-illustrator { grid-column: 2; grid-row: auto; position: static; height: auto; padding: 0 36px 40px 24px; }
+    .pd-illustrations { max-height: none; }
+}
+@media (width <= 40rem) {
+    .pd-book, .pd-book.pa-words-away { display: block; }
+    .pd-running-head { min-height: 52px; padding: 20px 34px 0 12px; }
+    .pa-in-a-phone > .pd-running-head { min-height: 84px; padding-block-start: 52px; }
+    .pd-navigator { position: static; height: auto; margin: 0; border: 0; border-block-end: 1px solid var(--hairline); }
+    .pd-navigator .pd-catalogue-head { padding-inline-start: 12px; }
+    .pd-pane > .pd-rows { padding: 8px 12px; }
+    .pd-pane, .pd-book.pa-swapped .pd-pane { flex: none; max-height: none; }
+    .pd-row.pa-here::after { inset-inline-start: -12px; }
+    .pd-page { padding: 10px 34px 20px 12px; }
+    .pd-plate { padding-inline: 12px; }
+    :is(.pd-title, .pd-heading) > .pd-interactives { position: absolute; inset-block-end: 0; inset-inline-end: -8px; }
+    :is(.pd-title, .pd-heading):hover > .pd-interactives { background: var(--paper); }
+    .pd-title > .pd-interactives { inset-block: 5px auto; }
+    .pd-illustrator { padding: 0 0 24px; }
+    .pd-illustration { padding: 16px 14px 24px; }
+}
+</style>
+<style data-part="marks">
+.pd-mark { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; color: inherit; text-decoration: none; touch-action: none; }
+.pd-drawn { display: block; overflow: visible; }
+.pd-drawn .line { fill: none; stroke: var(--stroke, var(--line)); stroke-miterlimit: 10; transition: stroke .12s ease; }
+.pd-drawn .wash { fill: var(--on); opacity: 0; transition: opacity .12s ease; }
+button.pd-mark:is(:hover, :focus-visible) .wash { opacity: .42; }
+button.pd-mark:active .wash { opacity: 1; }
+button.pd-mark:is(:hover, :focus-visible) { --line: var(--pointed); outline: 0; }
+.pd-mark.pa-moves .wash { display: none; }
+:is(button, a).pd-mark.pa-moves:is(:hover, :focus-visible), .pd-mark.pa-coloured { --stroke: var(--deep); }
+.pd-tip { position: absolute; z-index: 6; inset-block-end: calc(100% + 5px); inset-inline-start: 50%; padding: 3px 8px 4px; border: 1px solid color-mix(in srgb, #303030 30%, #fff); background: #fff; color: #303838; font: 400 12px/1.35 var(--font); letter-spacing: 0; text-transform: none; white-space: nowrap; box-shadow: 0 8px 18px -10px rgb(0 0 0 / .4); opacity: 0; pointer-events: none; transform: translateX(-50%); transition: opacity .1s ease; }
+.pd-mark:is(:hover, :focus-visible) > .pd-tip { opacity: 1; transition-delay: .5s; }
+:is(.pd-paragraph, .pd-figure) > .pd-interactives .pd-tip { inset-block: auto; inset-block-start: 50%; inset-inline-start: calc(100% + 6px); transform: translateY(-50%); }
+:is(.pd-running-head, .pd-catalogue-head, .pd-title, .pd-heading, .pd-illustrator-bar, .pd-plate-head) .pd-tip { inset-block: calc(100% + 5px) auto; }
+:is(.pd-running-head, .pd-catalogue-head, .pd-illustrator-bar, .pd-plate-head) .pd-tip { inset-inline: auto 0; transform: none; }
+.pd-running-head .pd-mark:first-child .pd-tip { inset-inline: 0 auto; }
+@media (width <= 75rem) {
+    :is(.pd-paragraph, .pd-figure) > .pd-interactives .pd-tip { inset-inline: auto calc(100% + 6px); }
+}
+</style>
+<style data-part="reading">
+::highlight(kept) { color: rgb(from color-mix(in oklch, #303030, #81d8d0 7%) calc(r * 196 / 255) calc(g * 241 / 255) calc(b * 236 / 255)); background-color: oklch(from #81d8d0 calc(1 - (1 - l) * .42) calc(c * .55) h); }
+::selection { color: rgb(from color-mix(in oklch, #303030, #81d8d0 7%) calc(r * 196 / 255) calc(g * 241 / 255) calc(b * 236 / 255)); background: oklch(from #81d8d0 calc(1 - (1 - l) * .42) calc(c * .55) h); }
+.pd-summary { display: none; }
+.pd-paragraph.pa-summed > .pd-words { color: var(--faint); }
+.pd-paragraph.pa-summed > .pd-summary { display: block; position: absolute; inset-block-start: 0; inset-inline: 0; }
+.pd-paragraph.pa-summed > .pd-summary > span { padding: 2px 0 3px; background: var(--dougs-opalescent-honey); box-shadow: -6px 0 0 var(--dougs-opalescent-honey), 6px 0 0 var(--dougs-opalescent-honey); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.pa-focused .pd-paragraph .pd-sentence { color: color-mix(in srgb, var(--ink) 30%, var(--paper)); transition: color .12s ease; }
+.pa-focused .pd-paragraph .pd-sentence:hover, .pa-focused .pd-paragraph:not(:hover) .pd-sentence:first-child { color: var(--ink); }
+.pa-away { display: none !important; }
+@media (width <= 75rem) { .pa-wide { display: none !important; } }
+</style>
+<style data-part="miniatures">
+.pd-sheet { position: relative; min-height: 92px; padding: 10px 34px 6px 12px; font-size: 12.5px; line-height: 18px; overflow: hidden; }
+.pd-sheet > .pd-mark, .pd-sheet > .pd-pair { position: absolute; inset-block-start: 4px; inset-inline-end: 5px; }
+.pd-sheet .pd-mark { width: 24px; height: 22px; }
+.pa-near .pd-sheet > .pd-mark { width: 30px; height: 30px; }
+.pd-sheet:has(> .pd-row) { padding-inline-start: 6px; }
+.pd-bar { height: 4px; margin-block-end: 7px; border-radius: 2px; background: var(--faint); }
+.pd-bar.pa-dark { background: color-mix(in srgb, var(--ink) 50%, var(--paper)); }
+.pd-band { height: 30px; margin-block-end: 7px; overflow: hidden; background: var(--night); transition: height .22s ease, margin .22s ease; }
+.pd-band.pa-folded { height: 2px; }
+.pd-slip { height: 0; overflow: hidden; background: var(--dougs-annotation-light-blue); box-shadow: inset 2px 0 0 var(--dougs-tiffany-blue); color: #2b3231; font-size: 13px; line-height: 20px; transition: height .2s ease, margin .2s ease; }
+.pd-slip > span { display: block; padding: 3px 10px 0 12px; white-space: nowrap; }
+.pd-slip.pa-open { height: 26px; margin-block-end: 7px; }
+.pd-brief { position: absolute; inset: 26px 34px auto 12px; opacity: 0; transition: opacity .12s ease; }
+.pd-brief > span { padding: 2px 0 3px; background: var(--dougs-opalescent-honey); box-shadow: -5px 0 0 var(--dougs-opalescent-honey), 5px 0 0 var(--dougs-opalescent-honey); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.pd-long { transition: opacity .12s ease; }
+.pa-brief > .pd-long { opacity: .25; }
+.pa-brief > .pd-brief { opacity: 1; }
+.pd-sheet .pd-row { height: 24px; margin-inline-start: -4px; }
+.pd-sheet .pd-row .pd-mark { width: 20px; }
+.pa-near .pd-sheet .pd-row .pd-mark { width: 30px; }
+.pd-drag { touch-action: none; cursor: text; user-select: none; -webkit-user-select: none; }
+.pd-drag > span { padding: 2px 0 3px; }
+.pd-drag > .pa-lit { background: var(--dougs-highlighter-blue); }
+.pd-small { position: relative; width: min(100%, 360px); margin-inline: auto; padding: 12px 20px 11px; font-size: 13px; line-height: 19px; }
+.pd-small h3 { font-size: 15px; line-height: 22px; margin-block-end: 5px; }
+.pd-small .pd-band { height: 34px; margin-block-end: 7px; }
+.pd-small .pd-band.pa-folded { height: 2px; }
+.pd-ribbon { position: absolute; inset-block-start: 0; inset-inline-end: 16px; width: 15px; height: 0; background: var(--dougs-tiffany-blue); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%); transition: height .22s ease; }
+.pd-ribbon.pa-open { height: 24px; }
+.pd-small .pd-long { transition: color .15s ease; }
+.pd-small .pd-long > span { transition: color .15s ease; }
+.pd-small.pa-focused .pd-long > span:not(:first-child) { color: color-mix(in srgb, var(--ink) 28%, var(--paper)); }
+.pd-small .pd-lit { transition: background .15s ease; }
+.pd-small .pd-lit.pa-lit { background: var(--dougs-highlighter-blue); }
+.pd-small .pd-said { position: relative; }
+.pd-small .pd-brief { inset: 0 0 auto; }
+</style>
+<style data-part="screen">
+html.pa-screen { scrollbar-gutter: auto; }
+html.pa-screen body { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; width: 100vw; height: 100vh; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="pd-book">
+    <header class="pd-running-head"></header>
+    <nav class="pd-navigator">
+        <div class="pd-pane pd-contents"></div>
+        <div class="pd-divider" role="separator" aria-label="how the Navigator is shared"></div>
+        <div class="pd-pane pd-annotations"></div>
+    </nav>
+    <main class="pd-page">
+        <article class="pd-chapter" data-chapter="icons">
+            <h1 class="pd-title">Icons<span class="pa-subtitle">A Square, a Triangle and a Line</span></h1>
+            <figure class="pd-figure" data-figure="set" data-name="The Set"></figure>
+            <p class="pd-paragraph" data-summary="The outline says what it is, and the inside says how it is.">The outline says what an interactive is. The inside says how it is: empty when it's off, colored when it's on. So nothing needs a second mark to say it was pressed.</p>
+            <h2 class="pd-heading">What They Are Made Of</h2>
+            <figure class="pd-figure" data-figure="parts" data-name="The Parts"></figure>
+            <p class="pd-paragraph" data-summary="Three parts, one size, one thin line.">Every icon is made from three parts. They are all one size and drawn with one thin line, so a list of them is as quiet as a line of text. <span class="ink" data-ink="shown" data-part="triangle">Triangles</span> that move you somewhere are always hollow, because moving never stays on.</p>
+        </article>
+        <article class="pd-chapter" data-chapter="interactions">
+            <h1 class="pd-title">Interactions<span class="pa-subtitle">Press, Hold, Point, Drag and Turn</span></h1>
+            <figure class="pd-figure" data-figure="ways" data-name="Six Ways"></figure>
+            <p class="pd-paragraph" data-summary="Six ways, and every one can be undone.">There are six ways to use an interactive, and every one of them can be undone. A press stays until you press again. A hold lasts only as long as you hold it.</p>
+            <h2 class="pd-heading">How Long They Stay</h2>
+            <figure class="pd-figure" data-figure="arrival" data-name="In Fast, Out Slow"></figure>
+            <p class="pd-paragraph" data-summary="They come as you point and fade after you leave.">They arrive as soon as you point at a paragraph, and they take their time leaving. When you're only reading, the page is only words. The margins of this page follow whatever speed you choose above.</p>
+        </article>
+        <article class="pd-chapter" data-chapter="composition">
+            <h1 class="pd-title">Composition<span class="pa-subtitle">Small Parts, Put Together</span></h1>
+            <figure class="pd-figure" data-figure="layers" data-name="Three Layers"></figure>
+            <p class="pd-paragraph" data-summary="An icon is an outline, an inside and sometimes a sign.">An icon is an outline, an inside and sometimes a sign. Each layer changes without the others, so a new state never needs a new icon.</p>
+            <figure class="pd-figure" data-figure="lists" data-name="The Lists"></figure>
+            <p class="pd-paragraph" data-summary="A list is a few of its own, and the same four at the end.">A list is a few interactives of its own and the same four at the end, always in the same order. Press any of them to add it or take it out, and <span class="ink" data-ink="shown" data-lists="paragraph">this paragraph's margin</span> changes with it.</p>
+            <h2 class="pd-heading">All of Them at Once</h2>
+            <figure class="pd-figure" data-figure="together" data-name="Any of Them, Together"></figure>
+            <p class="pd-paragraph" data-summary="Each one changes only its own thing, so they all work together.">Each interactive changes only its own thing, so any of them can be on with any of the others, and the page still reads.</p>
+        </article>
+        <article class="pd-chapter" data-chapter="color">
+            <h1 class="pd-title">Color<span class="pa-subtitle">What a Color Says</span></h1>
+            <figure class="pd-figure" data-figure="words" data-name="Color in the Words"></figure>
+            <p class="pd-paragraph" data-summary="The font stays the same, and only the color speaks.">The words keep the same font, the same size and the same weight. Only their color changes, and only when a word does something more than be read.</p>
+            <h2 class="pd-heading">The Same Colors on the Icons</h2>
+            <figure class="pd-figure" data-figure="wear" data-name="What the Icons Wear"></figure>
+            <p class="pd-paragraph" data-summary="A color means the same thing in a word and on an icon.">A color means the same thing in a word and on an icon. What you leave behind is Tiffany, a closer look is honey, and red is always about to go. Choose a row and the whole page wears it.</p>
+            <h2 class="pd-heading">Two Colors Seen as One</h2>
+            <figure class="pd-figure" data-figure="metamers" data-name="The Metamers"></figure>
+            <p class="pd-paragraph" data-summary="To look the same in two places, a color has to be two colors.">To look the same in two places, a color has to be two colors. A thin line loses its color on the way to your eye, and a dark page changes whatever is set on it. So these colors come in pairs, and each half is made for its own place.</p>
+        </article>
+        <article class="pd-chapter" data-chapter="examples">
+            <h1 class="pd-title">Examples<span class="pa-subtitle">Four Things a Reader Does</span></h1>
+            <figure class="pd-figure" data-figure="place" data-name="Keep Your Place"></figure>
+            <figure class="pd-figure" data-figure="less" data-name="Read Less"></figure>
+            <p class="pd-paragraph" data-summary="Try the same things on this page.">You can do the same things on this page. Point at any paragraph or figure, or drag across some words, and what you leave is listed beneath the contents.</p>
+            <figure class="pd-figure" data-figure="mind" data-name="Change Your Mind"></figure>
+            <figure class="pd-figure" data-figure="room" data-name="Make Room"></figure>
+            <p class="pd-paragraph" data-summary="Nothing is lost: everything can be put back.">Nothing here is ever lost. Undo takes back one step, and reset takes back this paragraph, then everything, and then puts it all back.</p>
+        </article>
+    </main>
+    <aside class="pd-illustrator night">
+        <div class="pd-illustrator-bar"></div>
+        <div class="pd-illustrations"></div>
+    </aside>
+</div>
+<script type="application/json" id="design">
+{
+    "name": "Interactives design",
+    "title": "Interactives",
+    "home": "../public-designs/#books",
+    "homeName": "The .Public Designs",
+    "begins": {
+        "bookmark": "icons/the-set",
+        "highlights": [
+            {
+                "writing": "icons/the-outline-says-what-an",
+                "from": 0,
+                "to": 41,
+                "text": "The outline says what an interactive is."
+            }
+        ]
+    }
+}
+</script>
+<script data-part="core">
+const make = (tag, className = '', ...children) => {
+    const one = document.createElement(tag);
+    if (className !== '') one.className = className;
+    if (tag === 'button') one.type = 'button';
+    one.append(...children.flat().filter(child => child !== null && child !== undefined));
+    return one;
+};
+const stored = (name, empty) => {
+    try { return { ...empty, ...JSON.parse(localStorage.getItem(name) ?? '{}') }; } catch { return { ...empty }; }
+};
+const design = {
+    ...JSON.parse(document.getElementById('design').textContent),
+    shapes: {},
+    interactives: [],
+    colours: {},
+    tools: {},
+    lists: { title: ['note'], section: ['note'], figure: ['note'], paragraph: ['note'], annotation: [] },
+    figures: {},
+    illustrations: [],
+    updates: [],
+    live(element, update) {
+        this.updates.push({ element, update, seen: false });
+        update();
+        return element;
+    },
+    refresh() {
+        const before = new Set(this.updates);
+        for (const one of before) {
+            if (one.element.isConnected) one.seen = true;
+            if (one.seen && !one.element.isConnected) one.gone = true;
+            else one.update();
+        }
+        for (const one of this.updates) if (!before.has(one)) one.update();
+        this.updates = this.updates.filter(one => !one.gone);
+    },
+};
+design.slug = design.name.toLowerCase().replace(/\W+/gu, '-');
+design.settings = stored(`${design.slug}-settings`, design.settings);
+design.set = changes => {
+    Object.assign(design.settings, changes);
+    localStorage.setItem(`${design.slug}-settings`, JSON.stringify(design.settings));
+    design.refresh();
+};
+
+const places = () => Object.entries(stored('design-notes', {})).filter(([place]) => place.startsWith(`${design.name} / `));
+const kept = {
+    empty: { bookmark: '', folded: [], highlights: [], notes: {}, shown: true, focused: false, reading: true },
+    steps: [],
+    at: 0,
+    typing: '',
+    get now() { return this.steps[this.at]; },
+    change(changes, typing = '') {
+        const next = { ...this.now, ...changes };
+        if (typing !== '' && typing === this.typing) this.steps[this.at] = next;
+        else this.steps = [...this.steps.slice(0, this.at + 1), next];
+        this.at = this.steps.length - 1;
+        this.typing = typing;
+        this.write();
+    },
+    go(by) {
+        this.at = (this.at + by + this.steps.length) % this.steps.length;
+        this.typing = '';
+        this.write();
+    },
+    write() {
+        const notes = stored('design-notes', {});
+        for (const [place] of places()) delete notes[place];
+        localStorage.setItem('design-notes', JSON.stringify({ ...notes, ...this.now.notes }));
+        const { notes: written, ...rest } = this.now;
+        localStorage.setItem(`${design.slug}-kept`, JSON.stringify(rest));
+        design.refresh();
+    },
+};
+kept.steps = [{ ...stored(`${design.slug}-kept`, { ...kept.empty, ...design.begins }), notes: Object.fromEntries(places()) }];
+</script>
+<script data-part="canon">
+design.interactives = [
+    { id: 'bookmark', name: 'Bookmark', says: 'Keeps your place.', states: 2, words: ['Not kept', 'Your place is kept'], fits: ['title', 'section', 'figure', 'paragraph'] },
+    { id: 'note', name: 'Note', says: 'Opens a note, and shows that one is written.', states: 3, fills: [0, 0, 1], words: ['Closed', 'Open', 'Written'], fits: ['title', 'section', 'figure', 'paragraph'] },
+    { id: 'highlight', name: 'Highlight', says: 'Drag across the words.', states: 2, words: ['Plain', 'Highlighted'], fits: ['paragraph'] },
+    { id: 'summary', name: 'Summary', says: 'Hold it to read the paragraph in a line.', states: 2, held: true, words: ['The paragraph', 'Its summary, while you hold'], fits: ['paragraph'] },
+    { id: 'fold', name: 'Fold', says: 'Puts a figure or a section away.', states: 2, words: ['Open', 'Folded'], fits: ['section', 'figure'] },
+    { id: 'figures', name: 'Fold the Figures', says: 'Puts every figure of the chapter away.', states: 2, words: ['All open', 'All folded'], fits: ['title'] },
+    { id: 'focus', name: 'Focus', says: 'Lights one sentence at a time.', states: 2, words: ['The whole page', 'One sentence'], fits: ['title'] },
+    { id: 'notes', name: 'All Notes', says: 'Shows or hides every note.', states: 2, words: ['Hidden', 'Shown'], fits: ['title', 'section', 'figure', 'paragraph'], shared: true },
+    { id: 'arrows', name: 'Arrows', says: 'Go back and on, and always go round.', states: 4, way: true, words: ['Back', 'Up', 'On', 'Down'], fits: ['title', 'section', 'figure', 'paragraph'], shared: true },
+    { id: 'reading', name: 'Interactive Reading', says: 'Turns all the others on or off.', states: 2, words: ['The others are off', 'The others are on'], fits: ['title', 'section', 'figure', 'paragraph'], shared: true },
+    { id: 'reset', name: 'Reset', says: 'Clears this, then everything, then puts it back.', states: 3, words: ['Nothing cleared', 'This is cleared', 'Everything is cleared'], fits: ['title', 'section', 'figure', 'paragraph'], shared: true },
+    { id: 'remove', name: 'Delete', says: 'What a mark turns into when you point at it in the list.', states: 2, words: ['At rest', 'About to go'], fits: ['annotation'] },
+    { id: 'light', name: 'Light', says: 'Puts the illustrations in the light.', states: 2, words: ['In the dark', 'In the light'], fits: ['illustration'] },
+    { id: 'size', name: 'Size', says: 'Shows the illustrations at their own size, or closer.', states: 2, words: ['Actual size', 'Zoomed in'], fits: ['illustration'] },
+    { id: 'out', name: 'Pop Out', says: 'Opens an illustration in a tab of its own.', states: 2, words: ['In the page', 'In its own tab'], fits: ['illustration'] },
+    { id: 'slide', name: 'Slide', says: 'Slides the Illustrator over the words.', states: 2, words: ['Beside the words', 'Over the words'], fits: ['illustration'] },
+];
+design.colours = {
+    tiffany: { name: "Doug's Tiffany Blue", token: '--dougs-tiffany-blue', value: 'var(--dougs-tiffany-blue)' },
+    highlighter: { name: "Doug's Highlighter Blue", token: '--dougs-highlighter-blue', value: 'var(--dougs-highlighter-blue)' },
+    turquoise: { name: 'Opalescent Turquoise', token: '--dougs-opalescent-turquoise', value: 'var(--dougs-opalescent-turquoise)' },
+    mint: { name: 'Opalescent Mint', token: '--dougs-opalescent-mint', value: 'var(--dougs-opalescent-mint)' },
+    ice: { name: 'Opalescent Ice', token: '--dougs-opalescent-ice', value: 'var(--dougs-opalescent-ice)' },
+    sky: { name: 'Opalescent Sky', token: '--dougs-opalescent-sky', value: 'var(--dougs-opalescent-sky)' },
+    lilac: { name: 'Opalescent Lilac', token: '--dougs-opalescent-lilac', value: 'var(--dougs-opalescent-lilac)' },
+    rose: { name: 'Opalescent Rose', token: '--dougs-opalescent-rose', value: 'var(--dougs-opalescent-rose)' },
+    honey: { name: 'Opalescent Honey', token: '--dougs-opalescent-honey', value: 'var(--dougs-opalescent-honey)' },
+    brass: { name: 'Lamplight Brass', token: '--lamplight-brass', value: 'var(--lamplight-brass)' },
+    pencil: { name: 'Pencil Grey', token: '--pencil-grey', value: 'color-mix(in srgb, var(--pointed) 30%, var(--ground))', line: 'var(--pointed)' },
+    red: { name: 'Visual Studio Code Red', token: '--visual-studio-code-red', value: 'color-mix(in srgb, var(--visual-studio-code-red) 28%, var(--ground))', line: 'var(--visual-studio-code-red)' },
+};
+design.meaning = { bookmark: 'tiffany', note: 'tiffany', highlight: 'highlighter', summary: 'honey', fold: 'sky', figures: 'sky', focus: 'honey', notes: 'tiffany', arrows: 'sky', reading: 'lilac', reset: 'lilac', remove: 'red', light: 'honey', size: 'honey', out: 'sky', slide: 'sky' };
+design.colourOf = id => design.meaning[id];
+const four = ['notes', 'arrows', 'reading', 'reset'];
+design.standard = {
+    title: ['note', 'figures', 'focus', ...four],
+    section: ['note', 'fold', ...four],
+    figure: ['bookmark', 'note', 'fold', ...four],
+    paragraph: ['note', 'highlight', 'summary', ...four],
+};
+design.lists = Object.fromEntries(Object.entries(design.standard).map(([kind, list]) => [kind, design.settings.lists?.[kind] ?? list]));
+</script>
+<script data-part="shapes">
+const square = n => `M.5 .5H${n - .5}V${n - .5}H.5Z`;
+const rect = (left, top, right, bottom) => `M${left} ${top}H${right}V${bottom}H${left}Z`;
+const third = n => Math.round((n - 1) / 3) + .5;
+const arrow = (n, way, size) => {
+    const c = n / 2;
+    const half = size / 2;
+    const points = {
+        left: [[c + half / 2, c - half], [c - half / 2, c], [c + half / 2, c + half]],
+        right: [[c - half / 2, c - half], [c + half / 2, c], [c - half / 2, c + half]],
+        up: [[c - half, c + half / 2], [c, c - half / 2], [c + half, c + half / 2]],
+        down: [[c - half, c - half / 2], [c, c + half / 2], [c + half, c - half / 2]],
+    }[way];
+    return `M${points.map(point => point.join(' ')).join('L')}`;
+};
+const even = size => Math.floor(size / 4) * 4;
+
+Object.assign(design.shapes, {
+    bookmark: [
+        n => { const path = `M.5 .5H${n - .5}V${n - .5}L${n / 2} ${n - .5 - third(n) + .5}L.5 ${n - .5}Z`; return { line: path, area: path }; },
+        n => { const path = `M.5 .5H${n - .5}V${n - .5}L${n / 2} ${n / 2}L.5 ${n - .5}Z`; return { line: path, area: path }; },
+        n => ({ line: `${square(n)}M${n / 2} .5L${n - .5} ${n / 2}`, area: `M${n / 2} .5H${n - .5}V${n / 2}Z` }),
+        n => { const a = third(n); const tab = `M${a} .5V${n - a}L${n / 2} ${n / 2}L${n - a} ${n - a}V.5`; return { line: `${square(n)}${tab}`, area: `${tab}Z` }; },
+        n => { const path = `M.5 .5H${n - .5}L.5 ${n - .5}Z`; return { line: path, area: path }; },
+    ],
+    note: [
+        (n, state) => ({ line: square(n), area: square(n), sign: state === 1 ? rect(3.5, 3.5, n - 3.5, n - 3.5) : '' }),
+        (n, state) => ({ line: square(n), area: state === 1 ? rect(.5, n / 2, n - .5, n - .5) : square(n), sign: state === 1 ? `M.5 ${n / 2}H${n - .5}` : '' }),
+        (n, state) => { const path = `M.5 .5H${n - .5}V${n - 3.5}H6.5L3.5 ${n - .5}V${n - 3.5}H.5Z`; return { line: path, area: path, sign: state === 1 ? `M3.5 ${third(n)}H${n - 3.5}` : '' }; },
+        (n, state) => { const path = `M.5 .5H${n - third(n)}L${n - .5} ${third(n)}V${n - .5}H.5Z`; return { line: path, area: path, sign: state === 1 ? rect(3.5, 5.5, n - 3.5, n - 3.5) : '' }; },
+    ],
+    highlight: [
+        n => ({ line: `${square(n)}M.5 ${n / 2}H${n - .5}`, area: rect(.5, n / 2, n - .5, n - .5) }),
+        n => { const path = `M${third(n)} .5H${n - .5}L${n - third(n)} ${n - .5}H.5Z`; return { line: path, area: path }; },
+        n => { const path = rect(.5, third(n), n - .5, n - third(n)); return { line: path, area: path }; },
+    ],
+    fold: [
+        (n, state) => ({ line: square(n), area: square(n), sign: `M3 ${n / 2}H${n - 3}${state === 1 ? `M${n / 2} 3V${n - 3}` : ''}` }),
+        (n, state) => state === 1 ? { line: rect(.5, .5, n - .5, n / 2), area: rect(.5, .5, n - .5, n / 2) } : { line: `${square(n)}M.5 ${n / 2}H${n - .5}`, area: square(n) },
+        (n, state) => ({ line: square(n), area: square(n), sign: `${arrow(n, state === 1 ? 'right' : 'down', even(n - 3))}Z` }),
+    ],
+    figures: [
+        n => ({ line: `${square(n)}M.5 ${n - third(n)}H${n - .5}`, area: rect(.5, .5, n - .5, n - third(n)) }),
+        n => { const path = `${rect(.5, .5, n - .5, n / 2 - 1)}${rect(.5, n / 2 + 1, n - .5, n - .5)}`; return { line: path, area: path }; },
+        (n, state) => ({ under: `M4.5 3.5V.5H${n - .5}V${n - 4.5}H${n - 3.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5), sign: `M3 ${n / 2 + 2}H${n - 7}${state === 1 ? `M${n / 2 - 2} 7V${n - 3}` : ''}` }),
+    ],
+    summary: [
+        n => { const path = `M.5 .5H${n - .5}V${n - third(n)}H${n / 2}V${n - .5}H.5Z`; return { line: path, area: path }; },
+        n => ({ line: `${square(n)}M.5 ${n / 2}H${n / 2}V${n - .5}`, area: rect(.5, n / 2, n / 2, n - .5) }),
+        n => ({ line: `M0 .5H${n}M0 ${n / 2}H${n}M0 ${n - .5}H${Math.ceil(n / 2)}`, area: rect(0, 0, n, n) }),
+        n => ({ line: `${square(n)}M3.5 ${third(n)}H${n - 3.5}M3.5 ${n - third(n)}H${n / 2}`, area: square(n) }),
+    ],
+    focus: [
+        n => ({ line: `${square(n)}M.5 ${third(n)}H${n - .5}M.5 ${n - third(n)}H${n - .5}`, area: rect(.5, third(n), n - .5, n - third(n)) }),
+        n => ({ line: `${rect(.5, third(n), n - .5, n - third(n))}M2.5 .5H${n - 2.5}M2.5 ${n - .5}H${n - 2.5}`, area: rect(.5, third(n), n - .5, n - third(n)) }),
+        n => ({ line: `${square(n)}${rect(third(n), third(n), n - third(n), n - third(n))}`, area: rect(third(n), third(n), n - third(n), n - third(n)) }),
+        n => { const a = third(n) - 1; const r = n - .5; return { line: `M${a} .5H.5V${a}M${n - a} .5H${r}V${a}M${a} ${r}H.5V${n - a}M${n - a} ${r}H${r}V${n - a}`, area: rect(third(n), third(n), n - third(n), n - third(n)) }; },
+    ],
+    notes: [
+        n => ({ under: `M4.5 3.5V.5H${n - .5}V${n - 4.5}H${n - 3.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5) }),
+        n => { const a = n / 2 - 1; const b = n / 2 + 1; const r = n - .5; const path = `${rect(.5, .5, a, a)}${rect(b, .5, r, a)}${rect(.5, b, a, r)}${rect(b, b, r, r)}`; return { line: path, area: path }; },
+        n => ({ line: `${square(n)}M${n / 2} .5V${n - .5}M.5 ${n / 2}H${n - .5}`, area: square(n) }),
+        n => ({ under: `M2.5 2.5H${n - 2.5}V${n - 2.5}M4.5 .5H${n - .5}V${n - 4.5}`, line: rect(.5, 4.5, n - 4.5, n - .5), area: rect(.5, 4.5, n - 4.5, n - .5) }),
+    ],
+    arrows: [
+        (n, state, way) => { const path = `${arrow(n, way, n - 1)}Z`; return { line: path, area: path }; },
+        (n, state, way) => { const path = `${arrow(n, way, even(n - 3))}Z`; return { line: path, area: path }; },
+        (n, state, way) => { const path = `${arrow(n, way, even(n - 3))}Z`; return { line: `${square(n)}${path}`, area: path }; },
+        (n, state, way) => ({ line: `${square(n)}${arrow(n, way, even(n - 3))}`, area: square(n) }),
+        (n, state, way) => {
+            const c = n / 2;
+            const r = n - .5;
+            const path = { left: `M${r} .5L.5 ${c}L${r} ${r}`, right: `M.5 .5L${r} ${c}L.5 ${r}`, up: `M.5 ${r}L${c} .5L${r} ${r}`, down: `M.5 .5L${c} ${r}L${r} .5` }[way];
+            return { line: `${square(n)}${path}`, area: `${path}Z` };
+        },
+    ],
+    reading: [
+        n => ({ line: `${square(n)}M.5 ${n - .5}L${n - .5} .5`, area: `M.5 .5H${n - .5}L.5 ${n - .5}Z` }),
+        n => ({ line: `${square(n)}M${n / 2} .5V${n - .5}`, area: rect(.5, .5, n / 2, n - .5) }),
+        n => { const path = `M${n / 2} .5L${n - .5} ${n / 2}L${n / 2} ${n - .5}L.5 ${n / 2}Z`; return { line: `${square(n)}${path}`, area: path }; },
+        n => { const path = `M${n / 2} .5L${n - .5} ${n / 2}L${n / 2} ${n - .5}L.5 ${n / 2}Z`; return { line: path, area: path }; },
+        n => ({ line: `${square(n)}${rect(3.5, 3.5, n - 3.5, n - 3.5)}`, area: `${square(n)}${rect(3.5, 3.5, n - 3.5, n - 3.5)}` }),
+    ],
+    reset: [
+        n => { const path = `M${n - .5} .5L${third(n) - 1} ${n / 2}L${n - .5} ${n - .5}Z`; return { line: `${path}M.5 0V${n}`, area: path }; },
+        n => ({ line: `${square(n)}M${n - .5} .5L.5 ${n / 2}L${n - .5} ${n - .5}`, area: square(n) }),
+        n => ({ line: `${square(n)}M${third(n)} .5V${n - .5}M${n - third(n)} .5V${n - .5}`, area: square(n) }),
+        n => { const c = n / 2; const path = `M${n - .5} .5L${c} ${c}L${n - .5} ${n - .5}ZM${c} .5L.5 ${c}L${c} ${n - .5}Z`; return { line: path, area: path }; },
+    ],
+    remove: [
+        n => ({ line: `${square(n)}M.5 .5L${n - .5} ${n - .5}M${n - .5} .5L.5 ${n - .5}`, area: square(n) }),
+        n => ({ line: square(n), area: square(n), sign: `M3.5 3.5L${n - 3.5} ${n - 3.5}M${n - 3.5} 3.5L3.5 ${n - 3.5}` }),
+        n => ({ line: `${square(n)}M${n - .5} .5L.5 ${n - .5}`, area: square(n) }),
+    ],
+    light: [
+        n => ({ line: `${square(n)}M${n / 2} .5V${n - .5}`, area: rect(.5, .5, n / 2, n - .5) }),
+        n => ({ line: `${square(n)}M.5 ${n - .5}L${n - .5} .5`, area: `M.5 .5H${n - .5}L.5 ${n - .5}Z` }),
+    ],
+    size: [
+        (n, state) => { const corner = state === 1 ? n - third(n) : third(n); return { line: `${square(n)}M.5 ${corner}H${corner}V.5`, area: rect(.5, .5, corner, corner) }; },
+        n => ({ line: `${square(n)}M.5 ${n / 2}H${n / 2}V.5`, area: square(n) }),
+    ],
+    out: [
+        n => ({ under: `M${n / 2 - 1} 4.5H.5V${n - .5}H${n - 4.5}V${n / 2 + 1}`, line: rect(n / 2 - 1, .5, n - .5, n / 2 + 1), area: rect(n / 2 - 1, .5, n - .5, n / 2 + 1) }),
+        n => ({ line: `${square(n)}M${n / 2} .5L${n - .5} ${n / 2}`, area: `M${n / 2} .5H${n - .5}V${n / 2}Z` }),
+        n => ({ line: `${square(n)}M${n / 2} .5V${n / 2}H${n - .5}`, area: rect(n / 2, .5, n - .5, n / 2) }),
+    ],
+    slide: [
+        (n, state) => { const x = state === 1 ? third(n) : n - third(n); return { line: `${square(n)}M${x} .5V${n - .5}`, area: rect(x, .5, n - .5, n - .5) }; },
+        (n, state) => { const path = `${arrow(n, state === 1 ? 'right' : 'left', even(n - 3))}Z`; return { line: path, area: path }; },
+        (n, state) => { const path = `${arrow(n, state === 1 ? 'right' : 'left', even(n - 3))}Z`; return { line: `${square(n)}${path}`, area: path }; },
+    ],
+});
+</script>
+<script data-part="marks">
+const named = Object.fromEntries(design.interactives.map(one => [one.id, one]));
+const svg = (tag, attributes, ...children) => {
+    const one = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [name, value] of Object.entries(attributes)) one.setAttribute(name, value);
+    one.append(...children);
+    return one;
+};
+const pixel = () => Math.max(1, Math.round(devicePixelRatio * .8));
+const grid = () => {
+    const size = 11.2 * devicePixelRatio / pixel();
+    const lower = Math.floor((size - 1) / 2) * 2 + 1;
+    return Math.max(11, size - lower > 1 ? lower + 2 : lower);
+};
+const level = (id, state) => named[id].way ? 0 : named[id].fills?.[state] ?? state / (named[id].states - 1);
+const colourOf = id => design.colours[design.colourOf?.(id) ?? 'tiffany'];
+const deep = colour => colour.line ?? `oklch(from ${colour.value} var(--depth, .58) max(c, .085) h)`;
+const pick = id => Math.min(design.settings.picks?.[id] ?? 0, design.shapes[id].length - 1);
+let clips = 0;
+const views = {};
+const lightOf = name => design.settings.lights?.[name] ?? views[name]?.ground === 'day';
+const nearOf = name => design.settings.nears?.[name] ?? views[name]?.near === true;
+const near = element => {
+    if (element.closest('.pd-plate-head, .pd-illustrator-bar') !== null) return false;
+    const view = element.closest('[data-view]');
+    return view !== null && nearOf(view.dataset.view);
+};
+
+const draw = (id, { state = 0, option = pick(id), way = 'left', times = 1, n = grid(), inside = design.settings.inside ?? 'filled', outline = design.settings.outline ?? 'deep', colour = colourOf(id), layers = 'outline inside sign' } = {}) => {
+    const { line, area, sign = '', under = '' } = design.shapes[id][option](n, state, way);
+    const size = n * pixel() * times / devicePixelRatio;
+    const on = level(id, state);
+    const clip = `clip-${clips += 1}`;
+    const drawn = svg('svg', { class: 'pd-drawn', viewBox: `0 0 ${n} ${n}`, width: size, height: size, 'aria-hidden': 'true' });
+    drawn.style.setProperty('--on', colour.value);
+    if (on > 0 && outline !== 'grey') drawn.style.setProperty('--stroke', deep(colour));
+    if (layers.includes('outline') && under !== '') drawn.append(svg('path', { class: 'line', d: under }), svg('path', { d: area, fill: 'var(--ground)' }));
+    if (layers.includes('inside')) {
+        drawn.append(svg('clipPath', { id: clip }, svg('path', { d: area, 'clip-rule': 'evenodd' })));
+        const within = svg('g', { 'clip-path': `url(#${clip})` });
+        if (on > 0) {
+            within.append(svg('rect', { x: 0, y: n - n * on, width: n, height: n * on, fill: 'var(--on)' }));
+            if (inside === 'set') within.append(svg('path', { d: area, fill: 'none', stroke: 'var(--ground)', 'stroke-width': 3 }));
+            if (inside === 'hollow') within.append(svg('path', { d: area, fill: 'var(--ground)', stroke: 'var(--stroke, var(--line))', 'stroke-width': 7 }), svg('path', { d: area, fill: 'none', stroke: 'var(--ground)', 'stroke-width': 5 }));
+        } else within.append(svg('path', { class: 'wash', d: area }));
+        drawn.append(within);
+    }
+    if (layers.includes('outline') && (outline !== 'gone' || on < 1)) drawn.append(svg('path', { class: 'line', d: line }));
+    if (layers.includes('sign') && sign !== '') drawn.append(svg('path', { class: 'line', d: sign }));
+    return drawn;
+};
+
+const holding = (one, hold) => {
+    const released = () => hold(false);
+    one.addEventListener('pointerdown', event => {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        hold(true);
+        addEventListener('pointerup', released, { once: true });
+        addEventListener('pointercancel', released, { once: true });
+    });
+    one.addEventListener('keydown', event => {
+        if (event.key !== ' ' || event.repeat) return;
+        event.preventDefault();
+        hold(true);
+        addEventListener('keyup', released, { once: true });
+    });
+};
+
+const mark = (id, { press, hold, link, tip = () => named[id].name, className = '', zoomed = 2 } = {}, how = {}) => {
+    const pressed = press !== undefined || hold !== undefined;
+    const one = make(link !== undefined ? 'a' : pressed ? 'button' : 'span', ['pd-mark', named[id].way ? 'pa-moves' : '', className].filter(Boolean).join(' '));
+    if (link !== undefined) one.href = link;
+    if (press !== undefined) one.addEventListener('click', event => { event.stopPropagation(); press(event); });
+    if (hold !== undefined) holding(one, hold);
+    const says = make('span', 'pd-tip');
+    let before = '';
+    return design.live(one, () => {
+        const now = { times: near(one) ? zoomed : 1, state: 0, option: pick(id), inside: design.settings.inside, outline: design.settings.outline, colour: colourOf(id), ...(typeof how === 'function' ? how() : how) };
+        const words = typeof tip === 'function' ? tip() : tip;
+        const signature = JSON.stringify([now, words, devicePixelRatio]);
+        if (signature === before) return;
+        before = signature;
+        one.replaceChildren(draw(id, now), ...(words === '' || (!pressed && link === undefined) ? [] : [says]));
+        one.style.setProperty('--on', now.colour.value);
+        one.style.setProperty('--deep', deep(now.colour));
+        if (!pressed && link === undefined) return;
+        says.textContent = words;
+        one.setAttribute('aria-label', words === '' ? named[id].name : words);
+        if (pressed && !named[id].way) one.setAttribute('aria-pressed', String(now.state > 0));
+    });
+};
+const pair = (back, on, tips = ['Back', 'On'], options = {}) => make('span', 'pd-pair',
+    mark('arrows', { press: back, tip: () => tips[0], ...options }, { way: 'left' }),
+    mark('arrows', { press: on, tip: () => tips[1], ...options }, { way: 'right' }));
+const cycle = (value, by, count) => (value + by + count) % count;
+const outlined = (path, { zoomed = 2, stroke } = {}) => {
+    const one = make('span');
+    return design.live(one, () => {
+        const n = grid();
+        const size = n * pixel() * (near(one) ? zoomed : 1) / devicePixelRatio;
+        const drawn = svg('svg', { class: 'pd-drawn', viewBox: `0 0 ${n} ${n}`, width: size, height: size, 'aria-hidden': 'true' }, svg('path', { class: 'line', d: path(n) }));
+        if (stroke !== undefined) drawn.style.setProperty('--stroke', stroke);
+        one.replaceChildren(drawn);
+    });
+};
+const looking = seen => {
+    const turn = (kind, value) => design.set({ [kind]: { ...design.settings[kind], [seen()]: value } });
+    return {
+        size: mark('size', { press: () => turn('nears', !nearOf(seen())), tip: () => nearOf(seen()) ? 'Actual size' : 'Zoom in' }, () => ({ state: Number(nearOf(seen())) })),
+        light: mark('light', { press: () => turn('lights', !lightOf(seen())), tip: () => lightOf(seen()) ? 'In the dark' : 'In the light' }, () => ({ state: Number(lightOf(seen())) })),
+    };
+};
+let ratio = devicePixelRatio;
+addEventListener('resize', () => { if (ratio !== devicePixelRatio) { ratio = devicePixelRatio; design.refresh(); } });
+</script>
+<script data-part="shell">
+const book = document.querySelector('.pd-book');
+const page = document.querySelector('.pd-page');
+const bar = document.querySelector('.pd-illustrator-bar');
+const illustrations = document.querySelector('.pd-illustrations');
+const head = document.querySelector('.pd-running-head');
+const contents = document.querySelector('.pd-contents');
+const annotations = document.querySelector('.pd-annotations');
+const divider = document.querySelector('.pd-divider');
+const chapters = [...page.querySelectorAll('.pd-chapter')].map(element => ({ id: element.dataset.chapter, element, name: element.querySelector('.pd-title').firstChild.textContent.trim() }));
+const slugged = text => text.toLowerCase().replace(/\W+/gu, '-').replace(/^-|-$/gu, '');
+const words = text => make('span', 'pd-words', text);
+
+const here = { chapter: chapters[0].id, file: '', writing: '', stage: 0, before: null, summary: '', open: [], slid: false, annotation: '' };
+const chapterOf = id => chapters.find(one => one.id === id);
+const writings = chapters.flatMap(chapter => [...chapter.element.querySelectorAll('.pd-title, .pd-heading, .pd-figure, .pd-paragraph')].map(element => {
+    const kind = element.matches('.pd-title') ? 'title' : element.matches('.pd-heading') ? 'section' : element.matches('.pd-figure') ? 'figure' : 'paragraph';
+    const name = kind === 'title' ? chapter.name : kind === 'figure' ? element.dataset.name : kind === 'section' ? element.textContent.trim() : element.textContent.replace(/\s+/gu, ' ').trim().split(' ').slice(0, 5).join(' ');
+    const id = kind === 'title' ? chapter.id : `${chapter.id}/${slugged(name)}`;
+    return { id, kind, name, element, chapter, place: kind === 'title' ? `${design.name} / ${chapter.name}` : `${design.name} / ${chapter.name} / ${name}` };
+}));
+const writingOf = id => writings.find(one => one.id === id);
+
+const show = (id, then = '') => {
+    here.chapter = id;
+    here.file = design.illustrations.find(one => one.chapter === id)?.name ?? '';
+    for (const one of chapters) one.element.hidden = one.id !== id;
+    design.refresh();
+    const target = writingOf(then);
+    if (target === undefined || target.kind === 'title') scrollTo(0, 0);
+    else target.element.scrollIntoView({ block: 'center' });
+};
+const go = id => { location.hash = id; };
+const turn = by => go(chapters[cycle(chapters.findIndex(one => one.id === here.chapter), by, chapters.length)].id);
+const arrive = () => {
+    const wanted = decodeURIComponent(location.hash.slice(1));
+    const chapter = chapterOf(wanted.split('/')[0]) ?? chapters[0];
+    show(chapter.id, wanted);
+};
+addEventListener('hashchange', arrive);
+
+const now = () => kept.now;
+const change = (changes, typing) => { here.stage = 0; kept.change(changes, typing); };
+const without = (list, value) => list.filter(one => one !== value);
+const cleared = writing => ({
+    bookmark: now().bookmark === writing.id ? '' : now().bookmark,
+    folded: without(now().folded, writing.id),
+    highlights: now().highlights.filter(one => one.writing !== writing.id),
+    notes: Object.fromEntries(Object.entries(now().notes).filter(([place]) => place !== writing.place)),
+});
+const everything = () => ({ ...kept.empty, reading: now().reading });
+const reset = writing => {
+    const stage = here.stage;
+    if (stage === 0) here.before = now();
+    here.open = [];
+    kept.change([cleared(writing), everything(), here.before][stage]);
+    here.stage = cycle(stage, 1, 3);
+    design.refresh();
+};
+const toggle = (list, id) => list.includes(id) ? without(list, id) : [...list, id];
+
+Object.assign(design.tools, {
+    bookmark: writing => mark('bookmark', { press: () => change({ bookmark: now().bookmark === writing.id ? '' : writing.id }), tip: () => now().bookmark === writing.id ? 'Take the bookmark out' : 'Bookmark this' }, () => ({ state: Number(now().bookmark === writing.id) })),
+    note: writing => mark('note', { press: () => writeOn(writing), tip: () => here.open.includes(writing.id) ? 'Close the note' : 'Write a note' }, () => ({ state: now().notes[writing.place] ? 2 : Number(here.open.includes(writing.id)) })),
+    fold: writing => mark('fold', { press: () => change({ folded: toggle(now().folded, writing.id) }), tip: () => `${now().folded.includes(writing.id) ? 'Unfold' : 'Fold'} this ${writing.kind}` }, () => ({ state: Number(now().folded.includes(writing.id)) })),
+    figures: writing => {
+        const all = writings.filter(one => one.kind === 'figure' && one.chapter === writing.chapter).map(one => one.id);
+        const away = () => all.every(one => now().folded.includes(one));
+        return mark('figures', { press: () => change({ folded: away() ? now().folded.filter(one => !all.includes(one)) : [...new Set([...now().folded, ...all])] }), tip: () => away() ? 'Unfold the figures' : 'Fold the figures' }, () => ({ state: Number(away()) }));
+    },
+    focus: () => mark('focus', { press: () => change({ focused: !now().focused }), tip: () => now().focused ? 'Read it all' : 'One sentence at a time' }, () => ({ state: Number(now().focused) })),
+    summary: writing => writing.element.dataset.summary === undefined ? null : mark('summary', { hold: on => { here.summary = on ? writing.id : ''; design.refresh(); }, tip: () => 'Hold for the summary' }, () => ({ state: Number(here.summary === writing.id) })),
+    notes: () => mark('notes', { press: () => change({ shown: !now().shown }), tip: () => now().shown ? 'Hide the notes' : 'Show the notes' }, () => ({ state: Number(now().shown) })),
+    arrows: () => pair(() => kept.go(-1), () => kept.go(1), ['Undo', 'Redo']),
+    reading: () => mark('reading', { press: () => change({ reading: !now().reading }), tip: () => now().reading ? 'Turn these off' : 'Turn these on' }, () => ({ state: Number(now().reading) })),
+    reset: writing => mark('reset', { press: () => reset(writing), tip: () => ['Reset this', 'Reset everything', 'Put it all back'][here.stage] }, () => ({ state: here.stage })),
+});
+const writeOn = writing => {
+    here.open = toggle(here.open, writing.id);
+    if (!now().shown) change({ shown: true });
+    design.refresh();
+    if (here.open.includes(writing.id)) writing.card.focus();
+};
+
+for (const writing of writings) {
+    const { element, kind, place } = writing;
+    if (kind === 'paragraph') {
+        const inside = make('span', 'pd-words');
+        let sentence = make('span', 'pd-sentence');
+        for (const node of [...element.childNodes]) {
+            if (node.nodeType !== 3) { sentence.append(node); continue; }
+            node.remove();
+            for (const part of node.textContent.replace(/\s+/gu, ' ').split(/(?<=[.?!] )/u)) {
+                sentence.append(part);
+                if (/[.?!] ?$/u.test(part)) { inside.append(sentence); sentence = make('span', 'pd-sentence'); }
+            }
+        }
+        if (sentence.textContent.trim() !== '') inside.append(sentence);
+        element.append(inside);
+        if (element.dataset.summary !== undefined) element.append(make('span', 'pd-summary', make('span', '', element.dataset.summary)));
+    }
+    const column = make('span', 'pd-interactives');
+    const card = make('textarea', 'pd-note');
+    card.setAttribute('aria-label', `the note on ${place}`);
+    card.placeholder = 'What do you think?';
+    card.spellcheck = false;
+    card.addEventListener('input', () => {
+        const { [place]: gone, ...rest } = now().notes;
+        change({ notes: card.value.trim() === '' ? rest : { ...rest, [place]: card.value } }, place);
+    });
+    card.addEventListener('keydown', event => { if (event.key === 'Escape') { here.open = without(here.open, writing.id); design.refresh(); } });
+    writing.card = card;
+    writing.section = [];
+    for (let next = element.nextElementSibling; kind === 'section' && next !== null && !next.matches('.pd-heading'); next = next.nextElementSibling) writing.section.push(next);
+    element.classList.add('pd-noted');
+    if (kind === 'title') element.querySelector('.pa-subtitle').before(column);
+    else element.append(column);
+    if (kind === 'paragraph') element.after(card);
+    else element.append(card);
+    let built = '';
+    design.live(element, () => {
+        const list = now().reading || !design.lists[kind].includes('reading') ? design.lists[kind] : ['reading'];
+        if (built !== list.join()) {
+            built = list.join();
+            column.replaceChildren(...list.map(id => design.tools[id]?.(writing)).filter(one => one !== null && one !== undefined));
+        }
+        const written = now().notes[place] ?? '';
+        const open = here.open.includes(writing.id) || (now().shown && written !== '');
+        if (card.value !== written && document.activeElement !== card) card.value = written;
+        card.hidden = !open;
+        element.classList.toggle('pa-folded', now().folded.includes(writing.id));
+        if (kind === 'section') for (const one of writing.section) one.classList.toggle('pa-away', now().folded.includes(writing.id));
+        element.classList.toggle('pa-summed', here.summary === writing.id);
+    });
+}
+
+design.live(book, () => {
+    book.classList.toggle('pa-focused', now().focused);
+    book.classList.toggle('pa-light-code', design.settings.light === true);
+    book.classList.toggle('pa-words-away', here.slid);
+    book.classList.toggle('pa-swapped', design.settings.swapped === true);
+});
+
+const inked = element => {
+    const walker = document.createTreeWalker(element.querySelector('.pd-words'), NodeFilter.SHOW_TEXT);
+    const texts = [];
+    let at = 0;
+    while (walker.nextNode()) {
+        texts.push({ node: walker.currentNode, from: at, to: at + walker.currentNode.length });
+        at += walker.currentNode.length;
+    }
+    return texts;
+};
+const ink = typeof Highlight === 'undefined' ? null : new Highlight();
+if (ink !== null) CSS.highlights.set('kept', ink);
+design.live(page, () => {
+    if (ink === null) return;
+    ink.clear();
+    for (const { writing, from, to } of now().highlights) {
+        const texts = inked(writingOf(writing)?.element ?? page);
+        const first = texts.find(one => from < one.to);
+        const last = texts.findLast(one => to > one.from);
+        if (first === undefined || last === undefined) continue;
+        const range = new Range();
+        range.setStart(first.node, from - first.from);
+        range.setEnd(last.node, to - last.from);
+        ink.add(range);
+    }
+});
+document.addEventListener('pointerup', () => setTimeout(() => {
+    const selected = getSelection();
+    if (selected.isCollapsed || !now().reading || !design.lists.paragraph.includes('highlight')) return;
+    const range = selected.getRangeAt(0);
+    const writing = writings.find(one => one.kind === 'paragraph' && one.element.querySelector('.pd-words').contains(range.startContainer) && one.element.querySelector('.pd-words').contains(range.endContainer));
+    if (writing === undefined) return;
+    const texts = inked(writing.element);
+    const offset = (node, at) => (texts.find(one => one.node === node)?.from ?? 0) + at;
+    const from = offset(range.startContainer, range.startOffset);
+    const to = offset(range.endContainer, range.endOffset);
+    const text = selected.toString().replace(/\s+/gu, ' ').trim();
+    if (text === '' || to <= from) return;
+    selected.removeAllRanges();
+    change({ highlights: [...now().highlights.filter(one => one.writing !== writing.id || one.to <= from || one.from >= to), { writing: writing.id, from, to, text }] });
+}));
+
+const removable = (id, state, take, then, text) => {
+    const sign = mark(id, { press: take, tip: () => 'Delete this' }, () => ({ state }));
+    const red = mark('remove', { press: take, tip: () => 'Delete this' }, { state: 1 });
+    red.hidden = true;
+    const swap = over => { sign.hidden = over; red.hidden = !over; };
+    sign.addEventListener('pointerenter', () => swap(true));
+    red.addEventListener('pointerleave', () => swap(false));
+    const name = make('button', 'pd-words', text);
+    name.addEventListener('click', then);
+    return make('div', 'pd-row pa-in', sign, red, name);
+};
+const leavingsOf = chapter => writings.filter(one => one.chapter === chapter).flatMap(writing => [
+    ...(now().bookmark === writing.id ? [{ sign: 'bookmark', state: 1, text: writing.name, writing, take: () => ({ bookmark: '' }) }] : []),
+    ...(now().notes[writing.place] ? [{ sign: 'note', state: 2, text: now().notes[writing.place], writing, take: () => ({ notes: cleared(writing).notes }) }] : []),
+    ...now().highlights.filter(one => one.writing === writing.id).map(one => ({ sign: 'highlight', state: 1, text: one.text, writing, take: () => ({ highlights: now().highlights.filter(each => each !== one) }) })),
+]);
+const keyOf = entry => `${entry.sign} ${entry.writing.id} ${entry.text}`;
+const visit = entry => {
+    here.annotation = keyOf(entry);
+    if (entry.sign === 'note' && !now().shown) change({ shown: true });
+    go(entry.writing.id);
+    arrive();
+};
+const step = by => {
+    const entries = chapters.flatMap(leavingsOf);
+    if (entries.length === 0) return;
+    const at = entries.findIndex(one => keyOf(one) === here.annotation);
+    const next = entries[at < 0 ? (by > 0 ? 0 : entries.length - 1) : cycle(at, by, entries.length)];
+    design.settings.closed = without(design.settings.closed ?? [], next.writing.chapter.id);
+    visit(next);
+};
+const headed = (pane, name, way, turns, tips, ...more) => {
+    const rows = make('div', 'pd-rows');
+    const swapping = mark('arrows', { className: 'pd-swap', press: () => design.set({ swapped: !design.settings.swapped }), tip: () => `Move the ${name} ${way()}` }, () => ({ way: way() }));
+    pane.append(make('div', 'pd-catalogue-head pd-noted', make('span', 'pd-label', name), pair(...turns, tips), ...more, swapping), rows);
+    return rows;
+};
+const tree = headed(contents, 'contents', () => design.settings.swapped ? 'up' : 'down', [() => turn(-1), () => turn(1)], ['The chapter before', 'The next chapter'], make('span', 'pd-interactives', design.tools.notes()));
+const leavings = headed(annotations, 'annotations', () => design.settings.swapped ? 'down' : 'up', [() => step(-1), () => step(1)], ['The annotation before', 'The next annotation']);
+let treed = '';
+design.live(tree, () => {
+    if (treed === here.chapter) return;
+    treed = here.chapter;
+    tree.replaceChildren(make('div', 'pd-row', words('Chapters')), ...chapters.map(chapter => {
+        const row = make('button', `pd-row pa-in${chapter.id === here.chapter ? ' pa-here' : ''}`, mark('note', {}, () => ({ state: 0, n: Math.round(8 * devicePixelRatio / pixel()) })), words(chapter.name));
+        row.addEventListener('click', () => go(chapter.id));
+        return row;
+    }));
+});
+let left = '';
+design.live(annotations, () => {
+    const closed = design.settings.closed ?? [];
+    const groups = chapters.map(chapter => ({ chapter, entries: leavingsOf(chapter) })).filter(({ entries }) => entries.length > 0);
+    const signature = JSON.stringify([groups.map(({ chapter, entries }) => [chapter.id, entries.map(keyOf)]), closed, here.annotation]);
+    if (signature === left) return;
+    left = signature;
+    if (groups.length === 0) {
+        leavings.replaceChildren(make('div', 'pd-row pa-nothing', words('Nothing yet')));
+        return;
+    }
+    leavings.replaceChildren(...groups.flatMap(({ chapter, entries }) => {
+        const group = make('button', `pd-row pa-group${closed.includes(chapter.id) ? ' pa-closed' : ''}`, words(chapter.name));
+        group.setAttribute('aria-expanded', String(!closed.includes(chapter.id)));
+        group.addEventListener('click', () => design.set({ closed: toggle(closed, chapter.id) }));
+        return [group, ...(closed.includes(chapter.id) ? [] : entries.map(entry => {
+            const row = removable(entry.sign, entry.state, () => { here.open = without(here.open, entry.writing.id); change(entry.take()); }, () => visit(entry), entry.text);
+            row.classList.toggle('pa-here', keyOf(entry) === here.annotation);
+            return row;
+        }))];
+    }));
+});
+divider.addEventListener('pointerdown', event => {
+    event.preventDefault();
+    const box = document.querySelector('.pd-navigator').getBoundingClientRect();
+    const follow = move => {
+        const down = (move.clientY - box.top) / box.height;
+        design.set({ split: Math.min(.85, Math.max(.15, down)) });
+    };
+    addEventListener('pointermove', follow);
+    addEventListener('pointerup', () => removeEventListener('pointermove', follow), { once: true });
+});
+design.live(divider, () => {
+    const navigator = document.querySelector('.pd-navigator');
+    if (design.settings.split === undefined) navigator.style.removeProperty('--split');
+    else navigator.style.setProperty('--split', design.settings.split);
+});
+
+head.append(
+    mark('note', { link: design.home, tip: () => design.homeName }, { state: 0 }),
+    make('span', 'pd-book-title', design.title),
+    make('span', 'pd-label'),
+    mark('arrows', { press: () => turn(-1), tip: () => 'The chapter before' }, { way: 'left' }),
+    mark('note', { press: () => scrollTo({ top: 0, behavior: 'smooth' }), tip: () => 'The top' }, { state: 0 }),
+    mark('arrows', { press: () => turn(1), tip: () => 'The next chapter' }, { way: 'right' }),
+);
+design.live(head, () => { head.querySelector('.pd-label').textContent = `Chapter ${chapters.findIndex(one => one.id === here.chapter) + 1}`; });
+
+const plate = (figure, { ground = 'night', near = false, controls = [], caption, body }) => {
+    const name = figure.dataset.figure;
+    views[name] = { ground, near };
+    const { size, light } = looking(() => name);
+    const says = make('figcaption', 'pd-caption');
+    const one = make('div', 'pd-plate', make('div', 'pd-plate-head', words(figure.dataset.name), make('span', 'pd-controls', ...controls, size, light)), ...body, says);
+    one.dataset.view = name;
+    design.live(one, () => {
+        const day = ground === 'day' && lightOf(name);
+        one.classList.toggle('day', day);
+        one.classList.toggle('night', !day);
+        one.classList.toggle('pa-light', ground !== 'day' && lightOf(name));
+        one.classList.toggle('pa-near', nearOf(name));
+    });
+    design.live(says, () => { says.textContent = caption(); });
+    figure.prepend(one);
+    return one;
+};
+
+const alone = new URLSearchParams(location.search).has('alone');
+const ready = () => {
+    for (const [name, build] of Object.entries(design.figures)) build(document.querySelector(`.pd-figure[data-figure="${name}"]`));
+    for (const one of design.illustrations) {
+        one.tab = make('button', 'pd-tab', one.name);
+        one.tab.addEventListener('click', () => { here.file = one.name; design.refresh(); });
+        views[one.name] = { near: one.near };
+        one.element = make('section', 'pd-illustration');
+        one.element.dataset.view = one.name;
+        one.build(one.element);
+        bar.append(one.tab);
+        illustrations.append(one.element);
+        design.live(one.tab, () => {
+            const offered = one.chapter === here.chapter || one.chapter === undefined;
+            const open = offered && here.file === one.name;
+            one.tab.hidden = !offered;
+            one.tab.setAttribute('aria-pressed', String(open));
+            one.element.hidden = !open;
+            one.element.classList.toggle('pa-near', nearOf(one.name));
+        });
+    }
+    const slide = mark('slide', { press: () => { here.slid = !here.slid; design.refresh(); }, tip: () => here.slid ? 'Bring the words back' : 'Over the words' }, () => ({ state: Number(here.slid) }));
+    slide.classList.add('pa-wide');
+    bar.append(make('span', 'pd-controls',
+        looking(() => here.file).size,
+        mark('light', { press: () => design.set({ light: !design.settings.light }), tip: () => design.settings.light ? 'In the dark' : 'In the light' }, () => ({ state: Number(design.settings.light === true) })),
+        mark('out', { press: () => alone ? close() : open(`${location.pathname}?alone${location.hash}`), tip: () => alone ? 'Close this tab' : 'In a tab of its own' }, () => ({ state: Number(alone) })),
+        ...(alone ? [] : [slide])));
+    book.classList.toggle('pa-alone', alone);
+    book.classList.toggle('pa-in-a-phone', new URLSearchParams(location.search).get('device') === 'phone');
+    arrive();
+};
+addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.('textarea, input')) return;
+    if (event.key === 'ArrowRight') turn(1);
+    if (event.key === 'ArrowLeft') turn(-1);
+    if (event.key === 'Escape' && here.slid) { here.slid = false; design.refresh(); }
+});
+addEventListener('storage', event => {
+    if (event.key === `${design.slug}-settings`) Object.assign(design.settings, JSON.parse(event.newValue ?? '{}'));
+    if (event.key === `${design.slug}-kept`) kept.steps[kept.at] = { ...kept.empty, ...JSON.parse(event.newValue ?? '{}'), notes: Object.fromEntries(places()) };
+    design.refresh();
+});
+</script>
+<script data-part="choices">
+design.schemes = {
+    meaning: { name: 'By what it does', ...design.meaning },
+    one: { name: 'One Tiffany', rest: 'tiffany', remove: 'red' },
+    shimmer: { name: 'Your shimmer, down the list', bookmark: 'turquoise', note: 'tiffany', highlight: 'highlighter', summary: 'honey', fold: 'mint', figures: 'mint', focus: 'honey', notes: 'ice', arrows: 'sky', reading: 'lilac', reset: 'rose', remove: 'red', light: 'honey', size: 'honey', out: 'ice', slide: 'sky' },
+    soft: { name: 'One highlighter', rest: 'highlighter', remove: 'red' },
+    pencil: { name: 'Pencil, no color', rest: 'pencil', remove: 'red' },
+};
+design.settings = { scheme: 'meaning', inside: 'filled', outline: 'deep', inks: 'always', picks: {}, colours: {}, chosen: 'note', ...design.settings };
+design.colourOf = (id, scheme = design.settings.scheme, own = design.settings.colours) => own[id] ?? design.schemes[scheme][id] ?? design.schemes[scheme].rest;
+const ways = ['left', 'up', 'right', 'down'];
+const states = Object.fromEntries(design.interactives.map(one => [one.id, 0]));
+const looks = id => id === 'arrows' ? { way: ways[states.arrows] } : { state: states[id] };
+const pressing = (id, then = () => undefined) => named[id].held
+    ? { hold: on => { states[id] = Number(on); then(); design.refresh(); } }
+    : { press: () => { states[id] = cycle(states[id], 1, named[id].states); then(); design.refresh(); } };
+</script>
+<script data-part="miniatures">
+const columns = ['bookmark', 'note', 'highlight', 'summary', 'fold', 'figures', 'focus', ...four];
+const barred = (...widths) => widths.map(width => { const one = make('div', 'pd-bar'); one.style.width = `${width}%`; return one; });
+const classed = (element, name, when) => design.live(element, () => element.classList.toggle(name, when()));
+const draggable = (text, get, set) => {
+    const one = make('div', 'pd-drag', ...text.flatMap((word, at) => { const span = make('span', '', at < text.length - 1 ? `${word} ` : word); span.dataset.at = at; return [span]; }));
+    const at = event => Number(document.elementFromPoint(event.clientX, event.clientY)?.dataset?.at ?? -1);
+    one.addEventListener('pointerdown', event => {
+        const first = at(event);
+        if (first < 0) return;
+        event.preventDefault();
+        let last = first;
+        const follow = move => {
+            const now = at(move);
+            if (now < 0 || now === last) return;
+            last = now;
+            set([Math.min(first, last), Math.max(first, last)], false);
+        };
+        set([first, first], false);
+        addEventListener('pointermove', follow);
+        addEventListener('pointerup', () => { removeEventListener('pointermove', follow); set([Math.min(first, last), Math.max(first, last)], true); }, { once: true });
+    });
+    return design.live(one, () => { for (const span of one.children) span.classList.toggle('pa-lit', get().some(([from, to]) => span.dataset.at >= from && span.dataset.at <= to)); });
+};
+const smallPage = on => {
+    const lit = classed(make('span', 'pd-lit', 'Page in the middle'), 'pa-lit', () => on.highlight);
+    const text = make('div', 'pd-said', make('p', 'pd-long', make('span', '', 'Every book here is read the same way. '), make('span', '', 'The Navigator stands at the left, the ', lit, ' and the Illustrator at the right. '), make('span', '', 'On a phone they stand one above the other.')), make('div', 'pd-brief', make('span', '', 'Three regions, the same in every book.')));
+    classed(text, 'pa-brief', () => on.summary);
+    const one = make('div', 'pd-small day',
+        classed(make('span', 'pd-ribbon'), 'pa-open', () => on.bookmark),
+        make('h3', '', 'The Three Regions'),
+        classed(make('div', 'pd-band'), 'pa-folded', () => on.fold),
+        classed(make('div', 'pd-slip', make('span', '', 'Say this first.')), 'pa-open', () => on.note),
+        text);
+    return classed(one, 'pa-focused', () => on.focus);
+};
+</script>
+<style data-feature="set">
+.pd-set { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px 0; }
+.pd-set > div { position: relative; display: grid; align-content: start; justify-items: center; padding: 2px 2px 6px; }
+.pd-set > div.pa-chosen::after { content: ''; position: absolute; inset-block-end: 1px; inset-inline: calc(50% - 8px); height: 2px; background: var(--brass); }
+.pd-set .pd-mark { width: 36px; height: 24px; }
+.pa-near > .pd-set .pd-mark { width: 52px; height: 46px; }
+.pd-set .pd-words { color: var(--quiet); font-size: 11.5px; line-height: 14px; text-align: center; }
+.pd-set .pa-chosen .pd-words { color: var(--glow); }
+@media (width <= 40rem) { .pd-set { grid-template-columns: repeat(4, 1fr); } }
+.pd-workbench { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 22px; }
+.pd-workbench h3 { grid-column: 1 / -1; color: var(--glow); font-size: 17px; line-height: 24px; }
+.pd-workbench > p:not(.pd-caps) { grid-column: 1 / -1; margin-block-end: 12px; color: var(--quiet); font-size: 13px; font-style: italic; line-height: 18px; }
+.pd-grid { position: relative; width: 220px; height: 220px; }
+.pd-grid::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(to right, var(--faint) 0 1px, transparent 1px 20px), repeating-linear-gradient(to bottom, var(--faint) 0 1px, transparent 1px 20px); box-shadow: inset -1px -1px 0 var(--faint); pointer-events: none; }
+.pd-states { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.pd-states > button { display: flex; align-items: center; gap: 12px; min-height: 28px; color: var(--quiet); font-size: 13px; line-height: 18px; }
+.pd-states > button:is(:hover, [aria-pressed='true']) { color: var(--glow); }
+.pd-workbench > .pd-caps { grid-column: 1 / -1; }
+.pd-twin { grid-column: 1 / -1; min-height: 20px; color: var(--brass); font-size: 13px; line-height: 20px; }
+.pd-choices { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px; margin-inline-start: -10px; }
+.pd-choices > .pd-mark { width: 34px; height: 30px; }
+.pa-near .pd-choices > .pd-mark { width: 43px; height: 38px; }
+.pd-choices.pa-colours > .pd-mark { width: 30px; height: 28px; }
+.pa-near .pd-choices.pa-colours > .pd-mark { width: 36px; height: 36px; }
+.pd-choices > .pd-mark.pa-chosen::after { content: ''; position: absolute; inset-block-end: 0; inset-inline: calc(50% - 8px); height: 2px; background: var(--brass); }
+</style>
+<script data-feature="set">
+const choose = id => design.set({ chosen: id });
+const atRest = id => { const { line, sign = '', under = '' } = design.shapes[id][pick(id)](11, 0, 'left'); return `${line}${sign}${under}`; };
+const twins = id => design.interactives.filter(one => one.id !== id && atRest(one.id) === atRest(id)).map(one => one.name);
+design.figures.set = figure => plate(figure, {
+    caption: () => `${named[design.settings.chosen].name}. ${named[design.settings.chosen].words[states[design.settings.chosen]]}.`,
+    body: [make('div', 'pd-set', ...design.interactives.map(one => {
+        const cell = make('div', '', mark(one.id, { ...pressing(one.id, () => choose(one.id)), zoomed: 3, tip: '' }, () => looks(one.id)), make('span', 'pd-words', one.name));
+        return design.live(cell, () => cell.classList.toggle('pa-chosen', design.settings.chosen === one.id));
+    }))],
+});
+design.illustrations.push({
+    name: 'icon.svg',
+    chapter: 'icons',
+    near: true,
+    build(place) {
+        const bench = make('div', 'pd-workbench');
+        place.append(bench);
+        let before = '';
+        design.live(bench, () => {
+            const id = design.settings.chosen;
+            if (before === id) return;
+            before = id;
+            const one = named[id];
+            const state = at => one.way ? { way: ways[at] } : { state: at };
+            const large = make('div', 'pd-grid');
+            design.live(large, () => { large.replaceChildren(draw(id, { ...looks(id), n: 11, times: 20 * devicePixelRatio / pixel() })); });
+            const stand = make('div', 'pd-states', ...one.words.map((text, at) => {
+                const row = make('button', '', mark(id, {}, state(at)), words(text));
+                row.addEventListener('click', () => { states[id] = at; design.refresh(); });
+                return design.live(row, () => row.setAttribute('aria-pressed', String(states[id] === at)));
+            }));
+            const drawings = design.shapes[id].map((shape, option) => {
+                const each = mark(id, { tip: '', press: () => design.set({ picks: { ...design.settings.picks, [id]: option } }) }, () => ({ ...looks(id), option }));
+                return design.live(each, () => each.classList.toggle('pa-chosen', pick(id) === option));
+            });
+            const colours = Object.entries(design.colours).map(([name, colour]) => {
+                const each = mark(id, { tip: () => colour.name, className: one.way ? 'pa-coloured' : '', press: () => design.set({ colours: { ...design.settings.colours, [id]: name } }) }, () => ({ ...looks(id), ...(one.way ? {} : { state: one.states - 1 }), colour }));
+                return design.live(each, () => each.classList.toggle('pa-chosen', design.colourOf(id) === name));
+            });
+            const twin = make('span', 'pd-twin');
+            design.live(twin, () => { twin.textContent = twins(id).length === 0 ? '' : `When it's off, it looks just like ${twins(id).join(' and ')}.`; });
+            bench.replaceChildren(
+                make('h3', '', one.name),
+                make('p', '', one.says),
+                large,
+                stand,
+                make('p', 'pd-caps', 'Ways to draw it'),
+                make('div', 'pd-choices', ...drawings),
+                twin,
+                make('p', 'pd-caps', 'Colors it can wear'),
+                make('div', 'pd-choices pa-colours', ...colours),
+            );
+        });
+    },
+});
+</script>
+<style data-feature="parts">
+.pd-parts { display: grid; grid-template-columns: repeat(3, 1fr); }
+.pd-parts > button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 30px; color: var(--quiet); font-size: 13px; line-height: 18px; }
+.pa-near > .pd-parts > button { min-height: 56px; }
+.pd-parts > button:is(:hover, :focus-visible, [aria-pressed='true']) { color: var(--glow); outline: 0; }
+.pd-parts > button:is(:hover, :focus-visible, [aria-pressed='true']) .line { stroke: var(--brass); fill: color-mix(in oklch, var(--brass) 12%, transparent); }
+.pd-family { display: flex; flex-wrap: wrap; justify-content: center; margin-block-start: 6px; padding-block-start: 6px; border-block-start: 1px solid var(--faint); }
+.pd-family .pd-mark { width: 35px; height: 28px; transition: opacity .18s ease; }
+.pd-family .pd-mark.pa-without { opacity: .14; }
+</style>
+<script data-feature="parts">
+const madeOf = id => {
+    const { line, sign = '', under = '' } = design.shapes[id][pick(id)](11, named[id].words.length > 2 ? 1 : 0, 'left');
+    const found = new Set();
+    for (const path of `${line}${sign}${under}`.split('M').filter(Boolean)) {
+        const closed = path.includes('Z');
+        const slants = path.split('L').length - 1;
+        const straight = /[HV]/u.test(path);
+        if (slants > 1) found.add('triangle');
+        if (closed && straight) found.add('square');
+        if (!closed && straight && /H/u.test(path) && /V/u.test(path)) found.add('square');
+        else if (!closed && slants < 2) found.add('line');
+    }
+    return found;
+};
+const pointed = { part: '', held: '' };
+const part = () => pointed.part || pointed.held;
+const partNames = { square: 'a square', triangle: 'a triangle', line: 'a line' };
+design.figures.parts = figure => plate(figure, {
+    caption: () => part() === '' ? 'Point at one, and the icons made with it stay lit.' : `${design.interactives.filter(one => madeOf(one.id).has(part())).length} of ${design.interactives.length} are made with ${partNames[part()]}.`,
+    body: [
+        make('div', 'pd-parts', ...[['square', 'Square', square], ['triangle', 'Triangle', n => `${arrow(n, 'left', n - 1)}Z`], ['line', 'Line', n => `M0 ${n / 2}H${n}`]].map(([id, name, path]) => {
+            const button = make('button', '', outlined(path, { zoomed: 4 }), name);
+            button.addEventListener('pointerenter', () => { pointed.part = id; design.refresh(); });
+            button.addEventListener('pointerleave', () => { pointed.part = ''; design.refresh(); });
+            button.addEventListener('click', () => { pointed.held = pointed.held === id ? '' : id; design.refresh(); });
+            return design.live(button, () => button.setAttribute('aria-pressed', String(part() === id)));
+        })),
+        make('div', 'pd-family', ...design.interactives.map(one => {
+            const each = mark(one.id, {}, () => ({ state: Number(one.fills !== undefined) }));
+            return design.live(each, () => each.classList.toggle('pa-without', part() !== '' && !madeOf(one.id).has(part())));
+        })),
+    ],
+});
+</script>
+<style data-feature="ways">
+.pd-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+.pd-way { display: grid; grid-template-rows: auto 1fr; gap: 3px; min-width: 0; }
+.pd-way > .pd-words { color: var(--quiet); font-size: 13px; line-height: 18px; transition: color .12s ease; }
+.pd-way.pa-used > .pd-words { color: var(--brass); }
+.pd-ring { position: absolute; inset: 0; display: grid; place-content: center; grid-template-columns: repeat(3, 32px); grid-template-rows: repeat(3, 26px); justify-items: center; align-items: center; }
+.pd-ring > i { width: 9px; height: 9px; border: 1px solid var(--line); transition: background .15s ease; }
+.pd-ring > i.pa-lit { background: var(--on); }
+.pd-ring > .pd-pair { grid-area: 2 / 2; }
+.pd-ring .pd-mark { width: 15px; height: 24px; }
+.pa-near .pd-ring { grid-template-columns: 32px 52px 32px; }
+.pa-near .pd-ring .pd-mark { width: 24px; }
+@media (width <= 40rem) { .pd-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+<script data-feature="ways">
+const trial = { way: 'press', gone: [], from: -1, to: -1, dragging: false, ring: 0 };
+const used = (way, then) => value => { trial.way = way; then(value); design.refresh(); };
+const passage = 'Drag across some of these words and let them go.'.split(' ');
+const forms = [
+    { id: 'press', name: 'Press', states: ['open', 'folded'], edges: ['press'], back: 'press', at: () => states.fold, build: () => make('div', 'pd-sheet day',
+        mark('fold', { tip: '', press: used('press', () => { states.fold = 1 - states.fold; }) }, () => looks('fold')),
+        ...barred(52), classed(make('div', 'pd-band'), 'pa-folded', () => states.fold === 1), ...barred(96, 84, 60)) },
+    { id: 'again', name: 'Press again', states: ['closed', 'open', 'written'], edges: ['press', 'write'], back: 'delete', at: () => states.note, build: () => {
+        const slip = make('div', 'pd-slip', make('span', ''));
+        design.live(slip, () => { slip.classList.toggle('pa-open', states.note > 0); slip.firstChild.textContent = states.note === 2 ? 'Say this first.' : ''; });
+        return make('div', 'pd-sheet day', mark('note', { tip: '', press: used('again', () => { states.note = cycle(states.note, 1, 3); }) }, () => looks('note')), ...barred(52, 96), slip, ...barred(90, 94, 60));
+    } },
+    { id: 'hold', name: 'Hold', states: ['paragraph', 'summary'], edges: ['hold'], back: 'let go', at: () => states.summary, build: () => classed(make('div', 'pd-sheet day',
+        mark('summary', { tip: '', hold: used('hold', on => { states.summary = Number(on); }) }, () => looks('summary')),
+        make('div', 'pd-long', ...barred(52, 96, 90, 94, 88, 60)), make('div', 'pd-brief', make('span', '', 'All of it, in a line.'))), 'pa-brief', () => states.summary === 1) },
+    { id: 'point', name: 'Point', states: ['kept', '×', 'gone'], edges: ['point', 'press'], back: 'undo', at: () => states.remove, build: () => {
+        const take = id => used('point', () => { trial.gone = [...trial.gone, id]; states.remove = 2; if (trial.gone.length === 3) setTimeout(() => { trial.gone = []; states.remove = 0; design.refresh(); }, 1100); });
+        const row = (id, state, text) => {
+            const one = removable(id, state, take(id), () => undefined, text);
+            one.firstChild.addEventListener('pointerenter', () => { trial.way = 'point'; states.remove = 1; design.refresh(); });
+            one.children[1].addEventListener('pointerleave', () => { if (states.remove === 1) { states.remove = 0; design.refresh(); } });
+            return design.live(one, () => { one.style.visibility = trial.gone.includes(id) ? 'hidden' : ''; });
+        };
+        return make('div', 'pd-sheet day', row('bookmark', 1, 'The Set'), row('highlight', 1, 'three parts'), row('note', 2, 'Say this first.'));
+    } },
+    { id: 'drag', name: 'Drag', states: ['plain', 'highlighted'], edges: ['drag'], back: 'delete', at: () => states.highlight, build: () => make('div', 'pd-sheet day',
+        mark('highlight', { tip: '', press: used('drag', () => { states.highlight = 0; trial.from = -1; }) }, () => looks('highlight')),
+        draggable(passage, () => trial.from < 0 ? [] : [[trial.from, trial.to]], used('drag', range => { [trial.from, trial.to] = range; states.highlight = 1; }))) },
+    { id: 'turn', name: 'Turn', states: ['1', '2', '3', '8'], edges: ['▷', '▷', '···'], back: '▷', at: () => trial.ring < 3 ? trial.ring : 3, build: () => {
+        const around = [[1, 1], [1, 2], [1, 3], [2, 3], [3, 3], [3, 2], [3, 1], [2, 1]];
+        const go = by => used('turn', () => { trial.ring = cycle(trial.ring, by, 8); });
+        const ring = make('div', 'pd-ring', ...around.map(([row, column], at) => { const one = make('i'); one.style.gridArea = `${row} / ${column}`; return classed(one, 'pa-lit', () => trial.ring === at); }), pair(go(-1), go(1), ['', '']));
+        design.live(ring, () => ring.style.setProperty('--on', colourOf('arrows').value));
+        return make('div', 'pd-sheet day', ring);
+    } },
+];
+design.figures.ways = figure => plate(figure, {
+    caption: () => ({
+        press: 'It stays until you press again.',
+        again: 'Closed, then open, then written: the same square says which.',
+        hold: 'It lasts only as long as you hold it.',
+        point: 'Point at the mark and it offers to go. Press, and it does.',
+        drag: 'Nothing to press. The words you drag across are kept.',
+        turn: 'It always goes round, so there is never a dead end.',
+    })[trial.way],
+    body: [make('div', 'pd-ways', ...forms.map(form => classed(make('div', 'pd-way', words(form.name), form.build()), 'pa-used', () => trial.way === form.id)))],
+});
+const flow = (form, bright) => {
+    const boxes = form.states.map(text => text.length + 4);
+    const gaps = form.edges.map(text => text.length + 5);
+    const rows = Array.from({ length: 5 }, () => []);
+    const put = (row, at, text, tone) => [...text].forEach((letter, index) => { rows[row][at + index] = [letter, tone]; });
+    const centres = [];
+    let at = 1;
+    form.states.forEach((text, index) => {
+        const tone = bright && form.at() === index ? 'brass' : 'bright';
+        const width = boxes[index];
+        put(0, at, `┌${'─'.repeat(width - 2)}┐`, tone);
+        put(1, at, `│ ${text} │`, tone);
+        put(2, at, `└${'─'.repeat(width - 2)}┘`, tone);
+        centres.push(at + Math.floor(width / 2));
+        at += width;
+        if (index === form.states.length - 1) return;
+        put(1, at, ` ${form.edges[index]} `, 'name');
+        put(1, at + gaps[index] - 3, '─▶', 'name');
+        put(1, at + gaps[index] - 1, ' ', '');
+        at += gaps[index];
+    });
+    const [first, last] = [centres[0], centres.at(-1)];
+    put(3, first, '▲', 'name');
+    put(3, last, '│', 'name');
+    put(4, first, `└${'─'.repeat(last - first - 1)}┘`, 'name');
+    const label = ` ${form.back} `;
+    put(4, first + Math.floor((last - first - label.length + 1) / 2), label, 'name');
+    return rows.flatMap((row, index) => [
+        ...Array.from(row, cell => cell ?? [' ', '']).reduce((runs, [letter, tone]) => {
+            if (runs.at(-1)?.tone === tone) runs.at(-1).text += letter;
+            else runs.push({ tone, text: letter });
+            return runs;
+        }, []).map(({ tone, text }) => make('b', tone, text)),
+        index < rows.length - 1 ? '\n' : '',
+    ]);
+};
+</script>
+<style data-feature="schematics">
+.pd-schematics { display: grid; gap: 10px; }
+.pd-schematic { padding: 8px 14px 10px; border: 2px solid color-mix(in oklch, var(--glow) 34%, var(--night)); overflow-x: auto; scrollbar-width: none; transition: border-color .15s ease; }
+.pd-schematic.pa-used { border-color: color-mix(in oklch, var(--glow) 86%, var(--night)); }
+.pd-schematic .pd-code { line-height: 16px; white-space: pre; }
+.pa-near .pd-schematic .pd-code { font-size: 15px; line-height: 20px; }
+@media (width <= 40rem) { .pd-schematic { padding-inline: 10px; } .pd-schematic .pd-code { font-size: 10px; line-height: 14px; } }
+.pd-schematic .pd-code:first-child { margin-block-end: 4px; color: var(--glow); }
+</style>
+<script data-feature="schematics">
+design.illustrations.push({
+    name: 'interactions.txt',
+    chapter: 'interactions',
+    build(place) {
+        place.append(make('div', 'pd-schematics', ...forms.map(form => {
+            const drawing = make('pre', 'pd-code');
+            design.live(drawing, () => drawing.replaceChildren(...flow(form, trial.way === form.id)));
+            return classed(make('div', 'pd-schematic', make('pre', 'pd-code', `[ ${form.name} ]`), drawing), 'pa-used', () => trial.way === form.id);
+        })));
+    },
+});
+</script>
+<style data-feature="arrival">
+.pd-arrival { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: center; }
+.pd-arrival > .pd-sheet { min-height: 104px; }
+.pd-arrival .pd-sheet > .pd-margin { position: absolute; inset-block-start: 7px; inset-inline-end: 5px; display: flex; flex-direction: column; }
+.pd-arrival > svg { display: block; width: 100%; height: auto; overflow: visible; font: 400 11px/1 var(--font); }
+.pd-arrival > svg path { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pd-arrival > svg .curve { stroke: var(--glow); }
+.pd-arrival > svg text { fill: var(--quiet); }
+.pd-arrival > svg rect { fill: var(--brass); }
+@media (width <= 40rem) { .pd-arrival { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script data-feature="arrival">
+const speeds = [{ name: 'Quicker', arrive: .05, linger: .2 }, { name: 'As it is today', arrive: .09, linger: .4 }, { name: 'Slower', arrive: .16, linger: .8 }];
+const speed = () => speeds[design.settings.speed ?? 1];
+design.live(book, () => {
+    book.style.setProperty('--arrive', `${speed().arrive}s`);
+    book.style.setProperty('--linger', `${speed().linger}s`);
+});
+design.figures.arrival = figure => {
+    const reach = 1300;
+    const x = time => 30 + time * 360 / reach;
+    const y = shown => 84 - shown * 62;
+    const left = 500;
+    const curve = svg('path', { class: 'curve' });
+    const dot = svg('rect', { width: 9, height: 9 });
+    const labels = ['point', 'leave', 'gone'].map(text => Object.assign(svg('text', { y: 100 }), { textContent: text }));
+    const graph = svg('svg', { viewBox: '0 0 400 104', role: 'img', 'aria-label': 'how fast the interactives appear and how slowly they go' }, svg('path', { d: `M${x(0)} ${y(1) - 14}V${y(0)}H${x(reach)}` }), curve, dot, ...labels);
+    const margin = make('span', 'pd-margin', mark('bookmark'), mark('note'), mark('fold'), mark('reset'));
+    const sheet = make('div', 'pd-sheet day', ...barred(60, 96, 90, 94, 97, 90, 95, 60), margin);
+    const times = () => { const { arrive, linger } = speed(); return { in: 60, full: 60 + arrive * 1000, out: left + linger * 1000, gone: left + linger * 1000 + arrive * 2000 }; };
+    const shown = time => { const t = times(); return time < t.in ? 0 : time < t.full ? (time - t.in) / (t.full - t.in) : time < t.out ? 1 : time < t.gone ? 1 - (time - t.out) / (t.gone - t.out) : 0; };
+    let over = false;
+    let time = 0;
+    let last = 0;
+    const place = () => {
+        margin.style.opacity = shown(time);
+        dot.setAttribute('x', x(time) - 4.5);
+        dot.setAttribute('y', y(shown(time)) - 4.5);
+    };
+    const step = stamp => {
+        time = Math.min(time + stamp - last, over ? left : reach);
+        last = stamp;
+        place();
+        if (over ? time < left : time < times().gone) requestAnimationFrame(step);
+        else if (!over) { time = 0; place(); }
+    };
+    const start = () => { last = performance.now(); requestAnimationFrame(step); };
+    sheet.addEventListener('pointerenter', () => { over = true; if (time >= left) time = 0; start(); });
+    sheet.addEventListener('pointerleave', () => { over = false; time = Math.max(time, left); start(); });
+    design.live(curve, () => {
+        const t = times();
+        curve.setAttribute('d', `M${x(0)} ${y(0)}H${x(t.in)}L${x(t.full)} ${y(1)}H${x(t.out)}L${x(t.gone)} ${y(0)}`);
+        [0, left, t.gone].forEach((at, index) => labels[index].setAttribute('x', x(at) - (index === 2 ? 2 : 0)));
+        place();
+    });
+    const change = by => () => design.set({ speed: cycle(design.settings.speed ?? 1, by, speeds.length) });
+    plate(figure, {
+        controls: [pair(change(-1), change(1), ['The speed before', 'The next speed'])],
+        caption: () => `${speed().name}: in after ${Math.round(60 + speed().arrive * 1000)} thousandths of a second, gone ${Math.round(speed().linger * 1000 + speed().arrive * 2000)} after you leave.`,
+        body: [make('div', 'pd-arrival', sheet, graph)],
+    });
+};
+</script>
+<style data-feature="layers">
+.pd-apart { --apart: 12px; --edge: -3px; --wide: 11px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: center; }
+.pa-near > .pd-apart { --apart: 40px; --edge: -7px; --wide: 77px; }
+.pd-stack { display: grid; place-items: center; height: 78px; width: 100%; perspective: 1400px; }
+.pa-near .pd-stack { height: 176px; }
+.pd-stack > span { position: relative; width: var(--wide); height: var(--wide); transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-42deg); transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
+.pd-stack > span > i { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .6s cubic-bezier(.4, 0, .2, 1), opacity .2s ease; }
+.pd-stack > span > i::before { content: ''; position: absolute; inset: var(--edge); border: 1px solid var(--faint); transition: border-color .2s ease, opacity .4s ease; }
+.pd-stack > span > i:nth-child(1) { transform: translateZ(calc(-1 * var(--apart))); }
+.pd-stack > span > i:nth-child(3) { transform: translateZ(var(--apart)); }
+.pd-stack.pa-together > span { transform: none; }
+.pd-stack.pa-together > span > i { transform: none; }
+.pd-stack.pa-together > span > i::before { opacity: 0; }
+.pd-stack > span > i.pa-lit::before { border-color: var(--brass); }
+.pd-stack svg { display: block; }
+.pd-layers { display: grid; }
+.pd-layers > button { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: baseline; padding: 3px 10px; color: var(--quiet); font-size: 12.5px; line-height: 20px; }
+.pd-layers > button > span:first-child { color: color-mix(in oklch, var(--glow) 88%, var(--night)); font-size: 14px; }
+.pd-layers > button:is(:hover, :focus-visible) { outline: 0; box-shadow: inset 2px 0 0 var(--brass); }
+@media (width <= 40rem) {
+    .pd-apart { grid-template-columns: minmax(0, 1fr); }
+    .pd-layers { justify-self: center; }
+}
+</style>
+<script data-feature="layers">
+const layered = { id: 'fold', together: false, lit: '' };
+const layers = [
+    { id: 'sign', name: 'Sign', says: () => design.shapes[layered.id][pick(layered.id)](11, 1, 'left').sign ? 'Says which way.' : 'This one needs none.' },
+    { id: 'outline', name: 'Outline', says: () => 'Says what it is.' },
+    { id: 'inside', name: 'Inside', says: () => 'Says how it is.' },
+];
+design.figures.layers = figure => {
+    const apart = make('span', '', ...['inside', 'outline', 'sign'].map(id => {
+        const layer = make('i');
+        design.live(layer, () => {
+            layer.classList.toggle('pa-lit', layered.lit === id);
+            const one = named[layered.id];
+            layer.replaceChildren(draw(layered.id, { ...(one.way ? { way: 'left' } : { state: one.states - 1 }), n: 11, times: (near(layer) ? 7 : 1) * devicePixelRatio / pixel(), layers: id }));
+        });
+        return layer;
+    }));
+    const stack = make('button', 'pd-stack', apart);
+    stack.setAttribute('aria-label', 'Put the layers together, or take them apart');
+    stack.addEventListener('click', () => { layered.together = !layered.together; design.refresh(); });
+    classed(stack, 'pa-together', () => layered.together);
+    const change = by => () => { const all = design.interactives; layered.id = all[cycle(all.findIndex(one => one.id === layered.id), by, all.length)].id; design.refresh(); };
+    plate(figure, {
+        near: true,
+        controls: [pair(change(-1), change(1), ['The icon before', 'The next icon'])],
+        caption: () => layered.together ? `${named[layered.id].name}, put together. Press it to take it apart.` : `${named[layered.id].name}, taken apart. Press it to put it together.`,
+        body: [make('div', 'pd-apart', stack, make('div', 'pd-layers', ...layers.map(layer => {
+            const says = make('span');
+            const button = make('button', '', make('span', '', layer.name), design.live(says, () => { says.textContent = layer.says(); }));
+            button.addEventListener('pointerenter', () => { layered.lit = layer.id; design.refresh(); });
+            button.addEventListener('pointerleave', () => { layered.lit = ''; design.refresh(); });
+            button.addEventListener('click', () => { layered.lit = layer.id; layered.together = false; design.refresh(); });
+            return button;
+        })))],
+    });
+};
+</script>
+<style data-feature="lists">
+.pd-lists { display: grid; }
+.pd-list { display: grid; grid-template-columns: 92px repeat(11, minmax(0, 1fr)); align-items: center; }
+.pd-list > .pd-words { color: var(--quiet); font-size: 13px; line-height: 18px; }
+.pd-list > span { display: grid; place-items: center; height: 26px; }
+.pa-near .pd-list > span { height: 36px; }
+.pd-lists .pd-list > .pd-words { display: block; height: auto; }
+.pd-list > span:nth-child(9) { box-shadow: inset 1px 0 0 var(--faint); }
+.pd-list .pd-mark { width: 100%; max-width: 36px; height: 100%; transition: opacity .18s ease; }
+.pd-list .pd-mark.pa-without { opacity: .13; }
+.pd-list .pd-mark.pa-without:is(:hover, :focus-visible) { opacity: .7; }
+.pd-list:is(:hover, .pa-lit) > .pd-words { color: var(--brass); }
+@media (width <= 40rem) { .pd-list { grid-template-columns: repeat(11, minmax(0, 1fr)); } .pd-list > .pd-words { grid-column: 1 / -1; } .pd-list > span:nth-child(9) { box-shadow: none; } .pd-list > span { height: 28px; } }
+</style>
+<script data-feature="lists">
+const kinds = { title: 'Title', section: 'Section', figure: 'Figure', paragraph: 'Paragraph' };
+const listed = { kind: '', last: '' };
+const compose = (kind, id) => {
+    const list = design.lists[kind];
+    const next = list.includes(id) ? without(list, id) : columns.filter(one => one === id || list.includes(one));
+    design.lists[kind] = next;
+    listed.last = `${named[id].name} is ${list.includes(id) ? 'out of' : 'in'} the ${kind}'s list.`;
+    design.set({ lists: { title: design.lists.title, section: design.lists.section, figure: design.lists.figure, paragraph: design.lists.paragraph } });
+};
+design.figures.lists = figure => plate(figure, {
+    controls: [mark('reset', { tip: () => 'Put the lists back', press: () => { listed.last = ''; Object.assign(design.lists, design.standard); design.set({ lists: undefined }); } })],
+    caption: () => listed.last || 'Press one to add it or take it out. This page follows.',
+    body: [make('div', 'pd-lists', ...Object.entries(kinds).map(([kind, name]) => {
+        const row = make('div', 'pd-list', words(name), ...columns.map(id => {
+            if (!named[id].fits.includes(kind)) return make('span');
+            const each = mark(id, { press: () => compose(kind, id), tip: () => named[id].name }, { state: 0 });
+            return make('span', '', classed(each, 'pa-without', () => !design.lists[kind].includes(id)));
+        }));
+        row.addEventListener('pointerenter', () => { listed.kind = kind; design.refresh(); });
+        row.addEventListener('pointerleave', () => { listed.kind = ''; design.refresh(); });
+        return classed(row, 'pa-lit', () => listed.kind === kind);
+    }))],
+});
+design.illustrations.push({
+    name: 'lists.txt',
+    chapter: 'composition',
+    build(place) {
+        const tree = make('pre', 'pd-code pd-tree');
+        let before = '';
+        place.append(tree);
+        design.live(tree, () => {
+            const signature = JSON.stringify([design.lists, listed.kind]);
+            if (signature === before) return;
+            before = signature;
+            const branch = (at, count) => make('b', 'name', at === count - 1 ? '└── ' : '├── ');
+            const shared = id => four.includes(id) && Object.keys(kinds).every(kind => design.lists[kind].includes(id));
+            const own = kind => design.lists[kind].filter(id => !shared(id));
+            const all = columns.filter(shared);
+            const line = (id, at, count) => ['  ', branch(at, count), mark(id), ` ${named[id].name}\n`];
+            tree.replaceChildren(
+                ...Object.entries(kinds).flatMap(([kind, name]) => {
+                    const ids = own(kind);
+                    const count = ids.length + Number(all.length > 0);
+                    return [make('b', listed.kind === kind ? 'brass' : 'bright', `${name}\n`), ...ids.flatMap((id, at) => line(id, at, count)), ...(all.length > 0 ? ['  ', branch(count - 1, count), make('b', 'string', 'Every List\n')] : []), '\n'];
+                }),
+                ...(all.length > 0 ? [make('b', 'string', 'Every List\n'), ...all.flatMap((id, at) => line(id, at, all.length))] : []),
+            );
+        });
+    },
+});
+</script>
+<style data-feature="together">
+.pd-together { display: grid; gap: 6px; }
+.pd-toggles { display: flex; justify-content: center; gap: 4px; }
+.pd-toggles .pd-mark { width: 30px; height: 24px; }
+.pa-near .pd-toggles .pd-mark { width: 40px; height: 34px; }
+</style>
+<script data-feature="together">
+const six = [['bookmark', 'bookmarked'], ['note', 'noted'], ['highlight', 'highlighted'], ['fold', 'folded'], ['focus', 'focused'], ['summary', 'summed up']];
+const on = { bookmark: true, note: false, highlight: true, fold: false, focus: false, summary: false };
+const said = list => list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`;
+design.figures.together = figure => plate(figure, {
+    caption: () => {
+        const list = six.filter(([id]) => on[id]).map(([, word]) => word);
+        return list.length === 0 ? 'One of 64 pages: nothing on.' : `One of 64 pages: ${said(list)}.`;
+    },
+    body: [make('div', 'pd-together',
+        make('div', 'pd-toggles', ...six.map(([id]) => mark(id, { press: () => { on[id] = !on[id]; design.refresh(); } }, () => ({ state: on[id] ? named[id].states - 1 : 0 })))),
+        smallPage(on))],
+});
+</script>
+<style data-feature="words">
+.ink, .ink-key { --say: var(--ink); color: var(--say); transition: color .12s ease, background .12s ease, opacity .12s ease; }
+[data-ink='goes'] { --say: var(--link); --under: var(--dougs-opalescent-sky); }
+[data-ink='does'] { --say: var(--holding-teal); --under: var(--dougs-highlighter-blue); }
+[data-ink='explains'] { --say: var(--type-honey); --under: var(--dougs-opalescent-honey); }
+[data-ink='shown'] { --say: var(--manual-plum); --under: var(--dougs-opalescent-rose); }
+[data-ink='going'] { --say: var(--visual-studio-code-red-light); --under: color-mix(in srgb, var(--visual-studio-code-red) 22%, var(--paper)); }
+button.ink { display: inline; padding: 0; line-height: inherit; }
+a.ink { text-decoration: none; }
+.ink { position: relative; cursor: pointer; }
+.ink:is(:hover, :focus-visible) { outline: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pa-inks-pointed .ink:not(:hover, :focus-visible, .pa-lit) { color: inherit; }
+.pd-plate.night [data-ink='goes'] { --say: var(--keyword); }
+.pd-plate.night [data-ink='does'] { --say: var(--dougs-tiffany-blue); }
+.pd-plate.night [data-ink='explains'] { --say: var(--string); }
+.pd-plate.night [data-ink='shown'] { --say: var(--dougs-opalescent-rose); }
+.pd-plate.night [data-ink='going'] { --say: var(--visual-studio-code-red); }
+.pd-plate.night [data-ink='plain'] { --say: var(--glow); }
+.pa-inks-under .ink { color: inherit; background: var(--under); }
+.pa-inks-under .pd-plate.night .ink { color: #303838; }
+.ink > .pd-says { position: absolute; z-index: 5; inset-block-start: calc(100% + 4px); inset-inline-start: 0; width: max-content; max-width: 230px; padding: 4px 9px 5px; border: 1px solid var(--hairline); background: var(--paper); color: var(--ink); font-size: 13px; line-height: 18px; opacity: 0; pointer-events: none; transition: opacity .12s ease; }
+.ink:is(:hover, :focus-visible) > .pd-says { opacity: 1; }
+.pd-passage { max-width: 560px; margin-inline: auto; font-size: 15px; line-height: 23px; }
+.pa-near > .pd-passage { font-size: 20px; line-height: 31px; }
+.pd-passage.pa-keyed .ink:not(.pa-lit) { opacity: .25; }
+.pd-passage.pa-keyed { color: color-mix(in srgb, var(--pointed) 30%, var(--ground)); }
+.pd-passage .pa-gone { text-decoration: line-through; opacity: .5; }
+.pd-key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 18px; max-width: 560px; margin: 8px auto 0; padding-block-start: 5px; border-block-start: 1px solid var(--faint); }
+.pd-key > button { display: grid; padding: 3px 0; font-size: 14px; line-height: 18px; }
+.pd-key > button > span:last-child { color: var(--quiet); font-size: 11.5px; line-height: 15px; }
+.pd-key > button:is(:hover, :focus-visible) { outline: 0; }
+.pa-inks-under .ink-key > span:first-child { justify-self: start; color: var(--ink); background: var(--under); }
+@media (width <= 40rem) { .pd-key { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pa-near > .pd-passage { font-size: 18px; line-height: 28px; } }
+</style>
+<script data-feature="words">
+const inks = [
+    { id: 'goes', name: 'Goes somewhere', says: 'Link Navy, the sky darkened', dark: 'Keyword Blue, the sky in code' },
+    { id: 'does', name: 'Does something', says: 'Holding Teal, Tiffany darkened', dark: 'Tiffany, as it is' },
+    { id: 'explains', name: 'Explains itself', says: 'Type Honey, honey darkened', dark: 'String Honey, honey in code' },
+    { id: 'shown', name: 'Is in the drawing', says: 'Manual Plum, rose darkened', dark: 'Rose, as it is' },
+    { id: 'going', name: 'Is about to go', says: 'Code Red, on paper', dark: 'Code Red, in the dark' },
+    { id: 'plain', name: 'Is only read', says: 'Font Blue, the ink of the words', dark: 'The words of a dark page' },
+];
+const spoken = { key: '', gone: false, said: '' };
+design.live(book, () => {
+    book.classList.toggle('pa-inks-pointed', design.settings.inks === 'pointed');
+    book.classList.toggle('pa-inks-under', design.settings.inks === 'under');
+});
+const inkedWord = (ink, text, press, says) => {
+    const one = make('button', 'ink', text, ...(says === undefined ? [] : [make('span', 'pd-says', says)]));
+    one.dataset.ink = ink;
+    if (press !== undefined) one.addEventListener('click', press);
+    return classed(one, 'pa-lit', () => spoken.key === ink);
+};
+design.figures.words = figure => {
+    const leaving = inkedWord('going', 'this word', () => { spoken.gone = !spoken.gone; spoken.said = spoken.gone ? 'Gone. Press it again to bring it back.' : ''; design.refresh(); });
+    classed(leaving, 'pa-gone', () => spoken.gone);
+    const passage = make('p', 'pd-passage',
+        'Press ', inkedWord('goes', 'Composition', () => go('composition')), ' and you leave for another chapter. Press ',
+        inkedWord('does', 'the notes', () => { change({ shown: !now().shown }); spoken.said = now().shown ? 'Every note on this page is shown.' : 'Every note on this page is hidden.'; design.refresh(); }), ' and they open or close right here. Point at ',
+        inkedWord('explains', 'an interactive', undefined, 'Anything in a margin or a head that answers a press.'), ' and it tells you what it means. Point at ',
+        (() => {
+            const one = inkedWord('shown', 'the lilac');
+            one.addEventListener('pointerenter', () => { worn.lit = 'lilac'; design.refresh(); });
+            one.addEventListener('pointerleave', () => { worn.lit = ''; design.refresh(); });
+            return one;
+        })(), ' and the list of colors shows you where it is. Press ', leaving, ' and it goes. Everything else is only for reading.');
+    classed(passage, 'pa-keyed', () => spoken.key !== '');
+    plate(figure, {
+        ground: 'day',
+        caption: () => spoken.said || 'Every colored word here works. Point at the key to find its words.',
+        body: [passage, make('div', 'pd-key', ...inks.map(one => {
+            const says = make('span');
+            design.live(says, () => { says.textContent = lightOf('words') ? one.says : one.dark; });
+            const row = make('button', 'ink-key', make('span', '', one.name), says);
+            row.dataset.ink = one.id;
+            row.addEventListener('pointerenter', () => { spoken.key = one.id; design.refresh(); });
+            row.addEventListener('pointerleave', () => { spoken.key = ''; design.refresh(); });
+            row.addEventListener('click', () => { spoken.key = spoken.key === one.id ? '' : one.id; design.refresh(); });
+            return row;
+        }))],
+    });
+};
+for (const one of page.querySelectorAll('.pd-paragraph .ink')) {
+    one.addEventListener('pointerenter', () => { if (one.dataset.part) pointed.part = one.dataset.part; if (one.dataset.lists) listed.kind = one.dataset.lists; design.refresh(); });
+    one.addEventListener('pointerleave', () => { pointed.part = ''; listed.kind = ''; design.refresh(); });
+}
+</script>
+<style data-feature="wear">
+.pd-wear { display: grid; }
+.pa-near > .pd-wear > button { min-height: 34px; }
+.pd-wear > button { display: grid; grid-template-columns: 172px repeat(11, minmax(0, 1fr)); align-items: center; min-height: 25px; padding-inline: 12px 4px; color: var(--quiet); font-size: 13px; line-height: 18px; }
+.pd-wear > button:is(:hover, :focus-visible) { outline: 0; color: var(--glow); }
+.pd-wear > button[aria-pressed='true'] { color: var(--glow); background: color-mix(in oklch, var(--glow) 8%, var(--night)); --ground: color-mix(in oklch, var(--glow) 8%, var(--night)); box-shadow: inset 2px 0 0 var(--brass); }
+@media (width <= 40rem) { .pd-wear > button { grid-template-columns: repeat(11, minmax(0, 1fr)); padding-block: 6px; } .pd-wear > button > .pd-words { grid-column: 1 / -1; } }
+</style>
+<script data-feature="wear">
+const worn = { lit: '' };
+const wearing = [...columns.filter(one => one !== 'figures' && one !== 'notes'), 'remove', 'light'];
+const specimen = (how, scheme = design.settings.scheme, own = design.settings.colours) => wearing.map(id => mark(id, { className: named[id].way ? 'pa-coloured' : '' }, () => ({ ...(named[id].way ? { way: 'left' } : { state: named[id].states - 1 }), colour: design.colours[design.colourOf(id, scheme, own)], ...how })));
+design.figures.wear = figure => plate(figure, {
+    caption: () => `${design.schemes[design.settings.scheme].name}${Object.keys(design.settings.colours).length > 0 ? ', with the colors you chose yourself' : ''}.`,
+    body: [make('div', 'pd-wear', ...Object.entries(design.schemes).map(([id, scheme]) => {
+        const row = make('button', '', words(scheme.name), ...specimen({}, id, {}));
+        row.addEventListener('click', () => design.set({ scheme: id, colours: {} }));
+        return design.live(row, () => row.setAttribute('aria-pressed', String(design.settings.scheme === id)));
+    }))],
+});
+</script>
+<style data-feature="metamers">
+.pd-metamers { display: grid; }
+.pd-metamers > div { display: grid; grid-template-columns: 204px 40px minmax(0, 1fr); align-items: center; gap: 0 14px; padding-block: 3px; color: var(--quiet); font-size: 12px; line-height: 16px; }
+.pd-metamers > div:hover { color: var(--glow); }
+.pd-metamers .pd-words { display: block; }
+.pd-scenery { display: grid; grid-template-columns: 1fr 1fr; font-size: 13px; line-height: 24px; }
+.pd-scenery > span { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 28px; }
+.pd-scenery > .pa-whole { grid-column: 1 / -1; }
+.pd-scenery > .pa-dark { background: oklch(.294 .028 222.6); color: #d6e1e3; }
+.pd-scenery > .pa-white { background: #fff; color: #303838; }
+.pd-scenery .pd-paper { padding: 0 9px; background: var(--fill); box-shadow: inset 2px 0 0 var(--dougs-tiffany-blue); line-height: 20px; }
+.pd-scenery .pd-marked { padding: 2px 0 3px; color: var(--highlighted-font-blue); background: var(--dougs-highlighter-blue); }
+.pd-both { display: grid; grid-template-columns: 1fr 1fr; height: 20px; }
+.pd-both > i { background: var(--swatch); }
+.pa-near .pd-scenery { font-size: 17px; line-height: 32px; }
+.pa-near .pd-scenery > span { min-height: 42px; }
+.pa-near .pd-scenery .pd-paper { line-height: 28px; }
+.pa-near .pd-both { height: 34px; }
+.pd-plate.night.pa-light .pd-scenery { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+@media (width <= 40rem) { .pd-metamers > div { grid-template-columns: 150px 28px minmax(0, 1fr); gap: 0 10px; } .pd-scenery { font-size: 12px; } }
+</style>
+<script data-feature="metamers">
+const paper = (fill, text) => {
+    const one = make('span', 'pd-paper', text);
+    one.style.setProperty('--fill', fill);
+    return one;
+};
+const line = (id, stroke) => outlined(n => design.shapes[id][pick(id)](n, 0, 'left').line, { stroke });
+const metamers = [
+    {
+        pair: [["Doug's Tiffany Blue", '--dougs-tiffany-blue'], ["Doug's Annotation Light Blue", '--dougs-annotation-light-blue']],
+        says: 'A thin line, and a wide sheet of paper.',
+        scene: () => [make('span', 'pa-white pa-whole', line('note', 'var(--dougs-tiffany-blue)'), paper('var(--dougs-annotation-light-blue)', 'Say this first.'))],
+    },
+    {
+        pair: [["Doug's Annotation Blue", '--dougs-annotation-blue'], ["Doug's Annotation Light Blue", '--dougs-annotation-light-blue']],
+        says: 'A note in the dark, and a note on the page.',
+        scene: () => [make('span', 'pa-dark', paper('var(--dougs-annotation-blue)', 'A note')), make('span', 'pa-white', paper('var(--dougs-annotation-light-blue)', 'A note'))],
+    },
+    {
+        pair: [['Font Blue', '--ink'], ['Highlighted Font Blue', '--highlighted-font-blue']],
+        says: 'The words, and the words under the highlighter.',
+        scene: () => [make('span', 'pa-white pa-whole', make('span', '', 'Plain and ', make('span', 'pd-marked', 'highlighted')))],
+    },
+    {
+        pair: [['Visual Studio Code Red', '--visual-studio-code-red'], ['Visual Studio Code Red Light', '--visual-studio-code-red-light']],
+        says: 'Delete in the dark, and delete on the page.',
+        scene: () => [make('span', 'pa-dark', line('remove', 'var(--visual-studio-code-red)')), make('span', 'pa-white', line('remove', 'var(--visual-studio-code-red-light)'))],
+    },
+];
+const paired = { at: -1 };
+design.figures.metamers = figure => plate(figure, {
+    caption: () => paired.at < 0 ? 'In its place each pair looks like one color. Beside it, the same two, touching.' : metamers[paired.at].says,
+    body: [make('div', 'pd-metamers', ...metamers.map(({ pair: both, scene }, at) => {
+        const halves = both.map(([, token]) => {
+            const half = make('i');
+            half.style.setProperty('--swatch', `var(${token})`);
+            return half;
+        });
+        const row = make('div', '', make('span', 'pd-scenery', ...scene()), make('span', 'pd-both', ...halves), make('span', '', ...both.map(([name]) => words(name))));
+        row.addEventListener('pointerenter', () => { paired.at = at; design.refresh(); });
+        row.addEventListener('pointerleave', () => { paired.at = -1; design.refresh(); });
+        return row;
+    }))],
+});
+</script>
+<style data-feature="palette">
+.pd-palette { display: grid; gap: 0; margin: 0 -10px; }
+.pd-palette > div { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 24px; padding-inline: 10px; transition: background .12s ease; }
+.pd-palette > div.pa-lit { background: color-mix(in oklch, var(--glow) 12%, var(--night)); --ground: color-mix(in oklch, var(--glow) 12%, var(--night)); }
+.pd-palette i { width: 14px; height: 14px; background: var(--swatch); }
+.pd-palette .pd-worn { display: flex; gap: 8px; }
+.pd-ways-to { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pd-ways-to > button { display: grid; align-content: start; gap: 4px; min-height: 58px; padding: 8px 10px; border: 1px solid var(--faint); color: var(--quiet); font-size: 12px; line-height: 16px; }
+.pd-ways-to > button:is(:hover, :focus-visible) { outline: 0; color: var(--glow); border-color: var(--quiet); }
+.pd-ways-to > button[aria-pressed='true'] { border-color: var(--brass); color: var(--glow); }
+.pd-ways-to .pd-strip { display: flex; gap: 9px; align-items: center; height: 20px; }
+.pd-ways-to .pd-sample { display: block; margin: -8px -10px 0; padding: 4px 10px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 20px; }
+.pd-again { display: flex; align-items: center; gap: 12px; min-height: 34px; color: var(--quiet); font-size: 13px; line-height: 18px; }
+.pd-again:hover { color: var(--glow); }
+</style>
+<script data-feature="palette">
+const choices = (group, list, sample) => make('div', 'pd-ways-to', ...list.map(([value, text]) => {
+    const one = make('button', '', sample(value), words(text));
+    one.addEventListener('click', () => design.set({ [group]: value }));
+    return design.live(one, () => one.setAttribute('aria-pressed', String(design.settings[group] === value)));
+}));
+const strip = how => make('span', 'pd-strip', ...['bookmark', 'note', 'summary', 'fold', 'reading'].map(id => mark(id, {}, { state: named[id].states - 1, ...how })));
+const sampled = value => {
+    const word = make('span', 'ink', 'a word');
+    word.dataset.ink = 'does';
+    const line = make('span', 'pd-sample', 'Press ', word, '.');
+    if (value === 'pointed') word.style.color = 'inherit';
+    if (value === 'under') { word.style.color = 'inherit'; word.style.background = 'var(--under)'; }
+    if (value === 'always') { word.style.color = 'var(--say)'; word.style.background = 'none'; }
+    return line;
+};
+design.illustrations.push({
+    name: 'colors.css',
+    chapter: 'color',
+    build(place) {
+        const palette = make('div', 'pd-palette', ...Object.entries(design.colours).map(([id, colour]) => {
+            const wears = make('span', 'pd-worn');
+            let before = '';
+            design.live(wears, () => {
+                const those = design.interactives.filter(one => design.colourOf(one.id) === id).map(one => one.id);
+                if (before === those.join()) return;
+                before = those.join();
+                wears.replaceChildren(...those.map(each => mark(each, { className: named[each].way ? 'pa-coloured' : '' }, named[each].way ? { way: 'left' } : { state: named[each].states - 1 })));
+            });
+            const swatch = make('i');
+            swatch.style.setProperty('--swatch', colour.value);
+            return classed(make('div', '', swatch, make('code', 'pd-code', make('b', 'name', colour.token)), wears), 'pa-lit', () => worn.lit === id);
+        }));
+        const again = make('button', 'pd-again', mark('reset'), words('Start over, with every choice on this page'));
+        again.addEventListener('click', () => {
+            Object.assign(design.lists, design.standard);
+            design.set({ scheme: 'meaning', inside: 'filled', outline: 'deep', inks: 'always', picks: {}, colours: {}, lists: undefined, speed: undefined });
+        });
+        place.append(
+            palette,
+            make('p', 'pd-caps', 'In the words'),
+            choices('inks', [['always', 'Always colored'], ['pointed', 'Only as you point'], ['under', 'Under the word']], sampled),
+            make('p', 'pd-caps', 'Inside an icon that is on'),
+            choices('inside', [['filled', 'Filled to the line'], ['set', 'Set in from the line'], ['hollow', 'A hollow copy']], inside => strip({ inside })),
+            make('p', 'pd-caps', 'Its outline'),
+            choices('outline', [['deep', 'Deepens with the color'], ['grey', 'Stays grey'], ['gone', 'Goes away']], outline => strip({ outline })),
+            make('p', 'pd-caps', 'All of it'),
+            again,
+        );
+    },
+});
+</script>
+<style data-feature="examples">
+.pd-scene { position: relative; display: grid; width: min(100%, 460px); min-height: 148px; margin-inline: auto; overflow: hidden; font-size: 13px; line-height: 19px; }
+.pd-scene.pa-split { grid-template-columns: 140px minmax(0, 1fr); }
+.pd-scene .pd-mark { width: 24px; height: 22px; }
+.pd-side { padding: 8px 8px 8px 12px; border-inline-end: 1px solid var(--faint); background: var(--pale-tint); --ground: var(--pale-tint); }
+.pd-side .pd-row { gap: 2px; }
+.pd-side .pd-row .pd-mark { width: 16px; min-width: 16px; margin: 0; }
+.pd-side .pd-caps { margin: 8px 0 2px; font-size: 10.5px; line-height: 15px; }
+.pd-text { position: relative; padding: 11px 44px 10px 16px; }
+.pd-text > h3 { margin-block-end: 7px; font-size: 15px; line-height: 22px; }
+.pd-text > .pd-margin { position: absolute; inset-block-start: 10px; inset-inline-end: 6px; display: flex; flex-direction: column; align-items: center; }
+.pd-text .pd-pair .pd-mark { width: 13px; }
+.pa-near .pd-scene .pd-margin .pd-mark { width: 30px; height: 30px; }
+.pa-near .pd-scene .pd-margin .pd-pair .pd-mark { width: 22px; }
+.pa-near .pd-side .pd-row .pd-mark { width: 26px; min-width: 26px; }
+.pd-history { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 20px; margin-block-start: 7px; }
+.pd-history > i { width: 9px; height: 9px; border: 1px solid var(--line); transition: background .15s ease; }
+.pd-history > i.pa-lit { background: var(--on); }
+</style>
+<script data-feature="place">
+design.figures.place = figure => {
+    const rooms = ['The Door', 'The Hall', 'The Garden'];
+    const lines = [[94, 88, 96, 70], [90, 96, 84, 92, 50], [96, 80, 92, 60]];
+    const kept = { room: 0, at: -1, came: false };
+    const visit = room => { kept.came = kept.at === room && kept.room !== room; kept.room = room; design.refresh(); };
+    const keep = () => { kept.at = kept.at === kept.room ? -1 : kept.room; kept.came = false; design.refresh(); };
+    const annotated = make('div');
+    let before = '';
+    design.live(annotated, () => {
+        if (before === String(kept.at)) return;
+        before = String(kept.at);
+        annotated.replaceChildren(...(kept.at < 0 ? [] : [make('p', 'pd-caps', 'Annotations'), removable('bookmark', 1, () => { kept.at = -1; design.refresh(); }, () => visit(kept.at), rooms[kept.at])]));
+    });
+    const title = make('h3');
+    const body = make('div');
+    let shown = -1;
+    design.live(title, () => {
+        if (shown === kept.room) return;
+        shown = kept.room;
+        title.textContent = rooms[kept.room];
+        body.replaceChildren(...barred(...lines[kept.room]));
+    });
+    plate(figure, {
+        caption: () => kept.at < 0 ? 'Press the bookmark to keep this place.' : kept.came ? 'And there you are.' : kept.at === kept.room ? 'Kept, and listed. Now go to another chapter.' : 'Press its name in the list to come back.',
+        body: [make('div', 'pd-scene day pa-split',
+            make('div', 'pd-side', ...rooms.map((room, at) => {
+                const row = make('button', 'pd-row', mark('note'), words(room));
+                row.addEventListener('click', () => visit(at));
+                return classed(row, 'pa-here', () => kept.room === at);
+            }), annotated),
+            make('div', 'pd-text', title, body, make('div', 'pd-margin', mark('bookmark', { press: keep, tip: '' }, () => ({ state: Number(kept.at === kept.room) })))))],
+    });
+};
+</script>
+<script data-feature="less">
+design.figures.less = figure => {
+    const on = { bookmark: false, note: false, highlight: false, fold: false, focus: false, summary: false };
+    const done = { last: '' };
+    const small = smallPage(on);
+    small.classList.add('pd-scene');
+    const turnOn = id => ({ press: () => { on[id] = !on[id]; done.last = on[id] ? id : ''; design.refresh(); }, tip: '' });
+    small.append(make('div', 'pd-margin pd-aside',
+        mark('fold', turnOn('fold'), () => ({ state: Number(on.fold) })),
+        mark('focus', turnOn('focus'), () => ({ state: Number(on.focus) })),
+        mark('summary', { hold: value => { on.summary = value; done.last = value ? 'summary' : ''; design.refresh(); }, tip: '' }, () => ({ state: Number(on.summary) }))));
+    plate(figure, {
+        caption: () => ({ fold: 'The figure is put away.', focus: 'One sentence is lit, and the rest wait.', summary: 'The whole paragraph, in a line.' })[done.last] ?? 'Fold the figure, light one sentence, or hold the last one for the summary.',
+        body: [small],
+    });
+};
+</script>
+<style data-feature="less">
+.pd-aside { position: absolute; inset-block-start: 10px; inset-inline-end: 6px; display: flex; flex-direction: column; }
+.pd-small.pd-scene { width: min(100%, 390px); padding-inline-end: 44px; align-content: start; min-height: 158px; }
+</style>
+<script data-feature="mind">
+design.figures.mind = figure => {
+    const text = 'You can mark as much of this as you like, because every change is one step, and every step can be taken back or made again.'.split(' ');
+    const history = { steps: [[]], at: 0, stage: 0, before: 0 };
+    const now = () => history.steps[history.at];
+    const step = ranges => { history.steps = [...history.steps.slice(0, history.at + 1), ranges]; history.at = history.steps.length - 1; };
+    const drag = { range: null };
+    const passage = draggable(text, () => drag.range === null ? now() : [...now(), drag.range], (range, done) => {
+        drag.range = done ? null : range;
+        if (done) { history.stage = 0; step([...now(), range]); }
+        design.refresh();
+    });
+    const go = by => () => { history.at = cycle(history.at, by, history.steps.length); history.stage = 0; design.refresh(); };
+    const clear = () => {
+        if (history.stage === 0) { history.before = now(); step([]); } else step(history.before);
+        history.stage = 1 - history.stage;
+        design.refresh();
+    };
+    const steps = make('div', 'pd-history');
+    design.live(steps, () => {
+        steps.style.setProperty('--on', colourOf('highlight').value);
+        steps.replaceChildren(...history.steps.map((one, at) => make('i', at === history.at ? 'pa-lit' : '')));
+    });
+    plate(figure, {
+        caption: () => history.steps.length === 1 ? 'Drag across some words.' : history.stage === 1 ? 'All clear. Press reset again to put it back.' : history.steps.length < 4 ? 'Each one is a step. Drag across some more, then go back.' : 'Back and on go round, through every step you took.',
+        body: [make('div', 'pd-scene day', make('div', 'pd-text', make('h3', '', 'One Step at a Time'), passage, make('div', 'pd-margin', pair(go(-1), go(1), ['', '']), mark('reset', { press: clear, tip: '' }, () => ({ state: history.stage }))), steps))],
+    });
+};
+</script>
+<style data-feature="room">
+.pd-room { position: relative; height: 172px; width: 100%; overflow: hidden; }
+.pd-room > div { position: absolute; inset-block: 0; overflow: hidden; transition: left .4s cubic-bezier(.4, 0, .2, 1), width .4s cubic-bezier(.4, 0, .2, 1), opacity .2s ease; }
+.pd-room .pd-mark { width: 24px; height: 24px; }
+.pd-room > .pd-first { left: 0; width: 25%; border-inline-end: 1px solid var(--faint); background: var(--pale-tint); --ground: var(--pale-tint); }
+.pd-room > .pd-second { left: 25%; width: 42%; padding: 14px 20px; }
+.pd-room > .pd-third { left: 67%; width: 33%; }
+.pd-room.pa-slid > .pd-second { opacity: 0; }
+.pd-room.pa-slid > .pd-third { left: 25%; width: 75%; }
+.pd-half { position: absolute; inset-inline: 0; overflow: hidden; transition: top .35s cubic-bezier(.4, 0, .2, 1), height .35s cubic-bezier(.4, 0, .2, 1); }
+.pd-half > header { display: flex; align-items: center; justify-content: space-between; height: 24px; padding: 0 4px 0 12px; background: var(--tint); --ground: var(--tint); border-block-end: 1px solid var(--faint); color: var(--quiet); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.pd-half > div { padding: 9px 12px 0; }
+.pd-third > header { display: flex; justify-content: flex-end; height: 24px; padding-inline-end: 4px; background: var(--dusk); --ground: var(--dusk); }
+.pd-third > div { margin: 10px; padding: 10px 12px 4px; border: 2px solid color-mix(in oklch, var(--glow) 60%, var(--night)); transition: background .2s ease; }
+.pd-third > div.pa-lit { background: #f6f7f4; --faint: #cdd5d3; }
+@media (width <= 40rem) { .pd-half > header { font-size: 9px; padding-inline-start: 6px; } }
+</style>
+<script data-feature="room">
+design.figures.room = figure => {
+    const room = { swapped: false, slid: false, light: false, last: '' };
+    const does = (id, last) => ({ press: () => { room[id] = !room[id]; room.last = room[id] ? last[0] : last[1]; design.refresh(); }, tip: '' });
+    const half = (name, first, ...lines) => {
+        const top = () => room.swapped !== first;
+        const one = make('div', 'pd-half', make('header', '', words(name), mark('arrows', does('swapped', ['The two lists have changed places.', 'And back again.']), () => ({ way: top() ? 'down' : 'up' }))), make('div', '', ...barred(...lines)));
+        return design.live(one, () => { one.style.top = top() ? '0' : '62%'; one.style.height = top() ? '62%' : '38%'; });
+    };
+    const third = make('div', 'pd-third night',
+        make('header', '', mark('light', does('light', ['The drawing is in the light.', 'Back in the dark.']), () => ({ state: Number(room.light) })), mark('slide', does('slid', ['The drawing has the room, and the words wait.', 'The words are back.']), () => ({ state: Number(room.slid) }))),
+        classed(make('div', '', ...barred(40, 80, 64, 72, 50, 66, 30)), 'pa-lit', () => room.light));
+    plate(figure, {
+        caption: () => room.last || 'Swap the two lists, slide the drawing over the words, or turn on the light.',
+        body: [classed(make('div', 'pd-room day',
+            make('div', 'pd-first', half('Contents', true, 70, 84, 60, 76, 52), half('Annotations', false, 66, 80)),
+            make('div', 'pd-second', ...barred(44, 96, 90, 94, 88, 97, 60)),
+            third), 'pa-slid', () => room.slid)],
+    });
+};
+</script>
+<script data-feature="kept">
+design.illustrations.push({
+    name: 'kept.json',
+    chapter: 'examples',
+    build(place) {
+        const code = make('pre', 'pd-code');
+        place.append(code);
+        const value = one => typeof one === 'string' ? make('b', 'string', JSON.stringify(one)) : make('b', 'keyword', JSON.stringify(one));
+        const list = (name, all, last = false) => all.length === 0
+            ? ['    ', make('b', 'name', `"${name}"`), `: []${last ? '' : ','}\n`]
+            : ['    ', make('b', 'name', `"${name}"`), ': [\n', ...all.flatMap((one, at) => ['        ', value(one), at < all.length - 1 ? ',\n' : '\n']), `    ]${last ? '' : ','}\n`];
+        const field = (name, one) => ['    ', make('b', 'name', `"${name}"`), ': ', value(one), ',\n'];
+        const called = id => writingOf(id)?.name ?? '';
+        design.live(code, () => code.replaceChildren(
+            '{\n',
+            ...field('chapter', chapterOf(here.chapter).name),
+            ...field('bookmark', called(now().bookmark)),
+            ...field('notes are shown', now().shown),
+            ...field('one sentence at a time', now().focused),
+            ...field('interactive reading', now().reading),
+            ...field('steps', kept.steps.length),
+            ...field('step', kept.at + 1),
+            ...list('folded', now().folded.map(called)),
+            ...list('highlights', now().highlights.map(one => one.text)),
+            ...list('notes', Object.values(now().notes), true),
+            '}',
+        ));
+    },
+});
+</script>
+<script data-feature="screen">
+if (new URLSearchParams(location.search).get('device') === 'screen') {
+    design.updates = [];
+    design.figures = {};
+    design.illustrations = [];
+    document.documentElement.classList.add('pa-screen');
+    document.body.replaceChildren(...design.interactives.filter(one => !one.fits.includes('illustration')).map(one => mark(one.id, { className: one.way ? 'pa-coloured' : '' }, { times: 3, ...(one.way ? { way: 'left' } : { state: one.states - 1 }) })));
+}
+</script>
+<script data-part="start">
+ready();
+</script>
+</body>
+</html>

@@ -1,17 +1,46 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../opened';
-import $Book from '../../../../.reference/.book';
-import { chapter as Cover } from '../../../../.reference/.cover';
-import { chapter as Synopsis } from '../../../../.reference/.synopsis';
-import { chapter as Table } from '../../../../.reference/.table';
-import { chapter as TheBook1 } from '../../../../.reference/1-the-book';
-import { chapter as TheTheme2 } from '../../../../.reference/2-the-theme';
-import { chapter as TheRunningHeadAndTheByline3 } from '../../../../.reference/3-the-running-head-and-the-byline';
-import { chapter as TheFaces4 } from '../../../../.reference/4-the-faces';
-import { chapter as DevelopingTheLibrary5 } from '../../../../.reference/5-developing-the-library';
-import { chapter as ThePaper6 } from '../../../../.reference/6-the-paper';
-import { chapter as TheReferenceManual7 } from '../../../../.reference/7-the-reference-manual';
-import { chapter as TheBooks8 } from '../../../../.reference/8-the-books';
+import $Book from '../../../../reference/.book';
+import { chapter as Cover } from '../../../../reference/.cover';
+import { chapter as Synopsis } from '../../../../reference/.synopsis';
+import { chapter as Table } from '../../../../reference/.table';
+import { chapter as OnChapters1 } from '../../../../reference/1-on-chapters';
+import { chapter as OnContents } from '../../../../reference/1.1-on-contents';
+import { chapter as OnCovers } from '../../../../reference/1.2-on-covers';
+import { chapter as OnNavigations } from '../../../../reference/1.3-on-navigations';
+import { chapter as OnParts } from '../../../../reference/1.4-on-parts';
+import { chapter as OnRunningHeads } from '../../../../reference/1.5-on-running-heads';
+import { chapter as OnSynopses } from '../../../../reference/1.6-on-synopses';
+import { chapter as OnMargins } from '../../../../reference/1.7-on-margins';
+import { chapter as OnInteractions } from '../../../../reference/1.8-on-interactions';
+import { chapter as OnSummaries } from '../../../../reference/1.9-on-summaries';
+import { chapter as OnBooks2 } from '../../../../reference/2-on-books';
+import { chapter as OnAutobiographies } from '../../../../reference/2.1-on-autobiographies';
+import { chapter as OnBiographies } from '../../../../reference/2.2-on-biographies';
+import { chapter as OnDesigns } from '../../../../reference/2.3-on-designs';
+import { chapter as OnObjectModels } from '../../../../reference/2.3.1-on-object-models';
+import { chapter as OnWireframes } from '../../../../reference/2.3.2-on-wireframes';
+import { chapter as OnAbstractions } from '../../../../reference/2.3.3-on-abstractions';
+import { chapter as OnCodeAbstractions } from '../../../../reference/2.3.4-on-code-abstractions';
+import { chapter as OnManuals } from '../../../../reference/2.4-on-manuals';
+import { chapter as OnAppendices } from '../../../../reference/2.4.1-on-appendices';
+import { chapter as OnContentCatalogues } from '../../../../reference/2.4.2-on-content-catalogues';
+import { chapter as OnEditors } from '../../../../reference/2.4.3-on-editors';
+import { chapter as OnListings } from '../../../../reference/2.4.4-on-listings';
+import { chapter as OnSpecifications } from '../../../../reference/2.4.5-on-specifications';
+import { chapter as OnSwitches } from '../../../../reference/2.4.6-on-switches';
+import { chapter as OnAnnotationCatalogues } from '../../../../reference/2.4.7-on-annotation-catalogues';
+import { chapter as OnSubjectCatalogues } from '../../../../reference/2.5-on-subject-catalogues';
+import { chapter as OnSubjects } from '../../../../reference/2.6-on-subjects';
+import { chapter as OnLibraries3 } from '../../../../reference/3-on-libraries';
+import { chapter as OnJourneys } from '../../../../reference/3.1-on-journeys';
+import { chapter as OnThemes } from '../../../../reference/3.2-on-themes';
+import { chapter as OnWorkbenches } from '../../../../reference/3.3-on-workbenches';
+import { chapter as OnInteractives } from '../../../../reference/3.4-on-interactives';
+import { chapter as OnReferences } from '../../../../reference/3.5-on-references';
+import { chapter as OnLanguages4 } from '../../../../reference/4-on-languages';
+import { chapter as OnChemistry } from '../../../../reference/4.1-on-chemistry';
+import { chapter as OnPublic } from '../../../../reference/4.2-on-public';
 
 const Book = $($Book);
 
@@ -20,14 +49,43 @@ export const book = () => (
         {Cover()}
         {Synopsis()}
         {Table()}
-        {TheBook1()}
-        {TheTheme2()}
-        {TheRunningHeadAndTheByline3()}
-        {TheFaces4()}
-        {DevelopingTheLibrary5()}
-        {ThePaper6()}
-        {TheReferenceManual7()}
-        {TheBooks8()}
+        {OnChapters1()}
+        {OnContents()}
+        {OnCovers()}
+        {OnNavigations()}
+        {OnParts()}
+        {OnRunningHeads()}
+        {OnSynopses()}
+        {OnMargins()}
+        {OnInteractions()}
+        {OnSummaries()}
+        {OnBooks2()}
+        {OnAutobiographies()}
+        {OnBiographies()}
+        {OnDesigns()}
+        {OnObjectModels()}
+        {OnWireframes()}
+        {OnAbstractions()}
+        {OnCodeAbstractions()}
+        {OnManuals()}
+        {OnAppendices()}
+        {OnContentCatalogues()}
+        {OnEditors()}
+        {OnListings()}
+        {OnSpecifications()}
+        {OnSwitches()}
+        {OnAnnotationCatalogues()}
+        {OnSubjectCatalogues()}
+        {OnSubjects()}
+        {OnLibraries3()}
+        {OnJourneys()}
+        {OnThemes()}
+        {OnWorkbenches()}
+        {OnInteractives()}
+        {OnReferences()}
+        {OnLanguages4()}
+        {OnChemistry()}
+        {OnPublic()}
     </Book>
 );
 
