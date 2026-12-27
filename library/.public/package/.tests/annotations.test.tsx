@@ -26,24 +26,24 @@ const served = (writing: $Writing): string => {
 const words = (writing: $Writing): string => html.copy(writing.text).trim();
 
 const sorts = [
-    { Sort: Note, $Sort: $Note, mark: 'pa-note', holds: 'a note holds what was noted of its writing' },
-    { Sort: Comment, $Sort: $Comment, mark: 'pa-comment', holds: 'a comment holds what was said about its writing' },
-    { Sort: Thought, $Sort: $Thought, mark: 'pa-thought', holds: 'a thought holds what its writing prompted' },
-    { Sort: Reaction, $Sort: $Reaction, mark: 'pa-reaction', holds: 'a reaction holds how its writing struck its reader' },
-    { Sort: Description, $Sort: $Description, mark: 'pa-description', holds: 'a description holds what its writing is' },
-    { Sort: Matter, $Sort: $Matter, mark: 'pa-matter', holds: 'a matter holds what its writing is about' },
-    { Sort: Turn, $Sort: $Turn, mark: 'pa-turn', holds: 'a turn holds what the subject turns to at its writing' },
-    { Sort: Result, $Sort: $Result, mark: 'pa-result', holds: 'a result holds what its writing states, reaches or circles' },
-    { Sort: Formalism, $Sort: $Formalism, mark: 'pa-formalism', holds: 'a formalism holds the definition, notation or construction its writing introduces' },
-    { Sort: Correction, $Sort: $Correction, mark: 'pa-correction', holds: 'a correction holds what was wrong before its writing and what is right' },
-    { Sort: Importance, $Sort: $Importance, mark: 'pa-importance', holds: 'an importance holds why its writing matters to its author' },
-    { Sort: Question, $Sort: $Question, mark: 'pa-question', holds: 'a question holds what its writing leaves open' },
-    { Sort: Remark, $Sort: $Remark, mark: 'pa-remark', holds: 'a remark holds what is asserted of its writing' },
-    { Sort: Idea, $Sort: $Idea, mark: 'pa-idea', holds: 'an idea holds what might be made of its writing' },
-    { Sort: Reminder, $Sort: $Reminder, mark: 'pa-reminder', holds: 'a reminder holds what to carry forward from its writing' },
-    { Sort: Summary, $Sort: $Summary, mark: 'pa-summary', holds: 'a summary holds what its writing comes to' },
-    { Sort: Revision, $Sort: $Revision, mark: 'pa-revision', holds: 'a revision holds what its writing replaces or changes, and where the earlier form stands' },
-    { Sort: Archive, $Sort: $Archive, mark: 'pa-archive', holds: 'an archive holds a direction its writing took that the work left behind' },
+    { Sort: Note, $Sort: $Note, mark: 'pa-note', holds: 'a note contains what a person noted about its writing' },
+    { Sort: Comment, $Sort: $Comment, mark: 'pa-comment', holds: 'a comment contains what a person said about its writing' },
+    { Sort: Thought, $Sort: $Thought, mark: 'pa-thought', holds: 'a thought contains what its writing prompted' },
+    { Sort: Reaction, $Sort: $Reaction, mark: 'pa-reaction', holds: 'a reaction contains how its writing struck its reader' },
+    { Sort: Description, $Sort: $Description, mark: 'pa-description', holds: 'a description contains what its writing is' },
+    { Sort: Matter, $Sort: $Matter, mark: 'pa-matter', holds: 'a matter contains what its writing is about' },
+    { Sort: Turn, $Sort: $Turn, mark: 'pa-turn', holds: 'a turn contains what the subject turns to at its writing' },
+    { Sort: Result, $Sort: $Result, mark: 'pa-result', holds: 'a result contains what is stated, reached or circled in its writing' },
+    { Sort: Formalism, $Sort: $Formalism, mark: 'pa-formalism', holds: 'a formalism contains the definition, notation or construction introduced in its writing' },
+    { Sort: Correction, $Sort: $Correction, mark: 'pa-correction', holds: 'a correction contains what was wrong before its writing and what is right' },
+    { Sort: Importance, $Sort: $Importance, mark: 'pa-importance', holds: 'an importance contains why its writing matters to its author' },
+    { Sort: Question, $Sort: $Question, mark: 'pa-question', holds: 'a question contains what is still open in its writing' },
+    { Sort: Remark, $Sort: $Remark, mark: 'pa-remark', holds: 'a remark contains an assertion about its writing' },
+    { Sort: Idea, $Sort: $Idea, mark: 'pa-idea', holds: 'an idea contains what might be made of its writing' },
+    { Sort: Reminder, $Sort: $Reminder, mark: 'pa-reminder', holds: 'a reminder contains what to carry forward from its writing' },
+    { Sort: Summary, $Sort: $Summary, mark: 'pa-summary', holds: 'a summary contains what its writing comes to' },
+    { Sort: Revision, $Sort: $Revision, mark: 'pa-revision', holds: 'a revision contains what its writing replaces or changes, and where the earlier form is' },
+    { Sort: Archive, $Sort: $Archive, mark: 'pa-archive', holds: 'an archive contains a direction its writing took that the work no longer follows' },
 ];
 
 // Doug, 2026-11-06: "Annotations are parentheticals within a chapter that don't affect the page. Perhaps they should
@@ -123,33 +123,33 @@ describe('a sort of annotation goes into the annotations of the writing it annot
     });
 
     it('a sort goes anywhere a writing is: a word, a section, a chapter, and inside another annotation', () => {
-        const word = built<$Word>(<Word>Gödel<Comment>said of a word</Comment></Word>);
-        expect(words(word.annotations.expressed($Comment)!)).toBe('said of a word');
+        const word = built<$Word>(<Word>Gödel<Comment>on a word</Comment></Word>);
+        expect(words(word.annotations.expressed($Comment)!)).toBe('on a word');
         expect(words(word)).toBe('Gödel');
         const section = built<$Section>(
             <Section>
-                <Reaction>said of a section</Reaction>
+                <Reaction>on a section</Reaction>
                 <Heading>A heading</Heading>
                 <Paragraph>a paragraph</Paragraph>
             </Section>
         );
-        expect(words(section.annotations.expressed($Reaction)!)).toBe('said of a section');
+        expect(words(section.annotations.expressed($Reaction)!)).toBe('on a section');
         const chapter = built<$Chapter>(
             <Chapter>
-                <Description>said of a chapter</Description>
+                <Description>on a chapter</Description>
                 <Title>[A Title](/a-title/)</Title>
                 <Paragraph>a paragraph</Paragraph>
             </Chapter>
         );
-        expect(words(chapter.annotations.expressed($Description)!)).toBe('said of a chapter');
+        expect(words(chapter.annotations.expressed($Description)!)).toBe('on a chapter');
         const outer = built<$Note>(
             <Note>
-                <Thought>said of a note</Thought>
+                <Thought>on a note</Thought>
                 the note's own words
             </Note>
         );
         expect(words(outer)).toBe('the note\'s own words');
-        expect(words(outer.annotations.expressed($Thought)!)).toBe('said of a note');
+        expect(words(outer.annotations.expressed($Thought)!)).toBe('on a note');
     });
 
     it('two sorts on one writing are both held, each found by its own type', () => {
@@ -181,7 +181,7 @@ describe('a sort of annotation goes into the annotations of the writing it annot
                     the words
                 </Paragraph>
             );
-            expect(empty.specify().join('\n')).toContain(`${holds}, and this one holds nothing`);
+            expect(empty.specify().join('\n')).toContain(`${holds}, and this one is empty`);
         }
     });
 });

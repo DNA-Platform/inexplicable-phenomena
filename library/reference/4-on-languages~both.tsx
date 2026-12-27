@@ -5,7 +5,7 @@ export class $Greeting extends $Chemical {
     view() {
         return (
             <Paragraph>
-                A Chemical that writes a Paragraph.
+                A Chemical that renders a Paragraph.
             </Paragraph>
         );
     }

@@ -12,7 +12,7 @@ const local = (file: string): string => named(file).replace(/^\.+/u, '').replace
 // A CHAPTER'S SYMBOL CARRIES ITS NUMBER, because two chapters of one book may be filed under one
 // slug — measured 2026-09-20: `3-semantic-reference-theory.tsx` and `5-semantic-reference-theory.tsx`
 // both became `SemanticReferenceTheory`, and esbuild refused the module. Nobody reads these names.
-// An appendix chapter's number carries its big dots, `o1`, so `o1-the-sheet` and `1-the-sheet` differ.
+// A chapter under the big dot carries its dots in its number, `o1`, so `o1-the-sheet` and `1-the-sheet` differ.
 // AND A SYMBOL BEGINS WITH A LETTER, whatever the file is called after its number. Doug, 2026-10-17: "Why
 // can't we have 027-2? We might want to use sequential numbering to order chapters, and the chapter writer is
 // free to use whatever display name they want." The file name is the author's; only this symbol, which nobody

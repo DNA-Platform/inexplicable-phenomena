@@ -12,10 +12,10 @@ export class $Summary extends $Annotation {
 }
 
 export class SummarySpecification extends AnnotationSpecification {
-    @specify('a summary holds what its writing comes to')
-    $holdsWhatItComesTo(writing: $Writing): void {
+    @specify('a summary contains what its writing comes to')
+    $containsWhatItComesTo(writing: $Writing): void {
         $check(writing.annotations.find($Summary).every(summary => html.copy(summary.text).trim() !== ''),
-            'a summary holds what its writing comes to, and this one holds nothing');
+            'a summary contains what its writing comes to, and this one is empty');
     }
 }
 

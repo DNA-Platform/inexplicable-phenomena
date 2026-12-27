@@ -1,5 +1,5 @@
 # Title: On Chapters                           // a chapter has exactly one
-# Subtitle?: Which Describe Themselves         // optional: the ? says so
+# Subtitle?: Which Describe Themselves         // optional, marked by the ?
 - Book: The Book that Specifies Itself         // link to the book
 - Author: The Author that Authors Herself      // link to the author's book
 - Subject: The Subject that Catalogues Itself  // link to the subject

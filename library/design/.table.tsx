@@ -12,7 +12,7 @@ export const chapter = () => (
         </Title>
         <Section>
             <Heading>
-                <Content>$[[ Cover ]]( Public Designs )</Content>
+                <Content>$[[ Cover ]]( Public Design )</Content>
             </Heading>
             <Paragraph>
                 <Parenthetical />
@@ -46,15 +46,12 @@ export const chapter = () => (
         </Section>
         <Section>
             <Appendix />
-            <Fold>$[[ Appendix ]]( ./The Tools of This Book )</Fold>
+            <Fold>$[[ ./Appendix ]]</Fold>
             <Paragraph>
-                <Content>$[[ ./The Tools of This Book ]]</Content>
+                <Content>$[[ ./Tests ]]</Content>
             </Paragraph>
             <Paragraph>
-                <Content>$[[ ./The Tests of This Book ]]</Content>
-            </Paragraph>
-            <Paragraph>
-                <Content>$[[ ./The Template of This Book ]]</Content>
+                <Content>$[[ ./Templates ]]</Content>
             </Paragraph>
         </Section>
     </Chapter>

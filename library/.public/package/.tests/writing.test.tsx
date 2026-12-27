@@ -1161,7 +1161,7 @@ describe('specify is the assert the binder calls; it is called by nothing in the
             </Writing>
         );
         expect(writing.specify()).toEqual([
-            'Writing: a level is said of a composition, and this is not one',
+            'Writing: a level is an annotation on a composition, and this is not one',
             'Writing: a level is a number, and this one was written as something else',
         ]);
     });

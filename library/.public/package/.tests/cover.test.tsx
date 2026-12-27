@@ -125,14 +125,14 @@ describe('a synopsis means the book it is a synopsis of', () => {
     });
 
     // Doug, 2026-09-27: "A synopsis always has a chapter. Add it to the specification. How about the reference? Validate."
-    it('said of a section, or meaning nothing, says so when asked', () => {
+    it('on a section, or meaning nothing, says so when asked', () => {
         const section = built<$Section>(
             <Section>
                 <Synopsis />
                 <Heading>h</Heading>
             </Section>
         );
-        expect(section.specify()).toContain('Section: a synopsis is said of a chapter, and this is not one');
+        expect(section.specify()).toContain('Section: a synopsis is an annotation on a chapter, and this is not one');
         const plain = built<$Chapter>(
             <Chapter>
                 <Synopsis />
@@ -166,7 +166,7 @@ describe('a synopsis means the book it is a synopsis of', () => {
     });
 });
 
-describe('a cover is a format said of a chapter, drawing it inside a header', () => {
+describe('a cover is a format on a chapter, drawing it inside a header', () => {
     it('draws its chapter inside a header, and takes the layer back when it goes', async () => {
         const chapter = built<$Chapter>(paper());
         expect(chapter.specify()).toEqual([]);
@@ -229,7 +229,7 @@ describe('a cover is a format said of a chapter, drawing it inside a header', ()
         expect([...chapter.containers]).toEqual(['div']);
     });
 
-    it('each is said of a chapter, and on a section says so', () => {
+    it('each is an annotation on a chapter, and on a section says so', () => {
         const section = built<$Section>(
             <Section>
                 <Heading>h</Heading>
@@ -239,9 +239,9 @@ describe('a cover is a format said of a chapter, drawing it inside a header', ()
             </Section>
         );
         const failures = section.specify();
-        expect(failures).toContain('Section: a cover is said of a chapter, and this is not one');
-        expect(failures).toContain('Section: a synopsis is said of a chapter, and this is not one');
-        expect(failures).toContain('Section: a table of contents is said of a chapter, and this is not one');
+        expect(failures).toContain('Section: a cover is an annotation on a chapter, and this is not one');
+        expect(failures).toContain('Section: a synopsis is an annotation on a chapter, and this is not one');
+        expect(failures).toContain('Section: a table of contents is an annotation on a chapter, and this is not one');
     });
 
     it('carries its author and its subject, and says which is missing', () => {
@@ -315,7 +315,7 @@ describe('author, subject and about are annotations of a cover, each standing a 
         expect(topics.every(topic => topic.means instanceof $Reference)).toBe(true);
     });
 
-    it('each is said of a cover, and on the synopsis says so', () => {
+    it('each is an annotation on a cover, and on the synopsis says so', () => {
         const synopsis = built<$Chapter>(
             <Chapter>
                 <Synopsis />
@@ -327,10 +327,10 @@ describe('author, subject and about are annotations of a cover, each standing a 
             </Chapter>
         );
         const failures = synopsis.specify();
-        expect(failures).toContain('Chapter: an author is said of a cover, and this is not one');
-        expect(failures).toContain('Chapter: a subject is said of a cover, and this is not one');
-        expect(failures).toContain('Chapter: a topic is said of a cover, and this is not one');
-        expect(failures).toContain('Chapter: about is said of a cover, and this is not one');
+        expect(failures).toContain('Chapter: an author is an annotation on a cover, and this is not one');
+        expect(failures).toContain('Chapter: a subject is an annotation on a cover, and this is not one');
+        expect(failures).toContain('Chapter: a topic is an annotation on a cover, and this is not one');
+        expect(failures).toContain('Chapter: about is an annotation on a cover, and this is not one');
     });
 
     it('about names its own book: its url is its title\'s', () => {

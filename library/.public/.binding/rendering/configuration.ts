@@ -3,12 +3,13 @@ export type Rendering = {
     stylesheets: string[];
     fonts: string[];
     icon?: string;
+    arrival?: string;
     budget: number;
     parallel: number;
 };
 
 export const rendering = {
-    fields: ['title', 'stylesheets', 'fonts', 'icon', 'budget', 'parallel'] as (keyof Rendering & string)[],
+    fields: ['title', 'stylesheets', 'fonts', 'icon', 'arrival', 'budget', 'parallel'] as (keyof Rendering & string)[],
     // A CHILD DRAWS A BATCH OF PAGES AND KEEPS EVERY CHEMICAL IT MAKES, as a child that specifies does
     // — measured 2026-10-14 on one project of twenty conversations: the heap after each page, collected
     // first, climbed from 224 MB to 6.3 GB and never fell, half a gigabyte retained for every megabyte of
@@ -26,6 +27,7 @@ export const rendering = {
         if (!Array.isArray(value.stylesheets) || value.stylesheets.some(one => typeof one !== 'string')) return 'stylesheets must be a list of specifiers';
         if (!Array.isArray(value.fonts) || value.fonts.some(one => typeof one !== 'string')) return 'fonts must be a list of stylesheet URLs';
         if (value.icon !== undefined && typeof value.icon !== 'string') return 'icon must be a URL';
+        if (value.arrival !== undefined && (typeof value.arrival !== 'string' || value.arrival.trim() === '')) return 'arrival must be the path of a file of the library, from the binding, holding one function of the document and the address';
         if (typeof value.budget !== 'number' || !(value.budget > 0)) return 'budget must be how many megabytes of source one process draws, above zero';
         if (!Number.isInteger(value.parallel) || value.parallel < 1) return 'parallel must be how many children draw at once, at least one';
         return undefined;

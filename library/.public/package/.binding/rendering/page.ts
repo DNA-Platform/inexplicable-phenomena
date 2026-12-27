@@ -1,5 +1,4 @@
 import type { Configuration } from '../configuration/configuration';
-import { arrival } from './arrival';
 
 const escaped = (text: string): string =>
     text.replace(/[&<>"]/g, one => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[one] ?? one));
@@ -35,14 +34,14 @@ const kept = `<script>(function(){var k=[];function on(e){var r=document.getElem
 // code, and this library is about a compiler.
 const into = (html: string, what: string | RegExp, said: string): string => html.replace(what, () => said);
 
-export const page = (built: string, markup: string, styles: string, title: string): string =>
+export const page = (built: string, markup: string, styles: string, title: string, arrival: string): string =>
     into(
         into(
             into(built, /<title>[\s\S]*?<\/title>/, `<title>${escaped(title)}</title>`),
             '</head>',
             `${styles}
   ${kept}
-  ${arrival()}
+  ${arrival}
   </head>`,
         ),
         '<div id="root"></div>',

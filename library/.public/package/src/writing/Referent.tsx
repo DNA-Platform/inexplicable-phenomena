@@ -20,10 +20,10 @@ export class $Referent extends $Annotation {
 }
 
 export class ReferentSpecification extends AnnotationSpecification {
-    @specify('a referent holds the id its writing answers to')
-    $holdsAnId(writing: $Writing): void {
+    @specify('a referent has the id its writing is mentioned by')
+    $hasAnId(writing: $Writing): void {
         $check(writing.annotations.expressed($Referent)?.identifier !== '',
-            'a referent is the id its writing answers to, and this one holds none');
+            'a referent is the id its writing is mentioned by, and this one has none');
     }
 
     @specify('a writing is mentioned once')

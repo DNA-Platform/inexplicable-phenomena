@@ -2,7 +2,7 @@
   ┌─────────────┐
   │ Book        │  ‹Theme›¹  ‹Paginated›
   └──────┬──────┘
-         │ ◆ holds many
+         │ ◆ has many
   ┌──────┴──────┐
   │ Chapter     │  ‹Cover›¹  ‹Synopsis›¹  ‹Contents›¹
   └─────────────┘

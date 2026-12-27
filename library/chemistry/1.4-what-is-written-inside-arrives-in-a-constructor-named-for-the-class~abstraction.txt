@@ -1,7 +1,7 @@
   ┌─────────────┐
   │ $Chandelier │  $Chandelier(...lamps)
   └──────┬──────┘    this.lamps = lamps
-         │ ◆ holds many
+         │ ◆ has many
   ┌──────┴──────┐
   │ $Lamp       │  written inside it, arriving as lamps
   └─────────────┘

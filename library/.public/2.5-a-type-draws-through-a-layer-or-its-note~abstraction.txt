@@ -1,5 +1,5 @@
   ┌─────────────┐
   │ Paragraph   │  ‹Margin›
   └─────────────┘
-    writes its words; the Margin draws its Interactives beside
+    renders its words; the Margin renders its Interactives beside
     them and a note beneath, never in their place

@@ -1,0 +1,29 @@
+[ Levels ]
+  a writing contains the one before it
+
+  Letter ◆ Word ◆ Sentence ◆ Paragraph ◆ Section ◆ Chapter ◆ Book
+
+  past the Book nothing is contained, only referred to
+
+  Book ───▶ Subject ───▶ Library
+
+[ Library ]
+  the annotations on its Cover are what a Book is
+
+  Book      ‹Author›  ‹Subject›            catalogued in its Subject
+  Subject   ‹Author›  ‹Subject›  ‹About›   about itself, so it catalogues
+  Library   ‹Author›  ‹Subject›  ‹About›   and it catalogues itself
+
+     the Author of a Book is an Autobiography,
+     and an Autobiography is its own Author
+
+[ Reference ]
+  ┌──────┐
+  │ Word │
+  └──┬───┘
+     △ is a
+     ├── Means     ‹Reference›  words that refer
+     └── Mention   ‹Referent›   words that can be referred to
+
+     a reference is held to a place that exists,
+     and a referent is mentioned once

@@ -47,15 +47,15 @@ export class $Subtitle extends $Annotation {
 }
 
 export class SubtitleSpecification extends AnnotationSpecification {
-    @specify('a subtitle is said of a title')
-    $saidOfATitle(writing: $Writing): void {
-        $check(writing instanceof $Title, 'a subtitle is said of a title, and this is not one');
+    @specify('a subtitle is an annotation on a title')
+    $isOnATitle(writing: $Writing): void {
+        $check(writing instanceof $Title, 'a subtitle is an annotation on a title, and this is not one');
     }
 
-    @specify('a subtitle holds its line')
-    $holdsItsLine(writing: $Writing): void {
+    @specify('a subtitle has its line')
+    $hasItsLine(writing: $Writing): void {
         $check(writing.annotations.find($Subtitle).every(subtitle => subtitle.line !== ''),
-            'a subtitle holds its line, and this one holds nothing');
+            'a subtitle has its line, and this one is empty');
     }
 }
 

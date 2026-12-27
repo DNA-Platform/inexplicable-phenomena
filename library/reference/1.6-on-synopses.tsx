@@ -12,7 +12,7 @@ export const chapter = () => (
         </Title>
         <Specification />
         <Paragraph>
-            A Synopsis says what its Book is in a paragraph, and a <Means>$[[ Subject Catalogue ]]( ./On Subject Catalogues )</Means> holds the Synopses of the Books it catalogues.
+            A Synopsis is one paragraph on what its Book is, and a <Means>$[[ Subject Catalogue ]]( ./On Subject Catalogues )</Means> has the Synopsis of each Book it catalogues.
         </Paragraph>
         <Listing identifier="code" />
         <Append

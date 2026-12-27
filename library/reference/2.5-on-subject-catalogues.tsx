@@ -11,7 +11,7 @@ export const chapter = () => (
         </Title>
         <Specification />
         <Paragraph>
-            A Subject Catalogue holds one <Means>$[[ Chapter ]]( ./On Chapters )</Means> for every Book of its <Means>$[[ Subject ]]( ./On Subjects )</Means>, named for that Book and holding its <Means>$[[ Synopsis ]]( ./On Synopses )</Means>.
+            A Subject Catalogue has one <Means>$[[ Chapter ]]( ./On Chapters )</Means> for every Book of its <Means>$[[ Subject ]]( ./On Subjects )</Means>, named for that Book and containing its <Means>$[[ Synopsis ]]( ./On Synopses )</Means>.
         </Paragraph>
         <Append
             identifier="specification"

@@ -166,6 +166,75 @@ describe('a view that reads another chemical follows it', () => {
     });
 });
 
+// A WRITE WAKES THE READERS OF WHAT WAS WRITTEN, NEVER OF WHAT HOLDS IT. A child's
+// write draws its ancestors, so a parent that reads its child redraws; the readers of
+// those ancestors read nothing that changed, inside a handler and outside one alike.
+function chapterOfLines(N = 6) {
+    const draws = new Map<any, number>();
+    const count = (one: any) => draws.set(one, (draws.get(one) ?? 0) + 1);
+    const of = (one: any) => draws.get(one) ?? 0;
+    const lines: any[] = [];
+    const held: { chapter?: any } = {};
+    class $Line extends $Chemical {
+        $i = 0;
+        $in: any = undefined;
+        n = 0;
+        view() {
+            count(this);
+            lines[this.$i] = this;
+            return <p>{this.$in.title}:{this.n}<button className={'bump' + this.$i} onClick={() => { this.n++; }}>+</button></p>;
+        }
+    }
+    const Line = $($Line);
+    class $Chapter extends $Chemical {
+        title = 'one';
+        view() {
+            count(this);
+            held.chapter = this;
+            return <section>{Array.from({ length: N }, (_, i) => <Line key={i} i={i} in={this} />)}<button className="rename" onClick={() => { this.title = 'two'; }}>rename</button></section>;
+        }
+    }
+    const chapter = new $Chapter();
+    const others = (one: any) => lines.filter(line => line !== one).reduce((total, line) => total + of(line), 0);
+    return { chapter, held, lines, of, others, reset: () => draws.clear() };
+}
+
+describe('a write wakes the readers of what was written, never of what holds it', () => {
+    it("a line's write in a handler draws it and its chapter, and the lines that read the chapter beside it do not draw", async () => {
+        const { chapter, held, lines, of, others, reset } = chapterOfLines();
+        const container = await drawn(React.createElement($(chapter)));
+        reset();
+        await act(async () => { fireEvent.click(container.querySelector('.bump2')!); });
+        await settled();
+        expect(container.querySelectorAll('p')[2].textContent).toBe('one:1+');
+        expect(of(lines[2])).toBeGreaterThan(0);
+        expect(of(held.chapter)).toBeGreaterThan(0);
+        expect(others(lines[2])).toBe(0);
+    });
+
+    it('the same write outside a handler, the same', async () => {
+        const { chapter, held, lines, of, others, reset } = chapterOfLines();
+        const container = await drawn(React.createElement($(chapter)));
+        reset();
+        await act(async () => { lines[2].n = 1; });
+        await settled();
+        expect(container.querySelectorAll('p')[2].textContent).toBe('one:1+');
+        expect(of(lines[2])).toBeGreaterThan(0);
+        expect(of(held.chapter)).toBeGreaterThan(0);
+        expect(others(lines[2])).toBe(0);
+    });
+
+    it('a write to the chapter in a handler wakes every line that read it', async () => {
+        const { chapter, lines, of, reset } = chapterOfLines();
+        const container = await drawn(React.createElement($(chapter)));
+        reset();
+        await act(async () => { fireEvent.click(container.querySelector('.rename')!); });
+        await settled();
+        expect(Array.from(container.querySelectorAll('p')).map(one => one.textContent)).toEqual(Array(6).fill('two:0+'));
+        expect(lines.every(line => of(line) > 0)).toBe(true);
+    });
+});
+
 // A HELD INSTANCE IS THE COMPONENT LIFTED FROM IT, and a write to it is drawn by
 // that component; a theme held and written hands on a new face, and the styled
 // beneath follow. A template is the framework's, never an instance an author

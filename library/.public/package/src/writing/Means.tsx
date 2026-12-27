@@ -26,10 +26,10 @@ export class $Means extends $Word {
 }
 
 export class MeansSpecification extends CompositionSpecification {
-    @specify('a means says what it means')
-    $saysWhatItMeans(means: $Means): void {
+    @specify('a means has the url it means')
+    $hasAUrl(means: $Means): void {
         $check(means.is($Reference),
-            'a means says its words and a url, and this one says no url');
+            'a means has its words and a url, and this one has no url');
     }
 }
 

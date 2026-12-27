@@ -7,7 +7,6 @@ export class $Interactions extends $Atom {
     history = '';
     resetting = '';
     plain = false;
-    focus = false;
     get all(): Record<string, string[][]> {
         try {
             return JSON.parse(this.kept || '{}');

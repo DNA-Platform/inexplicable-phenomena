@@ -12,10 +12,10 @@ export class $Importance extends $Annotation {
 }
 
 export class ImportanceSpecification extends AnnotationSpecification {
-    @specify('an importance holds why its writing matters to its author')
-    $holdsWhyItMatters(writing: $Writing): void {
+    @specify('an importance contains why its writing matters to its author')
+    $containsWhyItMatters(writing: $Writing): void {
         $check(writing.annotations.find($Importance).every(importance => html.copy(importance.text).trim() !== ''),
-            'an importance holds why its writing matters to its author, and this one holds nothing');
+            'an importance contains why its writing matters to its author, and this one is empty');
     }
 }
 

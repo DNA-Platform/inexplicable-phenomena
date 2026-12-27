@@ -20,10 +20,10 @@ export class $Letter extends $Composition {
 }
 
 export class LetterSpecification extends CompositionSpecification {
-    @specify('a letter holds no composition')
-    $holdsNoComposition(letter: $Letter): void {
+    @specify('a letter contains no composition')
+    $containsNoComposition(letter: $Letter): void {
         $check(letter.text.find($Composition).length === 0,
-            'a letter is allowed to have anything but a composition, and this one holds one');
+            'a letter is allowed to have anything but a composition, and this one contains one');
     }
 }
 

@@ -14,7 +14,7 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A <Means>$[[ Chapter ]]( ./On Chapters )</Means> knows where it stands. Above it and below it, three marks go to the Chapter before it, the <Means>$[[ Table of Contents ]]( ./On Contents )</Means> and the Chapter after it, and every Chapter but the <Means>$[[ Cover ]]( ./On Covers )</Means> carries them. On the Table of Contents itself, the first goes back to the Cover.
+            Every <Means>$[[ Chapter ]]( ./On Chapters )</Means> has a place in the order of its Book. Above it and below it, three marks go to the Chapter before it, the <Means>$[[ Table of Contents ]]( ./On Contents )</Means> and the Chapter after it, and every Chapter but the <Means>$[[ Cover ]]( ./On Covers )</Means> carries them. On the Table of Contents itself, the first goes back to the Cover.
         </Paragraph>
         <Listing identifier="code" />
         <Append

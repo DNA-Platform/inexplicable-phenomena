@@ -22,9 +22,9 @@ export class $Part extends $Annotation {
 }
 
 export class PartSpecification extends AnnotationSpecification {
-    @specify('a part is said of a chapter')
-    $saidOfAChapter(writing: $Writing): void {
-        $check(writing instanceof $Chapter, 'a part is said of a chapter, and this is not one');
+    @specify('a part is an annotation on a chapter')
+    $isOnAChapter(writing: $Writing): void {
+        $check(writing instanceof $Chapter, 'a part is an annotation on a chapter, and this is not one');
     }
 
     @specify('a part has a name')

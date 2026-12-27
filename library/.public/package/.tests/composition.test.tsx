@@ -141,19 +141,19 @@ describe('is asks whether an annotation of a kind is expressed, by class or by c
         expect(opened.is(Closed)).toBe(false);
     });
 
-    it('a pair said of a writing that is not a composition throws when it specifies, and the assert reports it', () => {
+    it('a pair on a writing that is not a composition throws when it specifies, and the assert reports it', () => {
         const strict = built<$Writing>(
             <Writing>
                 <Strict />
             </Writing>
         );
-        expect(strict.specify()).toEqual(['Writing: strict is said of a composition, and this is not one']);
+        expect(strict.specify()).toEqual(['Writing: strict is an annotation on a composition, and this is not one']);
         const permissive = built<$Writing>(
             <Writing>
                 <Permissive />
             </Writing>
         );
-        expect(permissive.specify()).toEqual(['Writing: permissive is said of a composition, and this is not one']);
+        expect(permissive.specify()).toEqual(['Writing: permissive is an annotation on a composition, and this is not one']);
     });
 });
 
@@ -199,19 +199,19 @@ describe('inline and block are the third pair, and block draws the composition a
         expect([...blocked.containers][0]).toBe('div');
     });
 
-    it('either said of a writing that is not a composition says so when asked', () => {
+    it('either on a writing that is not a composition says so when asked', () => {
         const block = built<$Writing>(
             <Writing>
                 <Block />
             </Writing>
         );
-        expect(block.specify()).toEqual(['Writing: block is said of a composition, and this is not one']);
+        expect(block.specify()).toEqual(['Writing: block is an annotation on a composition, and this is not one']);
         const inline = built<$Writing>(
             <Writing>
                 <Inline />
             </Writing>
         );
-        expect(inline.specify()).toEqual(['Writing: inline is said of a composition, and this is not one']);
+        expect(inline.specify()).toEqual(['Writing: inline is an annotation on a composition, and this is not one']);
     });
 });
 
@@ -240,7 +240,7 @@ describe('the specification is a property each class reassigns, and specify neve
                 <Fourth />
             </Top>
         );
-        expect(loose.specify()).toContain('Top: a strict composition holds parts at its level or one below, and this one holds another');
+        expect(loose.specify()).toContain('Top: a strict composition contains parts at its level or one below, and this one contains another');
         const below = built<$Fifth>(
             <Fifth>
                 <Fourth />
@@ -252,11 +252,11 @@ describe('the specification is a property each class reassigns, and specify neve
                 <Top />
             </Fifth>
         );
-        expect(above.specify()).toContain('Fifth: a permissive composition holds parts at or below its level, and this one holds one above');
+        expect(above.specify()).toContain('Fifth: a permissive composition contains parts at or below its level, and this one contains one above');
     });
 
     it('closed holds only writing; open lifts the rule a piece of writing has by default; the cascade reaches a nested one', () => {
-        expect(built<$Fifth>(<Fifth>prose</Fifth>).specify()).toEqual(['Fifth: a closed composition holds only writing, and this one holds something else']);
+        expect(built<$Fifth>(<Fifth>prose</Fifth>).specify()).toEqual(['Fifth: a closed composition contains only writing, and this one contains something else']);
         const nested = built<$Top>(
             <Top>
                 <Fifth>
@@ -264,26 +264,26 @@ describe('the specification is a property each class reassigns, and specify neve
                 </Fifth>
             </Top>
         );
-        expect(nested.specify()).toEqual(['Top / Fifth 0 / Fifth 0: a closed composition holds only writing, and this one holds something else']);
+        expect(nested.specify()).toEqual(['Top / Fifth 0 / Fifth 0: a closed composition contains only writing, and this one contains something else']);
         expect(built<$Fourth>(<Fourth>prose</Fourth>).specify()).toEqual([]);
         expect(built<$Fifth>(<Fifth is={Open}>prose</Fifth>).specify()).toEqual([]);
     });
 
-    it('open and closed are said of a composition, as their pair and inline and block are, and refuse a plain writing by name', () => {
+    it('open and closed are annotations on a composition, as their pair and inline and block are, and refuse a plain writing by name', () => {
         const opened = built<$Writing>(
             <Writing>
                 prose
                 <Open />
             </Writing>
         );
-        expect(opened.specify()).toContain('Writing: open is said of a composition, and this is not one');
+        expect(opened.specify()).toContain('Writing: open is an annotation on a composition, and this is not one');
         const closed = built<$Writing>(
             <Writing>
                 prose
                 <Closed />
             </Writing>
         );
-        expect(closed.specify()).toContain('Writing: closed is said of a composition, and this is not one');
+        expect(closed.specify()).toContain('Writing: closed is an annotation on a composition, and this is not one');
         const shut = built<$Fourth>(
             <Fourth>
                 <Closed />

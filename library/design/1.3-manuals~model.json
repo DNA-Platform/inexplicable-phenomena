@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-20",
+ "captured": "2026-12-27",
  "classes": [
   {
    "id": "package/$Annotation",
@@ -61,7 +61,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "an archive holds a direction its writing took that the work left behind"
+    "an archive contains a direction its writing took that the work no longer follows"
    ],
    "members": [
     {
@@ -117,7 +117,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a comment holds what was said about its writing"
+    "a comment contains what a person said about its writing"
    ],
    "members": [
     {
@@ -146,7 +146,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a correction holds what was wrong before its writing and what is right"
+    "a correction contains what was wrong before its writing and what is right"
    ],
    "members": [
     {
@@ -175,7 +175,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a description holds what its writing is"
+    "a description contains what its writing is"
    ],
    "members": [
     {
@@ -204,7 +204,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a formalism holds the definition, notation or construction its writing introduces"
+    "a formalism contains the definition, notation or construction introduced in its writing"
    ],
    "members": [
     {
@@ -233,7 +233,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "an idea holds what might be made of its writing"
+    "an idea contains what might be made of its writing"
    ],
    "members": [
     {
@@ -262,7 +262,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "an importance holds why its writing matters to its author"
+    "an importance contains why its writing matters to its author"
    ],
    "members": [
     {
@@ -291,7 +291,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a matter holds what its writing is about"
+    "a matter contains what its writing is about"
    ],
    "members": [
     {
@@ -340,7 +340,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a note holds what was noted of its writing"
+    "a note contains what a person noted about its writing"
    ],
    "members": [
     {
@@ -414,7 +414,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a question holds what its writing leaves open"
+    "a question contains what is still open in its writing"
    ],
    "members": [
     {
@@ -443,7 +443,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a reaction holds how its writing struck its reader"
+    "a reaction contains how its writing struck its reader"
    ],
    "members": [
     {
@@ -472,7 +472,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a remark holds what is asserted of its writing"
+    "a remark contains an assertion about its writing"
    ],
    "members": [
     {
@@ -501,7 +501,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a reminder holds what to carry forward from its writing"
+    "a reminder contains what to carry forward from its writing"
    ],
    "members": [
     {
@@ -530,7 +530,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a result holds what its writing states, reaches or circles"
+    "a result contains what is stated, reached or circled in its writing"
    ],
    "members": [
     {
@@ -559,7 +559,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a revision holds what its writing replaces or changes, and where the earlier form stands"
+    "a revision contains what its writing replaces or changes, and where the earlier form is"
    ],
    "members": [
     {
@@ -588,7 +588,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a summary holds what its writing comes to"
+    "a summary contains what its writing comes to"
    ],
    "members": [
     {
@@ -617,7 +617,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a thought holds what its writing prompted"
+    "a thought contains what its writing prompted"
    ],
    "members": [
     {
@@ -648,7 +648,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a turn holds what the subject turns to at its writing"
+    "a turn contains what the subject turns to at its writing"
    ],
    "members": [
     {
@@ -767,7 +767,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a figure names an append its chapter holds"
+    "a figure names an append of its chapter"
    ],
    "members": [
     {
@@ -1131,7 +1131,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a cover is said of a chapter",
+    "a cover is an annotation on a chapter",
     "a cover carries its author",
     "a cover carries its subject"
    ],
@@ -1168,7 +1168,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "an author is said of a cover"
+    "an author is an annotation on a cover"
    ],
    "members": [
     {
@@ -1209,7 +1209,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a subject is said of a cover"
+    "a subject is an annotation on a cover"
    ],
    "members": [
     {
@@ -1250,7 +1250,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a topic is said of a cover"
+    "a topic is an annotation on a cover"
    ],
    "members": [
     {
@@ -1291,7 +1291,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "about is said of a cover",
+    "about is an annotation on a cover",
     "about names its own book"
    ],
    "members": [
@@ -1333,7 +1333,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a next stands in a chapter",
+    "a next is in a chapter",
     "a next means the chapter after its own"
    ],
    "members": [
@@ -1369,7 +1369,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "paginated is said of a book"
+    "paginated is an annotation on a book"
    ],
    "members": [
     {
@@ -1423,7 +1423,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a part is said of a chapter",
+    "a part is an annotation on a chapter",
     "a part has a name"
    ],
    "members": [
@@ -1465,7 +1465,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a previous stands in a chapter",
+    "a previous is in a chapter",
     "a previous means the chapter before its own"
    ],
    "members": [
@@ -1501,7 +1501,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a synopsis is said of a chapter",
+    "a synopsis is an annotation on a chapter",
     "a synopsis means the book it is a synopsis of"
    ],
    "members": [
@@ -1569,7 +1569,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a table of contents is said of a chapter"
+    "a table of contents is an annotation on a chapter"
    ],
    "members": [
     {
@@ -1656,7 +1656,7 @@
    "standing": "standing",
    "says": [
     "a title is in a chapter",
-    "a title holds the link the compiler gives it"
+    "a title has the link the compiler gives it"
    ],
    "members": [
     {
@@ -1697,7 +1697,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "an append is said of a chapter"
+    "an append is an annotation on a chapter"
    ],
    "members": [
     {
@@ -1820,7 +1820,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a level is said of a composition",
+    "a level is an annotation on a composition",
     "a level is a number"
    ],
    "members": [
@@ -1842,7 +1842,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a strict composition holds parts at its level or one below"
+    "a strict composition contains parts at its level or one below"
    ],
    "members": [
     {
@@ -1864,7 +1864,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a permissive composition holds parts at or below its level"
+    "a permissive composition contains parts at or below its level"
    ],
    "members": [
     {
@@ -1886,7 +1886,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "open is said of a composition"
+    "open is an annotation on a composition"
    ],
    "members": [
     {
@@ -1908,7 +1908,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a closed composition holds only writing"
+    "a closed composition contains only writing"
    ],
    "members": [
     {
@@ -1930,7 +1930,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "inline is said of a composition"
+    "inline is an annotation on a composition"
    ],
    "members": [
     {
@@ -1952,7 +1952,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "block is said of a composition"
+    "block is an annotation on a composition"
    ],
    "members": [
     {
@@ -2235,7 +2235,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a letter holds no composition"
+    "a letter contains no composition"
    ],
    "members": [
     {
@@ -2277,7 +2277,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a list is said of a composition with parts"
+    "a list is an annotation on a composition with parts"
    ],
    "members": [
     {
@@ -2376,7 +2376,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a means says what it means"
+    "a means has the url it means"
    ],
    "members": [
     {
@@ -2417,7 +2417,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a mention says what it mentions"
+    "a mention has the identifier it mentions"
    ],
    "members": [
     {
@@ -2472,7 +2472,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a reference holds the address its writing means"
+    "a reference has the address its writing means"
    ],
    "members": [
     {
@@ -2552,7 +2552,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a referent holds the id its writing answers to",
+    "a referent has the id its writing is mentioned by",
     "a writing is mentioned once"
    ],
    "members": [
@@ -2676,9 +2676,9 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a table is said of a composition",
-    "a table has the rows it says",
-    "a table has the columns it says"
+    "a table is an annotation on a composition",
+    "a table has the rows declared for it",
+    "a table has the columns declared for it"
    ],
    "members": [
     {
@@ -2762,7 +2762,7 @@
    "chapter": "",
    "standing": "standing",
    "says": [
-    "a theme is said of a book"
+    "a theme is an annotation on a book"
    ],
    "members": [
     {
@@ -3023,8 +3023,8 @@
    "chapter": "On Chapters",
    "standing": "standing",
    "says": [
-    "a subtitle is said of a title",
-    "a subtitle holds its line"
+    "a subtitle is an annotation on a title",
+    "a subtitle has its line"
    ],
    "members": [
     {
@@ -3074,7 +3074,7 @@
    "chapter": "On Contents",
    "standing": "standing",
    "says": [
-    "a table of contents is said of a chapter"
+    "a table of contents is an annotation on a chapter"
    ],
    "members": [
     {
@@ -3096,7 +3096,7 @@
    "chapter": "On Covers",
    "standing": "standing",
    "says": [
-    "a cover is said of a chapter",
+    "a cover is an annotation on a chapter",
     "a cover carries its author",
     "a cover carries its subject"
    ],
@@ -3120,7 +3120,7 @@
    "chapter": "On Covers",
    "standing": "standing",
    "says": [
-    "a tagline is said of a cover"
+    "a tagline is an annotation on a cover"
    ],
    "members": [
     {
@@ -3150,8 +3150,8 @@
    "chapter": "On Covers",
    "standing": "standing",
    "says": [
-    "a title line is said of a title",
-    "the lines of a title say the title\\'s own name"
+    "a title line is an annotation on a title",
+    "the lines of a title are the title\\'s own name"
    ],
    "members": [
     {
@@ -3315,6 +3315,33 @@
    ]
   },
   {
+   "id": "manual/$Navigation",
+   "name": "$Navigation",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/1.3-on-navigations~code.tsx",
+   "chapter": "On Navigations",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
    "id": "manual/$Navigated",
    "name": "$Navigated",
    "base": "$Format",
@@ -3324,7 +3351,7 @@
    "chapter": "On Navigations",
    "standing": "standing",
    "says": [
-    "navigated is said of a chapter"
+    "navigated is an annotation on a chapter"
    ],
    "members": [
     {
@@ -3508,7 +3535,7 @@
    "chapter": "On Parts",
    "standing": "standing",
    "says": [
-    "a part cover is said of a chapter",
+    "a part cover is an annotation on a chapter",
     "a part cover names the part it covers",
     "a part cover is titled as its part is named"
    ],
@@ -3592,7 +3619,7 @@
    "chapter": "On Synopses",
    "standing": "standing",
    "says": [
-    "a synopsis is said of a chapter",
+    "a synopsis is an annotation on a chapter",
     "a synopsis means the book it is a synopsis of"
    ],
    "members": [
@@ -3625,7 +3652,7 @@
     {
      "kind": "field",
      "name": "shown",
-     "signature": "shown = false",
+     "signature": "shown = true",
      "scope": "public"
     },
     {
@@ -3682,8 +3709,8 @@
    "chapter": "On Margins",
    "standing": "standing",
    "says": [
-    "a margin is said of a title, a heading, a paragraph or a figure",
-    "a margin knows its place"
+    "a margin is an annotation on a title, a heading, a paragraph or a figure",
+    "a margin has its place"
    ],
    "members": [
     {
@@ -3940,12 +3967,6 @@
     },
     {
      "kind": "method",
-     "name": "focus",
-     "signature": "focus(book: $Book): ReactNode",
-     "scope": "public"
-    },
-    {
-     "kind": "method",
      "name": "turns",
      "signature": "turns(book: $Book): ReactNode",
      "scope": "public"
@@ -4146,12 +4167,6 @@
      "kind": "field",
      "name": "plain",
      "signature": "plain = false",
-     "scope": "public"
-    },
-    {
-     "kind": "field",
-     "name": "focus",
-     "signature": "focus = false",
      "scope": "public"
     },
     {
@@ -4425,7 +4440,7 @@
    "chapter": "On Summaries",
    "standing": "standing",
    "says": [
-    "a summary holds what its writing comes to"
+    "a summary contains what its writing comes to"
    ],
    "members": [
     {
@@ -4501,6 +4516,24 @@
      "kind": "field",
      "name": "_over",
      "signature": "_over: string",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_part",
+     "signature": "_part: string",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_poppedOut",
+     "signature": "_poppedOut: $PublicChapter",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_aimed",
+     "signature": "_aimed: HTMLElement",
      "scope": "protected"
     },
     {
@@ -4669,8 +4702,20 @@
     },
     {
      "kind": "method",
+     "name": "moveFigure",
+     "signature": "moveFigure(step: number): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "moveTab",
      "signature": "moveTab(step: number): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "popIn",
+     "signature": "popIn(): void",
      "scope": "public"
     },
     {
@@ -4737,12 +4782,6 @@
      "kind": "method",
      "name": "foldFigures",
      "signature": "foldFigures(margin: $Margin): void",
-     "scope": "public"
-    },
-    {
-     "kind": "method",
-     "name": "focus",
-     "signature": "focus(): void",
      "scope": "public"
     },
     {
@@ -4877,15 +4916,14 @@
    ]
   },
   {
-   "id": "manual/$DesignBook",
-   "name": "$DesignBook",
+   "id": "manual/$Design",
+   "name": "$Design",
    "base": "$Book",
    "baseId": "manual/$Book",
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
-   "standing": "renamed",
-   "was": "$Design",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -4952,7 +4990,7 @@
    "chapter": "On Designs",
    "standing": "standing",
    "says": [
-    "this is said of a book"
+    "this is an annotation on a book"
    ],
    "members": [
     {
@@ -5032,15 +5070,14 @@
    ]
   },
   {
-   "id": "manual/$Alone",
-   "name": "$Alone",
+   "id": "manual/$DesignAlone",
+   "name": "$DesignAlone",
    "base": "$Option",
    "baseId": "manual/$Option",
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
-   "standing": "renamed",
-   "was": "$DesignAlone",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -5053,15 +5090,14 @@
    ]
   },
   {
-   "id": "manual/$Sketch",
-   "name": "$Sketch",
+   "id": "manual/$Viewer",
+   "name": "$Viewer",
    "base": "$Listing",
    "baseId": "manual/$Listing",
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
-   "standing": "renamed",
-   "was": "$Viewer",
+   "standing": "standing",
    "says": [],
    "members": [
     {
@@ -5158,17 +5194,8 @@
      "signature": "$Define(): void",
      "scope": "protected",
      "override": true
-    },
-    {
-     "kind": "method",
-     "name": "walk",
-     "signature": "walk(step: number): void",
-     "scope": "public",
-     "planned": true
     }
-   ],
-   "plannedBase": "$Design",
-   "plannedBaseId": "planned/$Design"
+   ]
   },
   {
    "id": "manual/$DesignTheme",
@@ -5467,8 +5494,8 @@
      "override": true
     }
    ],
-   "plannedBase": "$Design",
-   "plannedBaseId": "planned/$Design"
+   "plannedBase": "$Illustration",
+   "plannedBaseId": "planned/$Illustration"
   },
   {
    "id": "manual/$Wireframe",
@@ -5784,10 +5811,10 @@
    "chapter": "On Abstractions",
    "standing": "standing",
    "says": [
-    "a drawing names one its file holds",
-    "a drawing stands beside the abstraction that shows its file",
-    "a drawing stands once in its chapter",
-    "the drawings of a chapter stand in the order of their file"
+    "a drawing names an abstraction in its file",
+    "a drawing is beside the abstraction that shows its file",
+    "a drawing is once in its chapter",
+    "the drawings of a chapter are in the order of their file"
    ],
    "members": [
     {
@@ -5854,18 +5881,6 @@
      "override": true
     },
     {
-     "kind": "method",
-     "name": "bring",
-     "signature": "bring(event: MouseEvent<HTMLElement>): void",
-     "scope": "public"
-    },
-    {
-     "kind": "method",
-     "name": "reveal",
-     "signature": "reveal(): void",
-     "scope": "public"
-    },
-    {
      "kind": "constructor",
      "name": "$Bound",
      "signature": "$Bound(): void",
@@ -5918,7 +5933,7 @@
    "chapter": "On Manuals",
    "standing": "standing",
    "says": [
-    "every chapter of a reference manual stands in a part"
+    "every chapter of a reference manual is in a part"
    ],
    "members": [
     {
@@ -5940,7 +5955,7 @@
    "chapter": "On Appendices",
    "standing": "standing",
    "says": [
-    "an appendix is said of a part of a table of contents"
+    "an appendix is an annotation on a part of a table of contents"
    ],
    "members": [
     {
@@ -6197,7 +6212,7 @@
    "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [
-    "a turn holds what the subject turns to at its writing"
+    "a turn contains what the subject turns to at its writing"
    ],
    "members": [
     {
@@ -6253,6 +6268,12 @@
     },
     {
      "kind": "getter",
+     "name": "gathered",
+     "signature": "get gathered(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
      "name": "places",
      "signature": "get places(): $Chapter[]",
      "scope": "public"
@@ -6295,7 +6316,7 @@
    "chapter": "On Content Catalogues",
    "standing": "standing",
    "says": [
-    "a content catalogue is said of a table of contents"
+    "a content catalogue is an annotation on a table of contents"
    ],
    "members": [
     {
@@ -6599,7 +6620,7 @@
    "chapter": "On Editors",
    "standing": "struck",
    "says": [
-    "this is said of a book"
+    "this is an annotation on a book"
    ],
    "members": [
     {
@@ -6613,26 +6634,6 @@
      "kind": "method",
      "name": "erase",
      "signature": "erase(writing: $Writing): void",
-     "scope": "public",
-     "override": true
-    }
-   ]
-  },
-  {
-   "id": "manual/$PageMode",
-   "name": "$PageMode",
-   "base": "$Mode",
-   "baseId": "manual/$Mode",
-   "where": "manual",
-   "file": "reference/2.4.3-on-editors~code.tsx",
-   "chapter": "On Editors",
-   "standing": "struck",
-   "says": [],
-   "members": [
-    {
-     "kind": "method",
-     "name": "defines",
-     "signature": "defines(writing: $Writing): void",
      "scope": "public",
      "override": true
     }
@@ -6720,17 +6721,16 @@
    ]
   },
   {
-   "id": "manual/$Layout",
-   "name": "$Layout",
+   "id": "manual/$Editor",
+   "name": "$Editor",
    "base": "$Format",
    "baseId": "package/$Format",
    "where": "manual",
    "file": "reference/2.4.3-on-editors~code.tsx",
    "chapter": "On Editors",
-   "standing": "renamed",
-   "was": "$Editor",
+   "standing": "standing",
    "says": [
-    "this is said of a book"
+    "this is an annotation on a book"
    ],
    "members": [
     {
@@ -6979,7 +6979,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "struck",
    "says": [],
    "members": [
     {
@@ -7525,7 +7525,7 @@
    "chapter": "On Switches",
    "standing": "standing",
    "says": [
-    "this is said of a book"
+    "this is an annotation on a book"
    ],
    "members": [
     {
@@ -7797,7 +7797,7 @@
    "chapter": "On Themes",
    "standing": "standing",
    "says": [
-    "a theme is said of a book"
+    "a theme is an annotation on a book"
    ],
    "members": [
     {
@@ -8491,33 +8491,6 @@
    ]
   },
   {
-   "id": "manual/$FocusInteractive",
-   "name": "$FocusInteractive",
-   "base": "$ShapedInteractive",
-   "baseId": "manual/$ShapedInteractive",
-   "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
-   "chapter": "On Interactives",
-   "standing": "standing",
-   "says": [],
-   "members": [
-    {
-     "kind": "method",
-     "name": "shape",
-     "signature": "shape(size: number): Shape",
-     "scope": "public",
-     "override": true
-    },
-    {
-     "kind": "constructor",
-     "name": "$Define",
-     "signature": "$Define(): void",
-     "scope": "protected",
-     "override": true
-    }
-   ]
-  },
-  {
    "id": "manual/$BookmarkInteractive",
    "name": "$BookmarkInteractive",
    "base": "$ShapedInteractive",
@@ -8743,7 +8716,7 @@
    "chapter": "On References",
    "standing": "standing",
    "says": [
-    "a salience is said of a reference"
+    "a salience is an annotation on a reference"
    ],
    "members": [
     {
@@ -8963,33 +8936,6 @@
    ]
   },
   {
-   "id": "planned/$Design",
-   "name": "$Design",
-   "base": "$Illustration",
-   "baseId": "planned/$Illustration",
-   "where": "planned",
-   "file": "design/1.1-books~design.ts",
-   "chapter": "Books",
-   "standing": "planned",
-   "says": [],
-   "members": [
-    {
-     "kind": "getter",
-     "name": "designBook",
-     "signature": "get designBook(): $DesignBook | undefined",
-     "scope": "public",
-     "planned": true
-    },
-    {
-     "kind": "method",
-     "name": "browse",
-     "signature": "browse(): void",
-     "scope": "public",
-     "planned": true
-    }
-   ]
-  },
-  {
    "id": "planned/$Picture",
    "name": "$Picture",
    "base": "$Illustration",
@@ -9011,26 +8957,6 @@
      "kind": "getter",
      "name": "nearest",
      "signature": "get nearest(): $Figure | undefined",
-     "scope": "public",
-     "planned": true
-    }
-   ]
-  },
-  {
-   "id": "planned/$Frontispiece",
-   "name": "$Frontispiece",
-   "base": "$Illustration",
-   "baseId": "planned/$Illustration",
-   "where": "planned",
-   "file": "design/1.1-books~design.ts",
-   "chapter": "Books",
-   "standing": "planned",
-   "says": [],
-   "members": [
-    {
-     "kind": "getter",
-     "name": "front",
-     "signature": "get front(): $Chapter | undefined",
      "scope": "public",
      "planned": true
     }

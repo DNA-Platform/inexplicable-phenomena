@@ -14,12 +14,16 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A <Means>$[[ Reference Manual ]]( ./On Manuals )</Means> is read two ways: in an Editor, with the <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means> on the left, the words in the middle and the files on the right, and in book view, as a page. A Book reads in the Editor by default when it says so, as above, which is what a Reference Manual does.
+            A <Means>$[[ Reference Manual ]]( ./On Manuals )</Means> is read in an Editor, with the <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means> on the left, the words in the middle and the files on the right. A Book is read in the Editor when it carries Editor Mode, as above, which a Reference Manual does.
         </Paragraph>
         <Paragraph>
-            The little square before the Book's name in the <Means>$[[ Running Head ]]( ./On Running Heads )</Means> switches between the two, and in book view it holds a second square. A Chapter of any Book's <Means>$[[ Appendix ]]( ./On Appendices )</Means> is read in the Editor as well. In a narrower window the Illustrator stands beneath the chapter, under the words, and on a phone the Navigator is put away and the words keep room at their right for the margin's Interactives.
+            A Chapter of any Book's <Means>$[[ Appendix ]]( ./On Appendices )</Means> is read in the Editor as well. In a narrower window the Illustrator is beneath the chapter, under the words, and on a phone the Navigator is put away and room is left at the right of the words for the margin's Interactives.
+        </Paragraph>
+        <Paragraph>
+            A Book opens from its <Means>$[[ Cover ]]( ./On Covers )</Means> in one transition. The Cover fades where it stands, and only when it has gone do the Running Head, the Navigator, the words and the Illustrator arrive, together and in one fade. The two are never on the screen at once.
         </Paragraph>
         <Listing identifier="code" />
+        <Listing identifier="browser-tests" />
         <Append
             identifier="book"
             type=".tsx"
@@ -31,6 +35,12 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ code.tsx ]]
+        </Append>
+        <Append
+            identifier="browser-tests"
+            type=".mjs"
+        >
+            ![[ browser-tests.mjs ]]
         </Append>
     </Chapter>
 );

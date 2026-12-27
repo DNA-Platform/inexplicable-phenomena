@@ -1,7 +1,7 @@
   ┌─────────────┐
-  │ Book        │  says where
+  │ Book        │  renders by type
   └──────┬──────┘
-         │ ◆ holds many
+         │ ◆ has many
   ┌──────┴──────┐
-  │ Chapter     │  ‹Cover›¹  says what
+  │ Chapter     │  ‹Cover›¹  what it is
   └─────────────┘

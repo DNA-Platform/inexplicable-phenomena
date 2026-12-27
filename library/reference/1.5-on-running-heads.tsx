@@ -14,10 +14,10 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A Running Head is the name of the <Means>$[[ Book ]]( ./On Books )</Means> at the top of every <Means>$[[ Chapter ]]( ./On Chapters )</Means>, with a square on either side. The name goes to where the Book starts, and the square after it goes to the <Means>$[[ Cover ]]( ./On Covers )</Means>. In a Book that reads in an <Means>$[[ Editor ]]( ./On Editors )</Means>, the square before the name turns book view on and off, and holds a second square while it is on.
+            A Running Head is the name of the <Means>$[[ Book ]]( ./On Books )</Means> at the top of every <Means>$[[ Chapter ]]( ./On Chapters )</Means>, followed by a square. The name links to where the Book starts, and the square links to the <Means>$[[ Cover ]]( ./On Covers )</Means>.
         </Paragraph>
         <Paragraph>
-            <Mention>[[[ A Book draws its Running Head itself ]]]</Mention>, as above, so a Chapter never writes one.
+            <Mention>[[[ A Book renders its Running Head itself ]]]</Mention>, as above, so no Chapter declares one.
         </Paragraph>
         <Listing identifier="code" />
         <Append

@@ -12,10 +12,10 @@ export class $Reminder extends $Annotation {
 }
 
 export class ReminderSpecification extends AnnotationSpecification {
-    @specify('a reminder holds what to carry forward from its writing')
-    $holdsWhatToCarry(writing: $Writing): void {
+    @specify('a reminder contains what to carry forward from its writing')
+    $containsWhatToCarry(writing: $Writing): void {
         $check(writing.annotations.find($Reminder).every(reminder => html.copy(reminder.text).trim() !== ''),
-            'a reminder holds what to carry forward from its writing, and this one holds nothing');
+            'a reminder contains what to carry forward from its writing, and this one is empty');
     }
 }
 

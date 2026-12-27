@@ -1,6 +1,19 @@
 // @vitest-environment happy-dom
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it, beforeEach } from 'vitest';
-import { arrival, arrive } from '../rendering/arrival';
+import type { Configuration } from '../configuration/configuration';
+import { arrivalOf } from '../rendering/arrival';
+import { rendering } from '../rendering/configuration';
+
+// A LIBRARY'S ARRIVAL IS A FILE OF THE LIBRARY, named in its configuration: `arrival.js` beside this suite
+// is one, written in the classes of the library it was written for, and the binder only calls it.
+const binding = dirname(dirname(fileURLToPath(import.meta.url)));
+const named = '.test/arrival.js';
+const arrive = new Function(`return (${readFileSync(join(binding, named), 'utf8')})`)() as (document: Document, hash: string) => string | undefined;
+const chosen = (arrival?: string): Configuration => ({ rendering: { ...rendering.defaults, arrival } }) as Configuration;
 
 // THE RIGHT CHAPTER AT FIRST PAINT — Doug, 2026-10-11: "when you go to a # chapter you see the latitude
 // first. It is a bit jarring. Hard to feel like the links work." A page as printed, in the form the binder
@@ -80,11 +93,34 @@ describe('the arrival', () => {
         expect(open()).toEqual(['div.pd-paragraph.pa-entry', 'div.pd-chapter.pa-page']);
     });
 
-    it('is carried by the page\'s head as text, called with the document and the address, under the rule that holds the pages still', () => {
-        const head = arrival();
-        expect(head).toContain('<style>.pa-arriving .pd-pages{visibility:hidden}</style>');
-        expect(head).toContain('(document,location.hash);</script>');
-        expect(head).toContain('pa-arriving');
-        expect(head).not.toContain('import ');
+    it('holds the pages still while it waits, by a rule it puts in the head itself', () => {
+        arrive(document, '#the-second');
+        expect(document.head.innerHTML).toContain('.pa-arriving .pd-pages{visibility:hidden}');
+    });
+});
+
+describe('a library\'s arrival, named in its configuration', () => {
+    it('is called in every page\'s head with the document and the address', () => {
+        const said = arrivalOf(binding, chosen(named));
+        expect(said.startsWith('<script>(function arrive(document, hash) {')).toBe(true);
+        expect(said.endsWith(')(document,location.hash);</script>')).toBe(true);
+    });
+
+    it('is nothing at all when the library names none', () => {
+        expect(arrivalOf(binding, chosen())).toBe('');
+    });
+
+    it('can never close the script it stands in', () => {
+        const folder = mkdtempSync(join(tmpdir(), 'arrival-'));
+        writeFileSync(join(folder, 'arrival.js'), "function arrive() { return '</script><b>'; }\n");
+        const said = arrivalOf(folder, chosen('arrival.js'));
+        expect(said.match(/<\/script>/gu)).toHaveLength(1);
+        expect(said).toContain('<\\/script><b>');
+    });
+
+    it('is refused unless it is the path of a file', () => {
+        expect(rendering.check({ ...rendering.defaults, arrival: '' })).toMatch(/^arrival must be/u);
+        expect(rendering.check({ ...rendering.defaults, arrival: 3 as unknown as string })).toMatch(/^arrival must be/u);
+        expect(rendering.check({ ...rendering.defaults, arrival: '../../arrival.js' })).toBeUndefined();
     });
 });

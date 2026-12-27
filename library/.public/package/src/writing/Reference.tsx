@@ -43,10 +43,10 @@ export class $SelfReference extends $Reference {
 }
 
 export class ReferenceSpecification extends AnnotationSpecification {
-    @specify('a reference holds the address its writing means')
-    $holdsAnAddress(writing: $Writing): void {
+    @specify('a reference has the address its writing means')
+    $hasAnAddress(writing: $Writing): void {
         $check(writing.annotations.expressed($Reference)?.identifier !== '',
-            'a reference is the address its writing means, and this one holds none');
+            'a reference is the address its writing means, and this one has none');
     }
 }
 

@@ -25,10 +25,10 @@ export class $Mention extends $Word {
 }
 
 export class MentionSpecification extends CompositionSpecification {
-    @specify('a mention says what it mentions')
-    $saysWhatItMentions(mention: $Mention): void {
+    @specify('a mention has the identifier it mentions')
+    $hasAnIdentifier(mention: $Mention): void {
         $check(mention.is($Referent),
-            'a mention says its words and an identifier, and this one says no identifier');
+            'a mention has its words and an identifier, and this one has no identifier');
     }
 }
 

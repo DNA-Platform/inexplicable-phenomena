@@ -82,7 +82,7 @@ describe('a book is a composition at 7, strict and closed, whose canonical is it
                 </Section>
             </Book>
         );
-        expect(book.specify()).toContain('Book: a strict composition holds parts at its level or one below, and this one holds another');
+        expect(book.specify()).toContain('Book: a strict composition contains parts at its level or one below, and this one contains another');
     });
 
     it('exposes what its cover says — its title, its author, its subject and what it is about', () => {

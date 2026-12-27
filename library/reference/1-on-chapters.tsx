@@ -20,7 +20,7 @@ export const chapter = () => (
         </Paragraph>
         <Paragraph>
             A <Means>$[[ Cover ]]( ./On Covers )</Means> is a type of <Means>$[[ Chapter ]]( ./On Chapters )</Means>. So is a <Means>$[[ Synopsis ]]( ./On Synopses )</Means>, and so is
-            a <Means>$[[ Table of Contents ]]( ./On Contents )</Means>. Each is <Mention>[[[ a type said of one Chapter ]]]</Mention>, never a subclass of it.
+            a <Means>$[[ Table of Contents ]]( ./On Contents )</Means>. Each is <Mention>[[[ a type on one Chapter ]]]</Mention>, never a subclass of it.
         </Paragraph>
         <Listing identifier="code" />
         <Append

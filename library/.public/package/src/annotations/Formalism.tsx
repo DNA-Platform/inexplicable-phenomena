@@ -12,10 +12,10 @@ export class $Formalism extends $Annotation {
 }
 
 export class FormalismSpecification extends AnnotationSpecification {
-    @specify('a formalism holds the definition, notation or construction its writing introduces')
-    $holdsWhatItIntroduces(writing: $Writing): void {
+    @specify('a formalism contains the definition, notation or construction introduced in its writing')
+    $containsWhatIsIntroduced(writing: $Writing): void {
         $check(writing.annotations.find($Formalism).every(formalism => html.copy(formalism.text).trim() !== ''),
-            'a formalism holds the definition, notation or construction its writing introduces, and this one holds nothing');
+            'a formalism contains the definition, notation or construction introduced in its writing, and this one is empty');
     }
 }
 

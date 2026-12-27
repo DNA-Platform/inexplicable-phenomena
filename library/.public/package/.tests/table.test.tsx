@@ -115,9 +115,9 @@ describe('a table is a way of interpreting a composition as a grid, marking its 
         expect(section.parts.slice(1).map(row => classes(row))).toEqual([[], [], []]);
     });
 
-    it('says so when it has not the rows or the columns it says, and when it is said of no composition', () => {
-        expect(built<$Section>(folio(<Table rows={2} />)).specify()).toContain('Section: a table has the rows it says, and this one has another number');
-        expect(built<$Section>(folio(<Table columns={1} />)).specify()).toContain('Section: a table has the columns it says, and one of its rows has more');
+    it('says so when it has not the rows or the columns it says, and when it is an annotation on no composition', () => {
+        expect(built<$Section>(folio(<Table rows={2} />)).specify()).toContain('Section: a table has the rows declared for it, and this one has another number');
+        expect(built<$Section>(folio(<Table columns={1} />)).specify()).toContain('Section: a table has the columns declared for it, and one of its rows has more');
         const whole = built<$Section>(folio(
             <Table
                 rows={3}

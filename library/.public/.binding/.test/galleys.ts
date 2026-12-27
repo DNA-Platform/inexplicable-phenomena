@@ -87,7 +87,10 @@ export const pulled = (): Galley => {
     for (const entry of readdirSync(fixture, { withFileTypes: true }))
         if (entry.isDirectory() && entry.name !== '.galleys') cpSync(join(fixture, entry.name), join(library, entry.name), { recursive: true });
     copied(home, binding);
-    writeFileSync(join(binding, '.pubconfig'), `${JSON.stringify({ inventory: { root: settings.root }, rendering: { title: settings.title } }, null, 2)}\n`);
+    // THE TEST LIBRARY NAMES ITS ARRIVAL, as a library does: the file beside this suite, copied beside the
+    // galley's binding and named in its configuration, so every page a galley binds carries the call.
+    cpSync(join(fixture, 'arrival.js'), join(face, 'arrival.js'));
+    writeFileSync(join(binding, '.pubconfig'), `${JSON.stringify({ inventory: { root: settings.root }, rendering: { title: settings.title, arrival: '../arrival.js' } }, null, 2)}\n`);
 
     return { root, library, face, binding, remove: (): void => rmSync(root, { recursive: true, force: true }) };
 };

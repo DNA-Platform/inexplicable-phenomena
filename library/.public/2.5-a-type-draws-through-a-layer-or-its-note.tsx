@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A format lends its writing a layer around it, and an annotation draws its note inside it; neither replaces what the writing writes. A margin <Means>$[[ keeps a note's square in its writing's Interactives ]]( Public Reference Manual / keeps a note's square in its writing's Interactives )</Means> and draws its note under it.
+            A format wraps its writing in a layer, and an annotation renders its note inside it; neither replaces what the writing renders. A margin <Means>$[[ renders a note's square in its writing's Interactives ]]( Public Reference Manual / renders a note's square in its writing's Interactives )</Means> and renders its note under it.
         </Paragraph>
         <Append
             identifier="abstraction"

@@ -37,10 +37,10 @@ export class $List extends $Format {
 }
 
 export class ListSpecification extends AnnotationSpecification {
-    @specify('a list is said of a composition with parts')
-    $saidOfACompositionWithParts(writing: $Writing): void {
+    @specify('a list is an annotation on a composition with parts')
+    $isOnACompositionWithParts(writing: $Writing): void {
         $check(writing instanceof $Composition && !(writing instanceof $Letter),
-            'a list is said of a composition with parts, and a letter has none');
+            'a list is an annotation on a composition with parts, and a letter has none');
     }
 }
 

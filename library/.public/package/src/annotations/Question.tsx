@@ -12,10 +12,10 @@ export class $Question extends $Annotation {
 }
 
 export class QuestionSpecification extends AnnotationSpecification {
-    @specify('a question holds what its writing leaves open')
-    $holdsWhatItLeavesOpen(writing: $Writing): void {
+    @specify('a question contains what is still open in its writing')
+    $containsWhatIsOpen(writing: $Writing): void {
         $check(writing.annotations.find($Question).every(question => html.copy(question.text).trim() !== ''),
-            'a question holds what its writing leaves open, and this one holds nothing');
+            'a question contains what is still open in its writing, and this one is empty');
     }
 }
 

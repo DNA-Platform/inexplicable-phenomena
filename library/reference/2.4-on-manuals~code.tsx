@@ -17,11 +17,11 @@ export class $ReferenceManual extends $Book {
 }
 
 export class ReferenceManualSpecification extends BookSpecification {
-    @specify('every chapter of a reference manual stands in a part')
-    $everyChapterStandsInAPart(book: $PublicBook): void {
+    @specify('every chapter of a reference manual is in a part')
+    $everyChapterIsInAPart(book: $PublicBook): void {
         for (const chapter of book.text.find($Chapter))
             $check(!chapter.numbered || chapter.part !== undefined,
-                `every chapter of a reference manual stands in a part, and "${chapter.title?.name}" stands in none`);
+                `every chapter of a reference manual is in a part, and "${chapter.title?.name}" is in none`);
     }
 }
 

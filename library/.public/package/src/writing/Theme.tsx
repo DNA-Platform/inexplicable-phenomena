@@ -18,9 +18,9 @@ export class $Theme extends $Format {
 }
 
 export class ThemeSpecification extends AnnotationSpecification {
-    @specify('a theme is said of a book')
-    $saidOfABook(writing: $Writing): void {
-        $check(writing.book === writing, 'a theme is said of a book, and this is not one');
+    @specify('a theme is an annotation on a book')
+    $isOnABook(writing: $Writing): void {
+        $check(writing.book === writing, 'a theme is an annotation on a book, and this is not one');
     }
 }
 

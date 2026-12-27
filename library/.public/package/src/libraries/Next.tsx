@@ -28,9 +28,9 @@ export class $Next extends $Word {
 }
 
 export class NextSpecification extends CompositionSpecification {
-    @specify('a next stands in a chapter')
-    $standsInAChapter(next: $Next): void {
-        $check(next.chapter !== undefined, 'a next stands in a chapter, and this one does not');
+    @specify('a next is in a chapter')
+    $isInAChapter(next: $Next): void {
+        $check(next.chapter !== undefined, 'a next is in a chapter, and this one does not');
     }
 
     @specify('a next means the chapter after its own')

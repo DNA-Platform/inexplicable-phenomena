@@ -20,7 +20,7 @@ export const chapter = () => (
             Only a property the instance holds is watched, so a field is declared with a value. Declared with ?: alone it is not there in this library's compilation, and a write to it never draws.
         </Paragraph>
         <Paragraph>
-            In the manual, the dollar sign <Means>$[[ says who may write ]]( Public Reference Manual / says who may write )</Means>.
+            In the manual, the dollar sign <Means>$[[ marks who may write ]]( Public Reference Manual / marks who may write )</Means>.
         </Paragraph>
         <Append
             identifier="abstraction"

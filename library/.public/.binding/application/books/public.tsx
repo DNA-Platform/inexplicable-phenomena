@@ -11,7 +11,7 @@ import { chapter as WhereAClassLives } from '../../../1.3-where-a-class-lives';
 import { chapter as HowASubjectCustomises } from '../../../1.4-how-a-subject-customises';
 import { chapter as ThreeSubjectsWorked } from '../../../1.5-three-subjects-worked';
 import { chapter as TheConventions2 } from '../../../2-the-conventions';
-import { chapter as AnAbstractKindIsATypeSaidOfAWriting } from '../../../2.1-an-abstract-kind-is-a-type-said-of-a-writing';
+import { chapter as AnAbstractKindIsATypeOnAWriting } from '../../../2.1-an-abstract-kind-is-a-type-on-a-writing';
 import { chapter as SubclassOnceAtTheBase } from '../../../2.2-subclass-once-at-the-base';
 import { chapter as TheLayoutReadsTypes } from '../../../2.3-the-layout-reads-types';
 import { chapter as TheBookConfersTypesAtBind } from '../../../2.4-the-book-confers-types-at-bind';
@@ -37,7 +37,7 @@ export const book = () => (
         {HowASubjectCustomises()}
         {ThreeSubjectsWorked()}
         {TheConventions2()}
-        {AnAbstractKindIsATypeSaidOfAWriting()}
+        {AnAbstractKindIsATypeOnAWriting()}
         {SubclassOnceAtTheBase()}
         {TheLayoutReadsTypes()}
         {TheBookConfersTypesAtBind()}

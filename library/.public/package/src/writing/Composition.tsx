@@ -91,9 +91,9 @@ export class $Block extends $Annotation {
 export class CompositionSpecification extends WritingSpecification { }
 
 export class LevelSpecification extends AnnotationSpecification {
-    @specify('a level is said of a composition')
-    $saidOfAComposition(writing: $Writing): void {
-        $check(writing instanceof $Composition, 'a level is said of a composition, and this is not one');
+    @specify('a level is an annotation on a composition')
+    $isOnAComposition(writing: $Writing): void {
+        $check(writing instanceof $Composition, 'a level is an annotation on a composition, and this is not one');
     }
 
     @specify('a level is a number')
@@ -104,53 +104,53 @@ export class LevelSpecification extends AnnotationSpecification {
 }
 
 export class StrictSpecification extends AnnotationSpecification {
-    @specify('a strict composition holds parts at its level or one below')
-    $holdsPartsAtOrOneBelow(composition: $Composition): void {
-        $check(composition instanceof $Composition, 'strict is said of a composition, and this is not one');
+    @specify('a strict composition contains parts at its level or one below')
+    $containsPartsAtOrOneBelow(composition: $Composition): void {
+        $check(composition instanceof $Composition, 'strict is an annotation on a composition, and this is not one');
         $check(composition.parts
             .every(part => part.level === composition.level || part.level === composition.level - 1),
-            'a strict composition holds parts at its level or one below, and this one holds another');
+            'a strict composition contains parts at its level or one below, and this one contains another');
     }
 }
 
 export class PermissiveSpecification extends AnnotationSpecification {
-    @specify('a permissive composition holds parts at or below its level')
-    $holdsPartsAtOrBelow(composition: $Composition): void {
-        $check(composition instanceof $Composition, 'permissive is said of a composition, and this is not one');
+    @specify('a permissive composition contains parts at or below its level')
+    $containsPartsAtOrBelow(composition: $Composition): void {
+        $check(composition instanceof $Composition, 'permissive is an annotation on a composition, and this is not one');
         $check(composition.parts
             .every(part => part.level <= composition.level),
-            'a permissive composition holds parts at or below its level, and this one holds one above');
+            'a permissive composition contains parts at or below its level, and this one contains one above');
     }
 }
 
 export class OpenSpecification extends AnnotationSpecification {
-    @specify('open is said of a composition')
-    $saidOfAComposition(writing: $Writing): void {
-        $check(writing instanceof $Composition, 'open is said of a composition, and this is not one');
+    @specify('open is an annotation on a composition')
+    $isOnAComposition(writing: $Writing): void {
+        $check(writing instanceof $Composition, 'open is an annotation on a composition, and this is not one');
     }
 }
 
 export class ClosedSpecification extends AnnotationSpecification {
-    @specify('a closed composition holds only writing')
-    $holdsOnlyWriting(writing: $Writing): void {
-        $check(writing instanceof $Composition, 'closed is said of a composition, and this is not one');
+    @specify('a closed composition contains only writing')
+    $containsOnlyWriting(writing: $Writing): void {
+        $check(writing instanceof $Composition, 'closed is an annotation on a composition, and this is not one');
         $check([...writing.text]
             .every(chemical => chemical instanceof $Writing),
-            'a closed composition holds only writing, and this one holds something else');
+            'a closed composition contains only writing, and this one contains something else');
     }
 }
 
 export class InlineSpecification extends AnnotationSpecification {
-    @specify('inline is said of a composition')
-    $saidOfAComposition(writing: $Writing): void {
-        $check(writing instanceof $Composition, 'inline is said of a composition, and this is not one');
+    @specify('inline is an annotation on a composition')
+    $isOnAComposition(writing: $Writing): void {
+        $check(writing instanceof $Composition, 'inline is an annotation on a composition, and this is not one');
     }
 }
 
 export class BlockSpecification extends AnnotationSpecification {
-    @specify('block is said of a composition')
-    $saidOfAComposition(writing: $Writing): void {
-        $check(writing instanceof $Composition, 'block is said of a composition, and this is not one');
+    @specify('block is an annotation on a composition')
+    $isOnAComposition(writing: $Writing): void {
+        $check(writing instanceof $Composition, 'block is an annotation on a composition, and this is not one');
     }
 }
 

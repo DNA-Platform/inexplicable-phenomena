@@ -19,13 +19,13 @@ const built = (pages: Record<string, string>): string => {
     return face;
 };
 
-const saidOf = (pages: Record<string, string>): string[] => proof(built(pages), Object.keys(pages)).map(one => one.says);
+const says = (pages: Record<string, string>): string[] => proof(built(pages), Object.keys(pages)).map(one => one.says);
 
 afterAll(() => { for (const face of faces) rmSync(face, { recursive: true, force: true }); });
 
 describe('where a link leads', () => {
     it('passes a link to an id that answers once, on this page or another', () => {
-        expect(saidOf({
+        expect(says({
             'index.html': '<a href="#here">here</a><h2 id="here">Here</h2><a href="/other/#there">there</a>',
             'other/index.html': '<h2 id="there">There</h2>',
         })).toEqual([]);
@@ -44,7 +44,7 @@ describe('where a link leads', () => {
     });
 
     it('refuses a link to an id that nothing answers to', () => {
-        expect(saidOf({
+        expect(says({
             'index.html': '<a href="#gone">gone</a><a href="/other/#missing">missing</a>',
             'other/index.html': '<h2 id="there">There</h2>',
         })).toEqual([
@@ -57,7 +57,7 @@ describe('where a link leads', () => {
     // a name with the title." It worked by landing on the first of two, and a set had hidden the
     // second from this proof.
     it('refuses a link to an id that answers more than once, on this page or another', () => {
-        expect(saidOf({
+        expect(says({
             'index.html': '<a href="#twice">twice</a><h2 id="twice">A</h2><h2 id="twice">B</h2><a href="/other/#thrice">thrice</a>',
             'other/index.html': '<h2 id="thrice">A</h2><h2 id="thrice">B</h2><h2 id="thrice">C</h2>',
         })).toEqual([
@@ -70,7 +70,7 @@ describe('where a link leads', () => {
 
     // Doug, 2026-09-20: "it should refuse mentions that surface the same id."
     it('refuses an id worn twice though no link addresses it', () => {
-        expect(saidOf({ 'index.html': '<h2 id="cautions">A</h2><h2 id="cautions">B</h2>' }))
+        expect(says({ 'index.html': '<h2 id="cautions">A</h2><h2 id="cautions">B</h2>' }))
             .toEqual(['#cautions is worn by 2 elements on this page, and an id is worn once']);
     });
 });

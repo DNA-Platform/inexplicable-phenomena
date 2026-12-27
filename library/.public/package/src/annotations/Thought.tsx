@@ -12,10 +12,10 @@ export class $Thought extends $Annotation {
 }
 
 export class ThoughtSpecification extends AnnotationSpecification {
-    @specify('a thought holds what its writing prompted')
-    $holdsWhatItPrompted(writing: $Writing): void {
+    @specify('a thought contains what its writing prompted')
+    $containsWhatItPrompted(writing: $Writing): void {
         $check(writing.annotations.find($Thought).every(thought => html.copy(thought.text).trim() !== ''),
-            'a thought holds what its writing prompted, and this one holds nothing');
+            'a thought contains what its writing prompted, and this one is empty');
     }
 }
 

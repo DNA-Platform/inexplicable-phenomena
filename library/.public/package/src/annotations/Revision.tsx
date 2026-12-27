@@ -12,10 +12,10 @@ export class $Revision extends $Annotation {
 }
 
 export class RevisionSpecification extends AnnotationSpecification {
-    @specify('a revision holds what its writing replaces or changes, and where the earlier form stands')
-    $holdsWhatItReplacesOrChanges(writing: $Writing): void {
+    @specify('a revision contains what its writing replaces or changes, and where the earlier form is')
+    $containsWhatItReplacesOrChanges(writing: $Writing): void {
         $check(writing.annotations.find($Revision).every(revision => html.copy(revision.text).trim() !== ''),
-            'a revision holds what its writing replaces or changes, and where the earlier form stands, and this one holds nothing');
+            'a revision contains what its writing replaces or changes, and where the earlier form is, and this one is empty');
     }
 }
 

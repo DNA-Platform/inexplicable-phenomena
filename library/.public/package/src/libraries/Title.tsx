@@ -40,9 +40,9 @@ export class TitleSpecification extends CompositionSpecification {
         $check(title.parent instanceof $Chapter, 'a title stands in a chapter, and this one does not');
     }
 
-    @specify('a title holds the link the compiler gives it')
-    $holdsItsLink(title: $Title): void {
-        $check(title.means !== undefined, 'a title holds the link the compiler gives it, and this one holds none');
+    @specify('a title has the link the compiler gives it')
+    $hasItsLink(title: $Title): void {
+        $check(title.means !== undefined, 'a title has the link the compiler gives it, and this one has none');
     }
 }
 

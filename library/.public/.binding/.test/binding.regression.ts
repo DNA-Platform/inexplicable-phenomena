@@ -176,7 +176,7 @@ describe('a bind of the test library', () => {
     });
 
     // Doug, 2026-09-26: "the annotations should frequently mark their presence with a CSS class."
-    it('marked each chapter a cover, a synopsis or a table of contents said of with that annotation\'s class', () => {
+    it('marked each chapter a cover, a synopsis or a table of contents with that annotation\'s class', () => {
         const paper = page('A Paper');
         // A CHAPTER'S OWN ELEMENT IS A DIV since Sprint 88, block by its level; the layer around it is the format's.
         expect(paper).toMatch(/<header class="[^"]*\bpd-container\b[^"]*">(?:<div class="[^"]*\bpd-container\b[^"]*">)*<div class="(?=[^"]*\bpd-chapter\b)[^"]*\bpa-cover\b/u);
@@ -799,7 +799,7 @@ describe('a bind of the test library whose catalogue\'s table leaves out a book 
 // AND WHAT ONLY THE RUNTIME CAN SAY, placed on the file that said it. The compiler reads no tag, so a
 // Synopsis written on a section is a writing that does not specify, and specify says so on the
 // chapter file its failure's code numbers — a book's contents are its chapters in file order.
-describe('a bind of the test library with a synopsis said of a section', () => {
+describe('a bind of the test library with a synopsis on a section', () => {
     let broken: Galley;
     beforeAll(() => {
         broken = pulled();
@@ -813,6 +813,6 @@ describe('a bind of the test library with a synopsis said of a section', () => {
     it('fails at specify, on the chapter\'s own file, saying what does not specify', () => {
         const said = printed(broken);
         expect(said).toMatch(/^specify +FAILED/mu);
-        expect(said).toMatch(/1-the-argument\.tsx\(1,1\): error SPEC: paper — APaper \/ Chapter 3 \/ Section 1: a synopsis is said of a chapter, and this is not one/u);
+        expect(said).toMatch(/1-the-argument\.tsx\(1,1\): error SPEC: paper — APaper \/ Chapter 3 \/ Section 1: a synopsis is an annotation on a chapter, and this is not one/u);
     });
 });

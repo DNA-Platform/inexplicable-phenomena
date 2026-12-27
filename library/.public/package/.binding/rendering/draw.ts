@@ -13,6 +13,7 @@ import { Book } from '@dna-platform/public';
 import { configure, type Configuration } from '../configuration/configuration';
 import { around } from '../inventory/library';
 import { pageOf } from '../resolution/addresses';
+import { arrivalOf } from './arrival';
 import { page } from './page';
 import { placeOf } from './place';
 import { shellOf, type Done, type Drawn, type Kept, type Order } from './rendering';
@@ -65,7 +66,7 @@ const written = (binding: string, face: string, built: string, chosen: Configura
     const markup = readFileSync(join(binding, one.kept.markup), 'utf8');
     const at = placeOf(face, { address: one.address });
     mkdirSync(dirname(at), { recursive: true });
-    writeFileSync(at, page(built, markup, stylesLink(chosen, one.kept.sheet), chosen.rendering.title), 'utf8');
+    writeFileSync(at, page(built, markup, stylesLink(chosen, one.kept.sheet), chosen.rendering.title, arrivalOf(binding, chosen)), 'utf8');
 
     return relative(face, at).split(sep).join('/');
 };
@@ -105,7 +106,7 @@ export const draw = async (server: ViteDevServer, order: Order): Promise<Done> =
             // same styles, so the pages of a book share one file the browser caches and a page carries no styles
             // of its own. Sprint 95, U8 — the inlined tag was the server-side habit of styled-components and nothing more.
             const sheetName = sheetOf(face, sheet.instance.toString());
-            writeFileSync(at, page(built, markup, stylesLink(chosen, sheetName), chosen.rendering.title), 'utf8');
+            writeFileSync(at, page(built, markup, stylesLink(chosen, sheetName), chosen.rendering.title, arrivalOf(binding, chosen)), 'utf8');
             const markupAt = markupOf(binding, address);
             mkdirSync(dirname(markupAt), { recursive: true });
             writeFileSync(markupAt, markup, 'utf8');

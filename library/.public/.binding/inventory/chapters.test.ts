@@ -33,7 +33,7 @@ describe('the account of a book\'s files', () => {
         expect(isChapter('5-the-plate-figures.tsx')).toBe(true);
     });
 
-    // AN APPENDIX CHAPTER IS NUMBERED UNDER A BIG DOT — Doug, 2026-10-06: "We are going to prefix with o,
+    // A CHAPTER UNDER THE BIG DOT IS BOUND AT THE END — Doug, 2026-10-06: "We are going to prefix with o,
     // like a big dot… o1, o2, o3... and even oo1 oo2 oo3... if needed." Bound after every numbered
     // chapter, each `oo` after every `o`, and a file beside one accompanies it as beside any chapter.
     it('binds an o-numbered chapter after every numbered one, oo after o, and reads the file beside it', () => {

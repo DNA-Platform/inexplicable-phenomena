@@ -95,11 +95,11 @@ export class $Theme extends $PublicTheme {
     lamplightBrass = '#d8c48e';
     // Writing Navy: the light listing's colour for a name, worn in a diagram by a class a chapter is made of.
     writingInk = '#23407a';
-    // Type Honey: Doug's Opalescent Honey darkened until it reads on paper, worn by a type said of a writing.
+    // Type Honey: Doug's Opalescent Honey darkened until it reads on paper, worn by a type on a writing.
     typeInk = '#8a5a0b';
     // Manual Plum: Doug's Opalescent Rose darkened, worn by a class only the manual declares.
     manualInk = '#8e3f7f';
-    // Holding Teal: Doug's Tiffany Blue darkened until it reads on paper, the line of a whole that holds its parts.
+    // Holding Teal: Doug's Tiffany Blue darkened until it reads on paper, the line of a whole that contains its parts.
     holdingInk = '#1f8a80';
     // Kind Violet: the light listing's colour for a keyword, the line of a type of a type.
     kindInk = '#5a4fa8';
@@ -116,7 +116,7 @@ export class $Theme extends $PublicTheme {
             .pd-interactive { --on: ${({ theme }) => theme.dougsTiffanyBlue}; --share: 60%; --depth: .58; }
             .pd-trace-chip > .pd-interactive, .pd-book:not(.pa-light-code) :is(.pd-figure-interactives > .pd-fold-interactive, .pd-illustrator .pd-interactive) { --share: 45%; --depth: .84; }
             :is(.pd-canonical-interactive, .pd-reading-interactive, .pd-reset-interactive, .pd-remove-interactive[data-state='note']) { --on: ${({ theme }) => theme.dougsOpalescentLilac}; }
-            :is(.pd-summary-interactive, .pd-focus-interactive) { --on: ${({ theme }) => theme.dougsOpalescentHoney}; }
+            .pd-summary-interactive { --on: ${({ theme }) => theme.dougsOpalescentHoney}; }
             :is(.pd-fold-interactive, .pd-arrow-interactive) { --on: ${({ theme }) => theme.dougsOpalescentSky}; }
             .pd-figures-fold-interactive { --on: ${({ theme }) => theme.lamplightBrass}; }
             .pd-remove-interactive[data-state='highlight'] { --on: ${({ theme }) => theme.dougsHighlighterBlue}; }
@@ -182,7 +182,6 @@ export class $Theme extends $PublicTheme {
             .pd-drawing > .pd-plate { flex: none; container-type: normal; box-sizing: border-box; width: fit-content; max-width: 100%; margin: 0; padding: 12px 16px 10px; cursor: auto; }
             .pd-drawing :is(.pd-art, .pd-head) { font-size: 12px; line-height: 1.2; }
             .pd-drawing .pd-caption { margin-block-start: 10px; }
-            .pd-book.pa-editing .pd-drawing > .pd-plate { cursor: pointer; }
             .pd-abstraction .pd-class-note { position: absolute; display: flex; align-items: center; height: 1lh; padding-inline-start: .5ch; }
             .pd-abstraction button.pd-canonical-interactive, .pd-abstraction button.pd-canonical-interactive:hover { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-abstraction .pd-note { display: block; box-sizing: border-box; width: 100%; margin: 12px 0 2px; padding: 8px 10px 10px; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--note); font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: var(--glow); caret-color: var(--glow); white-space: pre-wrap; resize: vertical; }
@@ -236,7 +235,9 @@ export class $Theme extends $PublicTheme {
             .pd-wireframe .pd-region-illustrator .pd-line:nth-child(3n + 2) { background: var(--keyword); }
             .pd-wireframe .pd-region-illustrator .pd-line:nth-child(3n) { margin-inline-start: 12px; background: var(--string); }
             .pd-wireframe .pd-region-illustrator .pd-line:nth-child(3n + 1) { margin-inline-start: 12px; background: var(--name); }
-            .pd-wireframe .pd-caption { display: block; min-height: 1.4em; margin: 12px auto 0; text-align: center; font: italic 13px/1.4 ${({ theme }) => theme.font}; color: color-mix(in oklch, var(--glow) 72%, var(--night)); }
+            .pd-wireframe .pd-caption > span { grid-area: 1 / 1; }
+            .pd-wireframe .pd-caption > [aria-hidden='true'] { visibility: hidden; }
+            .pd-wireframe .pd-caption { display: grid; min-height: 1.4em; margin: 12px auto 0; text-align: center; font: italic 13px/1.4 ${({ theme }) => theme.font}; color: color-mix(in oklch, var(--glow) 72%, var(--night)); }
         `;
     }
 
@@ -253,17 +254,17 @@ export class $Theme extends $PublicTheme {
             .pd-title.pa-margin > .pd-note { order: 2; }
             :is(.pd-title, .pd-heading, .pd-paragraph).pa-margin { position: relative; }
             .pd-interactives { display: flex; color: color-mix(in srgb, ${({ theme }) => theme.ink} 74%, ${({ theme }) => theme.paper}); pointer-events: none; }
-            .pd-paragraph-interactives, .pd-figure-interactives { position: absolute; inset-block-start: -1px; inset-inline-start: calc(100% + 4px); z-index: 2; flex-direction: column; width: 26px; }
+            .pd-paragraph-interactives, .pd-figure-interactives { position: absolute; inset-block-start: 1px; inset-inline-start: calc(100% + 4px); z-index: 2; flex-direction: column; align-items: center; width: 30px; }
             .pd-figure-interactives { inset-block-start: 1px; }
             .pd-title-interactives, .pd-heading-interactives { position: relative; z-index: 2; display: inline-flex; vertical-align: middle; margin-inline-start: .3em; }
             .pd-interactives > * { pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity .18s ease ${({ theme }) => theme.linger}, visibility 0s linear calc(${({ theme }) => theme.linger} + .18s); }
             .pa-margin:hover > .pd-interactives > *, .pd-interactives:has(:focus-visible) > *, .pd-figure.pa-folded > .pd-interactives > :is(.pd-fold-interactive, .pd-bookmark-interactive[aria-pressed='true']), .pa-margin.pa-noted > .pd-interactives > .pd-canonical-interactive, .pd-interactives > :is(.pd-canonical-interactive, .pd-summary-interactive)[aria-pressed='true'] { opacity: 1; visibility: visible; transition: opacity .09s ease .06s, visibility 0s linear .06s; }
             .pa-page:has(.pa-margin:hover) .pa-margin:not(:hover, .pa-folded) > .pd-interactives:not(:has(:focus-visible)) > * { transition: opacity 0s linear .06s, visibility 0s linear .06s; }
-            .pd-interactives .pd-interactive { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 26px; height: 24px; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+            .pd-interactives .pd-interactive { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 22px; height: 20px; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
             .pd-interactives .pd-interactive:is(:hover, :focus-visible, :active) { color: ${({ theme }) => theme.ink}; }
             .pd-interactives > .pd-summary-interactive { touch-action: none; }
-            .pd-interactives > .pd-turns { display: flex; width: 26px; height: 24px; }
-            .pd-interactives .pd-turns > .pd-interactive { width: 13px; }
+            .pd-interactives > .pd-turns { display: flex; width: 30px; height: 20px; }
+            .pd-interactives .pd-turns > .pd-interactive { width: 15px; }
             .pd-figure-interactives > .pd-fold-interactive { position: absolute; inset-block-start: 0; inset-inline-end: calc(100% + 4px); color: color-mix(in oklch, var(--glow) 72%, var(--night)); }
             .pd-figure-interactives > .pd-fold-interactive:is(:hover, :focus-visible, :active) { color: var(--glow); }
             .pd-tip { display: none; }
@@ -505,12 +506,6 @@ export class $Theme extends $PublicTheme {
             .pd-running-head .pd-turns { display: inline-flex; align-items: baseline; gap: .6em; margin-inline-start: auto; }
             .pd-running-head .pd-turns .pd-label { font-size: inherit; letter-spacing: inherit; opacity: 1; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
             .pd-running-head .pd-navigation { margin-block: 0; }
-            .pd-running-head .pd-view { display: none; }
-            .pd-book:has(.pa-content-catalogue) .pd-running-head .pd-view { display: inline-block; margin-inline-end: 0.6em; }
-            .pd-running-head .pd-view .pd-switch { position: relative; box-sizing: border-box; inline-size: calc(${({ theme }) => theme.label} * 0.7); block-size: calc(${({ theme }) => theme.label} * 0.7); vertical-align: calc(${({ theme }) => theme.label} * 0.35); padding: 0; border: 0.8px solid color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); border-radius: 0; background: none; font-size: 0; cursor: pointer; }
-            .pd-running-head .pd-view .pd-switch::before { content: ''; position: absolute; inset: -0.5rem; }
-            .pd-running-head .pd-view .pd-switch:hover { border-color: ${({ theme }) => theme.ink}; }
-            .pd-running-head .pd-view .pd-switch[aria-pressed='true']::after { content: ''; position: absolute; inset: 24%; border: 0.8px solid currentColor; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
             .pd-running-head .pd-book-title[data-to="cover"] { display: none; }
             .pd-book:has(.pa-table-of-contents.pa-open) .pd-running-head .pd-book-title[data-to="table"] { display: none; }
             .pd-book:has(.pa-table-of-contents.pa-open) .pd-running-head .pd-book-title[data-to="cover"] { display: inline; }

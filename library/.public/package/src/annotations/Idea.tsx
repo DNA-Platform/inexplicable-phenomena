@@ -12,10 +12,10 @@ export class $Idea extends $Annotation {
 }
 
 export class IdeaSpecification extends AnnotationSpecification {
-    @specify('an idea holds what might be made of its writing')
-    $holdsWhatMightBeMade(writing: $Writing): void {
+    @specify('an idea contains what might be made of its writing')
+    $containsWhatMightBeMade(writing: $Writing): void {
         $check(writing.annotations.find($Idea).every(idea => html.copy(idea.text).trim() !== ''),
-            'an idea holds what might be made of its writing, and this one holds nothing');
+            'an idea contains what might be made of its writing, and this one is empty');
     }
 }
 

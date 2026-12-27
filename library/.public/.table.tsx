@@ -30,7 +30,7 @@ export const chapter = () => (
         <Section>
             <Fold>$[[ ./The Conventions ]]</Fold>
             <Paragraph>
-                <Content>$[[ ./An Abstract Kind Is a Type Said of a Writing ]]</Content>
+                <Content>$[[ ./An Abstract Kind Is a Type on a Writing ]]</Content>
             </Paragraph>
             <Paragraph>
                 <Content>$[[ ./Subclass Once, at the Base ]]</Content>

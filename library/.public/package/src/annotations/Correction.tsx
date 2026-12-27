@@ -12,10 +12,10 @@ export class $Correction extends $Annotation {
 }
 
 export class CorrectionSpecification extends AnnotationSpecification {
-    @specify('a correction holds what was wrong before its writing and what is right')
-    $holdsWhatIsRight(writing: $Writing): void {
+    @specify('a correction contains what was wrong before its writing and what is right')
+    $containsWhatIsRight(writing: $Writing): void {
         $check(writing.annotations.find($Correction).every(correction => html.copy(correction.text).trim() !== ''),
-            'a correction holds what was wrong before its writing and what is right, and this one holds nothing');
+            'a correction contains what was wrong before its writing and what is right, and this one is empty');
     }
 }
 

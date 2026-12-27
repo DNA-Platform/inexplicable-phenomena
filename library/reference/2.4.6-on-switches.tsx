@@ -14,7 +14,7 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A Switch is <Mention>[[[ a word a reader presses ]]]</Mention>. It says an <Means>$[[ Annotation ]]( ./On Public )</Means> of its Book, and a second press takes it back. The one above, from the bar of a <Means>$[[ Listing ]]( ./On Listings )</Means>, wraps long lines of code.
+            A Switch is <Mention>[[[ a word a reader presses ]]]</Mention>. It sets an <Means>$[[ Annotation ]]( ./On Public )</Means> on its Book, and a second press removes it. The one above, from the bar of a <Means>$[[ Listing ]]( ./On Listings )</Means>, wraps long lines of code.
         </Paragraph>
         <Paragraph>
             A Tab is <Mention>[[[ a Switch in a family ]]]</Mention>, so pressing one takes back the others.

@@ -104,7 +104,7 @@ const Wide = $($Wide);
 // be designed to be extended and made to be dynamic"; and 2026-10-02: "a theme [is] a place to have properties, those
 // properties can be grabbed and used by other components in the application. It can, optionally, use those to create a
 // theme stylesheet associated with the theme. And that's it. Doesn't theme have only-one annotation semantics? It should."
-describe('a theme is a format said of a book: a place for properties every component beneath reads, an optional stylesheet, and only one', () => {
+describe('a theme is a format on a book: a place for properties every component beneath reads, an optional stylesheet, and only one', () => {
     // A BOOK ALWAYS HAS A THEME since Sprint 94 — "If the framework can't assume a theme, it has no place to draw
     // values from" — and since Sprint 97 the framework's is bare: no properties, no style, a div carrying nothing.
     it('a book with no theme written draws under the framework\'s bare theme: a div, no property, no rule of the base\'s', () => {
@@ -256,7 +256,7 @@ describe('a theme is a format said of a book: a place for properties every compo
         expect(looks).toEqual([]);
     });
 
-    it('said of a section, says so when asked', () => {
+    it('on a section, says so when asked', () => {
         const section = built<$Section>(
             <Section>
                 <Theme />
@@ -264,6 +264,6 @@ describe('a theme is a format said of a book: a place for properties every compo
             </Section>
         );
         expect(section.annotations.expressed($Theme)?.specification).toBeInstanceOf(ThemeSpecification);
-        expect(section.specify()).toContain('Section: a theme is said of a book, and this is not one');
+        expect(section.specify()).toContain('Section: a theme is an annotation on a book, and this is not one');
     });
 });

@@ -17,7 +17,7 @@ export const chapter = () => (
             A Journey is the path a reader takes through the <Means>$[[ Library ]]( ./On Libraries )</Means> in a day. It is <Mention>[[[ kept in the browser ]]]</Mention>, so it survives a refresh, and it starts again each morning.
         </Paragraph>
         <Paragraph>
-            The arrow keys walk it back and forward, and so does a press anywhere outside the words, to the left of the middle to go back and to the right to go forward. At either end it comes around again.
+            The left and right arrow keys walk it back and forward wherever no Illustrator is open, and a press anywhere outside the words always does, to the left of the middle to go back and to the right to go forward. At either end it comes around again.
         </Paragraph>
         <Listing identifier="code" />
         <Append

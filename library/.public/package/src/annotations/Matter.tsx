@@ -12,10 +12,10 @@ export class $Matter extends $Annotation {
 }
 
 export class MatterSpecification extends AnnotationSpecification {
-    @specify('a matter holds what its writing is about')
-    $holdsWhatItIsAbout(writing: $Writing): void {
+    @specify('a matter contains what its writing is about')
+    $containsWhatItIsAbout(writing: $Writing): void {
         $check(writing.annotations.find($Matter).every(matter => html.copy(matter.text).trim() !== ''),
-            'a matter holds what its writing is about, and this one holds nothing');
+            'a matter contains what its writing is about, and this one is empty');
     }
 }
 

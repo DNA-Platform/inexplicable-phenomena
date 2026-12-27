@@ -31,7 +31,7 @@ export class Collection<T> {
     after(value: T): T[] {
         const values = [...this];
         const index = values.indexOf(value);
-        $check(index >= 0, 'after is asked of a value the collection holds, and this one it does not');
+        $check(index >= 0, 'after takes a value in the collection, and this one is not in it');
         return values.slice(index + 1);
     }
 

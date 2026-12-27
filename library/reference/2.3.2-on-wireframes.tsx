@@ -15,7 +15,7 @@ export const chapter = () => (
             type=".json"
         />
         <Paragraph>
-            A Wireframe draws the regions of a screen in a frame, one frame per device, from a file beside its chapter. A press on a device redraws the frame for it, and the regions move to their places. A press on a region says what it holds; a region with a second place on a device moves there, and the regions it covers fade.
+            A Wireframe shows the regions of a screen in a frame, one frame per device, from a file beside its chapter. A press on a device renders the frame again for it, and the regions move to their places. A press on a region shows its caption; a region with a second place on a device moves there, and the regions it covers fade. All of its captions are laid out in one place and only the current one is visible, so the figure is the same size in every state and at every width.
         </Paragraph>
         <Listing identifier="code" />
         <Append

@@ -19,10 +19,13 @@ export const chapter = () => (
             A <Means>$[[ Book ]]( ./On Books )</Means> is a composition of different types of <Means>$[[ Chapters ]]( ./On Chapters )</Means>, and it is a Book by the one line above, which names its class. Book and Chapter are <Mention>[[[ subclassed once, at the base ]]]</Mention>, and every kind of chapter follows.
         </Paragraph>
         <Paragraph>
-            A Book opens at its first Chapter, the one after its <Means>$[[ Cover ]]( ./On Covers )</Means>, its <Means>$[[ Synopsis ]]( ./On Synopses )</Means> and its <Means>$[[ Table of Contents ]]( ./On Contents )</Means>, and the <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means> beside it holds the same contents. On a phone, where the catalogue is put away, the square between the turns goes to them.
+            A Book opens at its first Chapter, the one after its <Means>$[[ Cover ]]( ./On Covers )</Means>, its <Means>$[[ Synopsis ]]( ./On Synopses )</Means> and its <Means>$[[ Table of Contents ]]( ./On Contents )</Means>, and the <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means> beside it shows the same contents. On a phone, where the catalogue is put away, the square between the turns goes to them.
         </Paragraph>
         <Paragraph>
-            A Book hears its reader's keys and presses <Mention>[[[ once it is on the page ]]]</Mention>, and lets them go when it leaves.
+            A Book listens for its reader's keys and presses <Mention>[[[ once it is on the page ]]]</Mention>, and stops when it leaves.
+        </Paragraph>
+        <Paragraph>
+            Its arrow keys read alike in every book. Left and right go round the tabs of the Illustrator, and up and down go from figure to figure, stopping at the first and at the last, while the Illustrator stays where it was left. Where no Illustrator is open, left and right walk the <Means>$[[ Journey ]]( ./On Journeys )</Means>.
         </Paragraph>
         <Paragraph>
             A Book may be of a type: an <Means>$[[ Autobiography ]]( ./On Autobiographies )</Means>, a <Means>$[[ Biography ]]( ./On Biographies )</Means>, a <Means>$[[ Design ]]( ./On Designs )</Means>, a <Means>$[[ Reference Manual ]]( ./On Manuals )</Means>, a <Means>$[[ Subject Catalogue ]]( ./On Subject Catalogues )</Means> or a <Means>$[[ Subject ]]( ./On Subjects )</Means>. Every other Book is normal.
@@ -31,6 +34,7 @@ export const chapter = () => (
             Each Book has an aesthetic of its own, to complement its meaning. A Book has a purpose in the library, and the way it presents knowledge, in all its forms, should reflect that purpose.
         </Paragraph>
         <Listing identifier="code" />
+        <Listing identifier="browser-tests" />
         <Append
             identifier="book"
             type=".tsx"
@@ -42,6 +46,12 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ code.tsx ]]
+        </Append>
+        <Append
+            identifier="browser-tests"
+            type=".mjs"
+        >
+            ![[ browser-tests.mjs ]]
         </Append>
     </Chapter>
 );

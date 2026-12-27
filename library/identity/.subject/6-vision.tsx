@@ -35,7 +35,7 @@ export const chapter = () => (
             How to read one.
         </Paragraph>
         <Paragraph>
-            That's why <Means>$[[ Books ]]( Public Designs / Books )</Means> comes first in the Design Book. I can finish designing a Book and still have a great deal of work to do on the chapter I've just finished. For one thing, it belongs to a particular kind of book, and I haven't finished designing <Means>$[[ that one ]]( Public Designs / Designs )</Means> yet. And I may very well want to do <Means>$[[ Manuals ]]( Public Designs / Manuals )</Means> first, since that's where I'm going to have to read all the code.
+            That's why <Means>$[[ Books ]]( Public Design / Books )</Means> comes first in the design book. I can finish designing a Book and still have a great deal of work to do on the chapter I've just finished. For one thing, it belongs to a particular type of book, and I haven't finished designing <Means>$[[ that one ]]( Public Design / Designs )</Means> yet. And I may very well want to do <Means>$[[ Manuals ]]( Public Design / Manuals )</Means> first, since that's where I'm going to have to read all the code.
         </Paragraph>
         <Paragraph>
             Now take out the books again. Where am I?

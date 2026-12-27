@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <Hierarchy root="planned/$Picture planned/$IdentityTheme identity/$Signature" />
         <Paragraph>
-            <Means>$[[ The identity book ]]( Public Identity )</Means> is an <Means>$[[ Autobiography ]]( Public Reference Manual / On Autobiographies )</Means>, and it uses <Means>$[[ the Book ]]( ./Books )</Means> as it is. Its Illustrator shows Pictures: a photograph or a painting kept beside a chapter, and where a chapter keeps none, a piece of art chosen to go with it, which is part of the work. A Picture follows the words, moving to the nearest figure as the reader scrolls, which is what a book of pictures wants and a book of code does not. The theme takes the opalescent colours of the signature, which stays in the chapter that signs itself. Picture or Plate, and where the art comes from, are open.
+            <Means>$[[ The identity book ]]( Public Identity )</Means> is an <Means>$[[ Autobiography ]]( Public Reference Manual / On Autobiographies )</Means>, and it uses <Means>$[[ the Book ]]( ./Books )</Means> as it is. Its Illustrator shows Pictures: a photograph or a painting beside a chapter, and where a chapter has none, a piece of art chosen to go with it, which is part of the work. A Picture follows the words, moving to the nearest figure as the reader scrolls, which suits a book of pictures and not a book of code. The theme has the opalescent colours of the signature, which is in the chapter My Signature. Where the art comes from is open.
         </Paragraph>
         <ObjectModel />
         <Append

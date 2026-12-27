@@ -17,7 +17,7 @@ export const chapter = () => (
             A Theme is how every <Means>$[[ Book ]]( ./On Books )</Means> in the <Means>$[[ Library ]]( ./On Libraries )</Means> looks: one typeface, pencil-grey ink on white paper, and dark code. A Book that needs a look of its own <Mention>[[[ has a Theme of its own ]]]</Mention>, which changes only what differs, as above, and it is registered for the Book as <Means>$[[ On $Chemistry ]]( ./On Chemistry )</Means> shows.
         </Paragraph>
         <Paragraph>
-            Every color in the Theme carries a line saying where it came from.
+            Every color in the Theme carries a line on where it came from.
         </Paragraph>
         <Listing identifier="code" />
         <Append

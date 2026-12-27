@@ -33,9 +33,9 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <Word>
-                    <Content>$[[ The .Public Designs ]]( ./Public Designs )</Content>
+                    <Content>$[[ .Public Design ]]( ./Public Design )</Content>
                 </Word> <Word>
-                    <Content>[[ ▷ ]]( Public Designs )**</Content>
+                    <Content>[[ ▷ ]]( Public Design )**</Content>
                 </Word>
             </Paragraph>
             <Paragraph>

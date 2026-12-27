@@ -37,10 +37,10 @@ export class $Figure extends $Letter {
 }
 
 export class FigureSpecification extends LetterSpecification {
-    @specify('a figure names an append its chapter holds')
+    @specify('a figure names an append of its chapter')
     $namesAnAppend(figure: $Figure): void {
         $check(!figure.names || figure.append !== undefined,
-            `a figure names an append its chapter holds, and this one names "${figure.$identifier}" of type "${figure.$type}", which the chapter does not hold`);
+            `a figure names an append of its chapter, and this one names "${figure.$identifier}" of type "${figure.$type}", which is not in the chapter`);
     }
 }
 

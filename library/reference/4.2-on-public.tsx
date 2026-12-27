@@ -12,7 +12,7 @@ export const chapter = () => (
         </Title>
         <Specification identifier="folder" />
         <Paragraph>
-            Everything a library draws is a Writing: a <Means>$[[ Book ]]( ./On Books )</Means>, a <Means>$[[ Chapter ]]( ./On Chapters )</Means>, a section, a paragraph, a sentence, a word, a letter. A Writing holds its text, and it holds what is said of it, its annotations.
+            Everything in a library is a Writing: a <Means>$[[ Book ]]( ./On Books )</Means>, a <Means>$[[ Chapter ]]( ./On Chapters )</Means>, a section, a paragraph, a sentence, a word, a letter. A Writing has its text and its annotations.
         </Paragraph>
         <Paragraph>
             A Book is a folder, and a Chapter is a file in it, in the order of its number. Beside a Chapter stand its files, named for it.
@@ -22,26 +22,26 @@ export const chapter = () => (
         </Paragraph>
         <Specification identifier="notation" />
         <Paragraph>
-            An annotation says what a Writing is. A Chapter is a <Means>$[[ Cover ]]( ./On Covers )</Means> because it carries the Cover annotation, and a Book is an <Means>$[[ Autobiography ]]( ./On Autobiographies )</Means> because its Cover says so.
+            An annotation makes a Writing what it is. A Chapter is a <Means>$[[ Cover ]]( ./On Covers )</Means> because it carries the Cover annotation, and a Book is an <Means>$[[ Autobiography ]]( ./On Autobiographies )</Means> because its Cover carries the Autobiography annotation.
         </Paragraph>
         <Code
             identifier="cover"
             type=".tsx"
         />
         <Paragraph>
-            So a type is an annotation, and a type of a type extends it, as an Autobiography extends <Means>$[[ Biography ]]( ./On Biographies )</Means>. An annotation can put a class on its Writing, take another annotation out of force, draw a note, and say what the binder must refuse.
+            So a type is an annotation, and a type of a type extends it, as an Autobiography extends <Means>$[[ Biography ]]( ./On Biographies )</Means>. An annotation can put a class on its Writing, take another annotation out of force, render a note, and specify what the binder must refuse.
         </Paragraph>
         <Paragraph>
-            Book is layout. Chapters are logical parts. A Chapter says what it is, and its Book decides where it goes. How it looks is a <Means>$[[ Theme ]]( ./On Themes )</Means>, which reads the classes the Writings wear.
+            Book is layout. Chapters are logical parts. A Chapter's type is what it is, and its Book's layout renders it by that type. How it looks is a <Means>$[[ Theme ]]( ./On Themes )</Means>, which styles the classes on the Writings.
         </Paragraph>
         <Paragraph>
-            The binder is the library's compiler. It reads the files and the notation, gives every name an address, and refuses a library that does not hold together. A Writing is a <Means>$[[ Chemical ]]( ./On Chemistry )</Means>.
+            The binder is the library's compiler. It reads the files and the notation, gives every name an address, and refuses a library that is not well formed. A Writing is a <Means>$[[ Chemical ]]( ./On Chemistry )</Means>.
         </Paragraph>
         <Paragraph>
-            The folder is this manual's own, the cover is the one <Means>$[[ On Autobiographies ]]( ./On Autobiographies )</Means> specifies, and the chapter is written for this manual. The annotation is the package's own file, src/libraries/Biography.tsx, copied on 10 December 2026 with its imports written as a library writes them.
+            The folder is this manual's own, the cover is the one <Means>$[[ On Autobiographies ]]( ./On Autobiographies )</Means> specifies, and the chapter is written for this manual. The annotation is the package's own file, src/libraries/Biography.tsx, copied on 10 December 2026 with its imports written as they are in a library.
         </Paragraph>
         <Paragraph>
-            .public has a book of its own, <Means>$[[ Inexplicable .Publication ]]( Public )</Means>, which keeps the strategy it is designed by, the conventions it is used by and the gaps where a type cannot yet do what a subclass would.
+            .public has a book of its own, <Means>$[[ Inexplicable .Publication ]]( Public )</Means>, with the strategy it is designed by, the conventions it is used by and the gaps where a type cannot yet do what a subclass would.
         </Paragraph>
         <Listing />
         <Append

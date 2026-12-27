@@ -6,10 +6,9 @@ export const chapter = () => (
     <Chapter>
         <Cover />
         <Title>
-            [[ The .Public Designs ]]( Public Designs )
-            <TitleLine>The</TitleLine>
+            [[ .Public Design ]]( Public Design )
             <TitleLine>.Public</TitleLine>
-            <TitleLine>Designs</TitleLine>
+            <TitleLine>Design</TitleLine>
         </Title>
         <Author>*[[ Doug ]]( Public Identity )</Author>
         <Subject>**[[ Inexplicable Phenomena ]]</Subject>

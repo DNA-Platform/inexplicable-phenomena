@@ -1,5 +1,5 @@
   ┌─────────────┐
   │ Chapter     │  ‹Cover›¹
   └─────────────┘
-    asked of its annotations, which one is a Cover;
-    never answered as a member of its own
+    its annotations are searched for a Cover;
+    the Cover is never a member of its own

@@ -65,7 +65,7 @@ export const chapter = () => (
             <Appendix />
             <Heading>[[[ The appendix mark ]]]</Heading>
             <Paragraph>
-                An annotation said of a section: the section prints one of the chapter's files, and the explorer
+                An annotation on a section: the section prints one of the chapter's files, and the explorer
                 treats it as an appendix, shown in the chapter's spread rather than among the prose. Every tool chapter of
                 this manual wears it on the section that prints its file. Its two readings answer for a chapter's
                 appendices and for the name an appendix goes by, the file's own.

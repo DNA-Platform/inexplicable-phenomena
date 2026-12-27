@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A type can wrap its writing, mark it and note on it, and never replace what it writes. The manual's Book draws a front <Means>$[[ in place of what the cover writes ]]( Public Reference Manual / in place of what the cover writes )</Means>; whether that is the pattern or an adapter is open.
+            A type can wrap its writing, mark it and note on it, and never replace what it renders. The manual's Book renders a front <Means>$[[ in place of what the cover renders ]]( Public Reference Manual / in place of what the cover renders )</Means>; whether that is the pattern or an adapter is open.
         </Paragraph>
         <Append
             identifier="abstraction"

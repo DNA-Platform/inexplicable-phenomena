@@ -37,9 +37,9 @@ export class $Paginated extends $Format {
 }
 
 export class PaginatedSpecification extends AnnotationSpecification {
-    @specify('paginated is said of a book')
-    $saidOfABook(writing: $Writing): void {
-        $check(writing instanceof $Book, 'paginated is said of a book, and this is not one');
+    @specify('paginated is an annotation on a book')
+    $isOnABook(writing: $Writing): void {
+        $check(writing instanceof $Book, 'paginated is an annotation on a book, and this is not one');
     }
 }
 

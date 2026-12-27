@@ -191,7 +191,7 @@ describe('a collection is changed by authors, and every change is cited to the a
         collection.add(editor, 'em');
         expect(collection.after('span')).toEqual(['div', 'em']);
         expect(collection.after('em')).toEqual([]);
-        expect(() => collection.after('section')).toThrow('after is asked of a value the collection holds, and this one it does not');
+        expect(() => collection.after('section')).toThrow('after takes a value in the collection, and this one is not in it');
     });
 
     it('changes nothing for an author that changed nothing, or for a value that is not there', () => {

@@ -8,7 +8,7 @@ export const chapter = () => (
         <Part>The Conventions</Part>
         <Title>[[ The Conventions ]]</Title>
         <Paragraph>
-            How .public is meant to be used, one convention a chapter, each drawn in characters and each reaching the place in the <Means>$[[ manual ]]( Public Reference Manual )</Means> whose code shows it.
+            How .public is meant to be used, one convention a chapter, each illustrated in characters and each linked to the place in the <Means>$[[ manual ]]( Public Reference Manual )</Means> whose code shows it.
         </Paragraph>
     </Chapter>
 );

@@ -12,10 +12,10 @@ export class $Turn extends $Annotation {
 }
 
 export class TurnSpecification extends AnnotationSpecification {
-    @specify('a turn holds what the subject turns to at its writing')
-    $holdsWhatItTurnsTo(writing: $Writing): void {
+    @specify('a turn contains what the subject turns to at its writing')
+    $containsWhatItTurnsTo(writing: $Writing): void {
         $check(writing.annotations.find($Turn).every(turn => html.copy(turn.text).trim() !== ''),
-            'a turn holds what the subject turns to at its writing, and this one holds nothing');
+            'a turn contains what the subject turns to at its writing, and this one is empty');
     }
 }
 

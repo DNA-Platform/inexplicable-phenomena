@@ -1,9 +1,9 @@
   ┌─────────────┐
-  │ Book        │  says, when it is bound
+  │ Book        │  adds, when it is bound
   └──────┬──────┘
-         │ ◆ holds many
+         │ ◆ has many
   ┌──────┴──────┐
-  │ Chapter     │  ‹Content Catalogue›  said of its table
-  └──────┬──────┘  ‹Navigated›  said by the chapter of itself
-         │ ◆ holds many
-     Paragraph  ‹Margin›  and of every title, heading and figure
+  │ Chapter     │  ‹Content Catalogue›  on its table
+  └──────┬──────┘  ‹Navigated›  added by the chapter to itself
+         │ ◆ has many
+     Paragraph  ‹Margin›  and on every title, heading and figure

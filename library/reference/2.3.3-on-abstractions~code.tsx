@@ -2,7 +2,7 @@ import { CSSProperties, ElementType, Fragment, MouseEvent, ReactNode } from 'rea
 import { $, $Chemical, $check } from '@dna-platform/chemistry';
 import { $Figure, $Writing, FigureSpecification, Referent as referent, html, identifier, specify } from '@dna-platform/public';
 import { $Listing, ListingBar as listingBar } from './2.4.4-on-listings~code.tsx';
-import { $Editor, WordsAway } from './2.4.3-on-editors~code.tsx';
+import { WordsAway } from './2.4.3-on-editors~code.tsx';
 import { notes, writings } from './1.7-on-margins~code.tsx';
 
 export type Tone = 'tw' | 'ty' | 'tm';
@@ -217,7 +217,7 @@ export class Art {
                 from = to;
             }
         }
-        for (const match of text.matchAll(/\b(?:holds many|has one|is a type of|is a|stands in it)\b/gu)) {
+        for (const match of text.matchAll(/\b(?:has many|has one|is a type of|is a|is in it)\b/gu)) {
             const start = at(match.index ?? 0);
             if (row[start].name !== undefined) continue;
             const relation = this.near(y, start);
@@ -370,7 +370,6 @@ export class $Abstraction extends $Listing {
                 className="pd-plate"
                 data-drawing={plate.name}
                 style={this.columns(art)}
-                onClick={event => drawing.bring(event)}
             >
                 {this.heading(this.bracketed(plate))}
                 {this.art(art, index)}
@@ -585,22 +584,6 @@ export class $Drawing extends $Figure {
         return drawn === undefined || abstraction === undefined ? null : abstraction.figure(drawn, this);
     }
 
-    bring(event: MouseEvent<HTMLElement>): void {
-        if (event.target instanceof Element && event.target.closest('a, button, textarea') !== null) return;
-        const editor = this.book?.annotations.expressed($Editor);
-        const append = this.append;
-        if (editor === undefined || append === undefined) return;
-        if (editor.$openFile !== append) editor.$openFile = append;
-        requestAnimationFrame(() => requestAnimationFrame(() => this.reveal()));
-    }
-
-    reveal(): void {
-        const plate = [...document.querySelectorAll<HTMLElement>('.pd-illustrator .pd-plate')].find(one => one.dataset.drawing === this.$name && one.getClientRects().length > 0);
-        const plates = plate?.closest<HTMLElement>('.pd-plates');
-        if (plate === undefined || plates === null || plates === undefined) return;
-        plates.scrollTop += plate.getBoundingClientRect().top - plates.getBoundingClientRect().top - 14;
-    }
-
     protected override $Bound(): void {
         const Referent = $(referent);
         this.annotations.add(this,
@@ -619,30 +602,30 @@ export class $Drawing extends $Figure {
 }
 
 export class DrawingSpecification extends FigureSpecification {
-    @specify('a drawing names one its file holds')
-    $namesOneItsFileHolds(drawing: $Drawing): void {
+    @specify('a drawing names an abstraction in its file')
+    $namesAnAbstractionInItsFile(drawing: $Drawing): void {
         $check(drawing.drawn !== undefined,
-            `a drawing names one its file holds, and "${drawing.$name}" is not one of ${drawing.$identifier}${drawing.$type}`);
+            `a drawing names an abstraction in its file, and "${drawing.$name}" is not one of ${drawing.$identifier}${drawing.$type}`);
     }
 
-    @specify('a drawing stands beside the abstraction that shows its file')
+    @specify('a drawing is beside the abstraction that shows its file')
     $besideItsAbstraction(drawing: $Drawing): void {
         $check(drawing.abstraction !== undefined,
-            `a drawing stands beside the abstraction that shows its file, and no abstraction of this chapter shows ${drawing.$identifier}${drawing.$type}`);
+            `a drawing is beside the abstraction that shows its file, and no abstraction of this chapter shows ${drawing.$identifier}${drawing.$type}`);
     }
 
-    @specify('a drawing stands once in its chapter')
-    $standsOnce(drawing: $Drawing): void {
+    @specify('a drawing is once in its chapter')
+    $isOnce(drawing: $Drawing): void {
         $check(drawingsOf(drawing.chapter).filter(one => one.$name === drawing.$name).length === 1,
-            `a drawing stands once in its chapter, and "${drawing.$name}" stands more than once`);
+            `a drawing is once in its chapter, and "${drawing.$name}" is there more than once`);
     }
 
-    @specify('the drawings of a chapter stand in the order of their file')
+    @specify('the drawings of a chapter are in the order of their file')
     $inTheirOrder(drawing: $Drawing): void {
         const placed = drawingsOf(drawing.chapter).filter(one => one.append === drawing.append).map(one => one.$name);
         const filed = platesOf(drawing.contents).map(plate => plate.name).filter(name => placed.includes(name));
         $check(placed.join('\n') === filed.join('\n'),
-            `the drawings of a chapter stand in the order of their file, and this chapter shows ${placed.join(', ')} where the file holds ${filed.join(', ')}`);
+            `the drawings of a chapter are in the order of their file, and this chapter shows ${placed.join(', ')} where the file has ${filed.join(', ')}`);
     }
 }
 

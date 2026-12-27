@@ -18,13 +18,6 @@ export class $Mode extends $Annotation {
     }
 }
 
-export class $PageMode extends $Mode {
-    override defines(writing: $Writing): void {
-        super.defines(writing);
-        writing.classes.add(this, 'pa-page-mode');
-    }
-}
-
 export class $EditorMode extends $Mode {
     override defines(writing: $Writing): void {
         super.defines(writing);
@@ -65,9 +58,11 @@ export class $Editor extends $Format {
         &:has(> .pd-book.pa-editing.pa-words-away) { grid-template-columns: 17rem 0rem minmax(34rem, 1fr); transition-delay: 0s; }
         & > .pd-book.pa-editing { display: contents; }
         & > .pd-book.pa-editing > * { grid-column: 2; box-sizing: border-box; min-width: 0; padding-inline: 1.5rem; transition: opacity .15s ease .2s, display .15s allow-discrete .2s; }
+        & > .pd-book:not(.pa-editing) > .pd-container:has(.pa-table-of-contents:not(.pa-open)) { display: none; }
+        & > .pd-book.pa-editing > .pd-front { position: fixed; z-index: 1; inset-block-start: calc(8px + 3 * ${({ theme }) => theme.space}); inset-inline-start: max(calc(8px + ${({ theme }) => theme.space}), calc(50vw - var(--front-width) / 2)); margin: 0; padding-inline: 2em; opacity: 0; pointer-events: none; transition: opacity .2s ease, display .2s allow-discrete; }
         & > .pd-book.pa-editing > .pd-running-head { box-sizing: border-box; min-block-size: calc(2 * ${({ theme }) => theme.space} + ${({ theme }) => theme.band}); align-items: center; padding-block: calc(2 * ${({ theme }) => theme.space}) 0; }
         & > .pd-book.pa-editing.pa-words-away > :not(.pd-illustrator):not(.pd-container:has(.pa-table-of-contents)) { display: none; opacity: 0; transition: opacity .08s ease, display .08s allow-discrete; }
-        @starting-style { & > .pd-book.pa-editing > :not(.pd-illustrator):not(.pd-container:has(.pa-table-of-contents)) { opacity: 0; } }
+        @starting-style { & > .pd-book.pa-editing > * { opacity: 0; } }
         & > .pd-book.pa-editing .pa-page.pa-open > .pd-listing { display: none; }
         & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { grid-column: 1; grid-row: 1 / span 99; position: sticky; top: calc(2 * ${({ theme }) => theme.space}); height: calc(100vh - 3 * ${({ theme }) => theme.space}); margin: calc(2 * ${({ theme }) => theme.space}) 2rem ${({ theme }) => theme.space} 0; overflow: auto; padding: 0; font-size: .86em; background: ${({ theme }) => theme.paleTint}; border: 1px solid ${({ theme }) => theme.hairline}; border-inline-start: 0; box-shadow: none; scrollbar-width: thin; scrollbar-color: transparent transparent; }
         & > .pd-book.pa-editing.pa-paper > .pd-container:has(.pa-table-of-contents) { background: ${({ theme }) => theme.paper}; box-shadow: inset -1px 0 0 color-mix(in srgb, ${({ theme }) => theme.ink} 8%, ${({ theme }) => theme.paper}); }
@@ -115,7 +110,7 @@ export class $Editor extends $Format {
         const open = book.bookmark ?? book.cover;
         if (open === undefined || open.is($Cover) || open === book.synopsis || open.is($TableOfContents)) return false;
         if (book.is($EditorMode)) return true;
-        return ![book.$is].flat().includes(PageMode) && appendixOf(book).includes(open);
+        return appendixOf(book).includes(open);
     }
 
     override note(): ReactNode {
@@ -139,9 +134,7 @@ export class $Editor extends $Format {
     }
 }
 
-export const PageMode = $($PageMode);
 export const EditorMode = $($EditorMode);
 export const WordsAway = $($WordsAway);
 export const Slide = $($Slide);
 export const Editor = $($Editor);
-export const modes: Given<$Annotation>[] = [PageMode, EditorMode];

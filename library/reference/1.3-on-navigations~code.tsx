@@ -82,9 +82,9 @@ export class $Navigated extends $Format {
 }
 
 export class NavigatedSpecification extends AnnotationSpecification {
-    @specify('navigated is said of a chapter')
-    $saidOfAChapter(writing: $Writing): void {
-        $check(writing instanceof $Chapter, 'navigated is said of a chapter, and this is not one');
+    @specify('navigated is an annotation on a chapter')
+    $isOnAChapter(writing: $Writing): void {
+        $check(writing instanceof $Chapter, 'navigated is an annotation on a chapter, and this is not one');
     }
 }
 

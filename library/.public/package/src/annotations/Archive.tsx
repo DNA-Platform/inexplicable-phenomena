@@ -12,10 +12,10 @@ export class $Archive extends $Annotation {
 }
 
 export class ArchiveSpecification extends AnnotationSpecification {
-    @specify('an archive holds a direction its writing took that the work left behind')
-    $holdsADirectionLeftBehind(writing: $Writing): void {
+    @specify('an archive contains a direction its writing took that the work no longer follows')
+    $containsADirectionNoLongerFollowed(writing: $Writing): void {
         $check(writing.annotations.find($Archive).every(archive => html.copy(archive.text).trim() !== ''),
-            'an archive holds a direction its writing took that the work left behind, and this one holds nothing');
+            'an archive contains a direction its writing took that the work no longer follows, and this one is empty');
     }
 }
 

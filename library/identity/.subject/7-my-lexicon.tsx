@@ -21,7 +21,7 @@ export const chapter = () => (
             The primitives come first: subject and object, relationship, representation, reference and referent, identity and individuality. Each has its forms, the way a verb has its conjugations, and the forms belong to the word as much as its root does: relate, relative, relativity; refer, referential, referee; individual, individuate, individuation. Further from the roots stand type and property, class and character, universal and particular, general and specific, each with forms of its own.
         </Paragraph>
         <Paragraph>
-            Some of the forms are mine rather than the dictionary's, but each one is justified. An adjectival form is the form a word takes when it is said of something, and I speak of the subjective, objective, relational and adjectival forms of a word because that is how a sentence chooses among them.
+            Some of the forms are mine rather than the dictionary's, but each one is justified. An adjectival form is the form a word takes when it describes something, and I speak of the subjective, objective, relational and adjectival forms of a word because that is how a sentence chooses among them.
         </Paragraph>
         <Code
             identifier="writing"

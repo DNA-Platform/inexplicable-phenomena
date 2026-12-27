@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { $, $Chemical, next } from '@dna-platform/chemistry';
-import { $Append, $Book as $PublicBook, $Chapter as $PublicChapter, $Cover, $Figure, $Heading, $Paragraph, $Referent, $Section, $TableOfContents, $Writing, Paginated as paginated, Theme as PublicTheme } from '@dna-platform/public';
+import { $Append, $Book as $PublicBook, $Chapter as $PublicChapter, $Cover, $Figure, $Heading, $Paragraph, $Part, $Referent, $Section, $TableOfContents, $Writing, Paginated as paginated, Theme as PublicTheme } from '@dna-platform/public';
 import { $Chapter } from './1-on-chapters~code.tsx';
 import { $Fold } from './1.4-on-parts~code.tsx';
 import { Front as front } from './1.2-on-covers~code.tsx';
@@ -29,6 +29,9 @@ export class $Book extends $PublicBook {
     protected _focused?: string;
     protected _lit?: string;
     protected _over?: string;
+    protected _part?: string;
+    protected _poppedOut?: $PublicChapter;
+    protected _aimed?: HTMLElement;
     protected _traced?: [string, { trails: Map<string, string[]>; marks: Map<string, [string, number, number][]> }];
     following = '';
     get start(): $PublicChapter | undefined {
@@ -257,8 +260,13 @@ export class $Book extends $PublicBook {
     key(event: KeyboardEvent): void {
         if (event.defaultPrevented || event.repeat || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         if (this.typing(event)) return;
-        if (event.key === 'Escape' && [this.$is].flat().includes(PoppedOut)) {
-            this.$is = [this.$is].flat().filter(annotation => annotation !== PoppedOut);
+        if (event.key === 'Escape' && this._poppedOut !== undefined) {
+            this.popIn();
+            return;
+        }
+        const along = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
+        if (along !== 0) {
+            if (this.moveFigure(along)) event.preventDefault();
             return;
         }
         const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
@@ -268,15 +276,32 @@ export class $Book extends $PublicBook {
         else this.forward();
     }
 
+    moveFigure(step: number): boolean {
+        const open = this.bookmark ?? this.cover;
+        const figures = (open === undefined ? [] : writings(open)).filter(one => one instanceof $Figure).map(one => document.getElementById(String(one.id.value ?? ''))).filter((one): one is HTMLElement => one !== null && one.getClientRects().length > 0);
+        const offset = (figure: HTMLElement): number => figure.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(figure).scrollMarginBlockStart || '0');
+        const aimed = this._aimed === undefined ? -1 : figures.indexOf(this._aimed);
+        const next = aimed !== -1 ? figures[aimed + step] : step > 0 ? figures.find(figure => offset(figure) > 4) : [...figures].reverse().find(figure => offset(figure) < -4);
+        if (next === undefined) return false;
+        this._aimed = next;
+        next.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        return true;
+    }
+
     moveTab(step: number): boolean {
         const tabs = this.editing ? tabsOf(this.bookmark ?? this.cover) : [];
         const editor = this.annotations.expressed($Editor);
-        if (tabs.length < 2 || editor === undefined) return false;
+        if (tabs.length === 0 || editor === undefined) return false;
         const at = Math.max(0, editor.$openFile === undefined ? 0 : tabs.indexOf(editor.$openFile));
         const following = document.activeElement?.classList.contains('pd-file-tab') === true;
         editor.$openFile = tabs[(at + step + tabs.length) % tabs.length];
         if (following) requestAnimationFrame(() => requestAnimationFrame(() => this.focusOpenTab()));
         return true;
+    }
+
+    popIn(): void {
+        this._poppedOut = undefined;
+        this.$is = [this.$is].flat().filter(annotation => annotation !== PoppedOut);
     }
 
     protected focusOpenTab(): void {
@@ -311,7 +336,7 @@ export class $Book extends $PublicBook {
     }
 
     focusAt(event: PointerEvent): void {
-        if (!interactions.focus || interactions.plain) return;
+        if (interactions.plain || event.pointerType === 'touch') return;
         const margin = this.marginOf(event.target);
         const writing = margin?.writing;
         const element = writing instanceof $Paragraph ? document.getElementById(String(writing.id.value ?? '')) : null;
@@ -426,11 +451,6 @@ export class $Book extends $PublicBook {
             for (const one of this.boundTo(figure)) changes.push([one.$place, 'fold', folding ? figure.$place : undefined]);
         }
         this.applyAt(interactions.change(changes));
-    }
-
-    focus(): void {
-        interactions.focus = !interactions.focus;
-        if (!interactions.focus) CSS.highlights.delete('pa-unfocused');
     }
 
     bookmarkAt(margin: $Margin): void {
@@ -574,10 +594,14 @@ export class $Book extends $PublicBook {
         const moved = (event: Event): void => {
             if (!(event.target instanceof Element) || event.target.closest('.pd-annotation-catalogue') === null) this.catalogue?.release();
         };
+        const ended = (): void => {
+            this._aimed = undefined;
+        };
         const pages = new ResizeObserver(place);
         for (const page of document.querySelectorAll('.pa-page')) pages.observe(page);
         document.fonts.addEventListener('loadingdone', place);
         addEventListener('scroll', scrolled, { passive: true });
+        addEventListener('scrollend', ended);
         addEventListener('pointerover', over);
         for (const kind of ['wheel', 'touchmove', 'keydown']) addEventListener(kind, moved, { passive: true });
         addEventListener('click', press);
@@ -592,6 +616,7 @@ export class $Book extends $PublicBook {
             pages.disconnect();
             document.fonts.removeEventListener('loadingdone', place);
             removeEventListener('scroll', scrolled);
+            removeEventListener('scrollend', ended);
             removeEventListener('pointerover', over);
             for (const kind of ['wheel', 'touchmove', 'keydown']) removeEventListener(kind, moved);
             removeEventListener('click', press);
@@ -606,6 +631,7 @@ export class $Book extends $PublicBook {
     }
 
     protected reopen(kept: string[]): void {
+        this._poppedOut = this.bookmark;
         this.$is = [PoppedOut, ...[this.$is].flat()];
         const file = this.bookmark?.annotations.find($Append).find(append => `${append.$identifier}${append.$type}` === kept[0]);
         const editor = this.annotations.expressed($Editor);
@@ -620,7 +646,10 @@ export class $Book extends $PublicBook {
         if (place !== '' && place === this.$bookmark) {
             journey.opening = '';
             this.reopen(kept);
-        }
+        } else if (this._poppedOut !== undefined && this.bookmark !== this._poppedOut) this.popIn();
+        const part = this.bookmark?.annotations.expressed($Part)?.name ?? '';
+        if (part === this._part) return;
+        this._part = part;
         for (const section of this.sections) {
             for (const fold of section.text.find($Fold)) fold.$shut = undefined;
             for (const entry of section.text.find($Paragraph)) {

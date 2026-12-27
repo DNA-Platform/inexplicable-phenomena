@@ -22,9 +22,9 @@ export class $Tagline extends $Annotation {
 }
 
 export class TaglineSpecification extends AnnotationSpecification {
-    @specify('a tagline is said of a cover')
-    $saidOfACover(writing: $Writing): void {
-        $check(writing instanceof $Chapter && writing.is($Cover), 'a tagline is said of a cover, and this is not one');
+    @specify('a tagline is an annotation on a cover')
+    $isOnACover(writing: $Writing): void {
+        $check(writing instanceof $Chapter && writing.is($Cover), 'a tagline is an annotation on a cover, and this is not one');
     }
 }
 
@@ -34,17 +34,17 @@ export class $TitleLine extends $Annotation {
 }
 
 export class TitleLineSpecification extends AnnotationSpecification {
-    @specify('a title line is said of a title')
-    $saidOfATitle(writing: $Writing): void {
-        $check(writing instanceof $Title, 'a title line is said of a title, and this is not one');
+    @specify('a title line is an annotation on a title')
+    $isOnATitle(writing: $Writing): void {
+        $check(writing instanceof $Title, 'a title line is an annotation on a title, and this is not one');
     }
 
-    @specify('the lines of a title say the title\'s own name')
-    $sayTheirTitlesName(writing: $Writing): void {
+    @specify('the lines of a title are the title\'s own name')
+    $areTheirTitlesName(writing: $Writing): void {
         if (!(writing instanceof $Title)) return;
         const said = [...writing.annotations.find($TitleLine)].reverse().map(one => one.line).join(' ');
         $check(said === writing.name,
-            `the lines of a title say the title's own name, and these say "${said}" where the title is "${writing.name}"`);
+            `the lines of a title are the title's own name, and these are "${said}" where the title is "${writing.name}"`);
     }
 }
 

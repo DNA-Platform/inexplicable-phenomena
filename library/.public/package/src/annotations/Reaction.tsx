@@ -12,10 +12,10 @@ export class $Reaction extends $Annotation {
 }
 
 export class ReactionSpecification extends AnnotationSpecification {
-    @specify('a reaction holds how its writing struck its reader')
-    $holdsHowItStruck(writing: $Writing): void {
+    @specify('a reaction contains how its writing struck its reader')
+    $containsHowItStruck(writing: $Writing): void {
         $check(writing.annotations.find($Reaction).every(reaction => html.copy(reaction.text).trim() !== ''),
-            'a reaction holds how its writing struck its reader, and this one holds nothing');
+            'a reaction contains how its writing struck its reader, and this one is empty');
     }
 }
 

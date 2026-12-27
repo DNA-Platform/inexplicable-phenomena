@@ -65,7 +65,7 @@ describe('emphasis, bold and underline are formats whose element is the semantic
         expect(own.parentElement!.parentElement!.classList.contains('pa-emphasis')).toBe(true);
     });
 
-    it('is said of any writing, a sentence as well as a word', async () => {
+    it('is an annotation on any writing, a sentence as well as a word', async () => {
         const sentence = built<$Sentence>(
             <Sentence>
                 <Underline />

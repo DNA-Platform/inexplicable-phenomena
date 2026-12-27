@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            Two formats said of one writing cannot both style it when it is drawn; the one in front wins. <Means>$[[ On Themes ]]( Public Reference Manual / On Themes )</Means> keeps a book's look in one theme for that reason.
+            Two formats on one writing cannot both style it when it is rendered; the one in front wins. In <Means>$[[ On Themes ]]( Public Reference Manual / On Themes )</Means> a book's look is in one theme for that reason.
         </Paragraph>
         <Append
             identifier="abstraction"

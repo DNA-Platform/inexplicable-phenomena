@@ -29,7 +29,7 @@ const bound = <T extends $Writing,>(composition: React.ReactNode): T => built<$B
 ).text.find($Chapter)[1].text.find($Section)[0] as unknown as T;
 
 // Doug, 2026-09-30: "List and Math are fundamental. Let's add an annotative List to the next sprint." An annotation
-// said of a composition whose parts are its items, ordered or not; its classes on the composition and each item, by
+// on a composition whose parts are its items, ordered or not; its classes on the composition and each item, by
 // the pattern he chose — pa-list, pa-item, pa-ordered, the prop ordered — and the look the sheet's.
 describe('a list is a way of interpreting a composition as items, marking each by authorship', () => {
     it('interprets a section as a list: its parts the items, the heading none of them, and marks them at the bind', () => {
@@ -100,14 +100,14 @@ describe('a list is a way of interpreting a composition as items, marking each b
         expect(classes(section.parts[1])).toEqual([]);
     });
 
-    it('is said of a composition and not of a letter, and says so when asked', () => {
+    it('is an annotation on a composition and not on a letter, and says so when asked', () => {
         const letter = built<$Writing>(
             <Letter>
                 <List />
                 a letter
             </Letter>
         );
-        expect(letter.specify()).toContain('Letter: a list is said of a composition with parts, and a letter has none');
+        expect(letter.specify()).toContain('Letter: a list is an annotation on a composition with parts, and a letter has none');
         const section = built<$Section>(
             <Section>
                 <List />

@@ -41,7 +41,7 @@ type Made = {
     shared?: string[];
     // A FILE BESIDE THE FIRST EXTRA CHAPTER, by identifier and type, and the literals that chapter
     // writes — so a file nobody names and a name nobody has can each be a library wrong in one way.
-    appendix?: string;
+    resource?: string;
     inserts?: string[];
 };
 
@@ -85,11 +85,11 @@ const built = (books: Made[]): Library => {
             const inserts = at === 0 ? (one.inserts ?? []).map(form => `<Paragraph>${form}</Paragraph>`) : [];
             writeFileSync(join(path, file), page([`<${element}>[[ ${name} ]]</${element}>`, '<Paragraph>What it says.</Paragraph>', ...inserts]));
             files.push(file);
-            if (at === 0 && one.appendix !== undefined) {
-                const beside = `${9 + at}-chapter.${one.appendix}`;
+            if (at === 0 && one.resource !== undefined) {
+                const beside = `${9 + at}-chapter.${one.resource}`;
                 writeFileSync(join(path, beside), 'export const beside = true;\n');
-                const dot = one.appendix.lastIndexOf('.');
-                resources.set(file, [{ file: beside, identifier: one.appendix.slice(0, dot), type: one.appendix.slice(dot) }]);
+                const dot = one.resource.lastIndexOf('.');
+                resources.set(file, [{ file: beside, identifier: one.resource.slice(0, dot), type: one.resource.slice(dot) }]);
             }
         });
         // A TABLE REFERS TO EVERY CHAPTER OF ITS BOOK AND ANSWERS FOR WHAT IT CATALOGUES — the two things
@@ -544,7 +544,7 @@ describe('the files beside a chapter', () => {
     it('holds together when a chapter inserts the file beside it, and when it inserts its own source', () => {
         const books = whole();
         books[2].chapters = ['A Chapter'];
-        books[2].appendix = 'code.ts';
+        books[2].resource = 'code.ts';
         books[2].inserts = ['![[ code.ts ]]', '![[ this ]]'];
 
         expect(faultsOf(books)).toEqual([]);
@@ -555,11 +555,11 @@ describe('the files beside a chapter', () => {
     it('holds together a file of any type the chapter inserts, and raises a stray one it does not', () => {
         const inserted = whole();
         inserted[2].chapters = ['A Chapter'];
-        inserted[2].appendix = 'artifact.jsx';
+        inserted[2].resource = 'artifact.jsx';
         inserted[2].inserts = ['![[ artifact.jsx ]]'];
         const stray = whole();
         stray[2].chapters = ['A Chapter'];
-        stray[2].appendix = 'tsx.bak';
+        stray[2].resource = 'tsx.bak';
 
         expect(faultsOf(inserted)).toEqual([]);
         expect(faultsOf(stray)).toEqual([faults.unusedFile]);
@@ -568,7 +568,7 @@ describe('the files beside a chapter', () => {
     it('raises a file beside a chapter that nothing in the chapter inserts', () => {
         const books = whole();
         books[2].chapters = ['A Chapter'];
-        books[2].appendix = 'code.ts';
+        books[2].resource = 'code.ts';
 
         expect(faultsOf(books)).toEqual([faults.unusedFile]);
     });
@@ -584,7 +584,7 @@ describe('the files beside a chapter', () => {
     it('raises a literal with a words half, one reaching across chapters, and one in a string, each by name', () => {
         const books = whole();
         books[2].chapters = ['A Chapter'];
-        books[2].appendix = 'code.ts';
+        books[2].resource = 'code.ts';
         books[2].inserts = ['![[ words ]]( code.ts )', '![[ ./other.code.ts ]]', "{'![[ code.ts ]]'}"];
 
         expect(faultsOf(books)).toEqual([faults.malformed, faults.malformed, faults.malformed, faults.unusedFile]);

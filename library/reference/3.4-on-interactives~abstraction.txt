@@ -6,12 +6,11 @@
   ▯    the bookmark   a square with a notch, Doug's Tiffany Blue to its edge
   ⊟    the fold       a minus, and a plus once folded
   ▢    the figures    a line near its foot, on once they are all folded
-  ▤    Focus          three lines, the middle one lit
   ◁▷   the arrows     always hollow, since moving never stays on
   ◁    Reset          against a line, filling across its three presses
      on, a shape changes whole: part to its color,
      and the rest to the same color, seen through
-     each says what it does in a tooltip after a moment's pause
+     a tooltip names what each does, after a moment's pause
 
 [ Interactives ]
   ┌──────────────┐
@@ -19,9 +18,9 @@
   └──────┬───────┘
          △ is a
          ├── Paragraph Interactives     in the margin, at the paragraph's corner
-         ├── Figure Interactives        in the margin, beside the figure
+         ├── Figure Interactives        in the margin, the fold in the figure
          ├── Heading Interactives       at the end of the heading's line
          ├── Title Interactives         at the end of the title's line
          ├── Navigator Interactives     in the Navigator's head
          └── Illustrator Interactives   in the Illustrator's bar
-     every list holds the notes and the note, and Reset is always last
+     every list has the notes and the note, and Reset is always last

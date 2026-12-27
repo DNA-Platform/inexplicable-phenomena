@@ -38,9 +38,9 @@ export class $Cited extends $Salience {
 }
 
 export class SalienceSpecification extends AnnotationSpecification {
-    @specify('a salience is said of a reference')
-    $saidOfAReference(writing: $Writing): void {
-        $check(writing.annotations.expressed($Reference) !== undefined, 'a salience is said of a reference, and this writing refers to nothing');
+    @specify('a salience is an annotation on a reference')
+    $isOnAReference(writing: $Writing): void {
+        $check(writing.annotations.expressed($Reference) !== undefined, 'a salience is an annotation on a reference, and this writing refers to nothing');
     }
 }
 

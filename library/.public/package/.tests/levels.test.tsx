@@ -124,7 +124,7 @@ describe('Word, Sentence and Paragraph are the intermixed levels, 2, 3 and 4, pe
                 <Sentence />
             </Word>
         );
-        expect(above.specify()).toContain('Word: a permissive composition holds parts at or below its level, and this one holds one above');
+        expect(above.specify()).toContain('Word: a permissive composition contains parts at or below its level, and this one contains one above');
         const strict = built<$Paragraph>(
             <Paragraph>
                 <Word />
@@ -132,7 +132,7 @@ describe('Word, Sentence and Paragraph are the intermixed levels, 2, 3 and 4, pe
             </Paragraph>
         );
         expect(strict.is(Strict)).toBe(true);
-        expect(strict.specify()).toContain('Paragraph: a strict composition holds parts at its level or one below, and this one holds another');
+        expect(strict.specify()).toContain('Paragraph: a strict composition contains parts at its level or one below, and this one contains another');
         const sentenced = built<$Paragraph>(
             <Paragraph>
                 <Sentence />
@@ -146,7 +146,7 @@ describe('Word, Sentence and Paragraph are the intermixed levels, 2, 3 and 4, pe
                 <Closed />
             </Word>
         );
-        expect(closed.specify()).toEqual(['Word: a closed composition holds only writing, and this one holds something else']);
+        expect(closed.specify()).toEqual(['Word: a closed composition contains only writing, and this one contains something else']);
     });
 
     // Doug, 2026-09-30, on four levels whose $Define stood their own annotations without calling their parent's:

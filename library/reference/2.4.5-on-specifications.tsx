@@ -12,7 +12,7 @@ export const chapter = () => (
         </Title>
         <Specification />
         <Paragraph>
-            A Specification is an example of the head that a <Means>$[[ Chapter ]]( ./On Chapters )</Means> of some type carries, with a line on the right of each field saying what it holds.
+            A Specification is an example of the head that a <Means>$[[ Chapter ]]( ./On Chapters )</Means> of some type carries, with a line on the right of each field describing it.
         </Paragraph>
         <Listing identifier="code" />
         <Append

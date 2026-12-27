@@ -203,19 +203,6 @@ export class $FiguresFoldInteractive extends $ShapedInteractive {
     }
 }
 
-export class $FocusInteractive extends $ShapedInteractive {
-    override shape(size: number): Shape {
-        const edge = size - .5;
-        const line = third(size);
-        return { outline: `${square(size)}M.5 ${line}H${edge}M.5 ${size - line}H${edge}`, area: rectangle(.5, line, edge, size - line), whole: square(size) };
-    }
-
-    protected override $Define(): void {
-        super.$Define();
-        this.classes.add(this, 'pd-focus-interactive');
-    }
-}
-
 export class $BookmarkInteractive extends $ShapedInteractive {
     override shape(size: number): Shape {
         return bookmark(size);
@@ -257,7 +244,7 @@ export class $RemoveInteractive extends $ShapedInteractive {
 }
 
 export class $ResetInteractive extends $ShapedInteractive {
-    override get level(): number { return ['this', 'all', 'as-it-was'].indexOf(this.$state) / 2; }
+    override get level(): number { return Math.max(0, ['this', 'all', 'as-it-was'].indexOf(this.$state)) / 2; }
 
     override shape(size: number): Shape {
         const edge = size - .5;
@@ -320,7 +307,7 @@ export class $SwapInteractive extends $ArrowInteractive {
 function grid(): { cells: number; width: number } {
     const ratio = typeof devicePixelRatio === 'number' ? devicePixelRatio : 1;
     const line = Math.max(1, Math.round(ratio * .8));
-    const room = 11.2 * ratio / line;
+    const room = 14 * ratio / line;
     const odd = Math.floor((room - 1) / 2) * 2 + 1;
     const cells = Math.max(11, room - odd > 1 ? odd + 2 : odd);
     return { cells, width: cells * line / ratio };
@@ -361,7 +348,6 @@ export const ReadingInteractive = $($ReadingInteractive);
 export const SummaryInteractive = $($SummaryInteractive);
 export const FoldInteractive = $($FoldInteractive);
 export const FiguresFoldInteractive = $($FiguresFoldInteractive);
-export const FocusInteractive = $($FocusInteractive);
 export const BookmarkInteractive = $($BookmarkInteractive);
 export const RemoveInteractive = $($RemoveInteractive);
 export const ResetInteractive = $($ResetInteractive);

@@ -11,9 +11,9 @@ export class $Option extends $Annotation {
 }
 
 export class OfABookSpecification extends AnnotationSpecification {
-    @specify('this is said of a book')
-    $saidOfABook(writing: $Writing): void {
-        $check(writing instanceof $Book, 'this is said of a book, and this is not one');
+    @specify('this is an annotation on a book')
+    $isOnABook(writing: $Writing): void {
+        $check(writing instanceof $Book, 'this is an annotation on a book, and this is not one');
     }
 }
 

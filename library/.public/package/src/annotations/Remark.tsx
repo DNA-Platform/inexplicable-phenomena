@@ -12,10 +12,10 @@ export class $Remark extends $Annotation {
 }
 
 export class RemarkSpecification extends AnnotationSpecification {
-    @specify('a remark holds what is asserted of its writing')
-    $holdsWhatIsAsserted(writing: $Writing): void {
+    @specify('a remark contains an assertion about its writing')
+    $containsAnAssertion(writing: $Writing): void {
         $check(writing.annotations.find($Remark).every(remark => html.copy(remark.text).trim() !== ''),
-            'a remark holds what is asserted of its writing, and this one holds nothing');
+            'a remark contains an assertion about its writing, and this one is empty');
     }
 }
 

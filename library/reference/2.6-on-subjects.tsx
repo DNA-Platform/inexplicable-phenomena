@@ -11,7 +11,7 @@ export const chapter = () => (
         </Title>
         <Specification />
         <Paragraph>
-            A Subject is a <Means>$[[ Book ]]( ./On Books )</Means> that says what it is About on its <Means>$[[ Cover ]]( ./On Covers )</Means>, and the Books filed under it are catalogued in it.
+            A Subject is a <Means>$[[ Book ]]( ./On Books )</Means> with an About on its <Means>$[[ Cover ]]( ./On Covers )</Means>, and the Books of that Subject are catalogued in it.
         </Paragraph>
         <Append
             identifier="specification"

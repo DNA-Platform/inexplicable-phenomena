@@ -3,9 +3,9 @@
   └───────────┬───────────┘  changes on its author's word
               │
   ┌───────────┴───────────┐
-  │ the library's manual  │  what any subject may keep,
+  │ the library's manual  │  what any subject may use,
   └───────────┬───────────┘  one chapter each, its code beside it
-              │  a class moves up when a second subject borrows it
+              │  a class moves up when a second subject uses it
   ┌───────────┴───────────┐
   │ a subject's manual    │  what only that subject has
   └───────────┬───────────┘

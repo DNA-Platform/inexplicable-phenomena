@@ -11,7 +11,7 @@ export const chapter = () => (
             [[ Synopsis ]]
         </Title>
         <Paragraph>
-            Everything there is to know about this library is in one of its books, including the code that builds this site. This is the book that holds the code.
+            Everything there is to know about this library is in one of its books, including the code that builds this site. That code is in this book.
         </Paragraph>
     </Chapter>
 );

@@ -4,7 +4,7 @@ import { Listing } from './2.4.4-on-listings~code.tsx';
 
 export const chapter = () => (
     <Chapter>
-        <Title>[[ A Chapter That Keeps Its Code ]]</Title>
+        <Title>[[ A Chapter with Its Code ]]</Title>
         <Listing />
         <Append
             identifier="code"

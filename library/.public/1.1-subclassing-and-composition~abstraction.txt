@@ -1,4 +1,4 @@
-  subclass, for what a writing is made as    compose, for what is said of it
+  subclass, for what a writing is made as    compose, for the types on it
 
   ┌─────────────┐                            ┌─────────────┐
   │ Book        │  the library's, once       │ Chapter     │  ‹Cover›¹  ‹Synopsis›¹
@@ -9,9 +9,9 @@
                                              │ Sprint      │  the same types, with
                                              └─────────────┘  no line written
   ┌─────────────┐
-  │ Chapter     │  the library's, once       ‹Appendix›  said of a part of the
+  │ Chapter     │  the library's, once       ‹Appendix›  on a part of the
   └──────┬──────┘                                        table of contents
          △ is a
          ├── Entry     in a textbook
          ├── Sprint    in a project
-         └── Post      in a blog: leaves, which no class extends
+         └── Post      in a blog: final, which no class extends

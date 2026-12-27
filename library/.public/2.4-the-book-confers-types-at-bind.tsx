@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            When a book is bound it says types of its own writings: a content catalogue of its table and a branch of each entry, while each chapter says navigated of itself. The manual's Book <Means>$[[ says a margin of every writing ]]( Public Reference Manual / says a margin of every writing )</Means> the same way.
+            When a book is bound it adds types to its own writings: a content catalogue to its table and a branch to each entry, while each chapter adds navigated to itself. The manual's Book <Means>$[[ adds a margin to every writing ]]( Public Reference Manual / adds a margin to every writing )</Means> the same way.
         </Paragraph>
         <Append
             identifier="abstraction"

@@ -21,9 +21,9 @@ export class $Appendix extends $Annotation {
 }
 
 export class AppendixSpecification extends AnnotationSpecification {
-    @specify('an appendix is said of a part of a table of contents')
-    $saidOfASection(writing: $Writing): void {
-        $check(writing instanceof $Section, 'an appendix is said of a part of a table of contents, and this is not one');
+    @specify('an appendix is an annotation on a part of a table of contents')
+    $isOnASection(writing: $Writing): void {
+        $check(writing instanceof $Section, 'an appendix is an annotation on a part of a table of contents, and this is not one');
     }
 }
 

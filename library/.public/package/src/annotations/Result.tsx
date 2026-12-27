@@ -12,10 +12,10 @@ export class $Result extends $Annotation {
 }
 
 export class ResultSpecification extends AnnotationSpecification {
-    @specify('a result holds what its writing states, reaches or circles')
-    $holdsWhatItReaches(writing: $Writing): void {
+    @specify('a result contains what is stated, reached or circled in its writing')
+    $containsWhatIsReached(writing: $Writing): void {
         $check(writing.annotations.find($Result).every(result => html.copy(result.text).trim() !== ''),
-            'a result holds what its writing states, reaches or circles, and this one holds nothing');
+            'a result contains what is stated, reached or circled in its writing, and this one is empty');
     }
 }
 

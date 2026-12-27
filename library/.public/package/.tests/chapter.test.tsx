@@ -59,7 +59,7 @@ describe('a chapter is a composition at 6, permissive and closed, whose canonica
                 words outside any writing
             </Chapter>
         );
-        expect(chapter.specify()).toContain('Chapter: a closed composition holds only writing, and this one holds something else');
+        expect(chapter.specify()).toContain('Chapter: a closed composition contains only writing, and this one contains something else');
     });
 });
 
@@ -249,7 +249,7 @@ describe('a title is a sentence that names its chapter, holding the link the com
                 <Title>The Argument</Title>
             </Chapter>
         );
-        expect(plain.specify()).toContain('Chapter / Title 0: a title holds the link the compiler gives it, and this one holds none');
+        expect(plain.specify()).toContain('Chapter / Title 0: a title has the link the compiler gives it, and this one has none');
     });
 });
 
@@ -319,7 +319,7 @@ describe('every writing answers the chapter it stands in, given or looked up, an
         expect(alone.book).toBeUndefined();
     });
 
-    it('a book and an annotation said of it stand in no chapter and still answer the book, and a writing built alone answers none', () => {
+    it('a book and an annotation on it stand in no chapter and still answer the book, and a writing built alone answers none', () => {
         const book = shelved();
         const theme = book.annotations.expressed($Theme)!;
         expect(book.chapter).toBeUndefined();

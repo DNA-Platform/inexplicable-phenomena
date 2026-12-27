@@ -217,7 +217,7 @@ export const tasks: Task[] = [
         };
         // AND THE BINDER THAT DREW THE PAGE IS AN INPUT TO IT: a page drawn by an older draw, template or
         // app is stale however its book stands, since the markup it kept is that binder's.
-        const binder = binderDigest(state.binding);
+        const binder = binderDigest(state.binding, state.chosen);
         const stale: Drawing[] = [];
         const kept: Kept[] = [];
         const pages: Record<string, Page> = {};
@@ -320,15 +320,20 @@ const writtenTo = (state: State, previous: Manifest): string => {
     return stands(state.face) && !stands(state.host) ? state.face : state.host;
 };
 
-// WHAT OF THE BINDER ITSELF A PAGE IS DRAWN WITH, as bytes: the draw, the page's template with its
-// arrival script, and the app a page hydrates with. A page kept across a change to any of these would
-// be an older binder's page.
-const binderDigest = (binding: string): string => {
+// WHAT OF THE BINDER ITSELF A PAGE IS DRAWN WITH, as bytes: the draw, the page's template with the call
+// of its arrival, and the app a page hydrates with. A page kept across a change to any of these would
+// be an older binder's page, and so would a page kept across a change to the library's own arrival.
+const binderDigest = (binding: string, chosen?: Configuration): string => {
     const hash = createHash('sha256');
     const files = ['rendering/draw.ts', 'rendering/page.ts', 'rendering/arrival.ts', 'rendering/dom.ts', 'application/main.tsx', 'application/opened.ts'];
     for (const file of files) {
         const at = join(binding, file);
         hash.update(file).update(existsSync(at) ? readFileSync(at) : 'gone');
+    }
+    const arrival = chosen?.rendering.arrival;
+    if (arrival !== undefined) {
+        const at = resolve(binding, arrival);
+        hash.update('arrival').update(existsSync(at) ? readFileSync(at) : 'gone');
     }
     return hash.digest('hex').slice(0, 16);
 };

@@ -75,7 +75,7 @@ export class $PageLeaf extends $Leaf {
 
 export class $Branch extends $Format implements Folder {
     $shut: boolean | undefined = undefined;
-    get standing(): boolean { return this.open; }
+    get standing(): boolean { return false; }
     get editor(): $Editor | undefined { return this.book?.annotations.expressed($Editor); }
     get meant(): $Chapter | undefined {
         const entry = this.parent;
@@ -192,12 +192,14 @@ export class $PartNavigation extends $Paragraph {
     get chapters(): $Chapter[] {
         return this.book?.text.find($Chapter).filter(chapter => chapter.numbered) ?? [];
     }
+    get gathered(): boolean {
+        return this.covers.length > 0 && this.chapters.every(chapter => chapter.annotations.expressed($Part) !== undefined);
+    }
     get places(): $Chapter[] {
-        const covers = this.covers;
-        return covers.length > 0 ? covers : this.chapters;
+        return this.gathered ? this.covers : this.chapters;
     }
     get at(): number {
-        if (this.covers.length === 0) {
+        if (!this.gathered) {
             const open = this.book?.bookmark;
             return this.chapters.findIndex(chapter => chapter === open);
         }
@@ -288,7 +290,9 @@ export class $ContentCatalogue extends $Format {
         .pd-book.pa-editing.pa-rule & > .pd-parts:not(:empty), .pd-book.pa-editing.pa-rule & .pd-catalogue-head { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 70%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-wash & > .pd-parts:not(:empty), .pd-book.pa-editing.pa-wash & .pd-catalogue-head { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 6%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & > :not(.pd-parts, .pd-divider) { padding: 10px 12px 14px 1.5rem; }
-        .pd-book.pa-editing & > .pd-parts > .pd-navigator-interactives { order: 3; flex: none; margin-inline: .3em -6px; }
+        .pd-book.pa-editing & > .pd-parts > .pd-navigator-interactives { order: 1; flex: none; margin-inline: auto .3em; }
+        .pd-book.pa-editing & > .pd-parts > .pd-navigator-interactives > * { opacity: 1; visibility: visible; }
+        .pd-book.pa-editing & > .pd-parts:has(> .pd-navigator-interactives) .pd-turns { margin-inline-start: 0; }
         .pd-book.pa-editing & > .pd-parts:has(> .pd-note) { flex-wrap: wrap; }
         .pd-book.pa-editing & > .pd-parts:has(> .pd-note) > :not(.pd-note) { min-block-size: 33px; align-content: center; }
         .pd-book.pa-editing & > .pd-parts > .pd-note { flex: 0 0 calc(100% + 10px + 1.5rem); order: 5; box-sizing: border-box; width: auto; margin: 0 -10px 0 -1.5rem; }
@@ -306,6 +310,7 @@ export class $ContentCatalogue extends $Format {
         .pd-book.pa-editing & .pd-toggle::before { content: ''; box-sizing: border-box; width: 6px; height: 6px; margin: 0 0 3px; border: solid currentColor; border-width: 0 1.2px 1.2px 0; transform: rotate(45deg); }
         .pd-book.pa-editing & .pd-toggle[aria-expanded='false']::before { margin: 0 2px 0 0; transform: rotate(-45deg); }
         .pd-book.pa-editing & .pd-toggle:hover { color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-chapter:has(> .pd-section > :first-child > .pd-heading:not(.pd-fold)) > .pd-section > :first-child:has(> .pd-fold) { margin-inline-start: -16px; }
         .pd-book.pa-editing & .pd-section > :not(:first-child) { display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; margin: 0 0 0 -1.5rem; padding: 0 0 0 calc(1.5rem + 8px); border-inline-start: 2px solid transparent; }
         .pd-book.pa-editing & .pd-section > :not(:first-child):has(.pd-paragraph.pa-open) { border-inline-start-color: ${({ theme }) => theme.link}; }
         .pd-book.pa-editing.pa-wash & .pd-section > :not(:first-child):has(.pd-paragraph.pa-open) { background: color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 10%, ${({ theme }) => theme.paper}); }
@@ -550,9 +555,9 @@ export class $Looks extends $Paragraph {
 }
 
 export class ContentCatalogueSpecification extends AnnotationSpecification {
-    @specify('a content catalogue is said of a table of contents')
-    $saidOfATableOfContents(writing: $Writing): void {
-        $check(writing instanceof $Chapter && writing.is($TableOfContents), 'a content catalogue is said of a table of contents, and this is not one');
+    @specify('a content catalogue is an annotation on a table of contents')
+    $isOnATableOfContents(writing: $Writing): void {
+        $check(writing instanceof $Chapter && writing.is($TableOfContents), 'a content catalogue is an annotation on a table of contents, and this is not one');
     }
 }
 

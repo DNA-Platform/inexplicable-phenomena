@@ -103,7 +103,7 @@ describe('the binder says the id a link names, the one rule a title, a mention a
     });
 });
 
-describe('a referent is the id its writing answers to', () => {
+describe('a referent is the id its writing is mentioned by', () => {
     it('holds the identifier it was given', () => {
         const writing = built<$Writing>(
             <Writing>
@@ -181,7 +181,7 @@ describe('a referent is the id its writing answers to', () => {
                 a shelf <Referent />
             </Writing>
         );
-        expect(empty.specify()).toContain('Writing: a referent is the id its writing answers to, and this one holds none');
+        expect(empty.specify()).toContain('Writing: a referent is the id its writing is mentioned by, and this one has none');
     });
 });
 
@@ -240,7 +240,7 @@ describe('a mention is the word that reads what the compiler wrote', () => {
     it('says no identifier when its content is not a reference, and is refused', () => {
         const mention = built<$Mention>(<Mention>The First Shelf</Mention>);
         expect(mention.annotations.find($Referent)).toEqual([]);
-        expect(mention.specify()).toContain('Mention: a mention says its words and an identifier, and this one says no identifier');
+        expect(mention.specify()).toContain('Mention: a mention has its words and an identifier, and this one has no identifier');
     });
 });
 
@@ -302,7 +302,7 @@ describe('a means is the word that reads what the compiler resolved', () => {
     it('says no url when its content is not a reference, and is refused', () => {
         const means = built<$Means>(<Means>Alan Turing</Means>);
         expect(means.annotations.find($Reference)).toEqual([]);
-        expect(means.specify()).toContain('Means: a means says its words and a url, and this one says no url');
+        expect(means.specify()).toContain('Means: a means has its words and a url, and this one has no url');
     });
 });
 
@@ -509,6 +509,6 @@ describe('a self-reference is a reference that also wears pa-self-reference', ()
                 this library <Self />
             </Writing>
         );
-        expect(writing.specify()).toContain('Writing: a reference is the address its writing means, and this one holds none');
+        expect(writing.specify()).toContain('Writing: a reference is the address its writing means, and this one has none');
     });
 });

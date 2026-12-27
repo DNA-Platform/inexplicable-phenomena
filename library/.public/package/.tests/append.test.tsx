@@ -41,14 +41,14 @@ describe('an append', () => {
         expect(html).toContain('What the plate is.');
     });
 
-    it('is said of a chapter, and says so on a paragraph', () => {
+    it('is an annotation on a chapter, and says so on a paragraph', () => {
         const paragraph = built<$Paragraph>(
             <Paragraph>
                 <Append type=".ts">{'x'}</Append>
                 words
             </Paragraph>
         );
-        expect(paragraph.specify().join('\n')).toContain('an append is said of a chapter, and this is not one');
+        expect(paragraph.specify().join('\n')).toContain('an append is an annotation on a chapter, and this is not one');
         expect(new AppendSpecification()).toBeDefined();
     });
 });

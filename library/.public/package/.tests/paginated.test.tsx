@@ -134,7 +134,7 @@ describe('a paginated book shows one chapter at a time, the one its bookmark nam
         expect(opened(book).map(chapter => chapter.title?.name)).toEqual(['B']);
     });
 
-    it('said of a section, says so when asked', () => {
+    it('on a section, says so when asked', () => {
         const section = built<$Section>(
             <Section>
                 <Paginated />
@@ -142,7 +142,7 @@ describe('a paginated book shows one chapter at a time, the one its bookmark nam
             </Section>
         );
         expect(section.annotations.expressed($Paginated)?.specification).toBeInstanceOf(PaginatedSpecification);
-        expect(section.specify()).toContain('Section: paginated is said of a book, and this is not one');
+        expect(section.specify()).toContain('Section: paginated is an annotation on a book, and this is not one');
     });
 
     it('taken out of expression, the book\'s mark goes and the pages\' marks stay', () => {

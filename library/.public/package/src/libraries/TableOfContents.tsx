@@ -49,9 +49,9 @@ export class $Content extends $Reference {
 }
 
 export class TableOfContentsSpecification extends AnnotationSpecification {
-    @specify('a table of contents is said of a chapter')
-    $saidOfAChapter(writing: $Writing): void {
-        $check(writing instanceof $Chapter, 'a table of contents is said of a chapter, and this is not one');
+    @specify('a table of contents is an annotation on a chapter')
+    $isOnAChapter(writing: $Writing): void {
+        $check(writing instanceof $Chapter, 'a table of contents is an annotation on a chapter, and this is not one');
     }
 }
 

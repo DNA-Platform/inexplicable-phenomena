@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            The book decides where a thing is drawn and the type says what it is. The manual's Book draws a front for the chapter that is a Cover, and <Means>$[[ draws its running head itself ]]( Public Reference Manual / A Book draws its Running Head itself )</Means> from the chapter that is open.
+            A writing's type is what it is, and the book's layout renders it by that type. The manual's Book renders a front for the chapter that is a Cover, and <Means>$[[ renders its running head itself ]]( Public Reference Manual / A Book renders its Running Head itself )</Means> from the chapter that is open.
         </Paragraph>
         <Append
             identifier="abstraction"

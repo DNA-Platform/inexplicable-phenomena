@@ -12,10 +12,10 @@ export class $Description extends $Annotation {
 }
 
 export class DescriptionSpecification extends AnnotationSpecification {
-    @specify('a description holds what its writing is')
-    $holdsWhatItIs(writing: $Writing): void {
+    @specify('a description contains what its writing is')
+    $containsWhatItIs(writing: $Writing): void {
         $check(writing.annotations.find($Description).every(description => html.copy(description.text).trim() !== ''),
-            'a description holds what its writing is, and this one holds nothing');
+            'a description contains what its writing is, and this one is empty');
     }
 }
 

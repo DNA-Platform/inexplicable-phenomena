@@ -16,9 +16,9 @@ export class $Append extends $Annotation {
 }
 
 export class AppendSpecification extends AnnotationSpecification {
-    @specify('an append is said of a chapter')
-    $saidOfAChapter(writing: $Writing): void {
-        $check(writing instanceof $Chapter, 'an append is said of a chapter, and this is not one');
+    @specify('an append is an annotation on a chapter')
+    $isOnAChapter(writing: $Writing): void {
+        $check(writing instanceof $Chapter, 'an append is an annotation on a chapter, and this is not one');
     }
 }
 

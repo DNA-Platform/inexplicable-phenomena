@@ -17,6 +17,9 @@ export const chapter = () => (
                 <Content>$[[ The Illustrated Book ]]( ./Sprint 1 )</Content>
             </Paragraph>
             <Paragraph>
+                <Content>$[[ The Final Draft ]]( ./Sprint 2 )</Content>
+            </Paragraph>
+            <Paragraph>
                 <Parenthetical />
                 <Word>
                     <Content>$[[ Public Project ]]</Content>

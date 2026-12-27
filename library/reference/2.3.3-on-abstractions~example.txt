@@ -2,9 +2,9 @@
   ┌───────────┐  ┌──────────────────────┐  ┌─────────────────┐
   │ Navigator │  │ Page                 │  │ Illustrator     │
   │           │  │                      │  │  ┌───────────┐  │
-  │ contents  │  │ the chapter, read    │  │  │ a plate   │  │
+  │ contents  │  │ the chapter, read    │  │  │ a listing │  │
   │ and where │  │ as a document        │  │  └───────────┘  │
   │ you are   │  │                      │  │  ┌───────────┐  │
-  │           │  │                      │  │  │ a plate   │  │
+  │           │  │                      │  │  │ a listing │  │
   └───────────┘  └──────────────────────┘  │  └───────────┘  │
                                            └─────────────────┘

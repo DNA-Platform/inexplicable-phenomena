@@ -86,7 +86,7 @@ describe('a figure', () => {
                 <Figure identifier="nowhere" />
             </Paragraph>
         );
-        expect(book.specify().join('\n')).toContain('a figure names an append its chapter holds, and this one names "nowhere" of type "", which the chapter does not hold');
+        expect(book.specify().join('\n')).toContain('a figure names an append of its chapter, and this one names "nowhere" of type "", which is not in the chapter');
         // THE FIXTURE BOOK HAS NO SYNOPSIS AND NO TABLE, and says so; only the figure's own sentence is read here.
         const found = shelf(
             <Paragraph>

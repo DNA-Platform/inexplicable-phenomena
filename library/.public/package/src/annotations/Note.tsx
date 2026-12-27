@@ -12,10 +12,10 @@ export class $Note extends $Annotation {
 }
 
 export class NoteSpecification extends AnnotationSpecification {
-    @specify('a note holds what was noted of its writing')
-    $holdsWhatWasNoted(writing: $Writing): void {
+    @specify('a note contains what a person noted about its writing')
+    $containsWhatAPersonNoted(writing: $Writing): void {
         $check(writing.annotations.find($Note).every(note => html.copy(note.text).trim() !== ''),
-            'a note holds what was noted of its writing, and this one holds nothing');
+            'a note contains what a person noted about its writing, and this one is empty');
     }
 }
 

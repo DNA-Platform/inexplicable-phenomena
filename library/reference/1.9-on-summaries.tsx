@@ -10,7 +10,7 @@ export const chapter = () => (
             <Subtitle>What a Paragraph Comes To</Subtitle>
         </Title>
         <Paragraph>
-            A Summary is said of a paragraph and holds what it comes to, in a sentence or two its author writes. Held, a paragraph shows its summary in its own place, the words it summarizes greyed beyond it, and let go it is whole again; that is an <Means>$[[ Interaction ]]( ./On Interactions )</Means>, and a paragraph with no summary has none to show.
+            A Summary is an annotation on a paragraph and contains what it comes to, in a sentence or two its author writes. Held, a paragraph shows its summary in its own place, the words it summarizes greyed beyond it, and let go it is whole again; that is an <Means>$[[ Interaction ]]( ./On Interactions )</Means>, and a paragraph with no summary has none to show.
         </Paragraph>
         <Listing identifier="code" />
         <Append

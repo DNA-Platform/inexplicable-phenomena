@@ -43,6 +43,7 @@ export class $Wireframe extends $Figure {
         const device = devices.includes(this.$device) ? this.$device : devices[0] ?? '';
         const chosen = plan.regions.find(region => region.name === this.$chosen);
         const style = { '--ratio': plan.devices[device]?.ratio ?? 1 } as CSSProperties;
+        const captions = [...devices.map(name => ({ says: plan.devices[name].caption, said: chosen === undefined && name === device })), ...plan.regions.map(region => ({ says: region.says, said: region === chosen }))];
         return (
             <>
                 <span className="pd-wireframe-head">
@@ -69,7 +70,14 @@ export class $Wireframe extends $Figure {
                     {plan.regions.map(region => this.region(region, device, chosen))}
                 </span>
                 <span className="pd-caption">
-                    {chosen === undefined ? plan.devices[device]?.caption : chosen.says}
+                    {captions.map(({ says, said }, index) => (
+                        <span
+                            key={index}
+                            aria-hidden={!said}
+                        >
+                            {says}
+                        </span>
+                    ))}
                 </span>
             </>
         );

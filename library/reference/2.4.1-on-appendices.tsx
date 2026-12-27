@@ -7,17 +7,20 @@ export const chapter = () => (
         <Part>On Manuals</Part>
         <Title>
             [[ On Appendices ]]
-            <Subtitle>Where a Book Keeps Its Tools</Subtitle>
+            <Subtitle>What a Book Alone Needs</Subtitle>
         </Title>
         <Code
             identifier="table"
             type=".tsx"
         />
         <Paragraph>
-            An Appendix is the part of any <Means>$[[ Book ]]( ./On Books )</Means> that holds its tools. It is a <Means>$[[ Part ]]( ./On Parts )</Means> of the <Means>$[[ Table of Contents ]]( ./On Contents )</Means> said to be one, as above, and its Chapters are numbered under a big dot, o1, o2 and on, so that they stand after every numbered Chapter.
+            An Appendix is the part of any <Means>$[[ Book ]]( ./On Books )</Means> that contains what the Book alone needs, most often the tests of its own chapters. It is a <Means>$[[ Part ]]( ./On Parts )</Means> of the <Means>$[[ Table of Contents ]]( ./On Contents )</Means> declared as one, as above, with a cover of its own titled Appendix, numbered under a big dot, o1, and its Chapters o1.1, o1.2 and on, so that it comes after every numbered Chapter.
         </Paragraph>
         <Paragraph>
-            A Chapter of an Appendix reads as a <Means>$[[ Reference Manual ]]( ./On Manuals )</Means> reads, in an <Means>$[[ Editor ]]( ./On Editors )</Means> beside its files, whatever the rest of its Book reads like. So the code of a Reference Manual serves every Appendix, and code that one Book alone needs stands in that Book's Appendix rather than in a manual.
+            The Appendix is not one of the Chapters. A Book's standard Chapters stand together under Chapters, and the Appendix stands beside them, at the same level, never among them.
+        </Paragraph>
+        <Paragraph>
+            A Chapter of an Appendix reads as a <Means>$[[ Reference Manual ]]( ./On Manuals )</Means> reads, in an <Means>$[[ Editor ]]( ./On Editors )</Means> beside its files, whatever the rest of its Book reads like. So the code of a Reference Manual serves every Appendix, and code that one Book alone needs stands in that Book's Appendix rather than in a manual. An Appendix is closed: nothing outside its Book uses what stands there, and nothing subclasses it. Code another Book could build on stands in a manual.
         </Paragraph>
         <Listing />
         <Append

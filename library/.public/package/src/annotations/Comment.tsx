@@ -12,10 +12,10 @@ export class $Comment extends $Annotation {
 }
 
 export class CommentSpecification extends AnnotationSpecification {
-    @specify('a comment holds what was said about its writing')
-    $holdsWhatWasSaid(writing: $Writing): void {
+    @specify('a comment contains what a person said about its writing')
+    $containsWhatAPersonSaid(writing: $Writing): void {
         $check(writing.annotations.find($Comment).every(comment => html.copy(comment.text).trim() !== ''),
-            'a comment holds what was said about its writing, and this one holds nothing');
+            'a comment contains what a person said about its writing, and this one is empty');
     }
 }
 

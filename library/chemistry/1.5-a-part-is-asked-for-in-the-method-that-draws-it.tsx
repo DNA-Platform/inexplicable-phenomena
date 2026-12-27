@@ -20,7 +20,7 @@ export const chapter = () => (
             A chemical already held is drawn as $(chemical), the same instance, its bond constructor not run again.
         </Paragraph>
         <Paragraph>
-            The manual's <Means>$[[ Book draws its Running Head itself ]]( Public Reference Manual / A Book draws its Running Head itself )</Means>, asking for it as it writes.
+            The manual's <Means>$[[ Book renders its Running Head itself ]]( Public Reference Manual / A Book renders its Running Head itself )</Means>, asking for it as it renders.
         </Paragraph>
         <Append
             identifier="abstraction"

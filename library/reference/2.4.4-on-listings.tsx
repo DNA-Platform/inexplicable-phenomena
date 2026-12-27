@@ -14,7 +14,7 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A Listing shows the files a <Means>$[[ Chapter ]]( ./On Chapters )</Means> keeps beside it, each appended to the Chapter, as above. Its bar names the files and holds the <Means>$[[ Switches ]]( ./On Switches )</Means> that change how the code reads. A file that a code block already shows in the words is not listed again.
+            A Listing shows the files beside a <Means>$[[ Chapter ]]( ./On Chapters )</Means>, each appended to the Chapter, as above. Its bar names the files and has the <Means>$[[ Switches ]]( ./On Switches )</Means> that change how the code reads. A file that a code block already shows in the words is not listed again.
         </Paragraph>
         <Listing identifier="code" />
         <Append

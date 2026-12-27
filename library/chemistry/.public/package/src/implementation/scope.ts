@@ -43,15 +43,15 @@ export class $Scope {
     }
 
     finalize(): void {
-        const dirty = new Set<any>();
-        for (const chem of this.writes.keys()) dirty.add(chem);
+        const changed = new Set<any>();
+        for (const chem of this.writes.keys()) changed.add(chem);
         for (const [chem, perReads] of this.reads) {
-            if (dirty.has(chem)) continue;
+            if (changed.has(chem)) continue;
             for (const [prop, snap] of perReads) {
                 const backing = chem[$backing$];
                 const current = backing && prop in backing ? backing[prop] : chem[prop];
                 if (!equivalent(current, snap)) {
-                    dirty.add(chem);
+                    changed.add(chem);
                     break;
                 }
             }
@@ -59,7 +59,8 @@ export class $Scope {
         // Propagate up the composition tree: if a child chemical was written,
         // its parent may read that child's state in its view. Walk up through
         // $$parent$$ so the parent re-evaluates its view.
-        for (const chem of [...dirty]) {
+        const dirty = new Set<any>(changed);
+        for (const chem of changed) {
             let current = chem;
             let parent = current[$$parent$$];
             while (parent && parent !== current) {
@@ -68,9 +69,12 @@ export class $Scope {
                 parent = current[$$parent$$];
             }
         }
+        // A WRITE WAKES THE READERS OF WHAT CHANGED, NEVER OF WHAT HOLDS IT. An
+        // ancestor redraws because it may read its child; its readers read the
+        // ancestor, which did not change, and stay asleep, as diffuse() leaves them.
         for (const chem of dirty) {
             chem[$reaction$]?.react();
-            wakeReaders(chem);
+            if (changed.has(chem)) wakeReaders(chem);
         }
     }
 }

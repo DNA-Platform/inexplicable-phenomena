@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            Where only one of a family may be said at a time, each member takes the others out of expression when it defines, so the last said wins and nothing keeps a flag. The devices of a design are shown <Means>$[[ one at a time ]]( Public Reference Manual / one at a time )</Means>, and so are the navigator's looks.
+            Where only one of a family may be set at a time, each member takes the others out of expression when it defines, so the last set wins and no flag is stored. The devices of a design are shown <Means>$[[ one at a time ]]( Public Reference Manual / one at a time )</Means>, and so are the navigator's looks.
         </Paragraph>
         <Append
             identifier="abstraction"

@@ -26,7 +26,7 @@ export const apparatus = ['.book.tsx', ...dotChapters];
 // which `accountOfFiles` decides with every candidate in hand; and a .tsx accompanying a chapter
 // always carries an identifier, since the name alone would be the chapter's.
 //
-// AND AN APPENDIX CHAPTER IS NUMBERED UNDER A BIG DOT. Doug, 2026-10-06: "this 90 prefix pattern
+// AND A CHAPTER UNDER THE BIG DOT IS BOUND AT THE END. Doug, 2026-10-06: "this 90 prefix pattern
 // isn't working for me. We are going to prefix with o, like a big dot… You can do o1, o2, o3... and
 // even oo1 oo2 oo3... if needed" — so `o1-the-sheet.tsx` is a chapter bound after every numbered one,
 // and `oo1-…` after every `o`.

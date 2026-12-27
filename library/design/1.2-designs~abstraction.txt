@@ -1,56 +1,23 @@
-[ Abstraction ]
-  ┌──────────────┐
-  │ Illustration │  planned: what the Illustrator shows
-  └──────┬───────┘
-         △ is a
-  ┌──────┴───────────┐
-  │ Abstraction      │  drawn in characters, light on dark, any book
-  └──────┬───────────┘
-         △ is a
-  ┌──────┴───────────┐
-  │ Code Abstraction │  of code, in a design book
-  └──────────────────┘
-    a drawing goes to its section; a box opens its page
+[ Order ]
+  design.html, one file beside the chapter it designs
 
-[ Figure ]
-  ┌─────────────┐   ◆ has one   ┌──────────────┐
-  │ Figure      │ ────────────▶ │ Illustration │
-  └─────────────┘               └──────────────┘
-    on the Page, with its caption and its controls;
-    the same illustration stands in the Illustrator
-
-[ Design ]
-  planned as a class                 or as a type said of it
-  ┌─────────────┐                    ┌──────────────────┐
-  │ Design      │                    │ Sketch           │  ‹Design›
-  └──────┬──────┘                    └──────────────────┘
-         △ is a                      ┌──────────────────┐
-         ├── Sketch                  │ Code Abstraction │  ‹Design›
-         └── Code Abstraction ?      └──────────────────┘
-
-[ Sketch ]
-  ┌────────┐
-  │ Sketch │  one HTML file beside the chapter it designs
-  └───┬────┘
-      ├── ◆ has one ── Page      captured from the library, never edited
-      ├── ◆ has one ── Core      says a feature of the page, and takes it back
-      ├── ◆ has many ─ Feature   one block each, in the order they came
-      └── ◆ has one ── Stage     the devices, the questions, the notes, the preview
+  the page       captured from the library, never edited
+  the core       applies a feature to the page, and removes it
+  the features   one block each, in the order they came
+  the stage      the devices, the questions, the notes, the preview
      in that order, top to bottom; the stage runs last
 
 [ Feature ]
-  ┌─────────┐
-  │ Feature │  state: trial or in
-  └────┬────┘
-       ├── its style      gated on what it says of the page, never on an off
-       ├── its words      its state, its question, its choices, its data,
-       │                  and how the library's abstractions would build it
-       ├── its template   the markup it adds, if any
-       └── its script     says attributes, classes, elements, listeners
-     withheld, it takes back all it said; deleted, it is gone whole
+  a feature      state: trial or in
+    ├── its style      gated on what it sets on the page, never on an off
+    ├── its words      its state, its question, its choices, its data,
+    │                  and how the library's abstractions would build it
+    ├── its template   the markup it adds, if any
+    └── its script     adds attributes, classes, elements, listeners
+     withheld, all it added is removed; deleted, it is gone whole
 
 [ Life ]
   trial ───▶ in ───▶ built ───▶ captured ───▶ deleted
   asks a     always   in the     the page       its block
-  question   drawn    library    brings it      goes
+  question   on       library    brings it      goes
      one feature at a time, each driven before the next

@@ -98,9 +98,9 @@ export class $About extends $Annotation {
 }
 
 export class CoverSpecification extends AnnotationSpecification {
-    @specify('a cover is said of a chapter')
-    $saidOfAChapter(writing: $Writing): void {
-        $check(writing instanceof $Chapter, 'a cover is said of a chapter, and this is not one');
+    @specify('a cover is an annotation on a chapter')
+    $isOnAChapter(writing: $Writing): void {
+        $check(writing instanceof $Chapter, 'a cover is an annotation on a chapter, and this is not one');
     }
 
     @specify('a cover carries its author')
@@ -115,30 +115,30 @@ export class CoverSpecification extends AnnotationSpecification {
 }
 
 export class AuthorSpecification extends AnnotationSpecification {
-    @specify('an author is said of a cover')
-    $saidOfACover(writing: $Writing): void {
-        $check(writing instanceof $Chapter && writing.is($Cover), 'an author is said of a cover, and this is not one');
+    @specify('an author is an annotation on a cover')
+    $isOnACover(writing: $Writing): void {
+        $check(writing instanceof $Chapter && writing.is($Cover), 'an author is an annotation on a cover, and this is not one');
     }
 }
 
 export class SubjectSpecification extends AnnotationSpecification {
-    @specify('a subject is said of a cover')
-    $saidOfACover(writing: $Writing): void {
-        $check(writing instanceof $Chapter && writing.is($Cover), 'a subject is said of a cover, and this is not one');
+    @specify('a subject is an annotation on a cover')
+    $isOnACover(writing: $Writing): void {
+        $check(writing instanceof $Chapter && writing.is($Cover), 'a subject is an annotation on a cover, and this is not one');
     }
 }
 
 export class TopicSpecification extends AnnotationSpecification {
-    @specify('a topic is said of a cover')
-    $saidOfACover(writing: $Writing): void {
-        $check(writing instanceof $Chapter && writing.is($Cover), 'a topic is said of a cover, and this is not one');
+    @specify('a topic is an annotation on a cover')
+    $isOnACover(writing: $Writing): void {
+        $check(writing instanceof $Chapter && writing.is($Cover), 'a topic is an annotation on a cover, and this is not one');
     }
 }
 
 export class AboutSpecification extends AnnotationSpecification {
-    @specify('about is said of a cover')
-    $saidOfACover(writing: $Writing): void {
-        $check(writing instanceof $Chapter && writing.is($Cover), 'about is said of a cover, and this is not one');
+    @specify('about is an annotation on a cover')
+    $isOnACover(writing: $Writing): void {
+        $check(writing instanceof $Chapter && writing.is($Cover), 'about is an annotation on a cover, and this is not one');
     }
 
     @specify('about names its own book')

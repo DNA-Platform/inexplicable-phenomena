@@ -48,23 +48,23 @@ export class $Table extends $Format {
 }
 
 export class TableSpecification extends AnnotationSpecification {
-    @specify('a table is said of a composition')
-    $saidOfAComposition(writing: $Writing): void {
-        $check(writing instanceof $Composition, 'a table is said of a composition, and this is not one');
+    @specify('a table is an annotation on a composition')
+    $isOnAComposition(writing: $Writing): void {
+        $check(writing instanceof $Composition, 'a table is an annotation on a composition, and this is not one');
     }
 
-    @specify('a table has the rows it says')
-    $hasTheRowsItSays(writing: $Writing): void {
+    @specify('a table has the rows declared for it')
+    $hasTheRowsDeclared(writing: $Writing): void {
         const table = writing.annotations.expressed($Table);
         $check(table?.$rows === undefined || table.rows.length === table.$rows,
-            'a table has the rows it says, and this one has another number');
+            'a table has the rows declared for it, and this one has another number');
     }
 
-    @specify('a table has the columns it says')
-    $hasTheColumnsItSays(writing: $Writing): void {
+    @specify('a table has the columns declared for it')
+    $hasTheColumnsDeclared(writing: $Writing): void {
         const table = writing.annotations.expressed($Table);
         $check(table?.$columns === undefined || table.rows.every(row => row.parts.length <= table.$columns!),
-            'a table has the columns it says, and one of its rows has more');
+            'a table has the columns declared for it, and one of its rows has more');
     }
 }
 

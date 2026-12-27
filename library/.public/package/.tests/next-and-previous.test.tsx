@@ -101,10 +101,10 @@ describe('a next and a previous are words in a chapter that mean the chapter aft
         const next = built<$Next>(<Next>on</Next>);
         expect(next.chapter).toBeUndefined();
         expect(next.means).toBeUndefined();
-        expect(next.specify()).toContain('Next: a next stands in a chapter, and this one does not');
+        expect(next.specify()).toContain('Next: a next is in a chapter, and this one does not');
         expect(next.specify()).toContain('Next: a next means the chapter after its own, and this one means nothing');
         const previous = built<$Previous>(<Previous>back</Previous>);
-        expect(previous.specify()).toContain('Previous: a previous stands in a chapter, and this one does not');
+        expect(previous.specify()).toContain('Previous: a previous is in a chapter, and this one does not');
         expect(previous.specify()).toContain('Previous: a previous means the chapter before its own, and this one means nothing');
         const book = built<$Book>(
             <Book>

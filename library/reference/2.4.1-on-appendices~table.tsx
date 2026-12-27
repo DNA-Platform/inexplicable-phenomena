@@ -5,9 +5,9 @@ import { Appendix } from './2.4.1-on-appendices~code.tsx';
 export const appendix = (
     <Section>
         <Appendix />
-        <Fold>Appendix</Fold>
+        <Fold>$[[ ./Appendix ]]</Fold>
         <Paragraph>
-            <Content>$[[ ./The Tools of This Book ]]</Content>
+            <Content>$[[ ./Tests ]]</Content>
         </Paragraph>
     </Section>
 );

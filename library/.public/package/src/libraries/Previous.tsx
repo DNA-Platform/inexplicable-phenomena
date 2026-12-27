@@ -28,9 +28,9 @@ export class $Previous extends $Word {
 }
 
 export class PreviousSpecification extends CompositionSpecification {
-    @specify('a previous stands in a chapter')
-    $standsInAChapter(previous: $Previous): void {
-        $check(previous.chapter !== undefined, 'a previous stands in a chapter, and this one does not');
+    @specify('a previous is in a chapter')
+    $isInAChapter(previous: $Previous): void {
+        $check(previous.chapter !== undefined, 'a previous is in a chapter, and this one does not');
     }
 
     @specify('a previous means the chapter before its own')

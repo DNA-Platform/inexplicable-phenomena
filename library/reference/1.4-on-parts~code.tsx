@@ -102,15 +102,15 @@ export class $PartCover extends $Format {
 }
 
 export class PartCoverSpecification extends AnnotationSpecification {
-    @specify('a part cover is said of a chapter')
-    $saidOfAChapter(writing: $Writing): void {
-        $check(writing instanceof $Chapter, 'a part cover is said of a chapter, and this is not one');
+    @specify('a part cover is an annotation on a chapter')
+    $isOnAChapter(writing: $Writing): void {
+        $check(writing instanceof $Chapter, 'a part cover is an annotation on a chapter, and this is not one');
     }
 
     @specify('a part cover names the part it covers')
     $namesItsPart(writing: $Writing): void {
         $check(writing.annotations.expressed($Part) !== undefined,
-            'a part cover names the part it covers, and this one wears no part');
+            'a part cover names the part it covers, and this one carries no part');
     }
 
     @specify('a part cover is titled as its part is named')

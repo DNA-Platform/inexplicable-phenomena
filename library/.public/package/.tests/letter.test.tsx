@@ -27,7 +27,7 @@ describe('a letter is the composition that takes anything', () => {
         );
         expect(nested.parts.length).toBe(0);
         expect([...nested.text].length).toBe(1);
-        expect(nested.specify()).toContain('Letter: a letter is allowed to have anything but a composition, and this one holds one');
+        expect(nested.specify()).toContain('Letter: a letter is allowed to have anything but a composition, and this one contains one');
         const graded = built<$Letter>(
             <Letter>
                 <Composition>
@@ -35,7 +35,7 @@ describe('a letter is the composition that takes anything', () => {
                 </Composition>
             </Letter>
         );
-        expect(graded.specify()).toContain('Letter: a letter is allowed to have anything but a composition, and this one holds one');
+        expect(graded.specify()).toContain('Letter: a letter is allowed to have anything but a composition, and this one contains one');
     });
 
     it('a written Closed overrides the open a letter stands, and then prose is refused', () => {
@@ -47,6 +47,6 @@ describe('a letter is the composition that takes anything', () => {
         );
         expect(closed.is(Closed)).toBe(true);
         expect(closed.is(Open)).toBe(false);
-        expect(closed.specify()).toEqual(['Letter: a closed composition holds only writing, and this one holds something else']);
+        expect(closed.specify()).toEqual(['Letter: a closed composition contains only writing, and this one contains something else']);
     });
 });

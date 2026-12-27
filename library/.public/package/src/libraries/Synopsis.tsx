@@ -51,9 +51,9 @@ export class $Synopsis extends $Format {
 }
 
 export class SynopsisSpecification extends AnnotationSpecification {
-    @specify('a synopsis is said of a chapter')
-    $saidOfAChapter(writing: $Writing): void {
-        $check(writing instanceof $Chapter, 'a synopsis is said of a chapter, and this is not one');
+    @specify('a synopsis is an annotation on a chapter')
+    $isOnAChapter(writing: $Writing): void {
+        $check(writing instanceof $Chapter, 'a synopsis is an annotation on a chapter, and this is not one');
     }
 
     @specify('a synopsis means the book it is a synopsis of')
