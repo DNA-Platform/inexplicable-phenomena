@@ -43,18 +43,44 @@ jobs:
         working-directory: library/chemistry/.public/package
         run: npm run build
 
+      # A PUBLISH THAT FAILS, FAILS THE JOB. The registry is asked first whether the version is
+      # there: if it is, there is nothing to publish and the step says so; if it is not, the
+      # package is published and any refusal is the step's failure. These steps once ended in
+      # `|| echo "Version already published, skipping"`, which reported a refused permission and
+      # a failed test gate as a version already published, and the job was green with nothing
+      # published. The second package is still built and tried when only the first one's publish
+      # failed, so one run shows where each of them is.
       - name: Publish chemistry
+        id: publish-chemistry
         working-directory: library/chemistry/.public/package
-        run: npm publish || echo "Version already published, skipping"
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then
+            echo "$name $version is on the registry already: nothing to publish"
+          else
+            echo "$name $version is not on the registry: publishing"
+            npm publish
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build lib
+        if: ${{ success() || steps.publish-chemistry.conclusion == 'failure' }}
         working-directory: library/.public/package
         run: npm run build
 
       - name: Publish lib
+        if: ${{ success() || steps.publish-chemistry.conclusion == 'failure' }}
         working-directory: library/.public/package
-        run: npm publish || echo "Version already published, skipping"
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then
+            echo "$name $version is on the registry already: nothing to publish"
+          else
+            echo "$name $version is not on the registry: publishing"
+            npm publish
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
