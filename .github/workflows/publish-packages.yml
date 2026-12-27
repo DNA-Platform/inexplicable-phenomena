@@ -8,6 +8,8 @@ on:
       - 'library/chemistry/.public/package/package.json'
       - 'library/.public/package/src/**'
       - 'library/.public/package/package.json'
+      # The job itself, so that the push carrying a repair to it is the push that tries it.
+      - '.github/workflows/publish-packages.yml'
 
 permissions:
   contents: read
@@ -19,9 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # NODE 24, FOR ITS NPM 11. This job installs with no lockfile, so it resolves the newest of
+      # every dependency, and npm 10, which Node 22 carries, crashes building that tree where two
+      # peers disagree: "Cannot read properties of null (reading 'edgesOut')". npm 11 resolves it,
+      # and Node 24 is what the library is developed and tested on.
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://npm.pkg.github.com
           scope: '@dna-platform'
 
