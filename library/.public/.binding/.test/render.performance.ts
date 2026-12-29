@@ -1,15 +1,15 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { bound, duplicated, pulled } from './galleys';
 
-// WHAT A BIND COSTS, PHASE BY PHASE, OVER A LIBRARY OF N REAL BOOKS — and above all what the render
-// costs, because the render is one Node process per page and was measured at 3.1s a page, serial,
-// before the children ran together.
+// The cost of a bind, phase by phase, for a library of N real books. The cost of the render matters
+// most, because the render is one Node process for each page and was measured at 3.1s for each page,
+// in series, before the children ran at the same time.
 //
-// THE NUMBERS ARE THE FINDING. Nothing here asserts a duration; a threshold is a number somebody
-// chose once on one machine. What is asserted is that the bind finishes and reports every phase.
-// Run with SCALE=<n> to size it; the default is small enough to run without thinking about it.
+// The numbers are the result. No test here asserts a duration, because a threshold is a number that a
+// person chose once on one machine. The test asserts that the bind finishes and reports every phase.
+// Run it with SCALE=<n> to set the size. The default is small enough for a quick run.
 const scale = Number(process.env.SCALE ?? 20);
-// THE TEST LIBRARY'S SIX BOOKS AND THE COPIES, and a page for each with one more for the root.
+// The expected number of books is 6 for the test library plus the copies, and the expected number of pages is one for each book and one for the root.
 const books = 6 + scale;
 const pages = books + 1;
 const galley = pulled();

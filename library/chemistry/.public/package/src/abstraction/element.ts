@@ -3,18 +3,18 @@ import type { ReactNode } from "react";
 import type { $Properties, $Bound } from "../implementation/types";
 
 // ===========================================================================
-// The four React-FC types — where Chemistry meets React.
+// The four React FC types: the interface between $Chemistry and React.
 //
 // Public, JSX-mountable forms (unprefixed):
-//   Element<T>   — particle leaf. Self-closing JSX. No children prop.
-//   Component<T> — chemical container. Has optional children prop.
+//   Element<T>     particle leaf. Self-closing JSX. No children prop.
+//   Component<T>   chemical container. Has an optional children prop.
 //
 // Framework-decorated, all-optional-props forms (returned by `$(x)`):
-//   $Element<T>   — what `$(particle)` returns.
-//   $Component<T> — what `$(chemical)` returns.
+//   $Element<T>     the type that `$(particle)` returns.
+//   $Component<T>   the type that `$(chemical)` returns.
 //
 // `Component<T>` is `Element<T> & { children?: ReactNode }`.
-// (And yes, this file lives in abstraction/ on purpose. Element.)
+// (This file is in abstraction/ on purpose.)
 // ===========================================================================
 
 export type Element<T = any> = React.FC<Omit<$Properties<T>, 'children'>> & $Bound<T>;

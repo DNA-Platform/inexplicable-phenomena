@@ -10,17 +10,17 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A theme is a class whose fields are its values. A chemical whose theme differs from the one it was handed provides its own to everything it draws, and each styled rule reads a value through it, as theme.ink.
+            A theme is a class whose fields are its values. A chemical whose theme differs from the theme that it received provides its own theme to everything that it renders, and each styled rule reads a value from the theme, as in theme.ink.
         </Paragraph>
         <Code
             identifier="night-theme"
             type=".tsx"
         />
         <Paragraph>
-            A field written on the theme repaints every rule that read it.
+            A write to a field of the theme updates every rule that read that field.
         </Paragraph>
         <Paragraph>
-            In the manual, a Book that needs a look of its own <Means>$[[ has a Theme of its own ]]( Public Reference Manual / has a Theme of its own )</Means>.
+            In the manual, a Book that needs a different look <Means>$[[ has a Theme of its own ]]( Public Reference Manual / has a Theme of its own )</Means>.
         </Paragraph>
         <Append
             identifier="abstraction"

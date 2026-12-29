@@ -7,7 +7,8 @@ import { Label as label } from './1.5-on-running-heads~code.tsx';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
 import { $Editor } from './2.4.3-on-editors~code.tsx';
 import { $Option, Tab as tab } from './2.4.6-on-switches~code.tsx';
-import { AnnotationCatalogue as annotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
+import { $AnnotationCatalogue, AnnotationCatalogue as annotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
+import { $SectionCatalogue, SectionCatalogue as sectionCatalogue } from './2.4.9-on-section-catalogues~code.tsx';
 import { SwapInteractive as swapInteractive } from './3.4-on-interactives~code.tsx';
 
 export class $Navigation extends $Atom {
@@ -248,12 +249,12 @@ export class $PartNavigation extends $Paragraph {
 export class $ContentCatalogue extends $Format {
     specification = new ContentCatalogueSpecification();
     override style = selection.div`
-        & > .pd-parts, & > .pd-annotation-catalogue, & > .pd-divider, .pd-files, a.pd-canonical-interactive, .pd-toggle { display: none; }
+        & > .pd-parts, & > .pd-annotation-catalogue, & > .pd-divider, .pd-section-catalogue, .pd-files, a.pd-canonical-interactive, .pd-toggle { display: none; }
         .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) { display: grid; grid-template-rows: auto fit-content(60%) 9px minmax(0, 1fr); grid-template-areas: 'head' 'tree' 'divider' 'annotations'; height: 100%; }
         .pd-book.pa-editing &[data-split]:has(> .pd-annotation-catalogue:not(:empty)) { grid-template-rows: auto minmax(0, 1fr) 9px minmax(0, calc((1 - var(--split)) * 100% - 9px)); }
         .pd-book.pa-editing &[data-swapped]:has(> .pd-annotation-catalogue:not(:empty)) { grid-template-rows: minmax(0, calc(var(--split, .5) * 100%)) 9px auto minmax(0, 1fr); grid-template-areas: 'annotations' 'divider' 'head' 'tree'; }
         .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) > .pd-parts { grid-area: head; }
-        .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) > :not(.pd-parts, .pd-divider, .pd-annotation-catalogue) { grid-area: tree; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+        .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) > .pd-places { grid-area: tree; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
         .pd-book.pa-editing & > .pd-annotation-catalogue:not(:empty) { display: block; grid-area: annotations; min-height: 0; margin: 0; padding: 0 0 10px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, ${({ theme }) => theme.ink} 18%, ${({ theme }) => theme.paper}) transparent; overscroll-behavior: contain; }
         .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) > .pd-divider { display: block; grid-area: divider; position: relative; cursor: row-resize; touch-action: none; outline: 0; }
         .pd-book.pa-editing & > .pd-divider::before { content: ''; position: absolute; inset-inline: 0; inset-block-start: 4px; block-size: 1px; background: color-mix(in srgb, ${({ theme }) => theme.ink} 9%, ${({ theme }) => theme.paper}); transition: background .15s ease; }
@@ -283,13 +284,23 @@ export class $ContentCatalogue extends $Format {
         .pd-book.pa-editing & .pd-catalogue-figure { flex: none; margin-inline-start: .6em; font-size: 12px; color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & .pd-catalogue-entry:is(:hover, .pa-here) { color: ${({ theme }) => theme.ink}; }
         .pd-book.pa-editing & .pd-catalogue-entry.pa-here { border-inline-start-color: ${({ theme }) => theme.link}; }
+        .pd-book.pa-editing & .pd-section-catalogue:not(:empty) { display: block; margin: 0; padding: 0 0 14px; border-block-start: 1px solid color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue a { color: inherit; text-decoration: none; }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-turns { color: color-mix(in srgb, ${({ theme }) => theme.ink} 25%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-turns > a { color: color-mix(in srgb, ${({ theme }) => theme.ink} 60%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-turns > a:hover { color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-group { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a { display: flex; flex: 1; align-items: center; min-width: 0; }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a::before { content: ''; flex: none; box-sizing: border-box; width: 8px; height: 8px; margin-inline: 4px; border: 1px solid color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .pd-book.pa-editing & :is(a.pd-canonical-interactive:has(+ a > .pd-paragraph.pa-open), .pd-catalogue-entry.pa-here > a)::before { border-color: oklch(from ${({ theme }) => theme.dougsTiffanyBlue} .58 max(c, .085) h); background: color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 45%, transparent); }
         .pd-book.pa-editing & { font: 400 13px/22px ${({ theme }) => theme.font}; color: color-mix(in srgb, ${({ theme }) => theme.ink} 78%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & > .pd-parts:not(:empty), .pd-book.pa-editing & .pd-catalogue-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: nowrap; align-items: center; min-height: 33px; margin: 0; padding: 0 10px 0 1.5rem; background: ${({ theme }) => theme.tint}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-paper & > .pd-parts:not(:empty), .pd-book.pa-editing.pa-paper & .pd-catalogue-head { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 8%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-band & > .pd-parts:not(:empty), .pd-book.pa-editing.pa-band & .pd-catalogue-head { box-shadow: none; }
         .pd-book.pa-editing.pa-rule & > .pd-parts:not(:empty), .pd-book.pa-editing.pa-rule & .pd-catalogue-head { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 70%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-wash & > .pd-parts:not(:empty), .pd-book.pa-editing.pa-wash & .pd-catalogue-head { background: ${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 6%, ${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & > :not(.pd-parts, .pd-divider) { padding: 10px 12px 14px 1.5rem; }
+        .pd-book.pa-editing & > .pd-places > :not(.pd-section-catalogue) { padding: 10px 12px 14px 1.5rem; }
         .pd-book.pa-editing & > .pd-parts > .pd-navigator-interactives { order: 1; flex: none; margin-inline: auto .3em; }
         .pd-book.pa-editing & > .pd-parts > .pd-navigator-interactives > * { opacity: 1; visibility: visible; }
         .pd-book.pa-editing & > .pd-parts:has(> .pd-navigator-interactives) .pd-turns { margin-inline-start: 0; }
@@ -351,16 +362,20 @@ export class $ContentCatalogue extends $Format {
     protected get layer(): ElementType {
         if (this._layer !== undefined) return this._layer;
         const Style = this.style as ElementType;
-        const [head, catalogue] = [...this.text];
+        const [head, sections, annotations] = [...this.text];
         const Head = $(head);
-        const Catalogue = $(catalogue);
+        const Sections = $(sections);
+        const Annotations = $(annotations);
         return this._layer = ({ className, children }: { className?: string; children?: ReactNode }) => (
             <Style
                 className={className}
                 ref={(element: HTMLElement | null) => this.hold(element)}
             >
                 <Head />
-                {children}
+                <div className="pd-places">
+                    {children}
+                    <Sections />
+                </div>
                 <span
                     className="pd-divider"
                     role="separator"
@@ -372,7 +387,7 @@ export class $ContentCatalogue extends $Format {
                     onPointerUp={event => this.drop(event)}
                     onKeyDown={event => this.nudge(event)}
                 />
-                <Catalogue />
+                <Annotations />
             </Style>
         );
     }
@@ -401,6 +416,15 @@ export class $ContentCatalogue extends $Format {
 
     fold(group: string, closed?: boolean): void {
         navigation.fold(group, closed);
+    }
+
+    locate(): void {
+        this.text.find($SectionCatalogue)[0]?.locate();
+        this.text.find($AnnotationCatalogue)[0]?.locate();
+    }
+
+    release(): void {
+        this.text.find($AnnotationCatalogue)[0]?.release();
     }
 
     grab(event: PointerEvent<HTMLElement>): void {
@@ -457,9 +481,11 @@ export class $ContentCatalogue extends $Format {
     protected override $Define(): void {
         super.$Define();
         const PartNavigation = $(partNavigation);
+        const SectionCatalogue = $(sectionCatalogue);
         const AnnotationCatalogue = $(annotationCatalogue);
         this.text.add(this,
             <PartNavigation />,
+            <SectionCatalogue />,
             <AnnotationCatalogue />
         );
     }

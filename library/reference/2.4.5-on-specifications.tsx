@@ -8,11 +8,11 @@ export const chapter = () => (
         <Part>On Manuals</Part>
         <Title>
             [[ On Specifications ]]
-            <Subtitle>Which Are Examples</Subtitle>
+            <Subtitle>An Example of the Head of a Chapter</Subtitle>
         </Title>
         <Specification />
         <Paragraph>
-            A Specification is an example of the head that a <Means>$[[ Chapter ]]( ./On Chapters )</Means> of some type carries, with a line on the right of each field describing it.
+            A Specification is an example of the head of a <Means>$[[ Chapter ]]( ./On Chapters )</Means> of one type, with a description to the right of each field.
         </Paragraph>
         <Listing identifier="code" />
         <Append

@@ -310,14 +310,18 @@ body:has(.bSGxzy > .pd-book.pa-editing) { margin: 0px; }
 @media (max-width: 40rem) {
     .bSGxzy:has(> .pd-book.pa-editing), .bSGxzy:has(> .pd-book.pa-editing.pa-words-away) { display: block; }
     .bSGxzy > .pd-book.pa-editing { display: block; margin-block: 0px; }
-    .bSGxzy > .pd-book.pa-editing > * { padding-inline: 12px 34px; }
-    .bSGxzy > .pd-book.pa-editing :is(.pd-paragraph-interactives, .pd-figure-interactives) .pd-tip { inset-inline: auto calc(100% + 6px); }
-    .bSGxzy > .pd-book.pa-editing .pd-drawing { margin-inline: -12px 0px; padding: 25px 8px 16px; }
+    .bSGxzy > .pd-book.pa-editing > * { padding-inline: 20px; }
+    .bSGxzy > .pd-book.pa-editing .pd-drawing { margin-inline: 0px; padding: 25px 8px 16px; }
     .bSGxzy > .pd-book.pa-editing .pd-drawing { container-type: inline-size; }
     .bSGxzy > .pd-book.pa-editing .pd-drawing :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); }
     .bSGxzy > .pd-book.pa-editing > .pd-running-head { min-block-size: calc(3.25rem); padding-block-start: 1.25rem; }
+    .bSGxzy .pd-running-head .pd-book-title { min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bSGxzy .pd-running-head .pd-turns { flex: none; padding-inline-start: 1em; white-space: nowrap; }
     .bSGxzy > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { display: none; }
     .bSGxzy > .pd-book.pa-editing > .pd-illustrator { position: static; height: auto; padding: 0px 0px 1.25rem; }
+    .bSGxzy > .pd-book.pa-editing > .pd-illustrator .pd-slide { display: none; }
+    .bSGxzy > .pd-book.pa-editing .pa-page .pd-interactives, .bSGxzy > .pd-book.pa-editing > .pd-illustrator .pd-illustrator-interactives { display: none; }
+    .bSGxzy > .pd-book.pa-editing .pa-page .pa-margin::before, .bSGxzy > .pd-book.pa-editing .pa-page .pa-margin::after { content: none; }
 }
 .cqvwTh > .pd-parts, .cqvwTh > .pd-annotation-catalogue, .cqvwTh > .pd-divider, .cqvwTh .pd-files, .cqvwTh a.pd-canonical-interactive, .cqvwTh .pd-toggle { display: none; }
 .pd-book.pa-editing .cqvwTh:has(> .pd-annotation-catalogue:not(:empty)) { display: grid; grid-template-rows: auto fit-content(60%) 9px minmax(0px, 1fr); grid-template-areas: "head" "tree" "divider" "annotations"; height: 100%; }
@@ -431,7 +435,7 @@ html.pa-staged.pa-previewing body { grid-template-columns: minmax(0, 1fr) 0; gri
 .pd-stage-bar .pd-preview-button { justify-self: end; padding: 7px 14px; border: 1px solid color-mix(in oklch, #81d8d0 55%, transparent); border-radius: 5px; background: none; font: inherit; color: #81d8d0; cursor: pointer; transition: background .2s ease; }
 .pd-stage-bar .pd-preview-button:hover { background: color-mix(in oklch, #81d8d0 14%, transparent); }
 .pd-stage { grid-column: 1; grid-row: 2; position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.pd-stage iframe { position: absolute; left: 50%; top: 50%; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 0 0 9px oklch(0.294 0.028 222.6), 0 0 0 10px color-mix(in oklch, #d6e1e3 18%, transparent), 0 30px 60px -20px rgb(0 0 0 / .6); transform-origin: center; transition: box-shadow .3s ease, border-radius .3s ease; }
+.pd-stage iframe { position: absolute; left: 50%; top: 50%; will-change: transform; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 0 0 9px oklch(0.294 0.028 222.6), 0 0 0 10px color-mix(in oklch, #d6e1e3 18%, transparent), 0 30px 60px -20px rgb(0 0 0 / .6); transform-origin: center; transition: box-shadow .3s ease, border-radius .3s ease; }
 html.pa-phone .pd-stage iframe, html.pa-tablet .pd-stage iframe { border-radius: 26px; box-shadow: 0 0 0 13px oklch(0.294 0.028 222.6), 0 0 0 14px color-mix(in oklch, #d6e1e3 18%, transparent), 0 30px 60px -20px rgb(0 0 0 / .6); }
 html.pa-previewing.pa-desktop .pd-stage iframe { border-radius: 0; box-shadow: none; }
 html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hidden; }
@@ -490,7 +494,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
 </style>
 </head>
 <body>
-<div id="root"><div class="sc-fnWaXB ioRDqe pd-container"><div class="sc-kslsaH ilUBoY pd-container"><div class="sc-ienaaN bSGxzy pd-container"><div class="pd-book pd-design pa-editor-mode pa-desktop-device pa-whisper pa-editor pa-editing pa-paginated"><div class="pd-paragraph pd-running-head"><span class="pd-book-title" data-to="table"><a href="/inexplicable-phenomena/public-design/#books" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">.Public Design</span></a></span><span class="pd-book-title" data-to="cover"><a href="/inexplicable-phenomena/public-design/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">.Public Design</span></a></span><span class="pd-canonical-interactive"><a href="/inexplicable-phenomena/public-design/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">☐</span></a></span><span class="pd-turns"><span class="pd-word pd-label">Chapter 1</span><div class="pd-paragraph pd-navigation"><a href="/inexplicable-phenomena/public-design/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">◁</span></a><a href="/inexplicable-phenomena/public-design/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">☐</span></a><a href="/inexplicable-phenomena/public-design/#designs" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">▷</span></a></div></span></div><div class="pd-paragraph pd-front"><a class="pd-board" href="/inexplicable-phenomena/public-design/#books" tabindex="-1" aria-hidden="true"></a><a href="/inexplicable-phenomena/public-design/#books" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-name pa-reference"><span class="pd-word pd-front-line">The</span><span class="pd-word pd-front-line">.Public</span><span class="pd-word pd-front-line">Designs</span></span></a><a href="/inexplicable-phenomena/public-identity/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-author pa-reference"><span class="pd-word pd-signature">Doug</span></span></a><span class="pd-word pd-front-tagline">The designs of the library, one chapter each.</span><a href="/inexplicable-phenomena/public-library/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-imprint pa-reference"><span class="pd-word pd-label">Subject</span> Inexplicable Phenomena</span></a></div><nav class="sc-bCwgXz gHBneX pd-container"><div class="sc-dlMzIO cqvwTh pd-container"><div id="the-public-design-navigator" class="pd-paragraph pd-parts pa-margin"><span class="pd-word pd-label">contents</span><span class="pd-turns"><a class="pd-word pd-turn">◁</a><a href="/inexplicable-phenomena/public-design/#designs" class="pd-word pd-turn">▷</a></span><button type="button" aria-label="Move the contents down" aria-pressed="false" data-state="down" class="pd-word pd-interactive pd-shaped-interactive pd-arrow-interactive pd-swap-interactive"><svg class="pd-shape" viewBox="0 0 11 11" width="11" height="11" aria-hidden="true"><path class="pd-shape-rest" d="M0.5 3L5.5 8L10.5 3Z"></path><path class="pd-shape-area" d="M0.5 3L5.5 8L10.5 3Z"></path><path class="pd-shape-line" d="M0.5 3L5.5 8L10.5 3Z"></path></svg><span class="pd-tip" aria-hidden="true">Move the contents down</span></button><span class="pd-word pd-interactives pd-navigator-interactives"></span></div><div class="sc-fFSRQT jwfsuC pd-container"><div class="pd-chapter pa-page pa-navigated pa-content-catalogue pa-table-of-contents" style="--index: 0;"><a href="/inexplicable-phenomena/public-design/#table-of-contents" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="table-of-contents" class="pd-sentence pd-title pa-reference pa-self-reference pa-referent">Table of Contents</div></a><div class="pd-section"><a href="/inexplicable-phenomena/public-design/" class="sc-dIrNh pa-reference pd-container"><div class="pd-sentence pd-heading pa-reference"><span class="sc-bqGEVu pa-content">Cover</span></div></a><div class="pd-container"><span class="pd-paragraph pa-parenthetical pa-branch" hidden=""></span></div></div><div class="pd-section"><a href="/inexplicable-phenomena/public-design/#books" class="sc-dIrNh pa-reference pd-container"><div class="pd-sentence pd-heading pa-reference"><span class="sc-bqGEVu pa-content">Chapters</span></div></a><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#books" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#books" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-open pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Books</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#designs" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#designs" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Designs</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#manuals" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#manuals" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Manuals</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#libraries" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#libraries" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Libraries</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#biographies" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#biographies" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Biographies</span></div></a></div></div><div class="pd-section pa-open pa-appendix"><a href="/inexplicable-phenomena/public-design/#appendix" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div class="pd-sentence pd-heading pd-fold pa-reference pa-self-reference"><span role="button" tabindex="0" aria-expanded="false" class="pd-word pd-toggle"></span>Appendix</div></a><div class="pd-container pd-folder"><span role="button" tabindex="0" aria-expanded="false" class="pd-word pd-toggle"></span><a href="/inexplicable-phenomena/public-design/#utilities" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Utilities</span></div></a><span class="pd-files"><span class="pd-file"><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-leaf">capture.mjs</a></span><span class="pd-file"><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-leaf">recapture.mjs</a></span><span class="pd-file"><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-leaf">harvest.mjs</a></span><span class="pd-file"><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-leaf">answer.mjs</a></span></span></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#tests" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#tests" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Tests</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#templates" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#templates" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Templates</span></div></a></div></div></div><div class="pd-paragraph pd-navigation"><a href="/inexplicable-phenomena/public-design/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">◁</span></a><a href="/inexplicable-phenomena/public-design/#table-of-contents" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><span class="pd-word pa-reference pa-self-reference">☐</span></a><a href="/inexplicable-phenomena/public-design/#books" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">▷</span></a></div></div><span class="pd-divider" role="separator" aria-orientation="horizontal" aria-label="Share the Navigator between the contents and the annotations" tabindex="0" aria-valuenow="-18"></span><div class="pd-paragraph pd-annotation-catalogue"></div></div></nav><div class="sc-fFSRQT jwfsuC pd-container"><div class="pd-chapter pd-canonical pa-page pa-open pa-navigated" style="--index: 1;"><a href="/inexplicable-phenomena/public-design/#books" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="books" class="pd-sentence pd-title pa-reference pa-self-reference pa-referent pa-margin">Books<span class="pd-word pd-interactives pd-title-interactives"></span></div></a><span id="the-public-design-books-2-on-a-laptop-the-navigator-is" class="pd-paragraph pa-parenthetical pa-margin" hidden=""></span><span id="the-public-design-books-3-the-page-is-white-and-every" class="pd-paragraph pa-parenthetical pa-margin" hidden=""></span><span id="the-public-design-books-4-the-title-the-three-regions-and" class="pd-paragraph pa-parenthetical pa-margin" hidden=""></span><span id="the-public-design-books-5-the-three-regions-answers-a-press" class="pd-paragraph pa-parenthetical pa-margin" hidden=""></span><div id="the-public-design-books-6-regions-json" class="pd-letter pd-figure pd-wireframe pa-margin"><span class="pd-wireframe-head"><span class="pd-wireframe-title">The Three Regions</span><span class="pd-devices"><button type="button" class="pd-device pd-desktop" aria-label="desktop" aria-pressed="true"></button><button type="button" class="pd-device pd-phone" aria-label="phone" aria-pressed="false"></button></span></span><span class="pd-frame" style="--ratio: 1.75;"><button type="button" class="pd-region pd-region-navigator" aria-pressed="false" style="left: 3%; top: 5%; width: 17%; height: 90%;"><span class="pd-region-name">Navigator</span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></button><button type="button" class="pd-region pd-region-page" aria-pressed="false" style="left: 22%; top: 5%; width: 44%; height: 90%;"><span class="pd-region-name">Page</span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></button><button type="button" class="pd-region pd-region-illustrator" aria-pressed="false" style="left: 68%; top: 5%; width: 29%; height: 90%;"><span class="pd-region-name">Illustrator</span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span></button></span><span class="pd-caption">A desktop: three columns, laid out by the Book. Press a region.</span><span class="pd-word pd-interactives pd-figure-interactives"></span></div><div id="the-public-design-books-7-books-is-a-special-chapter-every" class="pd-paragraph pa-summary pa-margin">Books is a special chapter. Every other chapter of this book is the design of one type of book, and this one is the design of <a href="/inexplicable-phenomena/public-library/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">Inexplicable Phenomena</span></a>, the subject that represents the library itself. That subject has the canonical form of a chapter for every book the library catalogues, so its design comes first and applies to every book.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">Books comes first because it is the design of the canonical chapter, which applies to every book and belongs to the subject that represents the library.</span></span></div><div id="the-public-design-books-8-every-book-here-is-read-through" class="pd-paragraph pa-summary pa-margin">Every book here is read through the three regions above, the Navigator to find your way, the Page to read and the Illustrator to look at what the chapter shows.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">Three regions: one to find your way, one to read and one to look.</span></span></div><div id="books--regions" class="pd-letter pd-figure pd-drawing pd-abstraction pa-referent pa-margin"><section class="pd-plate" data-drawing="Regions" style="--columns: 71;"><p class="pd-head"><span class="pd-on">[ Regions ]</span></p><pre class="pd-art">  <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">┌──────┐</a>                                                             
+<div id="root"><div class="sc-fnWaXB ioRDqe pd-container"><div class="sc-kslsaH ilUBoY pd-container"><div class="sc-ienaaN bSGxzy pd-container"><div class="pd-book pd-design pa-editor-mode pa-desktop-device pa-whisper pa-editor pa-editing pa-paginated"><div class="pd-paragraph pd-running-head"><span class="pd-book-title" data-to="table"><a href="/inexplicable-phenomena/public-design/#books" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">.Public Design</span></a></span><span class="pd-book-title" data-to="cover"><a href="/inexplicable-phenomena/public-design/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">.Public Design</span></a></span><span class="pd-canonical-interactive"><a href="/inexplicable-phenomena/public-design/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">☐</span></a></span><span class="pd-turns"><span class="pd-word pd-label">Chapter 1</span><div class="pd-paragraph pd-navigation"><a href="/inexplicable-phenomena/public-design/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">◁</span></a><a href="/inexplicable-phenomena/public-design/#table-of-contents" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">☐</span></a><a href="/inexplicable-phenomena/public-design/#designs" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">▷</span></a></div></span></div><div class="pd-paragraph pd-front"><a class="pd-board" href="/inexplicable-phenomena/public-design/#books" tabindex="-1" aria-hidden="true"></a><a href="/inexplicable-phenomena/public-design/#books" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-name pa-reference"><span class="pd-word pd-front-line">The</span><span class="pd-word pd-front-line">.Public</span><span class="pd-word pd-front-line">Designs</span></span></a><a href="/inexplicable-phenomena/public-identity/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-author pa-reference"><span class="pd-word pd-signature">Doug</span></span></a><span class="pd-word pd-front-tagline">The designs of the library, one chapter each.</span><a href="/inexplicable-phenomena/public-library/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pd-front-imprint pa-reference"><span class="pd-word pd-label">Subject</span> Inexplicable Phenomena</span></a></div><nav class="sc-bCwgXz gHBneX pd-container"><div class="sc-dlMzIO cqvwTh pd-container"><div id="the-public-design-navigator" class="pd-paragraph pd-parts pa-margin"><span class="pd-word pd-label">contents</span><span class="pd-turns"><a class="pd-word pd-turn">◁</a><a href="/inexplicable-phenomena/public-design/#designs" class="pd-word pd-turn">▷</a></span><button type="button" aria-label="Move the contents down" aria-pressed="false" data-state="down" class="pd-word pd-interactive pd-shaped-interactive pd-arrow-interactive pd-swap-interactive"><svg class="pd-shape" viewBox="0 0 11 11" width="11" height="11" aria-hidden="true"><path class="pd-shape-rest" d="M0.5 3L5.5 8L10.5 3Z"></path><path class="pd-shape-area" d="M0.5 3L5.5 8L10.5 3Z"></path><path class="pd-shape-line" d="M0.5 3L5.5 8L10.5 3Z"></path></svg><span class="pd-tip" aria-hidden="true">Move the contents down</span></button><span class="pd-word pd-interactives pd-navigator-interactives"></span></div><div class="sc-fFSRQT jwfsuC pd-container"><div class="pd-chapter pa-page pa-navigated pa-content-catalogue pa-table-of-contents" style="--index: 0;"><a href="/inexplicable-phenomena/public-design/#table-of-contents" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="table-of-contents" class="pd-sentence pd-title pa-reference pa-self-reference pa-referent">Table of Contents</div></a><div class="pd-section"><a href="/inexplicable-phenomena/public-design/" class="sc-dIrNh pa-reference pd-container"><div class="pd-sentence pd-heading pa-reference"><span class="sc-bqGEVu pa-content">Cover</span></div></a><div class="pd-container"><span class="pd-paragraph pa-parenthetical pa-branch" hidden=""></span></div></div><div class="pd-section"><a href="/inexplicable-phenomena/public-design/#books" class="sc-dIrNh pa-reference pd-container"><div class="pd-sentence pd-heading pa-reference"><span class="sc-bqGEVu pa-content">Chapters</span></div></a><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#books" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#books" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-open pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Books</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#designs" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#designs" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Designs</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#manuals" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#manuals" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Manuals</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#libraries" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#libraries" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Libraries</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#biographies" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#biographies" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Biographies</span></div></a></div></div><div class="pd-section pa-open pa-appendix"><a href="/inexplicable-phenomena/public-design/#appendix" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div class="pd-sentence pd-heading pd-fold pa-reference pa-self-reference"><span role="button" tabindex="0" aria-expanded="false" class="pd-word pd-toggle"></span>Appendix</div></a><div class="pd-container pd-folder"><span role="button" tabindex="0" aria-expanded="false" class="pd-word pd-toggle"></span><a href="/inexplicable-phenomena/public-design/#utilities" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Utilities</span></div></a><span class="pd-files"><span class="pd-file"><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-leaf">capture.mjs</a></span><span class="pd-file"><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-leaf">recapture.mjs</a></span><span class="pd-file"><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-leaf">harvest.mjs</a></span><span class="pd-file"><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#utilities" aria-current="false" class="pd-word pd-leaf">answer.mjs</a></span></span></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#tests" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#tests" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Tests</span></div></a></div><div class="pd-container"><a href="/inexplicable-phenomena/public-design/#templates" aria-current="false" class="pd-word pd-canonical-interactive">☐</a><a href="/inexplicable-phenomena/public-design/#templates" class="sc-dIrNh pa-reference pd-container"><div class="pd-paragraph pa-reference pa-branch"><span class="sc-bqGEVu pa-content">Templates</span></div></a></div></div></div><div class="pd-paragraph pd-navigation"><a href="/inexplicable-phenomena/public-design/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">◁</span></a><a href="/inexplicable-phenomena/public-design/#table-of-contents" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><span class="pd-word pa-reference pa-self-reference">☐</span></a><a href="/inexplicable-phenomena/public-design/#books" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">▷</span></a></div></div><span class="pd-divider" role="separator" aria-orientation="horizontal" aria-label="Share the Navigator between the contents and the annotations" tabindex="0" aria-valuenow="-18"></span><div class="pd-paragraph pd-annotation-catalogue"></div></div></nav><div class="sc-fFSRQT jwfsuC pd-container"><div class="pd-chapter pd-canonical pa-page pa-open pa-navigated" style="--index: 1;"><a href="/inexplicable-phenomena/public-design/#books" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="books" class="pd-sentence pd-title pa-reference pa-self-reference pa-referent pa-margin">Books<span class="pd-word pd-interactives pd-title-interactives"></span></div></a><span id="the-public-design-books-2-on-a-laptop-the-navigator-is" class="pd-paragraph pa-parenthetical pa-margin" hidden=""></span><span id="the-public-design-books-3-the-page-is-white-and-every" class="pd-paragraph pa-parenthetical pa-margin" hidden=""></span><span id="the-public-design-books-4-the-title-the-three-regions-and" class="pd-paragraph pa-parenthetical pa-margin" hidden=""></span><span id="the-public-design-books-5-the-three-regions-answers-a-press" class="pd-paragraph pa-parenthetical pa-margin" hidden=""></span><div id="the-public-design-books-6-regions-json" class="pd-letter pd-figure pd-wireframe pa-margin"><span class="pd-wireframe-head"><span class="pd-wireframe-title">The Three Regions</span><span class="pd-devices"><button type="button" class="pd-device pd-desktop" aria-label="desktop" aria-pressed="true"></button><button type="button" class="pd-device pd-phone" aria-label="phone" aria-pressed="false"></button></span></span><span class="pd-frame" style="--ratio: 1.75;"><button type="button" class="pd-region pd-region-navigator" aria-pressed="false" style="left: 3%; top: 5%; width: 17%; height: 90%;"><span class="pd-region-name">Navigator</span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></button><button type="button" class="pd-region pd-region-page" aria-pressed="false" style="left: 22%; top: 5%; width: 44%; height: 90%;"><span class="pd-region-name">Page</span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></button><button type="button" class="pd-region pd-region-illustrator" aria-pressed="false" style="left: 68%; top: 5%; width: 29%; height: 90%;"><span class="pd-region-name">Illustrator</span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span><span class="pd-plate"><span class="pd-line"></span><span class="pd-line"></span><span class="pd-line"></span></span></button></span><span class="pd-caption">A desktop: three columns, laid out by the Book.</span><span class="pd-word pd-interactives pd-figure-interactives"></span></div><div id="the-public-design-books-7-books-is-a-special-chapter-every" class="pd-paragraph pa-summary pa-margin">Books is a special chapter. Every other chapter of this book is the design of one type of book, and this one is the design of <a href="/inexplicable-phenomena/public-library/" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">Inexplicable Phenomena</span></a>, the subject that represents the library itself. That subject has the canonical form of a chapter for every book the library catalogues, so its design comes first and applies to every book.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">Books comes first because it is the design of the canonical chapter, which applies to every book and belongs to the subject that represents the library.</span></span></div><div id="the-public-design-books-8-every-book-here-is-read-through" class="pd-paragraph pa-summary pa-margin">Every book here is read through the three regions above, the Navigator to find your way, the Page to read and the Illustrator to look at what the chapter shows.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">Three regions: one to find your way, one to read and one to look.</span></span></div><div id="books--regions" class="pd-letter pd-figure pd-drawing pd-abstraction pa-referent pa-margin"><section class="pd-plate" data-drawing="Regions" style="--columns: 71;"><p class="pd-head"><span class="pd-on">[ Regions ]</span></p><pre class="pd-art">  <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">┌──────┐</a>                                                             
   <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">│</a><span class="pd-in"><a class="" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover."> </a><a class="pd-n pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">Book</a><a class="" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover."> </a></span><a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">│</a>  <a class="pd-b pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-editors" target="_blank" rel="noopener" title="This is an annotation on a book.">‹</a><a class="pd-t pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-editors" target="_blank" rel="noopener" title="This is an annotation on a book.">Editor</a><a class="pd-b pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-editors" target="_blank" rel="noopener" title="This is an annotation on a book.">›</a>  <span class="pd-c">three</span> <span class="pd-c">regions,</span> <span class="pd-c">side</span> <span class="pd-c">by</span> <span class="pd-c">side</span> <span class="pd-c">on</span> <span class="pd-c">a</span> <span class="pd-c">laptop</span>          
   <a class="pd-f pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">└──┬───┘</a>                                                             
      <span class="pd-l">├──</span> <a class="pd-n pd-tw pd-p" href="/inexplicable-phenomena/public-design/#books" target="_blank" rel="noopener">Navigator</a>                  <span class="pd-c">shows</span> <span class="pd-c">the</span> <a class="pd-n pd-ty" href="/inexplicable-phenomena/public-reference-manual/#on-public" target="_blank" rel="noopener" title="A table is an annotation on a composition.">Table</a> <span class="pd-c">of</span> <a class="pd-n pd-ty" href="/inexplicable-phenomena/public-reference-manual/#on-contents" target="_blank" rel="noopener" title="A table of contents is an annotation on a chapter.">Contents</a>        
@@ -628,7 +632,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
   <a class="pd-f pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-switches" target="_blank" rel="noopener">┌────────┐</a>                                                              
   <a class="pd-f pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-switches" target="_blank" rel="noopener">│</a><span class="pd-in"><a class="" href="/inexplicable-phenomena/public-reference-manual/#on-switches" target="_blank" rel="noopener"> </a><a class="pd-n pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-switches" target="_blank" rel="noopener">Switch</a><a class="" href="/inexplicable-phenomena/public-reference-manual/#on-switches" target="_blank" rel="noopener"> </a></span><a class="pd-f pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-switches" target="_blank" rel="noopener">│</a>  <span class="pd-c">sets</span> <span class="pd-c">an</span> <span class="pd-c">annotation</span> <span class="pd-c">on</span> <span class="pd-c">its</span> <a class="pd-n pd-tw" href="/inexplicable-phenomena/public-reference-manual/#on-books" target="_blank" rel="noopener" title="A book has one cover.">Book</a><span class="pd-c">,</span> <span class="pd-c">an</span> <a class="pd-b pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-switches" target="_blank" rel="noopener" title="This is an annotation on a book.">‹</a><a class="pd-t pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-switches" target="_blank" rel="noopener" title="This is an annotation on a book.">Option</a><a class="pd-b pd-tm pd-chip" href="/inexplicable-phenomena/public-reference-manual/#on-switches" target="_blank" rel="noopener" title="This is an annotation on a book.">›</a>                 
   <a class="pd-f pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-switches" target="_blank" rel="noopener">└────────┘</a>  <span class="pd-c">when</span> <span class="pd-c">the</span> <span class="pd-c">choice</span> <span class="pd-c">is</span> <span class="pd-c">the</span> <span class="pd-c">reader's</span> <span class="pd-c">alone</span>                       
-</pre><p class="pd-caption"><span class="pd-label">Figure 9</span>One Illustrator, composed of its Illustrations</p></section><span class="pd-word pd-interactives pd-figure-interactives"></span></div><div id="the-public-design-books-50-the-illustrator-is-what-a-chapter" class="pd-paragraph pa-summary pa-margin">The Illustrator shows a chapter's illustrations, in the sense in which a speaker illustrates a point. A <a href="/inexplicable-phenomena/public-reference-manual/#on-listings" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">Listing</span></a> shows code, an <a href="/inexplicable-phenomena/public-reference-manual/#on-abstractions" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">Abstraction</span></a> the shape of an idea in characters, the Viewer the design of a page, and an <a href="/inexplicable-phenomena/public-reference-manual/#on-object-models" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">Object Model</span></a> the classes of a codebase. A new type of book adds a new illustration, and the Illustrator is unchanged.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">The Illustrator is where a chapter shows what it means, in code, in abstractions and in designs. Every book shares the one.</span></span></div><div id="the-public-design-books-51-and-a-figure-is-the" class="pd-paragraph pa-summary pa-margin"><a href="/inexplicable-phenomena/public-identity/#my-sense-of-aesthetics" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">The Illustrator is the immersive place for an illustration</span></a>, and a figure is the same illustration in the line of reading, so a good page often has both. A press on an illustration in the Illustrator scrolls the page to its figure, and the way back is in the book's <a href="/inexplicable-phenomena/public-reference-manual/#on-journeys" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">journey</span></a>. The page never moves the Illustrator, which stays where it was left however far the reading goes.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">A figure is beside the words that discuss it, and the same illustration is in the Illustrator. A press in the Illustrator scrolls the page to it, and the page never moves the Illustrator.</span></span></div></div><div class="pd-section"><a href="#class-or-type" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="class-or-type" class="pd-sentence pd-heading pa-referent pa-reference pa-self-reference pa-margin">Class or Type<span class="pd-word pd-interactives pd-heading-interactives"></span></div></a><div id="books--test" class="pd-letter pd-figure pd-drawing pd-abstraction pa-referent pa-margin"><section class="pd-plate" data-drawing="Test" style="--columns: 69;"><p class="pd-head"><span class="pd-on">[ Test ]</span></p><pre class="pd-art">  <span class="pd-c">asked</span> <span class="pd-c">of</span> <span class="pd-c">each</span> <span class="pd-c">in</span> <span class="pd-c">order;</span> <span class="pd-c">settled</span> <span class="pd-c">by</span> <span class="pd-c">the</span> <span class="pd-c">first</span> <span class="pd-c">yes</span>                      
+</pre><p class="pd-caption"><span class="pd-label">Figure 9</span>One Illustrator, composed of its Illustrations</p></section><span class="pd-word pd-interactives pd-figure-interactives"></span></div><div id="the-public-design-books-50-the-illustrator-is-what-a-chapter" class="pd-paragraph pa-summary pa-margin">The Illustrator shows a chapter's illustrations, in the sense in which a speaker illustrates a point. A <a href="/inexplicable-phenomena/public-reference-manual/#on-listings" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">Listing</span></a> shows code, an <a href="/inexplicable-phenomena/public-reference-manual/#on-abstractions" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">Abstraction</span></a> the shape of an idea in characters, the Viewer the design of a page, and an <a href="/inexplicable-phenomena/public-reference-manual/#on-object-models" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">Object Model</span></a> the classes of a codebase. A new type of book adds a new illustration, and the Illustrator is unchanged.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">The Illustrator is where a chapter shows what it means, in code, in abstractions and in designs. Every book shares the one.</span></span></div><div id="the-public-design-books-51-and-a-figure-is-the" class="pd-paragraph pa-summary pa-margin"><a href="/inexplicable-phenomena/public-identity/#my-sense-of-aesthetics" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">The Illustrator is the immersive place for an illustration</span></a>, and a figure is the same illustration in the line of reading, so a good page often has both. Clicking an illustration in the Illustrator scrolls the page to its figure, and the way back is in the book's <a href="/inexplicable-phenomena/public-reference-manual/#on-journeys" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">journey</span></a>. The page never moves the Illustrator, which stays where it was left however far the reading goes.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">A figure is beside the words that discuss it, and the same illustration is in the Illustrator. Clicking the illustration there scrolls the page to the figure, and the page never moves the Illustrator.</span></span></div></div><div class="pd-section"><a href="#class-or-type" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="class-or-type" class="pd-sentence pd-heading pa-referent pa-reference pa-self-reference pa-margin">Class or Type<span class="pd-word pd-interactives pd-heading-interactives"></span></div></a><div id="books--test" class="pd-letter pd-figure pd-drawing pd-abstraction pa-referent pa-margin"><section class="pd-plate" data-drawing="Test" style="--columns: 69;"><p class="pd-head"><span class="pd-on">[ Test ]</span></p><pre class="pd-art">  <span class="pd-c">asked</span> <span class="pd-c">of</span> <span class="pd-c">each</span> <span class="pd-c">in</span> <span class="pd-c">order;</span> <span class="pd-c">settled</span> <span class="pd-c">by</span> <span class="pd-c">the</span> <span class="pd-c">first</span> <span class="pd-c">yes</span>                      
                                                                      
   <a class="pd-n pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-margins" target="_blank" rel="noopener" title="A margin is an annotation on a title, a heading, a paragraph or a figure.">Margin</a>             <span class="pd-c">any</span>   <span class="pd-c">a</span> <span class="pd-c">title,</span> <span class="pd-c">a</span> <span class="pd-c">heading,</span> <span class="pd-c">a</span> <span class="pd-c">figure</span>       <span class="pd-c">a</span> <span class="pd-c">type</span> 
   <a class="pd-n pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-parts" target="_blank" rel="noopener" title="A part cover is an annotation on a chapter.">Part Cover</a>         <span class="pd-c">many</span>  <span class="pd-c">covers</span> <span class="pd-c">a</span> <span class="pd-c">part</span> <span class="pd-c">and</span> <span class="pd-c">stands</span> <span class="pd-c">in</span> <span class="pd-c">one</span>    <span class="pd-c">a</span> <span class="pd-c">type</span> 
@@ -669,7 +673,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
   <span class="pd-c">what</span> <span class="pd-c">was</span>    <span class="pd-c">highlights,</span> <span class="pd-c">folds</span>  <span class="pd-c">the</span> <span class="pd-c">path</span>                          
   <span class="pd-c">written</span>     <span class="pd-c">and</span> <span class="pd-c">the</span> <span class="pd-c">bookmark</span>   <span class="pd-c">taken</span>                             
      <span class="pd-c">and</span> <span class="pd-c">a</span> <a class="pd-n pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-navigations" target="_blank" rel="noopener">Navigation</a> <span class="pd-c">stores</span> <span class="pd-c">how</span> <span class="pd-c">the</span> <a class="pd-n pd-tw pd-p" href="/inexplicable-phenomena/public-design/#books" target="_blank" rel="noopener">Navigator</a> <span class="pd-c">is</span> <span class="pd-c">shared</span>            
-</pre><p class="pd-caption"><span class="pd-label">Figure 12</span>What survives a refresh: annotations on a writing</p></section><span class="pd-word pd-interactives pd-figure-interactives"></span></div><div id="the-public-design-books-63-what-is-worth-keeping-between-visits" class="pd-paragraph pa-summary pa-margin">What is worth keeping between visits comes in four: where a book was left open, the path taken through the library, what was pressed and what was written. <a href="/inexplicable-phenomena/public-identity/#my-semantics" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">A person is not in the library</span></a>, only what the person leaves behind, and the library has words for all of it already: a bookmark, a journey, an option and a note.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">A bookmark, a journey, an option and a note. A person is not in the library; these are what the person leaves behind.</span></span></div><div id="the-public-design-books-64-kept-is-the-type-planned-for" class="pd-paragraph pa-summary pa-margin">Kept is the type planned for all four. With Kept on a Book, its bookmark survives a refresh; with Kept on a Note, the note does. It needs nothing new, since <a href="/inexplicable-phenomena/chemistry/#state-shared-across-a-page-is-an-atom-made-once" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">an atom's fields survive</span></a> by the same means and each of these is <a href="/inexplicable-phenomena/chemistry/#an-atom-keeps-only-strings-numbers-booleans-and-null" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">something an atom can keep</span></a>.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">One word covers it: kept. With Kept on it, a book, a note or an option survives a refresh.</span></span></div></div><div class="pd-section"><a href="#the-names" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="the-names" class="pd-sentence pd-heading pa-referent pa-reference pa-self-reference pa-margin">The Names<span class="pd-word pd-interactives pd-heading-interactives"></span></div></a><div id="books--names" class="pd-letter pd-figure pd-drawing pd-abstraction pa-referent pa-margin"><section class="pd-plate" data-drawing="Names" style="--columns: 69;"><p class="pd-head"><span class="pd-on">[ Names ]</span></p><pre class="pd-art">  <span class="pd-c">named</span> <span class="pd-c">for</span> <span class="pd-c">what</span> <span class="pd-c">it</span> <span class="pd-c">is,</span> <span class="pd-c">in</span> <span class="pd-c">a</span> <span class="pd-c">word</span> <span class="pd-c">anyone</span> <span class="pd-c">uses</span>              
+</pre><p class="pd-caption"><span class="pd-label">Figure 12</span>What survives a refresh: annotations on a writing</p></section><span class="pd-word pd-interactives pd-figure-interactives"></span></div><div id="the-public-design-books-63-what-is-worth-keeping-between-visits" class="pd-paragraph pa-summary pa-margin">What is worth keeping between visits comes in four: where a book was left open, the path taken through the library, what was switched on and what was written. <a href="/inexplicable-phenomena/public-identity/#my-semantics" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">A person is not in the library</span></a>, only what the person leaves behind, and the library has words for all of it already: a bookmark, a journey, an option and a note.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">A bookmark, a journey, an option and a note. A person is not in the library; these are what the person leaves behind.</span></span></div><div id="the-public-design-books-64-kept-is-the-type-planned-for" class="pd-paragraph pa-summary pa-margin">Kept is the type planned for all four. With Kept on a Book, its bookmark survives a refresh; with Kept on a Note, the note does. It needs nothing new, since <a href="/inexplicable-phenomena/chemistry/#state-shared-across-a-page-is-an-atom-made-once" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">an atom's fields survive</span></a> by the same means and each of these is <a href="/inexplicable-phenomena/chemistry/#an-atom-keeps-only-strings-numbers-booleans-and-null" class="sc-eCAoTo pa-reference pd-container"><span class="pd-word pa-reference">something an atom can keep</span></a>.<span class="pd-word pd-interactives pd-paragraph-interactives"></span><span class="pd-summary"><span class="pd-summary-words">One word covers it: kept. With Kept on it, a book, a note or an option survives a refresh.</span></span></div></div><div class="pd-section"><a href="#the-names" class="sc-jSFhYz sc-gKzYWW pa-reference pa-self-reference pd-container"><div id="the-names" class="pd-sentence pd-heading pa-referent pa-reference pa-self-reference pa-margin">The Names<span class="pd-word pd-interactives pd-heading-interactives"></span></div></a><div id="books--names" class="pd-letter pd-figure pd-drawing pd-abstraction pa-referent pa-margin"><section class="pd-plate" data-drawing="Names" style="--columns: 69;"><p class="pd-head"><span class="pd-on">[ Names ]</span></p><pre class="pd-art">  <span class="pd-c">named</span> <span class="pd-c">for</span> <span class="pd-c">what</span> <span class="pd-c">it</span> <span class="pd-c">is,</span> <span class="pd-c">in</span> <span class="pd-c">a</span> <span class="pd-c">word</span> <span class="pd-c">anyone</span> <span class="pd-c">uses</span>              
                                                                      
   <span class="pd-c">viewer</span>         <a class="pd-n pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-listings" target="_blank" rel="noopener">Illustrator</a>        <span class="pd-c">whatever</span> <span class="pd-c">illustrates</span> <span class="pd-c">a</span> <span class="pd-c">point</span>     
   <span class="pd-c">sidebar</span>        <a class="pd-n pd-tm" href="/inexplicable-phenomena/public-reference-manual/#on-content-catalogues" target="_blank" rel="noopener" title="A content catalogue is an annotation on a table of contents.">Content Catalogue</a>  <span class="pd-c">a</span> <span class="pd-c">table</span> <span class="pd-c">of</span> <span class="pd-c">contents,</span> <span class="pd-c">not</span> <span class="pd-c">a</span> <span class="pd-c">place</span> 
@@ -905,7 +909,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
         },
         {
             "label": "The narrow devices",
-            "note": "At medium widths the Illustrator is below the Page; on a phone room is left for the margin and the Navigator's tree is put away."
+            "note": "At medium widths the Illustrator is below the Page. On a phone, one column between equal margins, the Page and then the Illustrator, with no interactives and every touch left to the phone; the Navigator is put away."
         }
     ]
 }
@@ -959,6 +963,15 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
             listen(target, kind, run, options) {
                 target.addEventListener(kind, run, options);
                 taken.push(() => target.removeEventListener(kind, run, options));
+            },
+            move(element, where, reference) {
+                const parent = element.parentNode;
+                const next = element.nextSibling;
+                reference[where](element);
+                taken.push(() => parent.insertBefore(element, next));
+            },
+            undo(run) {
+                taken.push(run);
             },
             withdraw() {
                 while (taken.length > 0) taken.pop()();
@@ -1065,17 +1078,17 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
 {
     "label": "The Three Regions",
     "state": "in",
-    "note": "The regions figure responds to a press as the library's does.",
-    "implementation": "Built: the Wireframe figure, its devices and regions pressed through its own state (Public Reference Manual / On Wireframes).",
+    "note": "Clicking a region of the figure shows its caption, as in the library.",
+    "implementation": "Built: the Wireframe figure, its devices and regions chosen through its own state (Public Reference Manual / On Wireframes).",
     "data": {
         "title": "The Three Regions",
         "devices": {
             "desktop": {
-                "caption": "A desktop: three columns, laid out by the Book. Press a region.",
+                "caption": "A desktop: three columns, laid out by the Book.",
                 "ratio": 1.75
             },
             "phone": {
-                "caption": "A phone: one column, the Page and then the Illustrator, as it is today; the phone is still to be designed.",
+                "caption": "A phone: one column, the Page and then the Illustrator; the Navigator is put away.",
                 "ratio": 0.5
             }
         },
@@ -1085,7 +1098,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
                 "kind": "navigator",
                 "lines": 7,
                 "says": "The Navigator: the book's parts and chapters, and where the reader is among them.",
-                "boxes": {"desktop":[3,5,17,90],"phone":[5,4,90,12]}
+                "boxes": {"desktop":[3,5,17,90]}
             },
             {
                 "name": "Page",
@@ -1093,7 +1106,7 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
                 "lines": 14,
                 "covered": true,
                 "says": "The Page: the chapter, read as a document, with nothing of the interface in it.",
-                "boxes": {"desktop":[22,5,44,90],"phone":[5,18,90,48]}
+                "boxes": {"desktop":[22,5,44,90],"phone":[5,4,90,60]}
             },
             {
                 "name": "Illustrator",
@@ -1104,7 +1117,8 @@ html.pa-previewing .pd-stage-bar, html.pa-previewing .pd-adjust { visibility: hi
                     3,
                     3
                 ],
-                "says": "The Illustrator slides over the Page, as its arrow does. A second press brings the Page back.",
+                "says": "The Illustrator slides over the Page, as its arrow does, and clicking the region again brings the Page back.",
+                "on a phone": "The Illustrator: what the chapter illustrates, beneath the Page.",
                 "boxes": {"desktop":[68,5,29,90],"phone":[5,68,90,28],"desktop slid":[22,5,75,90]}
             }
         ]
@@ -1119,15 +1133,22 @@ design.feature('regions', ({ chapter, data }, say) => {
     const caption = figure.querySelector('.pd-caption');
     const devices = [...figure.querySelectorAll('.pd-device')];
     const regions = [...figure.querySelectorAll('.pd-region')];
-    const wire = { device: 'desktop', chosen: '', slid: false };
+    const wire = { device: matchMedia('(max-width: 40rem)').matches ? 'phone' : 'desktop', chosen: '', slid: false };
     say.text(caption, '');
-    const captions = [...Object.entries(data.devices).map(([name, device]) => [name, device.caption]), ...data.regions.map(region => [region.name, region.says])].map(([name, says]) => [name, say.insert(design.make('span', '', says), 'append', caption)]);
+    const captions = [...Object.entries(data.devices).map(([name, device]) => [name, device.caption]), ...data.regions.flatMap(region => [[region.name, region.says], ...(region['on a phone'] === undefined ? [] : [[`${region.name} on a phone`, region['on a phone']]])])].map(([name, says]) => [name, say.insert(design.make('span', '', says), 'append', caption)]);
+    const shown = () => {
+        if (wire.chosen === '') return wire.device;
+        const here = `${wire.chosen} on a ${wire.device}`;
+        return captions.some(([name]) => name === here) ? here : wire.chosen;
+    };
     const draw = () => {
         say.style(frame, '--ratio', String(data.devices[wire.device].ratio));
         for (const button of devices) say.attribute(button, 'aria-pressed', String(button.getAttribute('aria-label') === wire.device));
         data.regions.forEach((region, index) => {
             const button = regions[index];
             const box = (wire.slid ? region.boxes[`${wire.device} slid`] : undefined) ?? region.boxes[wire.device];
+            say.style(button, 'display', box === undefined ? 'none' : '');
+            if (box === undefined) return;
             say.style(button, 'left', `${box[0]}%`);
             say.style(button, 'top', `${box[1]}%`);
             say.style(button, 'width', `${box[2]}%`);
@@ -1135,7 +1156,8 @@ design.feature('regions', ({ chapter, data }, say) => {
             say.attribute(button, 'aria-pressed', String(region.name === wire.chosen));
             say.toggle(button, 'pd-covered', wire.slid && region.covered === true);
         });
-        for (const [name, said] of captions) said.setAttribute('aria-hidden', String(name !== (wire.chosen || wire.device)));
+        const now = shown();
+        for (const [name, said] of captions) said.setAttribute('aria-hidden', String(name !== now));
         say.attribute(figure, 'data-state', wire.chosen || wire.device);
         say.attribute(figure, 'data-slid', String(wire.slid));
         figure.dispatchEvent(new CustomEvent('design-drawn'));
@@ -1147,6 +1169,12 @@ design.feature('regions', ({ chapter, data }, say) => {
             wire.slid = false;
             draw();
         });
+    say.listen(matchMedia('(max-width: 40rem)'), 'change', event => {
+        wire.device = event.matches ? 'phone' : 'desktop';
+        wire.chosen = '';
+        wire.slid = false;
+        draw();
+    });
     regions.forEach((button, index) => say.listen(button, 'click', () => {
         const region = data.regions[index];
         const slides = region.boxes[`${wire.device} slid`] !== undefined;
@@ -1273,7 +1301,8 @@ design.feature('reading', ({ chapter, data }, say) => {
         state.kept = { [figure]: [['bookmark', '']], [paragraph]: [['highlight', '0 52']] };
         state.steps = [state.kept];
     }
-    const of = place => state.kept[place] ?? [];
+    const phone = matchMedia('(max-width: 40rem)');
+    const of = place => phone.matches ? [] : state.kept[place] ?? [];
     const content = (place, kind) => of(place).find(([one]) => one === kind)?.[1];
     const keep = kept => {
         if (same(kept, state.kept)) return;
@@ -1764,7 +1793,7 @@ design.feature('reading', ({ chapter, data }, say) => {
     const within = (event, margin) => { const { left, right } = margin.element.getBoundingClientRect(); return event.clientX >= left && event.clientX <= right; };
     const letterAt = (event, margin) => { const caret = document.caretRangeFromPoint(event.clientX, event.clientY); return caret === null ? undefined : offsetOf(margin.element, caret.startContainer, caret.startOffset); };
     const focusOn = event => {
-        if (!state.focus || state.plain) return;
+        if (!state.focus || state.plain || event.pointerType === 'touch') return;
         const margin = marginOf(event.target);
         const at = margin?.kind === 'paragraph' && within(event, margin) ? letterAt(event, margin) : undefined;
         if (at === undefined) { light('pa-unfocused', []); return; }
@@ -1788,10 +1817,12 @@ design.feature('reading', ({ chapter, data }, say) => {
     let timer;
     let from;
     let quiet = false;
+    let touched = false;
     say.listen(document, 'pointerdown', event => {
         clearTimeout(timer);
         quiet = false;
-        if (state.plain || event.button !== 0 || !event.isPrimary || event.target.closest('button, textarea') !== null) return;
+        touched = event.pointerType === 'touch';
+        if (touched || state.plain || event.button !== 0 || !event.isPrimary || event.target.closest('button, textarea') !== null) return;
         const margin = marginOf(event.target);
         if (margin?.kind !== 'paragraph' || !margin.element.matches('.pa-summary') || !within(event, margin)) return;
         from = [event.clientX, event.clientY];
@@ -1817,7 +1848,7 @@ design.feature('reading', ({ chapter, data }, say) => {
     }, true);
     say.listen(document, 'mouseup', () => {
         const selection = getSelection();
-        if (state.plain || selection.isCollapsed || selection.rangeCount === 0) return;
+        if (touched || state.plain || selection.isCollapsed || selection.rangeCount === 0) return;
         const range = selection.getRangeAt(0);
         const margin = marginOf(range.startContainer);
         if (margin?.kind !== 'paragraph' || margin !== marginOf(range.endContainer)) return;
@@ -1860,6 +1891,7 @@ design.feature('reading', ({ chapter, data }, say) => {
         arrange(state.split);
         render(false);
     });
+    say.listen(phone, 'change', () => render(false));
 
     const render = (keeping = true) => {
         if (keeping) save();
@@ -1906,8 +1938,8 @@ body:is([data-legend="changing"], [data-legend="lit"]) .pd-wireframe .pd-reset:n
 {
     "label": "Descriptions",
     "state": "trial",
-    "implementation": "Each passage is writing in the chapter, one for each device and region, placed beneath the Wireframe; the Wireframe's press state selects the current one, and a Format on each passage marks it, as a Margin marks its writing.",
-    "note": "Where the words about a pressed region go.",
+    "implementation": "Each passage is writing in the chapter, one for each device and region, placed beneath the Wireframe; the Wireframe's state selects the current one, and a Format on each passage marks it, as a Margin marks its writing.",
+    "note": "Where the words about the chosen region go.",
     "choices": [
         {
             "id": "inside",
@@ -1917,12 +1949,12 @@ body:is([data-legend="changing"], [data-legend="lit"]) .pd-wireframe .pd-reset:n
         {
             "id": "changing",
             "label": "Below it, one at a time",
-            "says": "The words under the figure change with every press."
+            "says": "Clicking a region changes the words under the figure."
         },
         {
             "id": "lit",
             "label": "Below it, all at once",
-            "says": "Every description stays, and the one you pressed is marked."
+            "says": "Every description stays, and the chosen region's is marked."
         }
     ],
     "details": [
@@ -1951,7 +1983,7 @@ body:is([data-legend="changing"], [data-legend="lit"]) .pd-wireframe .pd-reset:n
         },
         {
             "id": "accent",
-            "label": "The one you pressed is",
+            "label": "The chosen one is",
             "value": "underline",
             "with": [
                 "lit"
@@ -1974,7 +2006,7 @@ body:is([data-legend="changing"], [data-legend="lit"]) .pd-wireframe .pd-reset:n
     ]
 }
 </script>
-<template data-feature="descriptions"><div class="pd-paragraph pd-legends"><span class="pd-legend-marker"></span><span class="pd-legend" data-state="desktop">On a desktop the Book lays out three columns, the Navigator, the Page and the Illustrator.<span class="pd-press"> Press a region to read about it.</span> </span><span class="pd-legend" data-state="Navigator">The Navigator, at the left, shows the book's table of contents where a reader can use it: its parts and chapters, and where the reader is among them. </span><span class="pd-legend" data-state="Page">The Page, in the middle, shows the open chapter, read as a document with nothing of the interface in it and scrolled rather than turned. </span><span class="pd-legend" data-state="Illustrator">The Illustrator, at the right, shows the chapter's illustrations; a press slides it over the Page, as its arrow does, and another brings the Page back. </span><span class="pd-legend" data-state="phone">On a phone the regions are in one column, the Page and then the Illustrator, as it is today; the phone is still to be designed.</span></div></template>
+<template data-feature="descriptions"><div class="pd-paragraph pd-legends"><span class="pd-legend-marker"></span><span class="pd-legend" data-state="desktop">On a desktop the Book lays out three columns, the Navigator, the Page and the Illustrator.<span class="pd-press"> Clicking a region shows the words about it.</span> </span><span class="pd-legend" data-state="Navigator">The Navigator, at the left, shows the book's table of contents where a reader can use it: its parts and chapters, and where the reader is among them. </span><span class="pd-legend" data-state="Page">The Page, in the middle, shows the open chapter, read as a document with nothing of the interface in it and scrolled rather than turned. </span><span class="pd-legend" data-state="Illustrator">The Illustrator, at the right, shows the chapter's illustrations; clicking it slides it over the Page, as its arrow does, and clicking it again brings the Page back. </span><span class="pd-legend" data-state="phone">On a phone the regions are in one column, the Page and then the Illustrator, as it is today; the phone is still to be designed.</span></div></template>
 <script data-feature="descriptions">
 design.feature('descriptions', ({ chapter, template }, say, choice, state) => {
     const figure = chapter.querySelector('.pd-wireframe');
@@ -2144,17 +2176,17 @@ body[data-define="below"] .pd-prose a.pd-meant-below { text-decoration: underlin
     "label": "Definitions",
     "state": "trial",
     "implementation": "A Glossary chapter of definitions, each a Referent; a term in the text is a Means into it, so the binder fails on a term with none and on a misquoted definition. Shown in place or beneath by an Interaction on the paragraph, as the Summary Interaction shows a summary. Below a figure: one writing beneath the Drawing contains the meaning of every name in its Abstraction, all laid out in one place, and the Drawing's hover state selects the one shown, so the length of the page is constant.",
-    "note": "What a press on a term like Cover does.",
+    "note": "What clicking a term like Cover does.",
     "choices": [
         {
             "id": "goes",
-            "label": "You go to its chapter",
-            "says": "A press leaves this page, as today."
+            "label": "The page turns to its chapter",
+            "says": "Clicking the term leaves this page, as today."
         },
         {
             "id": "place",
             "label": "Its meaning takes the paragraph’s place",
-            "says": "Press the word. Press ◁ or Escape to go back."
+            "says": "Clicking the word shows its meaning. Clicking ◁ or the Escape key brings the paragraph back."
         },
         {
             "id": "beneath",
@@ -2202,7 +2234,7 @@ body[data-define="below"] .pd-prose a.pd-meant-below { text-decoration: underlin
         ],
         "Margin": [
             "Margin",
-            "The space beside a writing where its note is kept: a square to press, and the note beneath it."
+            "The space beside a writing where its note is kept: a square that opens the note, and the note beneath it."
         ],
         "Listing": [
             "Listing",
@@ -2344,6 +2376,314 @@ design.feature('definitions', ({ chapter, data }, say, choice) => {
     return term.closest('.pd-prose');
 });
 </script>
+<script data-part="sections">
+(() => {
+    const named = section => {
+        const heading = section.querySelector(':scope > a .pd-heading, :scope > .pd-heading');
+        if (heading === null) return '';
+        const plain = heading.cloneNode(true);
+        for (const one of plain.querySelectorAll('.pd-interactives, .pd-tip, .pd-toggle, button, textarea')) one.remove();
+        return plain.textContent.trim();
+    };
+    const beneath = element => [...element.children].flatMap(child => child.matches('.pd-section') ? [child] : child.matches('.pd-figure, .pd-paragraph, .pd-slide') ? [] : beneath(child));
+    design.sections = {
+        current: null,
+        named,
+        tree(root) {
+            return beneath(root).map(section => ({ section, name: named(section), sections: this.tree(section) }));
+        },
+        place(section) {
+            return section.dataset.place ?? section.querySelector(':scope > a[href^="#"]:has(.pd-heading)')?.getAttribute('href').slice(1) ?? '';
+        },
+        find(place) {
+            if (place === '') return null;
+            return document.querySelector(`[data-place="${CSS.escape(place)}"]`) ?? document.getElementById(place)?.closest('.pd-section') ?? null;
+        },
+        go(section, record = true) {
+            const asked = new CustomEvent('design-section', { detail: { section }, cancelable: true });
+            if (document.dispatchEvent(asked)) scrollTo({ top: section.matches('.pd-chapter') ? 0 : scrollY + section.getBoundingClientRect().top - 96, behavior: 'smooth' });
+            const shown = asked.detail.section;
+            this.show(shown);
+            if (!record) return;
+            const place = this.place(shown);
+            const hash = place === '' ? '' : `#${place}`;
+            if (location.hash !== hash) history.pushState({ place }, '', `${location.href.split('#')[0]}${hash}`);
+        },
+        show(section) {
+            if (this.current === section) return;
+            this.current = section;
+            document.dispatchEvent(new CustomEvent('design-section-shown', { detail: { section } }));
+        },
+    };
+    addEventListener('popstate', () => {
+        const all = design.sections;
+        const chapter = document.getElementById(design.chapter)?.closest('.pd-chapter');
+        const section = all.find(decodeURIComponent(location.hash.slice(1))) ?? all.home ?? chapter;
+        if (section) all.go(section, false);
+    });
+})();
+</script>
+<style data-feature="navigation">
+.pd-book nav a.pd-canonical-interactive.pa-here, .pd-book nav a.pd-canonical-interactive.pa-here:hover { color: oklch(from #81d8d0 .58 max(c, .085) h) !important; }
+.pd-book nav a.pd-canonical-interactive.pa-here::before { background: color-mix(in srgb, #81d8d0 45%, transparent); }
+.pd-book nav .pd-chapter-sections[hidden], .pd-book nav .pd-turn[hidden] { display: none !important; }
+.pd-book nav .pd-chapter-turn, .pd-book nav .pd-chapter-part { cursor: pointer; }
+.pd-book.pa-editing nav .pd-catalogue-head.pd-sections-head { margin: 8px -12px 0 -24px; box-shadow: inset 0 1px 0 rgb(241 241 241), inset 0 -1px 0 rgb(241 241 241); }
+.pd-book nav .pd-sections-head .pd-turns { display: flex; gap: 6px; margin-inline-start: auto; letter-spacing: 0; }
+.pd-book nav .pd-sections-head .pd-turn { font-size: 11px; text-decoration: none; color: color-mix(in srgb, color-mix(in oklch, rgb(48, 48, 48) 93%, rgb(129, 216, 208)) 60%, rgb(255, 255, 255)); }
+.pd-book nav .pd-sections-head .pd-turn:hover { color: color-mix(in oklch, rgb(48, 48, 48) 93%, rgb(129, 216, 208)); }
+.pd-book nav[data-shut] :is(.pd-parts, .pd-catalogue-head) > .pd-label { cursor: pointer; }
+.pd-book nav[data-shut~="annotations"] .pd-annotation-catalogue > :not(.pd-catalogue-head) { display: none !important; }
+.pd-book.pa-editing nav[data-shut~="annotations"] > .pd-container:has(> .pd-annotation-catalogue:not(:empty)) { grid-template-rows: auto minmax(0, 1fr) 9px auto !important; }
+.pd-book.pa-editing nav[data-shut~="annotations"] > .pd-container[data-swapped]:has(> .pd-annotation-catalogue:not(:empty)) { grid-template-rows: auto 9px auto minmax(0, 1fr) !important; }
+</style>
+<script type="application/json" data-feature="navigation">
+{
+    "label": "The chapter's sections in the Navigator",
+    "state": "trial",
+    "shown": "part",
+    "implementation": "Planned: the Navigator shows a second Content Catalogue, the Sections of the open Chapter with the Chapter's appended files beneath them. It stands in place of the book's, or as a third part of the Navigator between its Contents and its Annotations.",
+    "note": "The open chapter is marked in the Contents, and the Navigator lists its sections and its files.",
+    "choices": [
+        {
+            "id": "no",
+            "label": "No",
+            "says": "The Contents list the book's chapters, as today."
+        },
+        {
+            "id": "yes",
+            "label": "In the Contents",
+            "says": "The square of the open chapter is on, in Tiffany. Clicking that chapter lists its sections in the Contents, in place of the book's chapters, with the chapter's files beneath them."
+        },
+        {
+            "id": "part",
+            "label": "A part of its own",
+            "says": "The Navigator has three parts: the Contents, the Sections and the Annotations. The Sections list the open chapter's sections under the book's chapters, with the chapter's files beneath them. Clicking a part's name closes that part or opens it."
+        }
+    ],
+    "data": {
+        "sections": "Sections",
+        "files": {
+            "name": "This",
+            "list": [
+                {
+                    "name": "design.html",
+                    "path": "/inexplicable-phenomena/design/1.1-books~design.html?device=desktop",
+                    "says": "The design of this chapter's page on a desktop, a tablet and a phone."
+                },
+                {
+                    "name": "content.html",
+                    "path": "/inexplicable-phenomena/design/1.1-books~content.html?device=desktop",
+                    "says": "The design of this chapter's content: its sections, each with its figure."
+                },
+                {
+                    "name": "interactives.html",
+                    "path": "/inexplicable-phenomena/design/1.1-books~interactives.html",
+                    "says": "The set of interactives: every icon, its states and its color."
+                },
+                {
+                    "name": "abstraction.txt",
+                    "path": "/inexplicable-phenomena/design/1.1-books~abstraction.txt",
+                    "says": "Every abstraction of this chapter, as text."
+                },
+                {
+                    "name": "regions.json",
+                    "path": "/inexplicable-phenomena/design/1.1-books~regions.json",
+                    "says": "The three regions of the layout, for each device."
+                },
+                {
+                    "name": "model.json",
+                    "path": "/inexplicable-phenomena/design/1.1-books~model.json",
+                    "says": "The classes of the codebase, captured from the code."
+                },
+                {
+                    "name": "design.ts",
+                    "path": "/inexplicable-phenomena/design/1.1-books~design.ts",
+                    "says": "The planned classes, declared."
+                }
+            ]
+        }
+    }
+}
+</script>
+<script data-feature="navigation">
+design.feature('navigation', ({ chapter, data }, say, choice) => {
+    const { make, sections } = design;
+    const navigator = document.querySelector('.pd-book > nav');
+    const contents = navigator?.querySelector('.pa-table-of-contents');
+    const head = navigator?.querySelector('.pd-parts');
+    const row = [...(contents?.querySelectorAll('.pd-section > .pd-container') ?? [])].find(one => one.querySelector('a.pa-reference')?.getAttribute('href')?.endsWith(`#${design.chapter}`));
+    const heading = contents?.querySelector('.pd-section > a:first-child:not(:has(.pd-fold))');
+    const folded = contents?.querySelector('.pd-section > a:first-child:has(.pd-fold)');
+    const label = head?.querySelector('.pd-label');
+    const turns = head?.querySelector('.pd-turns');
+    if (!row || !heading || !label || !turns) return;
+    const kept = `${design.name} navigation`;
+    let inside = localStorage.getItem(kept) === 'chapter';
+    let open = false;
+    const was = label.textContent;
+    say.text(label, was);
+    say.toggle(row.querySelector('a.pd-canonical-interactive'), 'pa-here', true);
+    const list = say.insert(make('div', 'pa-table-of-contents pd-chapter-sections'), 'after', contents);
+    const inset = parseFloat(getComputedStyle(row).paddingInlineStart) || 0;
+    const apart = choice === 'part';
+    const parts = `${design.name} parts shut`;
+    const shut = new Set(apart ? JSON.parse(localStorage.getItem(parts) ?? '[]') : []);
+    const named = make('span', 'pd-catalogue-head pd-sections-head');
+    const stepping = make('span', 'pd-turns');
+    named.append(make('span', 'pd-word pd-label', data.sections.toLowerCase()), stepping);
+    if (apart) {
+        say.insert(named, 'before', list);
+        say.attribute(navigator, 'data-shut', [...shut].join(' '));
+    }
+
+    const pressed = (element, press) => element.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        press();
+    });
+    const line = (name, depth, here, press, link) => {
+        const made = row.cloneNode(true);
+        for (const one of made.querySelectorAll('[id]')) one.removeAttribute('id');
+        const mark = made.querySelector('a.pd-canonical-interactive');
+        const reference = made.querySelector('a.pa-reference');
+        made.querySelector('.pa-content').textContent = name;
+        made.querySelector('.pd-paragraph').classList.toggle('pa-open', here);
+        mark.classList.toggle('pa-here', here);
+        if (depth > 0) made.style.paddingInlineStart = `${inset + depth * 14}px`;
+        for (const one of [mark, reference]) {
+            one.setAttribute('href', link ?? '#');
+            if (press !== undefined) pressed(one, press);
+        }
+        return made;
+    };
+    const titled = (name, press, source = heading) => {
+        const copy = source.cloneNode(true);
+        const made = make('div', 'pa-reference pd-container pd-chapter-part');
+        made.append(...copy.childNodes);
+        for (const one of [made, ...made.querySelectorAll('*')]) {
+            one.removeAttribute('id');
+            one.classList.remove('pa-self-reference');
+        }
+        const words = made.querySelector('.pa-content') ?? made.querySelector('.pd-heading');
+        const text = [...words.childNodes].find(node => node.nodeType === 3 && node.textContent.trim() !== '');
+        if (text === undefined) words.prepend(name);
+        else text.textContent = name;
+        pressed(made, press);
+        return made;
+    };
+    const series = () => design.series?.() ?? [{ name: data.sections, root: chapter, shown: true, lead: true }];
+    const flat = tree => tree.flatMap(one => [one, ...flat(one.sections)]);
+    const within = (one, section) => one.section === section || one.sections.some(inner => within(inner, section));
+    const places = () => series().filter(one => one.shown).flatMap(one => [...(one.lead ? [{ section: chapter, name: design.title, sections: [] }] : []), ...flat(sections.tree(one.root))]);
+    const rows = (tree, depth, into) => {
+        for (const one of tree) {
+            into.append(line(one.name, depth, one.section === sections.current, () => sections.go(one.section)));
+            if (one.sections.length > 0 && within(one, sections.current)) rows(one.sections, depth + 1, into);
+        }
+    };
+    const step = by => {
+        const all = places();
+        const at = all.findIndex(one => one.section === sections.current);
+        const next = all[Math.max(0, Math.min(all.length - 1, at + by))];
+        if (next !== undefined && next.section !== sections.current) sections.go(next.section);
+    };
+    const theirs = [...turns.children];
+    const mine = [['◁', 'The section before', () => step(-1)], ...(apart ? [] : [['☐', 'The contents', () => enter(false)]]), ['▷', 'The next section', () => step(1)]].map(([glyph, says, press]) => {
+        const made = make('a', 'pd-word pd-turn pd-chapter-turn', glyph);
+        made.setAttribute('href', '#');
+        made.title = says;
+        pressed(made, press);
+        return say.insert(made, 'append', apart ? stepping : turns);
+    });
+    const draw = () => {
+        const swapped = inside && !apart;
+        const listed = apart ? !shut.has('sections') : inside;
+        say.style(contents, 'display', (apart ? shut.has('contents') : inside) ? 'none' : '');
+        for (const one of theirs) say.style(one, 'display', swapped ? 'none' : '');
+        for (const one of mine) one.hidden = !(apart || inside);
+        list.hidden = !listed;
+        label.textContent = swapped ? design.title : was;
+        list.replaceChildren();
+        if (!listed) return;
+        const all = series();
+        const alone = apart && all.length === 1;
+        for (const one of all) {
+            const part = make('div', 'pd-section');
+            part.append(titled(alone ? design.title : one.name, () => alone ? sections.go(chapter) : one.shown ? undefined : one.press?.()));
+            if (one.shown) {
+                if (one.lead && !alone) part.append(line(design.title, 0, sections.current === chapter || sections.current === null, () => sections.go(chapter)));
+                rows(sections.tree(one.root), 0, part);
+            }
+            list.append(part);
+        }
+        const files = make('div', 'pd-section');
+        const fold = titled(data.files.name, () => {
+            open = !open;
+            draw();
+        }, folded ?? heading);
+        fold.querySelector('.pd-toggle')?.setAttribute('aria-expanded', String(open));
+        files.append(fold);
+        for (const file of data.files.list) {
+            const here = location.pathname.endsWith(`~${file.name}`) || location.pathname.endsWith(`/${file.name}`);
+            const made = line(file.name, 0, here, here ? () => undefined : undefined, file.path);
+            made.title = file.says;
+            files.append(made);
+        }
+        list.append(files);
+    };
+    const enter = on => {
+        inside = on;
+        localStorage.setItem(kept, on ? 'chapter' : 'contents');
+        draw();
+    };
+    let waiting = false;
+    const track = () => {
+        waiting = false;
+        const shown = series().filter(one => one.shown && !one.root.matches('.pa-collapsed'));
+        if (shown.length === 0) return;
+        const all = shown.flatMap(one => flat(sections.tree(one.root)));
+        const passed = all.filter(one => one.section.getBoundingClientRect().top <= 160);
+        sections.show(passed.length > 0 ? passed[passed.length - 1].section : shown[0].lead ? chapter : all[0]?.section ?? chapter);
+    };
+    const partOf = label => label.closest('.pd-sections-head') !== null ? 'sections' : label.closest('.pd-annotation-catalogue') !== null ? 'annotations' : 'contents';
+    const turn = part => {
+        if (shut.has(part)) shut.delete(part);
+        else shut.add(part);
+        localStorage.setItem(parts, JSON.stringify([...shut]));
+        navigator.setAttribute('data-shut', [...shut].join(' '));
+        draw();
+    };
+    if (apart) {
+        say.listen(navigator, 'click', event => {
+            const chosen = event.target.closest?.('.pd-parts > .pd-label, .pd-catalogue-head > .pd-label') ?? null;
+            if (chosen !== null) turn(partOf(chosen));
+        });
+        say.listen(navigator, 'mouseover', event => {
+            const over = event.target.closest?.('.pd-parts > .pd-label, .pd-catalogue-head > .pd-label') ?? null;
+            if (over !== null) over.title = `${shut.has(partOf(over)) ? 'Open' : 'Close'} the ${partOf(over)}`;
+        });
+    }
+    say.listen(row.querySelector('a.pa-reference'), 'click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!apart) enter(true);
+        else if (shut.has('sections')) turn('sections');
+    }, true);
+    say.listen(document, 'design-section-shown', draw);
+    say.listen(document, 'design-series', () => {
+        track();
+        draw();
+    });
+    say.listen(window, 'scroll', () => {
+        if (waiting) return;
+        waiting = true;
+        requestAnimationFrame(track);
+    }, { passive: true });
+    track();
+    draw();
+});
+</script>
 <script data-part="stage">
 (() => {
     const { name, title, features, make } = design;
@@ -2353,6 +2693,7 @@ design.feature('definitions', ({ chapter, data }, say, choice) => {
     const answers = `${name.toLowerCase().replace(/\W+/gu, '-')}-answers`;
     const kept = () => { try { return JSON.parse(localStorage.getItem(answers) ?? '{}'); } catch { return {}; } };
     const today = Object.fromEntries(trials.flatMap(one => [[one.id, one.choices[0].id], ...one.details.map(detail => [detail.id, detail.value])]));
+    const first = { ...today, ...Object.fromEntries(trials.filter(one => one.shown !== undefined).map(one => [one.id, one.shown])) };
 
     const mount = () => {
         const chapter = document.getElementById(design.chapter)?.closest('.pd-chapter') ?? document.querySelector('.pd-chapter');
@@ -2363,7 +2704,7 @@ design.feature('definitions', ({ chapter, data }, say, choice) => {
             apply: state => {
                 for (const feature of features) {
                     const choice = state[feature.id];
-                    const said = JSON.stringify([choice, ...feature.details.map(detail => state[detail.id])]);
+                    const said = JSON.stringify([choice, ...feature.details.map(detail => state[detail.id]), ...(feature.with ?? []).map(id => state[id])]);
                     const wanted = feature.state === 'in' || choice !== today[feature.id];
                     const was = expressed.get(feature);
                     if (was !== undefined && was.said === said) continue;
@@ -2376,7 +2717,8 @@ design.feature('definitions', ({ chapter, data }, say, choice) => {
                 }
             },
             demonstrate: id => {
-                const place = features.find(one => one.id === id).demonstrate({ chapter });
+                const place = features.find(one => one.id === id).demonstrate?.({ chapter });
+                if (!place) return;
                 const { top, height } = place.getBoundingClientRect();
                 scrollTo({ top: scrollY + top - Math.max(84, (innerHeight - height) / 2 - 40), behavior: 'smooth' });
             },
@@ -2384,7 +2726,7 @@ design.feature('definitions', ({ chapter, data }, say, choice) => {
     };
 
     const panel = (page, holder) => {
-        let state = { ...today, ...kept() };
+        let state = { ...first, ...kept() };
         const shown = [];
         const show = () => { for (const one of shown) one(); };
         const choose = next => {
@@ -2450,7 +2792,7 @@ design.feature('definitions', ({ chapter, data }, say, choice) => {
         const page = mount();
         window.designPage = page;
         document.documentElement.classList.toggle('pa-in-a-phone', device === 'phone');
-        page.apply({ ...today, ...kept() });
+        page.apply({ ...first, ...kept() });
         addEventListener('keydown', event => window.parent.designPreviewKey?.(event));
         const book = [...document.querySelectorAll('a[href]')].map(one => new URL(one.href)).find(one => one.hash === `#${design.chapter}`)?.pathname;
         addEventListener('click', event => {
@@ -2471,7 +2813,9 @@ design.feature('definitions', ({ chapter, data }, say, choice) => {
     let previewing = false;
     document.documentElement.classList.add('pa-staged', `pa-${current}`);
     const bar = make('div', 'pd-stage-bar');
-    bar.append(make('span', 'pd-stage-name', `${title} Design`));
+    const staged = make('span', 'pd-stage-name', design.label === undefined ? `${title} Design` : '');
+    if (design.label !== undefined) staged.append(make('i', '', title), ` ${design.label}`);
+    bar.append(staged);
     const deviceGroup = make('span', 'pd-devices-bar');
     bar.append(deviceGroup);
     const stage = make('div', 'pd-stage');

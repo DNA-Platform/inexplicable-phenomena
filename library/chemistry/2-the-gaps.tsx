@@ -8,7 +8,7 @@ export const chapter = () => (
         <Part>The Gaps</Part>
         <Title>[[ The Gaps ]]</Title>
         <Paragraph>
-            Where $Chemistry cannot yet do what the library needs, and what the library does in its place, each a pitch to $Chemistry.
+            This part lists the cases where $Chemistry cannot yet do what the library needs, and the workaround that the library uses in each case. Each gap is a proposal for a feature of $Chemistry.
         </Paragraph>
     </Chapter>
 );

@@ -11,7 +11,7 @@ export const chapter = () => (
             [[ Synopsis ]]
         </Title>
         <Paragraph>
-            Where the library tries on a new look before wearing it. Every design starts from a book as it is, changes one thing at a time, and waits to be chosen.
+            This book contains the designs of the library. Each chapter designs one type of book, and Books designs the Book abstraction that every type shares. A design starts from a snapshot of a book as it is, and each version of the design changes one feature.
         </Paragraph>
     </Chapter>
 );

@@ -2,24 +2,24 @@ import { $cid$, $destroyed$, $phase$, $update$, $reaction$, $rendering$ } from "
 import type { $Particle } from "./particle";
 
 // ===========================================================================
-// $Reaction — chemical identity registry
+// $Reaction: chemical identity registry
 // ===========================================================================
 
 /**
- * $Reaction — the single semantic unit of reactivity for a chemical.
+ * $Reaction is the single semantic unit of reactivity for a chemical.
  *
  * Each chemical has exactly one $Reaction, created at construction, destroyed
  * when the chemical is destroyed. The reaction is the sole entry point for
  * requesting a re-render: `reaction.react()`.
  *
- * Everything that wants to cause a re-render calls `react()`:
+ * Every caller that needs a re-render calls `react()`:
  *   - View-augmented event handlers (wrapped by the framework).
  *   - The post-lifecycle view diff (when output changed).
  *   - Programmatic callers (tests, lifecycle continuations).
  *
- * react() is idempotent within a React batch tick — multiple calls collapse
- * into a single commit via React's automatic batching. No explicit dedup
- * machinery is needed.
+ * react() is idempotent within one React batch: the automatic batching of React
+ * combines several calls into a single commit. No explicit deduplication is
+ * needed.
  */
 export class $Reaction {
     private _reactions = new Map<number, $Reaction>();
@@ -36,9 +36,9 @@ export class $Reaction {
     }
 
     /**
-     * Request a re-render of the bound chemical. No-op during unmount phase,
-     * if the chemical has been destroyed, or while it draws: a draw ends with
-     * its view, and the settle pass sees whatever changed during it.
+     * Requests a re-render of the bound chemical. It does nothing during the unmount
+     * phase, if the chemical is destroyed, or while the chemical renders: a render
+     * ends with its view, and the settle pass detects any change made during it.
      */
     react(): void {
         const chemical = this._chemical;
@@ -69,10 +69,10 @@ export class $Reaction {
         return this._chemicals.get(cid);
     }
 
-    // Every chemical the registry holds that matches, asked to re-render — a
-    // no-op for each that is not mounted. A registration on a class's root
-    // scope, or on a tag, reaches by type or by everything, and this is the
-    // one place that can answer either.
+    // Requests a re-render of every chemical in the registry that matches. The request
+    // does nothing for a chemical that is not mounted. A registration on the root
+    // scope of a class applies by type, and a registration on a tag applies to every
+    // chemical. Only this registry has the chemicals for both cases.
     static redraw(match: (chemical: $Particle) => boolean): void {
         for (const chemical of this._chemicals.values())
             if (match(chemical)) chemical[$reaction$]?.react();

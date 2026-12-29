@@ -7,13 +7,13 @@ export const chapter = () => (
         <Part>On Chapters</Part>
         <Title>
             [[ On Interactions ]]
-            <Subtitle>What a Reader Adds to a Writing</Subtitle>
+            <Subtitle>Annotations Added While Reading</Subtitle>
         </Title>
         <Paragraph>
-            An Interaction is a type a reader adds to a writing by reading it: a highlight on the words a reader chose, a <Means>$[[ summary ]]( ./On Summaries )</Means> shown while a paragraph is held. Each is an annotation added through the one way in from outside, so a writing carries what its reader did as it carries what was written, and what was written never changes. A highlight is shown with the browser's own highlights, over the words and never in them.
+            An Interaction is a type that a person adds to a Writing while reading it: a highlight on selected words, or a <Means>$[[ summary ]]( ./On Summaries )</Means> shown while a person holds the pointer down on a paragraph. Each Interaction is an Annotation that is added to a Writing from outside it, so a Writing carries its Interactions in the same way that it carries the types that its author wrote, and the authored text never changes. A highlight uses the highlight feature of the browser, which draws over the text and does not change the markup.
         </Paragraph>
         <Paragraph>
-            What a reader added is stored in the browser by the Interactions atom, under the place of its <Means>$[[ Margin ]]( ./On Margins )</Means>, with every step taken, so a reader can go back through them. A note is the reader's own writing and is stored apart, by the Notes atom. Three ways of reading are shown with no annotation added: a Trace on a chapter names the ideas a reader may follow from paragraph to paragraph, the rest fading while one is followed; Focus dims a paragraph's other sentences around the one pointed at; and Lighting lights a name wherever it is while it is pointed at, in the figures and the words. Each is shown with the browser's own highlights, so the writing never changes.
+            The Interactions atom stores each Interaction in the browser, under the place of its <Means>$[[ Margin ]]( ./On Margins )</Means>, together with the history of steps, so each step can be undone. A note is text that a person writes, and the Notes atom stores it separately. Three reading aids add no Annotation. A Trace on a chapter names phrases that recur from paragraph to paragraph, and while one phrase is followed, the rest of the text fades. Focus dims the other sentences of a paragraph around the sentence under the pointer, after the pointer has rested on it. Lighting highlights every occurrence of a name, in the figures and in the text, while the pointer is on that name. Each aid uses the highlight feature of the browser, so the markup of the Writing never changes.
         </Paragraph>
         <Listing identifier="code" />
         <Listing identifier="browser-tests" />

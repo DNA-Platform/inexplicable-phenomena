@@ -8,11 +8,11 @@ export const chapter = () => (
         <Part>On Chapters</Part>
         <Title>
             [[ On Covers ]]
-            <Subtitle>Which Name Their Books</Subtitle>
+            <Subtitle>The Title, Author and Subject of a Book</Subtitle>
         </Title>
         <Specification />
         <Paragraph>
-            A Cover is the <Means>$[[ Chapter ]]( ./On Chapters )</Means> a Book opens on: its title, its author, its subject and, if it has one, a tagline of a single line. A Book whose Cover has an About is a <Means>$[[ Subject ]]( ./On Subjects )</Means>. The manual's Cover is <Mention>[[[ a face of the package's Cover ]]]</Mention>, and the Book renders it as a front, <Mention>[[[ in place of what the cover renders ]]]</Mention>. A press on the front opens the first Chapter.
+            A Cover is the <Means>$[[ Chapter ]]( ./On Chapters )</Means> that a Book opens on. It contains the title, the author and the subject of the Book, and optionally a tagline of one line. A Book whose Cover has an About is a <Means>$[[ Subject ]]( ./On Subjects )</Means>. The manual's Cover is <Mention>[[[ a face of the package's Cover ]]]</Mention>, and the Book renders it as a front, <Mention>[[[ in place of what the cover renders ]]]</Mention>. Clicking the front opens the first Chapter.
         </Paragraph>
         <Listing identifier="code" />
         <Append

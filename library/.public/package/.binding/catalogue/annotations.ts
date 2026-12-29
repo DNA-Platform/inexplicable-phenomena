@@ -2,35 +2,39 @@ import { form, literal, name, notation, shown, spelling, wellSpelt, type Form, t
 import { reads } from './reading';
 import type { Source } from './source';
 
-// THE SCANNER. One pass over the text runs the parser located, one regex, and every decision taken by
-// looking a row up in [the language](./language.ts) rather than by knowing a spelling.
+// The scanner. It makes one pass over the runs of text that the parser located, with one regex, and
+// it makes every decision by looking up a row in [the notation](./language.ts) and not by a spelling
+// written here.
 //
-// `catalogue/annotations.ts` is a PROXY NAME, flagged for Doug.
+// `catalogue/annotations.ts` is a proxy name. Doug has not approved it.
 //
-// IT READS RUNS AND NEVER A FILE. Until Sprint 90 it ran the regex over a file's whole source, so a
-// form in a comment or an import's path was catalogued as a title while the transform, which already
-// parsed, never saw it. Now [the source](./source.ts) says where writing stands and this reads only
-// there — the same runs the transform edits, so the two cannot disagree about what a file says.
+// The scanner reads runs and never a whole file. Until Sprint 90 it ran the regex over the whole
+// source of a file, so a form in a comment or in the path of an import was catalogued as a title,
+// while the transform, which already parsed the file, did not see that form. Now
+// [the source](./source.ts) locates the text, and the scanner reads only those runs. The transform
+// edits the same runs, so the two cannot disagree about the content of a file.
 //
-// AND IT IS TOTAL: every match either becomes a form, a reference, a literal, or a refusal that says
-// why, and nothing falls through. A NAME IS PARSED HERE, ONCE. Every caller holds a `Name` or a
-// `Literal` and asks it what it means.
+// The scanner is total: every match becomes a form, a reference, a literal, or a refusal with a
+// reason, and no match is dropped. A name is parsed here, once. Every caller has a `Name` or a
+// `Literal` and reads its meaning from it.
 
-// THE SPELLING IS THE LANGUAGE'S, CONSTRUCTED HERE WITH ITS OWN CURSOR — a shared global regex would
-// carry its `lastIndex` from one caller into the next.
+// The pattern comes from the notation. A new regex is constructed here with its own cursor, because a
+// shared global regex would keep its `lastIndex` from one caller to the next.
 const scanning = new RegExp(notation.source, 'gu');
 
-// PROSE IS READ AS JSX READS IT — whitespace collapsed, entities spelled — and a string as written,
-// because that is what its element will receive. The transform reads by the same rule.
+// Prose is read as JSX reads it, with whitespace collapsed and each entity replaced by its character,
+// and a string is read as written, because its element receives that text. The transform reads by the
+// same rule.
 const asWritten = (said: string): string => said;
 
-// `said` IS WHAT THE LIBRARY WAS ASKED FOR AND `words` IS WHAT THE PAGE WILL SHOW, by the language's own
-// `shown`. They are the same name unless the writer gave a paren, and nothing in the structure ever keys on
-// the words; it reads them only for the id a title whose address is its book's wears.
+// `said` is the name that the text requests from the library, and `words` is the text that the page shows,
+// computed by `shown` of the notation. The two are the same unless the author wrote a parenthesis. The
+// structure never uses `words` as a key. It reads `words` only for the id of a title whose address is the
+// address of its book.
 export type Said = { form: Form; name: Name; said: string; words: string; at: number; line: number };
 export type Referring = { name: Name; said: string; words: string; at: number; line: number };
-// A LITERAL, `![[ this ]]` or `![[ identifier.type ]]`, read in prose only: it inserts a file where it
-// stands, and a file spliced into a quoted string would have to be escaped for the quote it stands in.
+// A literal, `![[ this ]]` or `![[ identifier.type ]]`, is read in prose only. It inserts a file at its
+// position, and a file inserted into a quoted string would need escaping for the quotes of that string.
 export type Inserting = { name: Literal; said: string; at: number; to: number; line: number };
 export type Refused = { said: string; at: number; line: number; why?: string };
 
@@ -46,8 +50,8 @@ export const annotating = (source: Source): Reading => {
             const line = source.line(at);
             const read = spelling(found, run.kind === 'prose' ? reads : asWritten);
 
-            // `![[ X ]]` INSERTS A FILE, in prose, by a name of the chapter's own — and every other
-            // way of writing it is refused with the reason, so an author is told what to write.
+            // `![[ X ]]` inserts a file, in prose, by a name that belongs to the chapter. Every other
+            // form of it is refused with the reason, so that the author knows what to write.
             if (read.inserts) {
                 const named = literal(read.name);
                 const why = !read.balanced || read.brackets !== 2 ? 'a literal is written ![[ this ]] or ![[ identifier.type ]], with two brackets'
@@ -60,9 +64,9 @@ export const annotating = (source: Source): Reading => {
                 continue;
             }
 
-            // `$[[ X ]]` ONLY EVER REFERS. It allocates nothing, so there is no form to look up and no
-            // way for it to be spelled wrong but its brackets — only for it to name something the
-            // library does not hold.
+            // `$[[ X ]]` only refers. It allocates nothing, so there is no form to look up, and the only
+            // spelling error possible is in its brackets. It can still name an entry that the library
+            // does not have.
             if (read.refers) {
                 if (!wellSpelt(read)) { held.refused.push({ said: read.name, at, line, why: 'a reference is written $[[ X ]], with two brackets' }); continue; }
                 const meant = name(read.name);

@@ -8,6 +8,6 @@
                          removeEventListener('keydown', key)
                      })
 
-    no hook and no await: the bond constructor stays synchronous;
-    the keys are heard once the Book is on the page, and let go
-    when it leaves
+    no hook and no await: the bond constructor is synchronous;
+    the listener is added once the Book is on the page, and removed
+    when the Book unmounts

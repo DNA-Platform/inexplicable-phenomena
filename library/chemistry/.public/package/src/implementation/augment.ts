@@ -3,30 +3,30 @@ import { withScope, withAsker } from './scope';
 import { $original$, $assigned$, $formula$, $facades$, $isTemplate$ } from './symbols';
 import { pathOf } from './reflection';
 
-// Asked for late, so this module names no class from the abstraction layer.
+// The resolver is set later by `asking`, so this module imports no class from the abstraction layer.
 let $ask: (component: any) => any = (component) => component;
 export function asking(ask: (component: any) => any): void { $ask = ask; }
 
-// `counting` is false for the second walk of one render — the framework draws
-// the view again to see whether it changed, and a walk that is a comparison
-// rather than a drawing must not be read as another pass.
-// THE PASS IS NOT ALLOCATED UNTIL SOMETHING IS ASSIGNED. This walk runs on every
-// render of every chemical, so anything it allocates unconditionally is paid for
-// by pages that use none of this. The scratch is reused because the walk is not
-// re-entrant — nothing it calls renders — and `order` is handed away rather than
-// shared the moment there is one.
+// `counting` is false for the second walk of one render. The framework runs the
+// view again to check whether its output changed, and a walk that is a comparison
+// and not a render must not be counted as another pass.
+// The pass is not allocated until an assignment occurs. This walk runs on every
+// render of every chemical, so an unconditional allocation would cost every page,
+// including the pages that use no assignment. The scratch object is reused
+// because the walk is not re-entrant: no function that it calls renders. When
+// `order` exists, it is given to the stored pass and not shared.
 const scratch: $Pass = { total: 0, order: undefined };
 
-// WHAT ENCLOSES WHAT, in the walk that is drawing it — pushed and popped rather
-// than rebuilt, so carrying it costs no allocation per element. It exists for one
-// question, and it is the only place that question can be answered: is this thing
-// already inside the facade it declares?
+// The stack of chemicals that enclose the current element in this walk. The walk
+// pushes and pops it and does not build it again, so it costs no allocation for
+// each element. It exists to answer one question, which no other code can answer:
+// is this chemical already inside the facade that it declares?
 const standing: any[] = [];
 
 
-// `counting` is false for the second walk of one render — the framework draws
-// the view again to see whether it changed, and a walk that is a comparison
-// rather than a drawing must not be read as another pass.
+// `counting` is false for the second walk of one render. The framework runs the
+// view again to check whether its output changed, and a walk that is a comparison
+// and not a render must not be counted as another pass.
 export function augment(node: ReactNode, react: () => void, asker?: any, counting = true): ReactNode {
     let pass: $Pass | undefined;
     if (asker) { scratch.total = 0; scratch.order = undefined; pass = scratch; }
@@ -53,23 +53,24 @@ function augmentNode(node: ReactNode, react: () => void, asker?: any, pass?: $Pa
     const props = element.props;
     if (!props) return element;
 
-    // ONE LOOKUP. Three of the four things this walk decides about an element ask
-    // the same question of it, and asking once is also what makes them read as
-    // one decision rather than three passes that happen to be adjacent.
+    // One lookup. Three of the four decisions of this walk about an element need the
+    // chemical of the element. Reading it once also shows that they are one decision
+    // and not three separate passes.
     const chemical = (element.type as any)?.$chemical;
     const top = !!chemical && standing.length === 0;
 
-    // The children are walked INSIDE this element, because what encloses them is
-    // the question a facade has to answer.
+    // The children are walked while this element is on the stack, because a facade
+    // needs the chemicals that enclose them.
     if (chemical) standing.push(chemical);
     const newChildren = props.children !== undefined
         ? augmentNode(props.children, react, asker, pass)
         : undefined;
     if (chemical) standing.pop();
 
-    // NO CLOSURE PER ELEMENT. This runs on every element of every render, and a
-    // helper allocated to copy props twice a page is a helper allocated a million
-    // times a page. The cast is what a `let` loses across a loop body.
+    // No closure is created for an element. This code runs on every element of every
+    // render, so a helper that copies props would be allocated for every element,
+    // although few elements need the copy. The casts below are needed because
+    // TypeScript does not keep the narrowed type of a `let` across the loop body.
     let newProps: Record<string, any> | undefined;
 
     for (const key in props) {
@@ -85,25 +86,26 @@ function augmentNode(node: ReactNode, react: () => void, asker?: any, pass?: $Pa
         (newProps as Record<string, any>)[key] = wrapHandler(value as Function, react, asker);
     }
 
-    // WHAT A VIEW WRITES AT ITS TOP BELONGS TO THE CHEMICAL WHOSE VIEW WROTE IT.
-    // The synthesis parents a bond's children; a chemical written in a view had no
-    // parent until it said where it belonged. A topmost chemical element — one no
-    // other chemical element of this drawing encloses — that says nothing is given
-    // a default: it belongs to the writer, and the assignment threads the lineage
-    // on mount the way a written one does — the parent, and nothing else.
+    // A topmost chemical element of a view gets the chemical whose view wrote it as
+    // its parent. The synthesis sets the parent of the children of a bond. A chemical
+    // written in a view had no parent until an assignment set one. A topmost chemical
+    // element (one that no other chemical element of this render encloses) with no
+    // `on` prop gets a default assignment: its receiver is the writer, and on mount
+    // the assignment sets the parent as a written assignment does. It sets the
+    // parent and assigns no member.
     if (top && asker && !(assignment in props) && chemical[$isTemplate$]) {
         if (!newProps) newProps = { ...props };
         (newProps as Record<string, any>)[assignment] = belonging(asker);
     }
 
-    // A FACADE IS CHOSEN WHERE THE ELEMENT WAS WRITTEN, not where the instance
-    // draws itself. By the time frame() runs the asker is pinned to the instance,
-    // so a registration made on whoever wrote it could never be consulted; the
-    // walk knows the writer, so the walk asks. What it resolves rides down as
-    // `$facade` — `facade` is what the class DECLARES, `$facade` is what this
-    // scope answered.
-    // Decided once, by the outermost walk that drew it — an inner walk re-emitting
-    // the same element does not get to answer again.
+    // A facade is resolved at the place where the element was written, not where the
+    // instance renders. When frame() runs, the asker is the instance, so a
+    // registration on the chemical that wrote the element could not be found. The
+    // walk has the writer, so the walk resolves the facade. The result is passed
+    // down as the `facade` prop, which sets `$facade`: `facade` is the declaration
+    // of the class, and `$facade` is the component that this scope resolved.
+    // The outermost walk that rendered the element decides once. An inner walk that
+    // emits the same element again does not resolve again.
     if (chemical && asker && !('facade' in props)) {
         const dressed = facing(chemical, asker);
         if (dressed !== undefined) {
@@ -112,10 +114,10 @@ function augmentNode(node: ReactNode, react: () => void, asker?: any, pass?: $Pa
         }
     }
 
-    // A formula stands for something else, and this replaces it with what it
-    // symbolizes — the component only, so the text and props cross unchanged.
-    // An assignment resolved above therefore reaches whatever the formula stood
-    // for, which is the instance that actually draws.
+    // A formula element represents another component, and this code replaces the
+    // type of the element with that component. Only the type changes, so the text
+    // and the props are unchanged. An assignment resolved above therefore applies to
+    // the component that the formula represents, which is the instance that renders.
     const stands = chemical ? substitute(chemical, element, asker) : undefined;
 
     if (stands || newProps || newChildren !== props.children) {
@@ -130,18 +132,19 @@ function augmentNode(node: ReactNode, react: () => void, asker?: any, pass?: $Pa
     return element;
 }
 
-// The facade this chemical declares, resolved in the scope of whoever drew it.
-// Answers `undefined` when it declares none or when the scope had nothing to
-// say, and `null` when it is ALREADY INSIDE ONE — so an undressed chemical costs
-// one call and one WeakMap hit.
+// Returns the facade that this chemical declares, resolved in the scope of the
+// chemical that rendered it. It returns `undefined` when the chemical declares no
+// facade or when the scope has no registration for it, and `null` when the
+// chemical is already inside its facade. A chemical without a facade costs one
+// call and one WeakMap lookup.
 function facing(chemical: any, asker: any): any {
     const declared = chemical[$facades$]?.();
     if (!declared || declared.length !== 1) return undefined;
 
-    // SATISFACTION IS JUDGED ON WHAT WAS DECLARED, NEVER ON THE SUBSTITUTE. A
-    // scope may stand something else in behind the declaration, and that stand-in
-    // IS one of these by inheritance — so being already inside it satisfies the
-    // declaration, and wrapping again would draw the same surround twice.
+    // The test uses the declared facade, never the replacement. A scope can register
+    // a replacement for the declared facade, and the replacement is a subclass of the
+    // declared class. A chemical that is already inside the replacement therefore
+    // satisfies the declaration, and wrapping it again would render the same wrapper twice.
     const kind = declared[0].$chemical?.constructor;
     if (kind) for (const enclosing of standing) if (enclosing instanceof kind) return null;
 
@@ -166,8 +169,8 @@ function isEventHandlerProp(key: string): boolean {
 function wrapHandler(handler: Function, _react: () => void, asker?: any): Function {
     const wrapper = function (this: any, ...args: any[]) {
         let result: any;
-        // The handler runs with an asker, so `$(X)` resolves in the graph the
-        // handler belongs to — but not DRAWING, so it may also configure.
+        // The handler runs with an asker, so `$(X)` resolves in the graph that the
+        // handler belongs to. It does not run during a render, so it can also configure.
         withScope(() => { result = withAsker(asker, () => handler.apply(this, args)); });
         if (result instanceof Promise) {
             result.then(
@@ -182,34 +185,35 @@ function wrapHandler(handler: Function, _react: () => void, asker?: any): Functi
 }
 
 // ===========================================================================
-// Assignment — a chemical saying where the one it is drawing belongs.
+// Assignment: a chemical declares the member that a chemical in its view is assigned to.
 //
 //     <Type on={() => this.type}>Letter</Type>
 //
-// The arrow is two artefacts in one expression. Its TYPE checks that the member
-// can hold what is being assigned; its SOURCE names which member. The compiler
-// reads the first and `pathOf` reads the second, and neither alone would do:
-// a typed callback names nothing, and a string path checks nothing.
+// The arrow function has two uses in one expression. Its type checks that the
+// member can store the assigned chemical, and its source identifies the member.
+// The compiler reads the type and `pathOf` reads the source. Both are needed: a
+// typed callback identifies no member, and a string path checks no type.
 //
-// Resolved HERE because this is the one place that knows whose view wrote it —
-// `asker` is that chemical, and it is the `this` the arrow closed over. The
-// instance does not exist yet, so the resolution is handed onward and the child
-// completes it when it mounts.
+// The assignment is resolved here because only this walk has the chemical whose
+// view wrote the element: `asker` is that chemical, and it is the `this` that
+// the arrow function closed over. The instance does not exist yet, so the
+// resolved assignment is passed on as a prop and the child completes it on mount.
 // ===========================================================================
 
 const assignment = 'on';
 
-// ONE THING CAN BELONG IN MORE THAN ONE PLACE, so an assignment is one arrow or
-// a list of them: `on={[() => this.form.fields, () => this.audit.watched]}`. Each
-// is read and checked exactly as a single one is, and the same instance lands in
-// every member named — which is the point, because they are then all holding the
-// one thing rather than copies of it.
-// RESOLVED ONCE PER ASKER AND PER SOURCE. A view builds a fresh arrow on every
-// render, so without this the walk re-reads source that cannot have changed —
-// a toString and two regexes per element per pass, which the bench measured at
-// thirteen times the cost of an element with nothing to do. The source is the
-// key because it is exactly what the resolution depends on: the same reading, in
-// the same scope, resolves the same way.
+// One chemical can be assigned to more than one member, so an assignment is one
+// arrow function or a list of them: `on={[() => this.form.fields, () => this.audit.watched]}`.
+// Each arrow function is read and checked as a single one is, and the same
+// instance is assigned to every member. The members then all refer to one
+// instance and not to copies.
+// An assignment is resolved once for each asker and each source text. A view
+// creates a new arrow function on every render, so without this cache the walk
+// would read again a source that cannot have changed: a toString and two regexes
+// for each element in each pass, which the benchmark measured at thirteen times
+// the cost of an element with no work. The source text is the key because the
+// resolution depends on exactly that: the same source in the same scope resolves
+// in the same way.
 const resolutions = new WeakMap<object, Map<string, Function>>();
 
 function resolve(written: unknown, asker: any, element: ReactElement<any>, pass?: $Pass): unknown {
@@ -238,9 +242,8 @@ function resolve(written: unknown, asker: any, element: ReactElement<any>, pass?
         return already;
     }
 
-    // ONLY A CHEMICAL HAS SOMETHING TO ASSIGN. A tag draws and is gone; there is
-    // no instance for a member to hold, and quietly holding nothing is worse
-    // than saying so.
+    // Only a chemical can be assigned. A tag renders and has no instance that a
+    // member could store, and an error is better than a member that is silently empty.
     const type = element.type as any;
     if (typeof type !== 'function' || !type.$chemical)
         throw new Error(
@@ -277,21 +280,21 @@ function resolve(written: unknown, asker: any, element: ReactElement<any>, pass?
 }
 
 // ===========================================================================
-// The two mistakes a walk can see, and it says both rather than letting either
-// pass quietly. Both are read off what a view DREW, compared with what the same
-// view drew last time — no state is kept on anybody's chemical.
+// The two mistakes that a walk can detect. It throws for both and never ignores
+// one. Both are found by comparing the output of a view with the last output of
+// the same view, and no state is stored on a chemical.
 // ===========================================================================
 
 type $Pass = { total: number; order?: Map<string, string[]> };
 
 const passes = new WeakMap<object, $Pass & { run: number; fed: boolean }>();
 
-// A DRAWING THAT FOLLOWED AN ASSIGNMENT is the only kind that can be a runaway.
-// One that grew because somebody pressed something did not feed itself, and must
-// not be counted against the run.
-// One default assignment per writer, resolved once. It names the writer as the
-// receiver and holds NO member: the parent is threaded where the chemical says
-// it belongs, and a parent is a fact about the tree, not a write a view wakes for.
+// Only a render that followed an assignment can be a runaway. A render that
+// changed because of an event from a person was not caused by its own
+// assignments, and it must not be counted in the run.
+// `implied` has one default assignment for each writer, resolved once. Its
+// receiver is the writer and it has no member path: it only sets the parent. A
+// parent is a property of the tree and not a write that makes a view render.
 const implied = new WeakMap<any, any>();
 
 function belonging(asker: any): any {
@@ -308,22 +311,24 @@ function fedBy(receiver: any): void {
     if (held) held.fed = true;
 }
 
-// A VIEW WHOSE SHAPE DEPENDS ON WHAT WAS ASSIGNED INTO IT never finishes, and it
-// comes in two costumes. One GROWS: every assignment wakes the view, the view
-// draws one more, and that one assigns itself too. The other FLIPS: the view
-// draws something only while the member is empty, so assigning it stops it being
-// drawn, which unmounts it, which empties the member, which draws it again.
+// A view whose output depends on the values assigned into it never settles. There
+// are two forms. In the first the view grows: every assignment renders the view
+// again, the view renders one more chemical, and that chemical also assigns
+// itself. In the second the view alternates: the view renders a chemical only
+// while the member is empty, so the assignment stops the render of the chemical,
+// which unmounts it, which empties the member, which renders the chemical again.
 //
-// Neither is a nested render — each turn is its own commit — so nothing else in
-// React or in this framework is watching. Both are the same fact seen twice: the
-// number of things a view assigns CHANGED, and an assignment is why.
+// Neither form is a nested render, because each step is its own commit, so
+// neither React nor any other part of this framework detects it. Both forms have
+// one sign: the number of assignments of a view changed, and an assignment
+// caused the change.
 const runaway = 20;
 
 function settled(asker: any, pass: $Pass): void {
     const last = passes.get(asker);
-    // NOTHING ASSIGNED AND NOTHING REMEMBERED IS NOTHING TO DO — which is every
-    // chemical on a page that uses none of this, so it is the case worth making
-    // free rather than merely cheap.
+    // With no assignment and no stored pass, the function does nothing. This is the
+    // case of every chemical on a page that uses no assignment, so it has no
+    // allocation at all.
     if (!last) {
         if (pass.total === 0) return;
         passes.set(asker, { total: pass.total, order: pass.order, run: 0, fed: false });
@@ -337,10 +342,11 @@ function settled(asker: any, pass: $Pass): void {
             `A member cannot be both what a view reads and what that reading changes.`
         );
 
-    // AND THE ORDER OF A LIST IS THE ORDER IT WAS DRAWN IN. A list is filled as
-    // its members mount, and reordering keyed children does not mount them
-    // again — so the page moves and the member does not. Same set, new order, is
-    // exactly that, and it is a wrong answer rather than a slow one.
+    // The order of a list member is the order in which its elements were
+    // rendered. A list is filled as its elements mount, and a reorder of keyed
+    // children does not mount them again, so the page changes and the member
+    // does not. The same set of keys in a new order is that case. It gives a
+    // wrong value, so the function throws.
     for (const [at, written] of pass.order ?? []) {
         const before = last.order?.get(at);
         if (!before || before.length !== written.length) continue;
@@ -361,10 +367,10 @@ function drawn(type: any): string {
     return type?.name ? `${type.name}` : 'it';
 }
 
-// WHAT THE MEMBER ALREADY HOLDS DECIDES. A member declared as a list collects,
-// in the order the children were written; a member declared as one is assigned.
-// The declared type is what the arrow was checked against, so the two agree by
-// construction rather than by a flag anyone has to remember to set.
+// The current value of the member decides. A member declared as a list collects
+// the chemicals in the order in which the children were written, and a member
+// declared as a single value is assigned. The compiler checked the arrow function
+// against the declared type, so the two always agree and no flag is needed.
 function into(receiver: any, path: string[], held: any): void {
     const target = holder(receiver, path);
     const member = path[path.length - 1];
@@ -376,9 +382,9 @@ function into(receiver: any, path: string[], held: any): void {
         return;
     }
 
-    // TWO THINGS CANNOT BE THE ONE THING. A member that holds a single is
-    // claimed by whoever was assigned into it, and a second claimant is an
-    // author meaning a list — so it says so rather than overwriting in silence.
+    // A member with a single value cannot store two chemicals. The first chemical
+    // assigned to it claims it. A second chemical means that the author intended a
+    // list, so this code throws and does not overwrite the first one silently.
     const claimed = claimsOf(target);
     const by = claimed.get(member);
     if (by !== undefined && by !== held)
@@ -392,9 +398,9 @@ function into(receiver: any, path: string[], held: any): void {
     target[member] = held;
 }
 
-// A chemical leaving the page takes back what it said about itself, so a member
-// never stands for something that is no longer drawn — and never takes back a
-// value it did not put there.
+// A chemical that unmounts removes itself from the members that it was assigned
+// to, so a member never refers to a chemical that is no longer rendered. It never
+// removes a value that it did not assign.
 export function unassign(assign: any, held: any): void {
     const places = assign?.[$assigned$] as { receiver: any; path: string[] }[] | undefined;
     if (!places) return;
@@ -418,9 +424,9 @@ export function unassign(assign: any, held: any): void {
     }
 }
 
-// An `on` written where nothing was drawing it was never resolved, and calling
-// it would read a member rather than assign one. Saying so is the alternative to
-// doing nothing quietly.
+// An `on` written outside the view of a chemical was never resolved, and a call
+// of it would read a member and not assign one. The caller throws in that case
+// and does not ignore it.
 export function assigned(assign: any): boolean {
     return !!assign?.[$assigned$];
 }
@@ -429,9 +435,10 @@ export function isAssignment(value: unknown): boolean {
     return typeof value === 'function' || Array.isArray(value);
 }
 
-// WHAT HOLDS THE MEMBER — the receiver for `this.one`, and whatever the path
-// walks to for `this.model.fields`. A path that walks through nothing is an
-// author naming something that is not there, so it is named rather than skipped.
+// Returns the object that has the member: the receiver for `this.one`, and the
+// object at the end of the path for `this.model.fields`. A path through a missing
+// object is an error of the author, so the function throws with the name of the
+// missing part and does not skip it.
 function holder(receiver: any, path: string[]): any {
     let at = receiver;
     for (let step = 0; step < path.length - 1; step++) {
@@ -445,8 +452,8 @@ function holder(receiver: any, path: string[]): any {
     return at;
 }
 
-// Who claimed a member that holds one. Held per target object, so it costs
-// nothing until a single member is actually assigned into.
+// The chemical that claimed each single-value member, stored for each target
+// object. It costs nothing until a single-value member is assigned.
 const claimed = new WeakMap<object, Map<string, any>>();
 
 function claimsOf(target: object): Map<string, any> {

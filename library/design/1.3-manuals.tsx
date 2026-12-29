@@ -2,7 +2,7 @@ import { Append, Heading, Line, List, Means, Paragraph, Section, Title } from '@
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Viewer } from '../reference/2.3-on-designs~code.tsx';
 import { Hierarchy, ObjectModel } from '../reference/2.3.1-on-object-models~code.tsx';
-import { Abstraction } from '../reference/2.3.3-on-abstractions~code.tsx';
+import { Abstraction, Drawing } from '../reference/2.3.3-on-abstractions~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -12,50 +12,56 @@ export const chapter = () => (
         </Title>
         <Hierarchy root="manual/$ReferenceManual" />
         <Paragraph>
-            A <Means>$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a <Means>$[[ Book ]]( ./Books )</Means> with Parts. It opens at its first Part, as every Book opens at its first Chapter. Every numbered Chapter is in a Part, each Chapter opens with a <Means>$[[ Specification ]]( Public Reference Manual / On Specifications )</Means>, and its Illustrations are Listings, one for every text file beside a Chapter. Everything that is read today is unchanged, and only what shows it changes.
+            A <Means>$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a <Means>$[[ Book ]]( ./Books )</Means> whose Chapters are grouped into Parts. It opens at its first Part, as every Book opens at its first Chapter. Every numbered Chapter is in a Part, each Chapter starts with a <Means>$[[ Specification ]]( Public Reference Manual / On Specifications )</Means>, and the Illustrations of a Chapter are Listings, one for each text file beside the Chapter. This design does not change the content of the manual. It changes only the presentation of the content.
         </Paragraph>
         <Hierarchy root="manual/$PartCover manual/$Fold manual/$Appendix manual/$Specification manual/$Listing" />
         <Paragraph>
-            Parts nest, and the model has no nesting: a Part has only its name, so a Part's cover carries the Part it is in and its Title names the Part it covers, and the Navigator shows the nesting as it shows everything else. The Appendix is every Book's, designed here because the Manual has one. Whether a chapter's index belongs in the model is open.
+            Parts can be nested, but the model has no nesting. A Part has only a name. The cover of a Part has the Part Annotation of the Part that contains it, and the Title of that cover is the name of the Part that it covers. The Navigator shows the nesting. Every Book can have an Appendix, and this chapter designs it because the Manual has one. Whether the index of a chapter belongs in the model is an open question.
         </Paragraph>
         <Section>
             <Heading>The Manual's Parts</Heading>
             <Paragraph>
-                Where every part and chapter of the reference manual goes, read out of what was said about the manual.
+                The position of every part and chapter of the Reference Manual
             </Paragraph>
         </Section>
         <Section>
             <Heading>The Patterns in What Was Said</Heading>
             <Paragraph>
-                A part is a type, and its chapters are the types of it: "Perhaps we have On Chapters, On Books, On Annotations, etc… and then it's still just the two level thing, but we have a lot more parts", since the manual is "representing something like type systems in a component library".
+                The Reference Manual is organized like the type system of a component library. Each part documents one type, such as Chapter or Book, and each chapter of the part documents a specific type of it. The manual has two levels and many parts.
             </Paragraph>
             <Paragraph>
-                The abstract contains the specific. A type that has types of its own grows into a part inside its part: "if you talk about something in the abstract and then talk about specific versions of it, you could ask one with respect to the other". So "Autobiography is a type of Biography", and On Autobiographies is in On Biographies. The growth is bounded: "We want some nesting as a way of growing, but make sure the leaves are chapters and make sure not to runaway with nesting."
+                The chapter for a general type contains the chapters for its specific types. A type that has specific types of its own becomes a part inside its part. An Autobiography is a type of Biography, so On Autobiographies is in On Biographies. Nesting is limited: every leaf is a chapter, and a part inside a part is the deepest level.
             </Paragraph>
             <Paragraph>
-                Everything stands in a part: "if there are parts, everything is a part", and in a book with parts that is everything but "the three basic chapters", the cover, the synopsis and the table of contents. A part reads like a chapter, "with a parenthetical catalogue for navigating the parts and chapters it has, like a little microcosm of subjects and books", and its cover is "something like a cover and a synopsis" with "an example piece of code".
+                In a book that has parts, every chapter is in a part except the three required chapters: the Cover, the Synopsis and the Table of Contents. A part has the layout of a chapter, with a catalogue of the parts and chapters that it contains. The cover of a part combines a cover and a synopsis, and it has an example piece of code.
             </Paragraph>
             <Paragraph>
-                Every part and every chapter is titled On and a plural. The parts stand "in order by hand and chapters in alphabetical order in the part", and "On Chapters is first, then On Books".
+                The title of every part and every chapter is On followed by a plural noun. The author sets the order of the parts, and the chapters of a part are in alphabetical order. On Chapters is the first part, and On Books is the second.
             </Paragraph>
             <Paragraph>
-                The manual contains code: "The reference manual is where we put the code that we use across the library", and each type's code is in its chapter, as "the code for the design book should be in a chapter in On Books part called On Design. The code goes in there." What is already in the package is not copied: "Most of that exists already." And the organization "has to adapt to holding lots of code."
+                The Reference Manual contains the code that more than one book of the library uses. The code of each type is in the chapter for that type: the code of the design book is in On Designs, a chapter of the part On Books. The manual does not copy code that is already in the package. The organization of the manual must work for a large amount of code.
             </Paragraph>
             <Paragraph>
-                A subject is a type of book that catalogues books, "a subject is a subject catalogue", and the library is a subject, "because the library is the first subject", so On Libraries stands in On Subjects. A subject's table of contents is a catalogue of cards, each card linking to a book and its synopsis, so On Cards stands there too.
+                A Subject is a type of book that catalogues books. The Library is the first Subject, so On Libraries is in On Subjects. The table of contents of a Subject is a catalogue of cards, and each card links to a book and its synopsis, so On Cards is also in On Subjects.
             </Paragraph>
         </Section>
         <Section>
             <Heading>Where the Code Goes</Heading>
             <Paragraph>
-                A chapter's file is its number and its title. A part's cover is numbered 2, a chapter of it 2.5, and a chapter of a part inside it 2.5.1, which the binder orders number by number. The library's own code is beside its chapter as its code file. A type already in the package has its code in the package, and its chapter has its specification. A class that only renders a piece of another is in that other's chapter, as the words of the front are in On Covers. Where a chapter has more than one piece of code, the tree shows each. The manual contains only what the library has, and the utilities are named for what they do to a book, so On Organization contains On Bindings, On Moves and On Proofs.
+                The file name of a chapter is its number followed by its title. The cover of a part has a number such as 2, a chapter of that part 2.5, and a chapter of a part inside it 2.5.1, and the binder orders the files by these numbers. Code that the library defines is in a code file beside its chapter. A type that the package defines has its code in the package, and its chapter has its specification. A class that renders only a piece of another class is in the chapter of that other class. For example, the classes that render the text of the Front are in On Covers. Where a chapter has more than one code file, the Content Catalogue lists each file. The manual contains only what the library has, and the utilities are named for what they do to a book, so On Organization contains On Bindings, On Moves and On Proofs.
             </Paragraph>
         </Section>
         <Section>
             <Heading>Where the Illustrations Go</Heading>
             <Paragraph>
-                An Abstraction is true of any book, and the manual has its illustrations in two places, Listings under On Manuals and the rest under On Designs. Two placements are shown beside: On Abstractions and On Code Abstractions under On Designs, where nothing else moves, or a part of their own, On Illustrations, for everything a book shows beside its Page. Which should it be?
+                Any book can use an Abstraction. The manual documents its illustrations in two places: Listings in On Manuals, and the other types in On Designs. The two figures below show two options. In the first, On Abstractions and On Code Abstractions are in On Designs, and no other chapter moves. In the second, a new part, On Illustrations, contains every type of illustration that a book shows beside its Page. The choice between the two is open.
             </Paragraph>
+            <Drawing name="On Designs">
+                On Abstractions and On Code Abstractions under On Designs
+            </Drawing>
+            <Drawing name="On Illustrations">
+                A new part for every type of illustration beside the Page
+            </Drawing>
         </Section>
         <Section>
             <Heading>The Manual's Questions</Heading>
@@ -63,9 +69,9 @@ export const chapter = () => (
                 <List />
                 <Line>Are the parts in alphabetical order too, or only the chapters in each?</Line>
                 <Line>On Subjects and On Subject Catalogues specify one type of book from two sides, its cover and a chapter for each book it catalogues. Are they one chapter?</Line>
-                <Line>Two classes are named $Turn: the package's annotation, and the word that turns a part in a Content Catalogue.</Line>
+                <Line>Two classes are named $Turn: the Annotation in the package, and the Word in a Content Catalogue that expands and collapses a part.</Line>
                 <Line>Specification names two things: the figure a chapter opens with, and the clauses of a type. On Specifying is the second.</Line>
-                <Line>The package's collection, identifier, reflection and html are not a writer's, and have no chapter here.</Line>
+                <Line>The package's collection, identifier, reflection and html are not used by an author, and have no chapter here.</Line>
                 <Line>What the sign between two types means on a Type line, and what the comma means.</Line>
             </Paragraph>
         </Section>

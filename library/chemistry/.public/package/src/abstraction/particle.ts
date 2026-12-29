@@ -27,9 +27,9 @@ import { lookName } from "./bond";
 
 export const $phaseOrder: $Phase[] = ['setup', 'mount', 'render', 'layout', 'effect', 'unmount'];
 
-// isParticle — checks the prototype-chain marker stamped on $Particle.prototype.
-// Particularized carriers have the marker stamped as an own property because
-// their prototype chain is severed to the original (non-particle) object.
+// isParticle checks the marker on the prototype chain, which is set on
+// $Particle.prototype. A particularized carrier has the marker as an own
+// property, because its prototype is the original object, which is not a particle.
 export function isParticle(x: any): boolean {
     return x != null && typeof x === 'object' && x[$particleMarker$] === true;
 }
@@ -50,10 +50,11 @@ export class $Particle {
     [$destroyed$]?: boolean;
     [$construction$]?: Promise<any>;
     [$formPromise$]?: Promise<any>;
-    // HELD LOOSELY ON PURPOSE. $resolveComponent$ states the precise type; this
-    // slot only has to hold one. Pinning it to Component<this> makes every public
-    // prop that mentions the chemical's own type turn Component<T> contravariant,
-    // and a derived chemical stops being assignable to the base it extends.
+    // The type of this slot is loose on purpose. $resolveComponent$ declares the
+    // precise type, and this slot only stores a component. With the type
+    // Component<this>, every public prop that mentions the type of the chemical would
+    // make Component<T> contravariant, and a derived chemical would not be assignable
+    // to its base class.
     [$component$]?: Component<any>;
     get [$isTemplate$]() { return this == (this as any)[$type$][$$template$$]; }
     get [$derived$]() { return this !== this[$template$]; }
@@ -63,51 +64,57 @@ export class $Particle {
     $show?: boolean;
     $hide?: boolean;
 
-    // Which look this instance draws — a position in its series, or a name
-    // `@look` gave one. Reactive like any other $-field, so writing it repaints.
+    // The look that this instance renders: a position in its series, or a name
+    // declared with `@look`. It is reactive like any other $ field, so a write to it
+    // renders the instance again.
     $look: number | string = 0;
 
-    // Where this belongs, said by the chemical that draws it: `on={() =>
-    // this.member}`. The render walk resolves it against that chemical, and the
-    // instance completes it on mount — a member cannot be given something that
-    // does not exist yet, and at the moment the walk runs, this does not.
+    // The member that this instance is assigned to, declared by the chemical that
+    // renders it: `on={() => this.member}`. The render walk resolves the arrow
+    // function against that chemical, and the instance completes the assignment on
+    // mount. The assignment cannot happen earlier, because this instance does not
+    // exist when the walk runs.
     $on?: Function | Function[];
 
-    // Inline vs block: a class declares itself inline (flows within a text block)
-    // in its constructor; block is the default. Read from the template, frozen.
+    // Inline or block: a class declares itself inline (it flows within a block of
+    // text) in its constructor, and block is the default. The value is read from the
+    // template and does not change.
     [inline] = false;
 
-    // A CHEMICAL DRAWS WHEN ITS OWN STATE, ITS PROPS, ITS THEME, OR A CHEMICAL IT
-    // READ WHILE DRAWING CHANGED, and otherwise answers what it drew last — unless
-    // it says `[memoize] = false`, and then it draws whenever its parent does, as
-    // every chemical did before the memo: the switch for a chemical that holds
-    // plain components reading by closure, which no memo can see. Read from the
-    // template, so a base class says it for an app.
+    // A chemical renders when its own state, its props, its theme, or a chemical that
+    // it read during its last render changed. Otherwise it returns its last output.
+    // With `[memoize] = false` it renders whenever its parent renders, as every
+    // chemical did before the memo existed. That setting is for a chemical that
+    // contains plain components which read values through a closure, because the memo
+    // cannot detect those reads. The value is read from the template, so a base class
+    // can set it for an application.
     [memoize] = true;
 
-    // What this class is styled as — `[selector] = selection.main` says it renders
-    // through a <main> carrying the CSS its fields declare. A finished styled
-    // component stands as it is and nothing compiles. [styled] is the explicit
-    // word: undefined defers to the selector, true and false decide outright.
+    // The element that this class is styled as. `[selector] = selection.main` declares
+    // that the class renders through a <main> element with the CSS that its fields
+    // declare. A finished styled component is used unchanged, and nothing is compiled.
+    // [styled] is the explicit setting: undefined defers to the selector, and true or
+    // false decides directly.
     [selector]?: any;
 
-    // The theme this chemical was handed — styled-components' own, read in
-    // the render, so a styled getter follows whatever provided it, a chemical
-    // or a raw provider. A class that answers something else PROVIDES it to
-    // everything drawn beneath; a class that narrows the type answers the
-    // same and stays a reader. A symbol, so it claims no name of the class's.
+    // The theme that this chemical received. It is the theme of styled-components,
+    // read during the render, so a styled getter follows the provider of the
+    // theme, which is a chemical or a raw provider. A class whose getter returns a
+    // different value provides that value to every chemical rendered below it. A
+    // class that only narrows the type returns the same value and remains a
+    // reader. The key is a symbol, so it uses no member name of the class.
     get [theme](): any { return (this as any)[$handed$]; }
     [styled]?: boolean;
 
-    // The compiled component, built once per class and read through the
-    // prototype by every instance of it.
+    // The compiled component. It is built once for each class, and every instance
+    // reads it through the prototype.
     get [style](): any { return compile(this)?.component; }
 
     get [$prototype$]() { return Object.getPrototypeOf(this); }
 
-    // [$resolveComponent$] — internal accessor. The React FC for this particle.
-    // $Chemical overrides to add bond-constructor wiring. Author code never
-    // reaches for this; the public surface is the `$()` callable.
+    // [$resolveComponent$] is an internal accessor. It returns the React FC for this
+    // particle. $Chemical overrides it to add the bond constructor. Author code never
+    // calls it: the public API is the `$()` callable.
     [$resolveComponent$](): Component<any> {
         if (Object.prototype.hasOwnProperty.call(this, $component$)) return this[$component$]!;
         return this[$component$] = $lift(this) as any;
@@ -125,15 +132,16 @@ export class $Particle {
         this[$symbol$] = $Particle[$$createSymbol$$](this);
         this[$phases$] = new Map($phaseOrder.map(p => [p, []]));
 
-        // Reactive machinery — every particle carries a molecule (its bond
-        // graph) and a reaction (its single re-render entry point).
+        // Reactive machinery: every particle has a molecule (its bond graph) and a
+        // reaction (its single entry point for a re-render).
         this[$molecule$] = new $Molecule(this);
         this[$reaction$] = new $Reaction(this);
 
-        // THE TEMPLATE IS THE FRAMEWORK'S: only an instance constructed under its
-        // flag, for exactly this class, becomes the class's template. An author's
-        // instance never is, whichever came first. Derivatives via $lift inherit
-        // the parent's $template$ via prototype.
+        // The framework creates the template. Only an instance that is constructed
+        // while the templating flag is set for exactly this class becomes the template
+        // of the class. An instance that an author constructs never becomes the
+        // template, even if it is constructed first. A derivative made by $lift
+        // inherits the $template$ of its parent through the prototype.
         const $this = this as any;
         if (templatingFor() === $this[$type$]) $this[$type$][$$template$$] = this;
         this[$template$] = this;
@@ -159,9 +167,9 @@ export class $Particle {
         return this.toString();
     }
 
-    // draw — the content itself, before anything wraps it: the view the look
-    // selects, styled as the class declared it. Nothing is added to the tree
-    // here, so what the view wrote is what a frame is handed.
+    // [$draw$] returns the content before any wrapper: the view that the look
+    // selects, styled as the class declares. It adds nothing to the tree, so frame()
+    // receives exactly the output of the view.
     [$draw$](): ReactNode {
         const table = this[$views$];
         const drawn = table.get(this.$look ?? 0);
@@ -172,14 +180,14 @@ export class $Particle {
         return this[selector] === undefined ? view : styling(this, view);
     }
 
-    // frame — the render template method. $lift's render entry calls
-    // [$renderView$], which draws the content and HANDS IT IN, so a class that
-    // wraps chooses which side of its bases it wraps on:
+    // frame is the template method of a render. The render entry of $lift calls
+    // [$renderView$], which produces the content and passes it to frame. A class
+    // that wraps therefore chooses the side of its base classes on which it wraps:
     //
-    //   wrap `drawn` and hand it up   — the wrapper sits INSIDE what the bases add
-    //   wrap `super.frame(drawn)`     — the wrapper CLOSES OUTSIDE them
+    //   wrap `drawn` and pass it to super.frame   the wrapper is inside the wrappers of the base classes
+    //   wrap `super.frame(drawn)`                 the wrapper is outside them
     //
-    // Depth no longer decides position; the class does.
+    // The class decides the position. The depth of the class in the hierarchy no longer decides it.
     frame(drawn: ReactNode): ReactNode {
         return drawn;
     }
@@ -188,10 +196,10 @@ export class $Particle {
         return providing(this, this.frame(this[$draw$]()));
     }
 
-    // The view dictionary — every look this instance can draw, held under its
-    // position and under any name `@look` gave it. `view` is 0, `$view` is 1,
-    // `$$view` is 2; a subclass extends the series by declaring the next one
-    // and replaces a look by overriding its name.
+    // The view dictionary: every look that this instance can render, stored under
+    // its position and under any name declared with `@look`. `view` is 0, `$view` is
+    // 1 and `$$view` is 2. A subclass extends the series by declaring the next
+    // member, and it replaces a look by overriding the member.
     get [$views$](): Map<number | string, () => ReactNode> {
         const held = viewTables.get(this);
         if (held) return held;
@@ -251,7 +259,7 @@ export class $Particle {
         this[$phase$] = phase;
         const queue = this[$phases$].get(phase);
         if (queue) while (queue.length > 0) queue.shift()!();
-        // see [docs/chemistry/books/particle/lifecycle.md] — prototype-chain propagation.
+        // See [docs/chemistry/books/particle/lifecycle.md] for the propagation along the prototype chain.
         const proto = Object.getPrototypeOf(this);
         if (proto && Object.prototype.hasOwnProperty.call(proto, $phases$)) {
             proto[$resolve$](phase);
@@ -267,8 +275,8 @@ export class $Particle {
         if (!props) return;
         const $this = this as any;
         if ('children' in (props as any)) $this[$children$] = props.children;
-        // A PROP'S FUNCTION IS ASSIGNED BY IDENTITY, as the memo compared it: a new
-        // wrapper from the parent's draw is news to the instance, whatever its source.
+        // A function in a prop is assigned by identity, as the memo compared it: a new
+        // wrapper from the render of the parent is a change for the instance, even when its source text is the same.
         byIdentity(() => {
             for (const prop in props) {
                 if (prop === 'children' || prop === 'key' || prop === 'ref') continue;
@@ -306,23 +314,23 @@ export class $Particle {
     static #symbolPattern = /\[(\d+)\]$/;
 }
 
-// Stamp the marker on $Particle.prototype so every naturally-constructed
-// particle (and subclass instance) inherits it. Particularized carriers have
-// the marker copied as an own property when their prototype chain is severed.
+// Set the marker on $Particle.prototype, so that every particle constructed in
+// the normal way (and every instance of a subclass) inherits it. A particularized
+// carrier gets the marker as an own property when its prototype is replaced.
 ($Particle.prototype as any)[$particleMarker$] = true;
 
-// $isChemicalBase$ stops the molecule's prototype walk at the framework base.
-// Set on $Particle.prototype (the actual framework root for reactive entities)
-// so subclasses inherit transitively — the walk halts at the user's class.
+// $isChemicalBase$ stops the prototype walk of the molecule at the framework base.
+// It is set on $Particle.prototype (the framework root for reactive entities), so
+// subclasses inherit it, and the walk does not go beyond the classes of the user.
 ($Particle.prototype as any)[$isChemicalBase$] = true;
 
-// Every look an instance can draw, built once and held by instance. The
-// content is decided by the prototype chain, and a derivative reads the same
-// chain its template does.
+// The table of looks for each instance, built once and stored by instance. The
+// prototype chain determines the content, and a derivative reads the same chain
+// as its template.
 const viewTables = new WeakMap<object, Map<number | string, () => ReactNode>>();
 
-// The position of the furthest look declared anywhere on an instance's chain.
-// The descriptor-value test takes the real function and skips an accessor.
+// Returns the position of the highest look declared on the prototype chain of an
+// instance. The test of the descriptor value accepts a real function and skips an accessor.
 function deepestLook(particle: any): number {
     let deepest = 0;
     let proto = Object.getPrototypeOf(particle);
@@ -340,12 +348,13 @@ function deepestLook(particle: any): number {
     return deepest;
 }
 
-// A STYLED PARTICLE WRITES THE ELEMENT IT IS STYLED AS, and this stands that
-// element as the component compiled from its CSS fields, carrying the live
-// values the compiled interpolations read. NOTHING IS ADDED TO THE TREE: the
-// element the view wrote is the element the page gets. Reached only when a
-// selector was declared, so nothing else pays for it — and a class wanting the
-// component itself overrides frame() and reaches it at [style].
+// The view of a styled particle writes the element that the particle is styled
+// as. This function replaces the type of that element with the component
+// compiled from the CSS fields of the particle, and adds as props the live values
+// that the compiled interpolations read. It adds nothing to the tree: the element
+// in the view is the element on the page. The function runs only when a selector
+// is declared, so other particles have no cost from it. A class that needs the
+// component itself overrides frame() and reads it at [style].
 function styling(particle: any, drawn: ReactNode): ReactNode {
     const made = styledFor(particle);
     if (!made) return drawn;
@@ -353,15 +362,16 @@ function styling(particle: any, drawn: ReactNode): ReactNode {
     const props = given(made, particle);
     const written = outer(drawn);
 
-    // A class that WROTE the element it is styled as is styled where it stands,
-    // and nothing is added to the tree. A DRESS writes none — what it holds is
-    // what it was given — so it is handed the element here.
+    // When the view of a class wrote the element that the class is styled as, the
+    // element is styled in place and nothing is added to the tree. A styled class
+    // with no view of its own writes no element, because its content is the
+    // children that it received, so this function creates the element around them.
     return written?.type === made.tag
         ? { ...written, props: { ...written.props as object, ...props }, type: made.component }
         : React.createElement(made.component, props, drawn);
 }
 
-// The one element a view drew, seen through the wrappers that hold exactly one.
+// Returns the single element in the output of a view. It looks through an array of one item and a fragment.
 function outer(node: ReactNode): any {
     if (Array.isArray(node)) return node.length === 1 ? outer(node[0]) : undefined;
     if (!React.isValidElement(node)) return undefined;
@@ -384,17 +394,17 @@ function missingLook(particle: any, table: Map<number | string, unknown>, asked:
 }
 
 // ===========================================================================
-// Render filters — cross-cutting interception of view rendering.
+// Render filters: cross-cutting interception of view rendering.
 //
-// Each filter is consulted right after $apply(props), before $bond() and
-// view(). Returning `undefined` means "no opinion, continue normally."
-// Returning anything else (including null) means "this is the rendered
-// output; skip view." First non-undefined wins.
+// Each filter runs immediately after $apply(props), before $bond() and view().
+// A filter that returns `undefined` does not intercept, and rendering
+// continues. Any other return value (including null) is the rendered output,
+// and view() is skipped. The first value that is not undefined is used.
 //
-// Used internally for $show/$hide. Users can register their own filters via
-// `$Particle.filter(fn)` for cross-cutting concerns (loading, error, A/B
-// gating, feature flags). The registry lives at module scope so the class
-// itself stays clean.
+// The framework uses a filter for $show/$hide. A framework developer can
+// register a filter with `registerFilter(fn)` for cross-cutting concerns
+// (loading, error, A/B gating, feature flags). The registry is at module
+// scope, so the class has no member for it.
 // ===========================================================================
 
 export type $RenderFilter = (particle: $Particle) => ReactNode | undefined;
@@ -404,16 +414,17 @@ const $$filters: $RenderFilter[] = [
     (p: any) => (p.$show === false || p.$hide === true) ? null : undefined,
 ];
 
-// registerFilter — framework-developer API to add a render filter. Lives in
-// `@dna-platform/chemistry/symbolic` (audience-1 surface) — component
-// developers never see this; framework extenders import it deliberately.
+// registerFilter is the API of a framework developer for adding a render filter.
+// It is exported from `@dna-platform/chemistry/symbolic` (the audience-1 surface).
+// A component developer does not see it, and a developer who extends the
+// framework imports it deliberately.
 export function registerFilter(fn: $RenderFilter): void {
     $$filters.push(fn);
 }
 
-// applyRenderFilters — consult the filter chain for a particle. Returns the
-// short-circuit ReactNode if any filter intercepts, or `undefined` if all
-// pass and normal rendering should proceed.
+// applyRenderFilters runs the filter chain for a particle. It returns the
+// ReactNode of the first filter that intercepts, or `undefined` if no filter
+// intercepts and normal rendering continues.
 export function applyRenderFilters(p: $Particle): ReactNode | undefined {
     for (const filter of $$filters) {
         const result = filter(p);
@@ -422,30 +433,32 @@ export function applyRenderFilters(p: $Particle): ReactNode | undefined {
     return undefined;
 }
 
-// $lift — the single FC factory for both particles and chemicals.
+// $lift is the single FC factory for both particles and chemicals.
 //
-// Two paths based on whether parent is a template:
-//   Template:     Object.create → derivative with own cid, reaction, molecule.
-//                 Per-mount isolation. Destroyed on unmount.
-//   Non-template: Instance IS the component. No clone, no derivative.
-//                 State persists across unmount/remount. Caller owns lifecycle.
+// It has two paths, selected by whether the parent is a template:
+//   Template:     Object.create makes a derivative with its own cid, reaction and molecule.
+//                 Each mount is isolated. The derivative is destroyed on unmount.
+//   Non-template: The instance is the component. There is no clone and no derivative.
+//                 State persists across unmount and remount. The caller owns the lifecycle.
 export function $lift<T extends $Particle>(parent: T, contextParent?: any, bond?: boolean): $Component<T> {
-    // Compiled here because this is the one factory both particles and chemicals
-    // pass through, and it runs before anything of that class renders — so the
-    // walk only ever reads an answer, and no template is seeded mid-render.
+    // The class is compiled here because this factory is the only one that both
+    // particles and chemicals go through, and it runs before any instance of the
+    // class renders. The walk therefore only reads a cached result, and no template
+    // is created during a render.
     compile(parent);
     const direct = !(parent as any)[$isTemplate$] || !!(parent as any)[$direct$];
-    // A persistent chemical asks React whether this render is a HYDRATION — the
-    // server's snapshot is read then, and only then. Decided at the lift, so the
-    // hook is unconditional for the component's life and nothing else pays.
+    // A persistent chemical reads from React whether this render is a hydration.
+    // React reads the server snapshot of useSyncExternalStore during a hydration and
+    // at no other time. `persistent` is decided at the lift, so the hook is called
+    // unconditionally for the life of the component, and other components do not call it.
     const persistent = !!(parent as any)._persist;
     const Component = (props?: $Props): ReactNode => {
         const [cid, setCid] = useState(-1);
         const hydrating = persistent ? useSyncExternalStore(never, () => false, () => true) : false;
         let p: any;
-        // A PERSISTENT CHEMICAL REMEMBERS AT DERIVE, derived or direct. HYDRATING,
-        // IT DRAWS THE DEFAULTS THE SERVER DREW and remembers at mount; otherwise it
-        // remembers now, as it always has.
+        // A persistent chemical restores its stored values at derive, whether it is derived
+        // or direct. During a hydration it renders the defaults that the server rendered and
+        // restores at mount. Otherwise it restores now, as before.
         const remember = (made: any) => {
             if (!made._persist) return;
             const was = made[$rendering$];
@@ -478,19 +491,19 @@ export function $lift<T extends $Particle>(parent: T, contextParent?: any, bond?
             } else {
                 (parent as any)[$molecule$]?.reactivate?.();
             }
-            // ASSIGNED AFTER THE TEMPLATE IS ACTIVATED, which for a particle is here and
-            // for a chemical was at its component's resolution: the store copied is the
-            // live one.
+            // `assign` runs after the template is activated. For a particle the activation is
+            // here, and for a chemical it was at the resolution of its component. The store
+            // that is copied is therefore the live one.
             assign(made);
             if (contextParent && $parent$ in made) {
                 made[$parent$] = contextParent;
             }
-            // TOLD WHERE IT BELONGS BEFORE IT IS BONDED. An assignment written for
-            // this element — by its author, or by the walk for a top — names the
-            // chemical whose view wrote it, and a derivative with no parent of its
-            // own takes that one here, so its bond constructor already stands in
-            // the lineage when it asks the scope for a kind. Mount confirms the
-            // same fact and never moves one.
+            // The parent is set before the chemical is bonded. An assignment written for
+            // this element (by its author, or by the walk for a topmost chemical element)
+            // identifies the chemical whose view wrote the element. A derivative with no
+            // parent of its own gets that chemical as its parent here, so its bond
+            // constructor is already in the lineage when it resolves a kind from the
+            // scope. The mount confirms the same parent and never changes an existing parent.
             const told = (props as any)?.on?.[$assigned$]?.[0]?.receiver;
             if (told && told !== made && $parent$ in made && made[$parent$] === made) made[$parent$] = told;
             remember(made);
@@ -500,12 +513,12 @@ export function $lift<T extends $Particle>(parent: T, contextParent?: any, bond?
             p = derive();
             setCid(p[$cid$]);
         } else {
-            // The registry forgets a cid when its reaction is destroyed, and
-            // React can re-render a component whose instance has been torn
-            // down — the state still remembers a cid the registry no longer
-            // has. Rebuilding is the honest answer. The `!` that used to stand
-            // here turned that into "Cannot set properties of undefined",
-            // nondeterministically and far from its cause.
+            // The registry removes a cid when its reaction is destroyed, and React
+            // can render again a component whose instance is destroyed. The state
+            // then has a cid that the registry no longer has. Deriving a new
+            // instance is the correct response. A non-null assertion (`!`) used to
+            // be here, and it changed this case into "Cannot set properties of
+            // undefined", nondeterministically and far from its cause.
             p = $Reaction.find(cid);
             if (!p) {
                 p = derive();
@@ -562,11 +575,11 @@ export function $lift<T extends $Particle>(parent: T, contextParent?: any, bond?
         });
         useEffect(() => {
             p[$resolve$]('effect');
-            // ONE SETTLE PASS PER MOUNT, AND ONE PER REAL DRAW: it threads lineage and
-            // resolves types the render could not; a render answered from the last
-            // draw has nothing new to settle.
+            // One settle pass runs for each mount and one for each real render. The pass sets
+            // the lineage and resolves the types that the render could not resolve. A render
+            // that returned the cached output has nothing new to settle.
             if (p[$skipped$] && p[$settled$]) return;
-            // A VIEW THAT RUNS HOOKS DRAWS ONLY IN A RENDER.
+            // A view that calls hooks runs only in a render.
             if (p[$hooks$]) return;
             p[$settled$] = true;
             p[$rendering$] = true;
@@ -578,9 +591,9 @@ export function $lift<T extends $Particle>(parent: T, contextParent?: any, bond?
                 p[$update$]!();
             }
         });
-        // A CHEMICAL DRAWS WHEN ITS OWN STATE, ITS PROPS, ITS THEME, OR A CHEMICAL IT
-        // READ WHILE DRAWING CHANGED — and otherwise answers what it drew last, so a
-        // parent's redraw is not its children's: React bails out on the same elements.
+        // A chemical renders when its own state, its props, its theme, or a chemical that it
+        // read during its last render changed. Otherwise it returns its last output, so a
+        // render of a parent is not a render of its children: React bails out on identical elements.
         const drawn = p[$drawn$];
         if (drawn && p[memoize] !== false && !p[$dirty$] && drawn.handed === p[$handed$] && byIdentity(() => equivalent(props ?? {}, drawn.props ?? {}))) {
             p[$skipped$] = true;
@@ -609,8 +622,8 @@ export function $lift<T extends $Particle>(parent: T, contextParent?: any, bond?
         p[$rendering$] = false;
         return output;
         } catch (error) {
-            // A DRAW THAT THREW IS DRAWN AGAIN, never answered from the cache: a refusal
-            // has to be raised on the retry too, or React recovers and nobody hears it.
+            // A render that threw runs again and never returns the cached output. The error must
+            // be thrown on the retry too. Otherwise React recovers and no code reports the error.
             p[$dirty$] = true;
             throw error;
         }
@@ -622,15 +635,15 @@ export function $lift<T extends $Particle>(parent: T, contextParent?: any, bond?
     return Component as any;
 }
 
-// A CHEMICAL SAYS WHERE IT BELONGS ON MOUNT, not while it is being drawn. The
-// resolution was made in the render walk, where the chemical that wrote it was
-// known; the instance it names arrives only here. Doing it in an effect is also
-// what keeps the write legal — a member of another chemical written mid-render
-// is a state change in the middle of somebody else's drawing.
+// A chemical assigns itself to its member on mount, not during its render. The
+// render walk resolved the assignment, because the walk has the chemical that
+// wrote the element, and the instance exists only at this point. An effect also
+// makes the write valid: a write to a member of another chemical during a render
+// is a state change in the middle of the render of that chemical.
 function belong(particle: any): void {
-    // A CHEMICAL WEARING A FACADE DOES NOT ASSIGN ITSELF — its facade does, and
-    // frame() has already handed the assignment on. That is what a facade is for:
-    // callers hold it rather than what it stands for.
+    // A chemical with a facade does not assign itself. Its facade does, and frame()
+    // has already passed the assignment to the facade. A facade exists so that callers
+    // refer to the facade and not to the chemical that it represents.
     if (particle[$facade$] !== undefined) return;
     const assign = particle.$on;
     if (assign == null) return;
@@ -650,14 +663,15 @@ function belong(particle: any): void {
     belongs(particle, assign);
 }
 
-// AND IT BELONGS THERE, which is a fact about the graph and not only about a
-// member. A chemical written in a view is its own parent, so nothing carries its
-// writes to whoever holds it and nothing resolves outward from it. Saying where
-// it belongs is the one moment that answer is known — so the lineage is threaded
-// here, to the chemical whose view wrote it.
+// The assignment also sets the parent in the graph, not only the member. A
+// chemical written in a view is its own parent, so its writes do not propagate to
+// the chemical that contains it, and no lookup goes outward from it. The
+// assignment is the only point at which the containing chemical is known, so the
+// parent is set here, to the chemical whose view wrote the element.
 //
-// Only when it has none of its own: a bonded child already has a parent, and
-// this must never move one that composition established.
+// The parent is set only when the chemical has no parent of its own: a bonded
+// child already has a parent, and this function must never change a parent that
+// composition set.
 function belongs(particle: any, assign: any): void {
     const places = assign?.[$assigned$] as { receiver: any }[] | undefined;
     const receiver = places?.[0]?.receiver;
@@ -667,6 +681,6 @@ function belongs(particle: any, assign: any): void {
     particle[$parent$] = receiver;
 }
 
-// A subscription that never fires — the store useSyncExternalStore reads is
-// the question "is this a hydration", which only React answers.
+// A subscription that never fires. The store that useSyncExternalStore reads has
+// one value, whether this render is a hydration, and only React supplies it.
 function never(): () => void { return () => {}; }

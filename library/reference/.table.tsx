@@ -92,6 +92,9 @@ export const chapter = () => (
                     <Content>$[[ ./On Listings ]]</Content>
                 </Paragraph>
                 <Paragraph>
+                    <Content>$[[ ./On Section Catalogues ]]</Content>
+                </Paragraph>
+                <Paragraph>
                     <Content>$[[ ./On Specifications ]]</Content>
                 </Paragraph>
                 <Paragraph>

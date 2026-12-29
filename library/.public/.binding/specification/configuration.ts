@@ -6,13 +6,14 @@ export type Specification = {
 
 export const specification = {
     fields: ['mode', 'batch', 'parallel'] as (keyof Specification & string)[],
-    // A PROCESS READS A BATCH OF BOOKS AND KEEPS EVERY CHEMICAL IT MAKES — chemistry files each one
-    // in a map that only a destroy clears, and nothing destroys here — so a large library is read a
-    // batch at a time rather than all at once. Bigger amortises the three seconds a process costs
-    // before it reads anything; smaller bounds what one process holds.
+    // A process reads a batch of books and retains every chemical that it creates: chemistry stores each
+    // chemical in a map that only a destroy clears, and no code destroys a chemical here. A large library
+    // is therefore read one batch at a time and not all at once. A larger `batch` spreads the three
+    // startup seconds of a process over more books. A smaller `batch` bounds the memory of one process.
     //
-    // AND HOW MANY PROCESSES READ AT ONCE. One unless the library says more; the specify line says the
-    // most a process held, which is the number to set this by — 2026-10-16.
+    // `parallel` is the number of processes that read at the same time. It is one unless the library
+    // sets more. The line that the task `specify` prints has the peak memory of a process, which is the
+    // number to set this from. 2026-10-16.
     defaults: { mode: 'development', batch: 16, parallel: 1 } as Specification,
     check(value: Specification): string | undefined {
         if (value.mode !== 'development' && value.mode !== 'production') return 'mode must be "development" or "production"';

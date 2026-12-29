@@ -8,7 +8,7 @@ export const chapter = () => (
         <Part>The Strategy</Part>
         <Title>[[ The Strategy ]]</Title>
         <Paragraph>
-            How a library decides what is a class and what is a type, where each class lives, and how a subject makes the library its own.
+            This part explains how to decide whether an abstraction is a class or a type, where the code of each class belongs, and how a subject customises the library.
         </Paragraph>
     </Chapter>
 );

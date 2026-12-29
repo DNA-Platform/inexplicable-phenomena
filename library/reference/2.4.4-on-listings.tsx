@@ -7,14 +7,14 @@ export const chapter = () => (
         <Part>On Manuals</Part>
         <Title>
             [[ On Listings ]]
-            <Subtitle>Which Show a Chapter's Files</Subtitle>
+            <Subtitle>The Files of a Chapter</Subtitle>
         </Title>
         <Code
             identifier="chapter"
             type=".tsx"
         />
         <Paragraph>
-            A Listing shows the files beside a <Means>$[[ Chapter ]]( ./On Chapters )</Means>, each appended to the Chapter, as above. Its bar names the files and has the <Means>$[[ Switches ]]( ./On Switches )</Means> that change how the code reads. A file that a code block already shows in the words is not listed again.
+            A Listing shows the files beside a <Means>$[[ Chapter ]]( ./On Chapters )</Means>, each appended to the Chapter as shown above. The bar of a Listing has a tab for each file and the <Means>$[[ Switches ]]( ./On Switches )</Means> that change how the code is displayed. A file that a code block already shows in the text is not listed again.
         </Paragraph>
         <Listing identifier="code" />
         <Append

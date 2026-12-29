@@ -4,13 +4,13 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { manifest } from '../manifest/manifest';
 import { bound, pulled } from './galleys';
 
-// THE BUNDLE IS KEPT BY BOOK. Sprint 112, on Doug's "We can't have an every build cost of 19 min": one
-// galley bound three times — from nothing, with nothing changed, and with one chapter edited — and what
-// the bundle line says each time. From nothing every book's chunk is built with the shared entries and
-// the app; with nothing changed nothing is built; with one chapter edited that book's chunk is built, the
-// rest kept, the shared kept, and the app built again since its index names the new chunk. The shell
-// carries the import map before the app's script, every file a record names stands in the face, and a
-// page's chunk is the one its book's record names.
+// The bundle is reused book by book. Sprint 112, on Doug's "We can't have an every build cost of 19 min": one
+// galley is bound three times (from an empty state, with no change, and with one chapter edited), and the test
+// reads the line that the bundle prints each time. From an empty state, the chunk of every book is built, with
+// the shared entries and the app. With no change, nothing is built. With one chapter edited, the chunk of that
+// book is built, the other chunks and the shared entries are reused, and the app is built again because its
+// index names the new chunk. The shell has the import map before the script of the app, every file that a
+// record names is in the face, and the chunk of a page is the chunk that the record of its book names.
 describe('a bind of the test library that keeps its bundle', () => {
     const galley = pulled();
     afterAll(() => { galley.remove(); });

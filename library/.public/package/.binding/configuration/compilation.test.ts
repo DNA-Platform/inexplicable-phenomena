@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { compilation } from './compilation';
 
-// A COMPILATION FOLDER IS A FOLDER OF THE LIBRARY, written from its root, and nowhere else: a bind
-// writes pages and removes the ones it no longer draws there, so a folder outside the library or inside
-// a binding would be one the binder empties of things it does not own.
+// A compilation folder is a folder of the library, written from the root of the library, and no other folder:
+// a bind writes pages to it and removes the pages that it no longer renders, so with a folder outside the
+// library or inside a binding, the binder would remove files that it does not own.
 
 describe('the compilation folder', () => {
     it('is the host when it is not named', () => {

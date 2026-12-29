@@ -2,12 +2,13 @@
     "title": "The Three Regions",
     "devices": {
         "desktop": {
-            "caption": "A desktop: three columns, laid out by the Book. Press a region.",
+            "caption": "On a desktop, the Book arranges the regions in three columns.",
             "ratio": 1.75
         },
         "phone": {
-            "caption": "A phone: one column, the Page and then the Illustrator, as it is today; the phone is still to be designed.",
-            "ratio": 0.5
+            "caption": "On a phone, the Book shows the Page above the Illustrator and hides the Navigator.",
+            "ratio": 0.5,
+            "media": "(max-width: 40rem)"
         }
     },
     "regions": [
@@ -15,19 +16,13 @@
             "name": "Navigator",
             "kind": "navigator",
             "lines": 7,
-            "says": "The Navigator: the book's parts and chapters, and where the reader is among them.",
+            "says": "The Navigator lists the parts and chapters of the book and marks the current chapter.",
             "boxes": {
                 "desktop": [
                     3,
                     5,
                     17,
                     90
-                ],
-                "phone": [
-                    5,
-                    4,
-                    90,
-                    12
                 ]
             }
         },
@@ -36,7 +31,7 @@
             "kind": "page",
             "lines": 14,
             "covered": true,
-            "says": "The Page: the chapter, read as a document, with nothing of the interface in it.",
+            "says": "The Page represents the page of a book and shows the open chapter.",
             "boxes": {
                 "desktop": [
                     22,
@@ -46,9 +41,9 @@
                 ],
                 "phone": [
                     5,
-                    18,
+                    4,
                     90,
-                    48
+                    60
                 ]
             }
         },
@@ -61,7 +56,10 @@
                 3,
                 3
             ],
-            "says": "The Illustrator slides over the Page, as its arrow does. A second press brings the Page back.",
+            "says": "Clicking the Illustrator slides it over the Page, as its arrow does. Clicking it again slides it back.",
+            "captions": {
+                "phone": "On a phone, the Illustrator is below the Page and shows the illustrations of the chapter."
+            },
             "boxes": {
                 "desktop": [
                     68,

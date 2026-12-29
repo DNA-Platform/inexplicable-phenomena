@@ -3,18 +3,18 @@ import { binder, identifier } from '@dna-platform/public';
 import { escaped, form, forms, key, last, literal, name, notation, sanitized, separator, shown, spelling, spelt, tidy, titled, wellSpelt, whole } from './language';
 import { reads, written } from './reading';
 
-// WHAT THE LANGUAGE PROMISES A WRITER, and every one of these is a promise rather than a check on a
-// mechanism. The difference matters here more than anywhere else in the compiler: a parser that is
-// subtly wrong does not fail, it MISREADS — it resolves a name to something that exists and is not
-// what the writer meant, and every check downstream agrees with it.
+// The promises of the notation to an author. Each test is a promise and not a check of a mechanism.
+// The difference matters more here than in any other part of the compiler: a parser with a subtle
+// error does not fail, it MISREADS. It resolves a name to an entry that exists and is not the entry
+// that the author meant, and every later check agrees with it.
 //
 // Doug, 2026-09-18: "you need to promise to parse all of these things carefully and elegantly. If
 // you write brittle code that you don't test very very very well, it will hurt us."
 //
-// AND THE FORM TABLE CLAIMS TO BE TOTAL BY INSPECTION, which is a claim a test can settle: every
-// combination of stars and brackets is enumerated below, not sampled. Seven are the language and the
-// other twenty-five must be refused — because the one outcome that must not happen is silence, and
-// an annotation that quietly does nothing looks exactly like one that works.
+// The form table is total by inspection, and a test can confirm that claim: every combination of
+// stars and brackets is enumerated below, not sampled. Seven combinations are forms of the notation,
+// and the other twenty-five must be refused. The one outcome that must not happen is no report, because
+// an annotation that does nothing without a report looks the same as an annotation that works.
 
 const stars = ['', '*', '**', '***'];
 const depths = [2, 3];
@@ -60,7 +60,7 @@ describe('the forms', () => {
         expect(form('', 2, '***')).toEqual({ is: 'edge', relation: 'topic', end: 'source' });
     });
 
-    // AN AUTHOR IS ANSWERED BY NOTHING — Doug, 2026-09-25: Subject collapses the author syntax.
+    // An author has no answering form. Doug, 2026-09-25: Subject collapses the author syntax.
     it('has no answer for an author, so [[ X ]]* is not the language and its count stays empty', () => {
         expect(form('', 2, '*')).toBeUndefined();
         expect(form('*', 2, '')).toEqual({ is: 'edge', relation: 'author', end: 'target' });
@@ -93,8 +93,8 @@ describe('a name', () => {
             expect(name(said), said).toEqual({ of: 'chapter', book: 'A Book', chapter: 'The Sheet' });
     });
 
-    // THE PROMISE THIS LIBRARY IS ACTUALLY GOING TO NEED. Doug: "Importing ALL conversations with
-    // AI." Those titles are written by whoever was talking, and they are full of slashes.
+    // This library will need this promise. Doug: "Importing ALL conversations with
+    // AI." The titles of conversations are written by the people in them, and many contain slashes.
     it('lets a title carry a separator when the writer escapes it', () => {
         expect(name('TCP./IP')).toEqual({ of: 'book', book: 'TCP/IP' });
         expect(name('w./ Claude')).toEqual({ of: 'book', book: 'w/ Claude' });
@@ -155,9 +155,9 @@ describe('a key', () => {
     });
 });
 
-// THE BRACKET IS DISPLAY AND THE PAREN IS THE IDENTIFIER, ON EVERY FORM. Doug, 2026-09-19, on
-// finding the paren gone from the table: "No language version ever gave anything one slot. It was
-// always assumed." These are the promises that keep it from going missing again.
+// The bracket has the displayed words and the parenthesis has the identifier, in every form. Doug, 2026-09-19,
+// when he found that the parenthesis was missing from the table: "No language version ever gave anything one
+// slot. It was always assumed." These promises prevent its removal again.
 describe('the words and the name', () => {
     const read = (said: string) => {
         const held = new RegExp(notation.source, 'u').exec(said);
@@ -189,8 +189,8 @@ describe('the words and the name', () => {
 
 });
 
-// THREE FAMILIES, TOLD APART BY THE SIGIL, AND EVERY ONE WRITES TWO BRACKETS. Sprint 92, on Doug's
-// rulings: "We should stick to two"; a literal "inserts a whole file in. No need to be anything else
+// There are three families, distinguished by the sigil, and every family uses two brackets. Sprint 92, on Doug's
+// decisions: "We should stick to two"; a literal "inserts a whole file in. No need to be anything else
 // but what it is"; "let's not have it go across chapters."
 describe('the families and the literal', () => {
     const read = (said: string) => {
@@ -237,11 +237,11 @@ describe('the families and the literal', () => {
     });
 });
 
-// A NAME NOBODY CHOSE — Doug, 2026-10-17: "It is very important that we normalize text for ids exactly teh same…
+// A name that no author chose. Doug, 2026-10-17: "It is very important that we normalize text for ids exactly teh same…
 // It should be well tested with promises… We need to sanitize… Make sure the sanitizer is very smart… and ponder
-// corner cases that are unseen thus far too!" The hazards below are names of his two accounts that a scan of
-// 3,815 found holding something the language or JSX reads, and the ones predicted beside them; every promise is
-// made over all of them. Sprint 111, U18.
+// corner cases that are unseen thus far too!" The hazards below are names from his two accounts in which a scan of
+// 3,815 names found characters that the notation or JSX interprets, with the predicted cases beside them. Every
+// promise is tested with all of them. Sprint 111, U18.
 const hazards = [
     'Isoflurane / Epothilone B eNeuro Study',
     'TON./Cocoon',

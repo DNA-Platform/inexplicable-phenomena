@@ -1,29 +1,32 @@
 import { readdirSync } from 'node:fs';
 import { Accompanying, Clashing, accompanies, accompanying, apparatus, before, isChapter, isDeclaration, withoutFinalExtension } from './filenames';
 
-// WHAT EVERY FILE IN A BOOK IS, READ ONCE. A file is the book, a piece of its apparatus, a chapter,
-// or some chapter's resource — and anything else is named so the binder can refuse it. All three
-// answers come from one reading because they are one question asked from three sides, and a second
-// walk would be both a second cost and a second place for the rules to drift. There are four hundred
-// and sixty-five conversations coming; this reads a directory that was already being read.
+// Classifies every file in a book, in one read of the folder. A file is the book file, a dot-chapter,
+// a numbered chapter, or a file beside a chapter. Any other file is listed so that the binder can
+// refuse it. The three results (chapters, resources, unaccounted) come from one read, because they
+// are three views of one classification, and a second walk would cost a second read and would be a
+// second place in which the rules could differ. When this was written, 465 conversations were to be
+// added to the library, and this function reads a directory that the binder already read.
 //
-// THE CHAPTERS COME BACK IN THE ORDER THEY ARE BOUND: the apparatus a book holds, by name, then its
-// chapters by their number. Said once, so the module the assembly writes and the file a failure
-// lands on read the same list.
+// The chapters are returned in the order of the bind: the dot-chapters of the book, by name, then
+// its numbered chapters by number. The order is defined once here, so that the module that the
+// assembly writes and the file to which a failure is assigned use the same list.
 export const accountOfFiles = (folder: string): { chapters: string[]; resources: Map<string, Accompanying[]>; unaccounted: string[]; clashing: Clashing[] } => {
     const filesInFolder = readdirSync(folder, { withFileTypes: true }).filter(entry => entry.isFile()).map(entry => entry.name);
 
-    // A NUMBERED .tsx IS A CHAPTER UNLESS IT ACCOMPANIES ANOTHER — its base being another candidate's
-    // name, a separator and an identifier — so `5-the-plate-figures.tsx` stands beside the plate and
-    // `5-the-plate.tsx` is the chapter. Decided with every candidate in hand, once.
+    // A numbered .tsx file is a chapter unless it accompanies another chapter, which is the case when
+    // its base is the name of another candidate, a separator and an identifier. `5-the-plate-figures.tsx`
+    // is therefore a file beside the chapter `5-the-plate.tsx`. The decision is made once, with every
+    // candidate known.
     const candidates = filesInFolder.filter(isChapter);
     const chaptersOnly = candidates.filter(one =>
         !candidates.some(other => other !== one && accompanies(withoutFinalExtension(one), withoutFinalExtension(other), 1)));
     const writings = filesInFolder.filter(name => apparatus.includes(name) || chaptersOnly.includes(name));
 
-    // THE WRITING A FILE ACCOMPANIES is the one whose extension-free name is the file's base, or the
-    // file's base up to one character — the longest such, so a writing named for another's prefix
-    // keeps what is its own.
+    // The writing that a file accompanies is the writing whose name without extension is the base of the
+    // file, or is the start of that base up to a separator character. When several writings match, the
+    // longest name is chosen, so that a writing whose name starts with the name of another writing
+    // keeps its own files.
     const accompanied = (file: string): string | undefined => {
         const base = withoutFinalExtension(file);
 
@@ -42,9 +45,9 @@ export const accountOfFiles = (folder: string): { chapters: string[]; resources:
         resources.set(accompanies, [...(resources.get(accompanies) ?? []), accompanying(file, accompanies)]);
     }
 
-    // IDENTIFIERS ARE UNIQUE PER TYPE among a writing's files — Doug, 2026-09-28: "the compiler would
+    // Identifiers are unique for each type among the files of a writing. Doug, 2026-09-28: "the compiler would
     // error on chapter-name.id.tsx, chapter-name-id.tsx, because ids must be unique per type." Both
-    // are named, so an author knows which two to tell apart.
+    // files are listed, so that the author knows which two files conflict.
     const clashing: Clashing[] = [];
     for (const [writing, files] of resources)
         for (const one of files)

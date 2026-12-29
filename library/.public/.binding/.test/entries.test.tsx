@@ -4,9 +4,10 @@ import { $ } from '@dna-platform/chemistry';
 import { $Book, Book, Chapter, Content, Cover, Heading, Paragraph, Parenthetical, Synopsis, TableOfContents, Title, Word } from '@dna-platform/public';
 import { Entries } from './projects/.table.tsx.tsx';
 
-// A TABLE OF CONTENTS DRAWN FROM ITS BOOK, loading nothing but the package and the class: a book built
-// in memory in the form the compiler writes, its entries read from what its chapters mention. The table
-// writes its links too, as every table does since Sprint 99, in a paragraph that is not shown.
+// A table of contents rendered from its book, with only the package and the class loaded: a book is created
+// in memory in the form that the compiler writes, and the entries of the table are read from the mentions of
+// its chapters. The table also writes its links, as every table does since Sprint 99, in a paragraph that is
+// not shown.
 const chapter = (name: string, address: string): React.ReactNode => (
     <Chapter>
         <Title>{`[${name}](${address})`}</Title>
@@ -60,8 +61,9 @@ const drawn = (book: $Book): string => {
 };
 
 describe('the test library\'s drawn table of contents', () => {
-    // THE WRITTEN LINKS ARE PARENTHETICAL AND SO NOT DRAWN, since Sprint 97's S2: the paragraph that writes them
-    // stands hidden and empty, and the compiler counts them from the notation. What a reader sees is drawn.
+    // The written links are parenthetical and therefore not rendered, since S2 of Sprint 97: the paragraph that
+    // writes them is hidden and empty, and the compiler counts them from the notation. The links that a reader
+    // sees are the rendered entries.
     it('lists every chapter its book mentions as a link with its name, the links it writes parenthetical and so not drawn', () => {
         const page = drawn(projects());
         expect(page).toMatch(/<nav[^>]*>[\s\S]*<a href="\/some-projects\/#the-work"[^>]*>[\s\S]*The Work/u);

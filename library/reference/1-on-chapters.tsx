@@ -10,7 +10,7 @@ export const chapter = () => (
         <Part>On Chapters</Part>
         <Title>
             [[ On Chapters ]]
-            <Subtitle>Which Describe Themselves</Subtitle>
+            <Subtitle>The Types of Chapter Every Book Requires</Subtitle>
         </Title>
         <Specification />
         <Paragraph>
@@ -19,8 +19,8 @@ export const chapter = () => (
             the <Means>$[[ Appendix ]]( ./On Appendices )</Means> of any <Means>$[[ Book ]]( ./On Books )</Means>.
         </Paragraph>
         <Paragraph>
-            A <Means>$[[ Cover ]]( ./On Covers )</Means> is a type of <Means>$[[ Chapter ]]( ./On Chapters )</Means>. So is a <Means>$[[ Synopsis ]]( ./On Synopses )</Means>, and so is
-            a <Means>$[[ Table of Contents ]]( ./On Contents )</Means>. Each is <Mention>[[[ a type on one Chapter ]]]</Mention>, never a subclass of it.
+            A <Means>$[[ Cover ]]( ./On Covers )</Means>, a <Means>$[[ Synopsis ]]( ./On Synopses )</Means> and a <Means>$[[ Table of Contents ]]( ./On Contents )</Means> are types of <Means>$[[ Chapter ]]( ./On Chapters )</Means>.
+            Each is <Mention>[[[ a type on one Chapter ]]]</Mention>, and none is a subclass of Chapter.
         </Paragraph>
         <Listing identifier="code" />
         <Append

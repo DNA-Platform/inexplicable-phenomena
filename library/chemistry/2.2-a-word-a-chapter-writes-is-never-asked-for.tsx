@@ -10,14 +10,14 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A registration answers only an ask, and a word a chapter writes is made from the chapter's children before any code asks for it, so no registration reaches it.
+            A registration applies only when code calls $. A component that a chapter file uses directly is created from the children of the chapter before any code calls $ for it, so no registration applies to it.
         </Paragraph>
         <Code
             identifier="chapters"
             type=".tsx"
         />
         <Paragraph>
-            So the library subclasses the package's class once and exports it under the framework's name, Chapter = $($Chapter), and every chapter imports it from the library's code. Asking there is a pitch, parked.
+            The library therefore subclasses the class of the package once and exports the subclass under the name that the framework uses, Chapter = $($Chapter), and every chapter imports it from the code of the library. Resolving such a component through $ is a proposal that is on hold.
         </Paragraph>
         <Paragraph>
             In the manual, Book and Chapter are <Means>$[[ subclassed once, at the base ]]( Public Reference Manual / subclassed once, at the base )</Means>.

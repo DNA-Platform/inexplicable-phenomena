@@ -5,19 +5,19 @@ export const chapter = () => (
     <Chapter>
         <Title>[[ The Final Draft ]]( Sprint 2 )</Title>
         <Paragraph>
-            A design is judged by reading it. <Means>$[[ The first sprint ]]( ./Sprint 1 )</Means> designed how every book in this library is read and then built it, and <Means>$[[ Books ]]( Public Design / Books )</Means> is the chapter where that design is written down. This sprint finishes that chapter, its words and its illustrations, while the design it describes is reviewed.
+            <Means>$[[ The first sprint ]]( ./Sprint 1 )</Means> designed and built the layout of every book in this library, and <Means>$[[ Books ]]( Public Design / Books )</Means> is the chapter that documents that design. This sprint finishes the text and the illustrations of that chapter while I review the design.
         </Paragraph>
         <Paragraph>
-            Three questions are asked of the design. Is what a reader sees and touches right? Is the code beneath it the right set of abstractions? Is it documented well? The third is asked first, because a design that is documented well can be judged from its chapter, and the answers to the other two are found there.
+            The review asks three questions about the design. Is the user interface right? Does the code have the right abstractions? Is the design documented well? The review starts with the third question, because good documentation makes it possible to answer the other two from the chapter.
         </Paragraph>
         <Paragraph>
-            The chapter documents three subjects at once: the book a reader holds, the classes and types it is made of, and the regions and interactives it is read through. Documentation asks for more structure than an essay does, and finding that structure is the first work of the sprint. What is promised about the design stays where it can be read, each promise a sentence about what a reader sees, with <Means>$[[ the tests ]]( Public Design / Tests )</Means> that hold the library to it in the book's appendix.
+            The chapter documents three subjects: the design of books, the code abstractions and the user interface. Documentation needs more structure than an essay, and the first task of the sprint is to find that structure. Each promise about the design remains in the text of the chapter as one sentence about the rendered page, and <Means>$[[ the tests ]]( Public Design / Tests )</Means> that check the promises are in the appendix of the book.
         </Paragraph>
         <Paragraph>
-            One more part of the design is tried here. A word that names a part of a figure is set in a box of one pixel, the line every interactive in this library is made of, and a press on it turns the figure to that part, so the words and the figure a paragraph or two away never fall out of step. On a desktop the box appears when the pointer reaches its paragraph. A tablet or a phone has no pointer, so there a reader taps a paragraph or a figure to choose it, and its interactives appear. That is a proposal, and it is tried first on the three regions of Books and then in the figure that opens the design book's Introduction.
+            This sprint also tries one new feature. A word that names a part of a figure has a border one pixel wide, which is the line width of every interactive in the library. Clicking the word changes the figure to show that part, so the text and a figure one or two paragraphs away stay in sync. On a desktop, the border appears when the pointer enters the paragraph. A tablet and a phone have no pointer, so tapping a paragraph or a figure selects it and shows its interactives. This feature is a proposal. It is tried first on the three regions in Books, and then in the first figure of the Introduction of the design book.
         </Paragraph>
         <Paragraph>
-            The sprint ends when Books can be read from its title to its last paragraph by someone who has never seen the library, and each of the three questions can be answered from what is read there.
+            The sprint ends when a person who has never seen the library can read Books from start to end and answer each of the three questions from the chapter.
         </Paragraph>
     </Chapter>
 );

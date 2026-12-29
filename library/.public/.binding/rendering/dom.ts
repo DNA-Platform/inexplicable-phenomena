@@ -2,13 +2,13 @@ import { Window } from 'happy-dom';
 
 export const window = new Window({ url: 'http://localhost/' });
 
-// AND THE DOCUMENT SAYS IT IS IN STANDARDS MODE, BECAUSE IT IS. Every page this binder writes
-// carries `<!doctype html>`, so standards mode is the true answer — happy-dom simply never
-// implements the property that answers it, and a library reading it gets `undefined` and assumes
-// the worst. KaTeX does exactly that, and warned five times a build, once per page: "KaTeX doesn't
-// work in quirks mode. Make sure your website has a suitable doctype." The doctype was never
-// missing. Written as a test rather than an assignment so it becomes a no-op the day happy-dom
-// implements it, and with `in` because the property is absent from its types entirely.
+// The document reports standards mode, which is correct. Every page that this binder writes starts
+// with `<!doctype html>`, so the mode is standards mode. happy-dom does not implement the property
+// `compatMode`, so a package that reads it gets `undefined` and assumes quirks mode. KaTeX does that,
+// and it warned five times in a build, once for each page: "KaTeX doesn't work in quirks mode. Make
+// sure your website has a suitable doctype." The doctype was never missing. The code is a condition
+// and not an assignment, so that it does nothing after happy-dom implements the property, and it
+// uses `in` because the property is absent from the types of happy-dom.
 if (!('compatMode' in window.document))
     Object.defineProperty(window.document, 'compatMode', { value: 'CSS1Compat', configurable: true });
 
@@ -19,7 +19,7 @@ const define = (key: string, value: unknown): void => {
     try {
         Object.defineProperty(held, key, { value, configurable: true, writable: true, enumerable: true });
     } catch {
-        // a global the runtime will not give up keeps the runtime's own
+        // A global that the runtime does not allow to be redefined keeps the value of the runtime.
     }
 };
 

@@ -1,9 +1,9 @@
-// THE TEMPLATE IS THE FRAMEWORK'S. A class's template is the one instance the
-// framework constructs for it — under this flag, for exactly that class — and an
-// instance an author constructs is never one, whichever came first. Doug: "No
-// first instance for the template! That means using the template isn't
-// idempotent." Chemicals are not made with `new` by an author anyway; the bond
-// constructor is for that, and `$(Constructor)` is the idiom.
+// The framework creates the template. The template of a class is the one instance
+// that the framework constructs for it, while this flag is set for exactly that
+// class. An instance that an author constructs is never the template, even if it is
+// constructed first. Doug: "No first instance for the template! That means using
+// the template isn't idempotent." An author does not construct a chemical with
+// `new`: the bond constructor constructs it, and `$(Constructor)` is the idiom.
 let $templating: any = null;
 
 export function templatingFor(): any {

@@ -4,18 +4,18 @@ import { last, separator, spelt } from './language';
 import { identifier } from '@dna-platform/public';
 import type { Naming, SpotId, Structure } from './structure';
 
-// WHAT MAKES A LIBRARY WELL-FORMED, CHECKED OVER THE COMPILED STRUCTURE. It returns faults and
-// raises nothing; the phase that asked decides how a fault is reported.
+// The rules for a well-formed library, checked on the compiled structure. The function returns
+// faults and throws nothing. The phase that calls it decides how to report a fault.
 //
-// `catalogue/wellformed.ts` is a PROXY NAME, flagged for Doug.
+// `catalogue/wellformed.ts` is a proxy name. Doug has not approved it.
 //
-// THE ESSENCE: one book is by its own subject — the autobiography, and there can be only one of
-// those — and a book may author when that autobiography is its subject. The catalogue is a tree;
-// the topics are a free overlay. EVERY FAULT IS NAMED IN THE LIBRARY'S OWN WORDS, because the
-// person holding it is holding a book, not a graph.
+// The core rule: one book is by its own subject, the autobiography, and there is only one such
+// book. A book may author when that autobiography is its subject. The catalogue is a tree, and the
+// topics are a free overlay on it. Every fault message uses the terms of the library, because the
+// person who reads the message is working on a book and not on a graph.
 
-// THE FAULTS A LIBRARY CAN HAVE — a closed list, and worth reading as one. Each names something a
-// person could say about their own library without knowing this code exists.
+// The faults that a library can have. The list is closed. Each fault names a condition that a
+// person can state about their own library without knowing this code.
 export const faults = {
     malformed: 'MALFORMED-ANNOTATION',
     noTitle: 'NO-TITLE',
@@ -38,15 +38,15 @@ export const faults = {
     sameAddress: 'SAME-ADDRESS',
     noAddress: 'NO-ADDRESS',
     reservedAddress: 'RESERVED-ADDRESS',
-    // A LITERAL NAMES A FILE BESIDE ITS CHAPTER, AND EVERY FILE BESIDE A CHAPTER IS NAMED. Doug,
+    // A literal names a file beside its chapter, and a literal names every file beside a chapter. Doug,
     // 2026-09-28: "the compiler can now enforce that all resources are used… every resource file
     // (except this, which is optional) must be specified." Sprint 92.
     unknownFile: 'UNKNOWN-FILE',
     unusedFile: 'UNUSED-FILE',
 } as const;
 
-// WHERE THE BINDER WRITES SOMETHING OF ITS OWN, so no book may stand there: the bundle's folder,
-// which is vite's `assetsDir`. A book called "Assets" would be written into it.
+// The folders to which the binder writes its own files, so no book may have that address: the folder
+// of the bundle, which is the `assetsDir` of vite. A book named "Assets" would be written into it.
 const reserved = new Set(['assets']);
 
 const wrote = (structure: Structure, id: SpotId): { at: string; file: string } => {
@@ -55,20 +55,21 @@ const wrote = (structure: Structure, id: SpotId): { at: string; file: string } =
     return { at: spot?.at ?? id, file: spot?.file ?? id };
 };
 
-// WHAT A BOOK IS CALLED, for saying so in a sentence. It is never used to compare one thing with
-// another — every comparison below is between ids — so a book whose title carries an odd apostrophe
-// is printed oddly and nothing else goes wrong.
+// The name of a book, for use in a message. It is never used in a comparison: every comparison
+// below is between ids. A book whose title has an unusual apostrophe is printed with it, and no
+// check is affected.
 //
-// IT IS A LOOKUP AND NOT A SEARCH. An earlier writing scanned every name in the library to answer
-// it, and it is asked inside loops over books — which is fine at six books and is the whole runtime
-// at a thousand. Measured 2026-09-18: this file went from 10ms at 100 books to 342ms at 1000, a
-// thirty-four-fold cost for ten times the library, while the structure beside it stayed linear.
+// It is a lookup and not a search. An earlier version scanned every name in the library, and this
+// function is called inside loops over books. That cost is small at six books and is the whole
+// run time at a thousand. Measured 2026-09-18: this file went from 10 ms at 100 books to 342 ms at
+// 1000, a cost 34 times higher for a library ten times larger, while the structure beside it
+// remained linear.
 const called = (structure: Structure, id: SpotId): string => structure.named.get(id) ?? id;
 
-// HOW THE OTHER END WOULD HAVE ANSWERED, written out for an author to copy — and spelled by
-// [the language](./language.ts) rather than by this file knowing where the stars go. A message that
-// says a connection is missing and does not say what to write sends somebody to read the compiler.
-// Only a catalogue and a topic are answered; an author is answered by nothing.
+// The form that the other end of a connection must contain, written for an author to copy.
+// [The notation](./language.ts) spells it, so the positions of the stars are not written in this file. A
+// message that reports a missing connection without the text to write forces the author to read the
+// compiler. Only a catalogue and a topic have an answering form. An author has none.
 const owes = (relation: 'subject' | 'topic', name: string, facing: 'up' | 'down'): string =>
     spelt(relation, facing === 'up' ? 'target' : 'source', name);
 
@@ -79,28 +80,28 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
     const wrong: Diagnostic[] = [];
     const books = [...structure.spots.values()].filter(spot => spot.kind === 'book');
 
-    // A LIBRARY WITH NO BOOKS IN IT IS A FAULT AND NOT A PASS. Every check below is written over
-    // books, so an empty structure satisfies all of them vacuously — which is how this file came to
-    // report WELL-FORMED on a library it had failed to read at all. Caught by the fixture the hour
-    // the reader changed: four cases that must fail went silently green, and the only reason anyone
-    // noticed is that they had been made to fail first.
+    // A library with no books is a fault and does not pass. Every check below iterates over books, so
+    // an empty structure satisfies all of them. For that reason this file once reported WELL-FORMED for
+    // a library that it had failed to read. The fixture caught it in the hour in which the reader
+    // changed: four cases that must fail passed without a report. The team noticed only because those
+    // cases had been written to fail first.
     if (books.length === 0)
         wrong.push({ fault: faults.noLibrary, at: '', file: '', says: 'nothing here names a book — a library is books, and a specification over none of them passes by saying nothing' });
 
-    // ---- what was written and could not be read ----
+    // ---- the text that was written and could not be read ----
     //
-    // REFUSED BY NAME RATHER THAN IGNORED. A bracket run that does not balance, or a star count with
-    // no form behind it, is a writer reaching for something the notation does not have — and the one
-    // outcome that must not happen is silence, because an annotation that does nothing looks exactly
-    // like one that works.
+    // The compiler refuses each one by name and does not ignore it. A run of brackets that does not
+    // balance, or a number of stars that has no form, is an attempt to write a form that the notation
+    // does not have. The compiler must report it, because an annotation that does nothing looks the same
+    // as an annotation that works.
     for (const one of structure.refused)
         wrong.push({ fault: faults.malformed, at: wrote(structure, one.by).at, file: one.at.file, says: `line ${one.at.line}: "${one.said}" is not written in a form the notation has — ${one.why ?? 'brackets balance and there are two of them, the stars stand on one side only, three brackets carry none, and an author is answered by nothing, so [[ X ]]* is not a form'}` });
 
-    // ---- a literal names a file beside its chapter, and every file beside a chapter is named ----
+    // ---- a literal names a file beside its chapter, and a literal names every file beside a chapter ----
     //
-    // `![[ this ]]` needs no file, and no file needs a `![[ this ]]`; every other literal names a file
-    // by identifier and type, and a file nobody names does not belong beside the chapter — Doug: "the
-    // compiler can now enforce that all resources are used."
+    // `![[ this ]]` needs no file, and no file needs a `![[ this ]]`. Every other literal names a file by
+    // identifier and type, and a file that no literal names does not belong beside the chapter. Doug:
+    // "the compiler can now enforce that all resources are used."
     for (const one of structure.inserting) {
         for (const held of one.literals) {
             if (held.name.of === 'this') continue;
@@ -108,8 +109,8 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
             if (one.accompanying.some(file => file.identifier === id && file.type === type)) continue;
             wrong.push({ fault: faults.unknownFile, at: one.by, file: one.path, says: `line ${held.line} inserts "${held.said}", and no file beside this chapter is named so — a file beside it is the chapter's name, one character, then ${held.said}` });
         }
-        // A FILE IS USED WHEN THE CHAPTER INSERTS IT — OR IMPORTS IT, since a file beside a chapter may
-        // be a tool the chapter runs rather than a text it prints; Some Projects' drawn table is one.
+        // A file is used when the chapter inserts it or imports it. A file beside a chapter may be a tool
+        // that the chapter runs and not a text that it prints. The rendered table of Some Projects is one.
         for (const file of one.accompanying) {
             if (one.literals.some(held => held.name.of === 'file' && held.name.identifier === file.identifier && held.name.type === file.type)) continue;
             if (one.imports.some(specifier => specifier.split('/').pop() === file.file)) continue;
@@ -124,16 +125,16 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
             wrong.push({ fault: faults.duplicateTitle, at: wrote(structure, naming.spot).at, file: naming.at.file, says: `"${said}" is the title here at line ${naming.at.line}, and also in ${held.filter(other => other !== naming).map(other => `${other.at.file} line ${other.at.line}`).join(', ')} — one title, one book` });
     }
 
-    // ---- one address, one thing ----
+    // ---- one address names one entity ----
     //
-    // A NAME IS WHAT A PERSON WRITES AND AN ADDRESS IS WHAT A PAGE ANSWERS TO, and the slug between
-    // them is not one-to-one: "Doug's Library" and "Dougs Library" are two names at one address, as
-    // are "The Sheet" and "the sheet", and "???" is no address at all. A book stands at `/slug/`
-    // across the library and a chapter at `/book/slug/` under it; and every chapter's title and
-    // every mention wears `#slug` as an id within its book, on one page when the book draws down
-    // the page — so within a book a slug is one thing, and a chapter titled with its book's name
-    // meets the id the cover's title already wears. Doug, 2026-09-20: "Use principles of urls. Do
-    // you ever get the same? Then validate that that scenario is impossible."
+    // A name is the text that a person writes, and an address is the text in a URL. The slug between
+    // them is not one-to-one: "Doug's Library" and "Dougs Library" are two names with one address,
+    // as are "The Sheet" and "the sheet", and "???" has no address. The address of a book is
+    // `/slug/` in the library, and the address of a chapter is `/book/slug/` below it. The title of
+    // every chapter and every mention has `#slug` as its id within its book, on one page when the
+    // book renders as one page. Within a book a slug therefore names one entity, and a chapter whose
+    // title is the name of its book collides with the id of the title of the cover. Doug, 2026-09-20:
+    // "Use principles of urls. Do you ever get the same? Then validate that that scenario is impossible."
     const addressed = new Map<string, { said: string; naming: Naming }[]>();
     const claims = (key: string, said: string, naming: Naming): void => { addressed.set(key, [...(addressed.get(key) ?? []), { said, naming }]); };
     for (const [said, held] of structure.names)
@@ -146,18 +147,20 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
                 if (reserved.has(slugged)) wrong.push({ fault: faults.reservedAddress, at: spot.at, file: naming.at.file, says: `"${said}" would stand at /${slugged}/, where the binder writes its own files — a book stands nowhere the binder does` });
                 claims(`/${slugged}/`, said, naming);
             }
-            // A TITLE WHOSE ADDRESS IS ITS BOOK'S — a cover's, and a synopsis's, which goes to its book — names
-            // no fragment, so the page gives it the id its words make, and every other naming wears the fragment
-            // made from its key. Claimed as worn, so a cover shown in the words a chapter of its book is called
-            // is caught here rather than by the proof at the end of a bind. Sprint 111, U17.
+            // A title whose address is the address of its book (the title of a cover, and the title of a synopsis,
+            // which links to its book) names no fragment, so the page gives it the id made from its words. Every
+            // other naming has the fragment made from its key. The check uses the id as rendered, so a cover that
+            // is shown in the same words as the name of a chapter of its book is caught here and not by the proof
+            // at the end of a bind. Sprint 111, U17.
             const worn = spot.kind === 'book' || basename(spot.file) === '.synopsis.tsx' ? identifier.slug(naming.words) : slugged;
             if (worn === '') { wrong.push({ fault: faults.noAddress, at: spot.at, file: naming.at.file, says: `"${naming.words}" at line ${naming.at.line} is shown in words that leave no id once slugged — a title whose address is its book's wears the id its words make, so they carry a letter or a digit` }); continue; }
             claims(`/${spot.book}/#${worn}`, said, naming);
         }
-    // AND A HEADING'S WORDS WEAR THE ID THE DRAW MAKES OF THEM, on the one page its book draws down, so a heading
-    // that repeats its chapter's title, another heading of the book or a mention's id is refused here, in the
-    // catalogue's first second, and not by the proof after the render. Sprint 118, D5, on Solutions 107's third
-    // time; the slug is the one the addresses use.
+    // The id of a heading is the slug that the render makes from its words, on the one page of its book. A
+    // heading that repeats the title of its chapter, another heading of the book or the id of a mention is
+    // therefore refused here, in the first second of the catalogue, and not by the proof after the render.
+    // Sprint 118, D5, at the third occurrence of Solutions 107. The slug is the same slug that the
+    // addresses use.
     for (const heading of structure.headings) {
         const worn = identifier.slug(heading.words);
         if (worn === '') continue;
@@ -173,15 +176,16 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
         if (!structure.named.has(book.id))
             wrong.push({ fault: faults.noTitle, at: book.at, file: book.file, says: `${book.at} has no title — a book says what it is called with <Title> on its cover` });
 
-    // AND EVERY CHAPTER IS TITLED, because a chapter with no title cannot be listed, cannot be
-    // referred to, and cannot be arrived at. The cover is the one file that titles something other
-    // than itself: its title is the BOOK's, and the cover is that book's first chapter.
+    // Every chapter has a title, because a chapter with no title cannot be listed, cannot be referred
+    // to and has no address. The cover is the one file that titles an entity other than itself: its
+    // title names the book, and the cover is the first chapter of that book.
     for (const one of structure.untitled)
         wrong.push({ fault: faults.noTitle, at: one.at, file: one.file, says: `${one.file.split(/[\/]/).pop()} has no title — every chapter says what it is called with a title form, [[ Its Name ]]` });
 
-    // AND A FILE TITLES ONE THING. A title form names the writing its file is; a cover's second one
-    // is its About, the name of the subject its book represents — its own title, or a name no other
-    // book is called or about — so one naming another book is a second title.
+    // A file titles one entity. A title form names the writing of its file. The second title form of a
+    // cover is its About, the name of the subject that its book represents: the title of the book
+    // itself, or a name that no other book has as its title or its About. A second title form that
+    // names another book is therefore a second title.
     for (const one of structure.titledTwice)
         wrong.push({ fault: faults.titledTwice, at: wrote(structure, one.by).at, file: one.at.file, says: `line ${one.at.line} titles "${one.said}", and this file already titles "${called(structure, one.by)}" — a file titles one thing, and a cover's About names the subject its own book represents, which no other book is called or about` });
 
@@ -189,36 +193,38 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
 
     // ---- every reference resolves ----
     //
-    // A REFERENCE SPENDS A NAME; AN ANNOTATION MAKES ONE, and making cannot fail for not having been
-    // made. So this is the one side of the language that can be wrong by ABSENCE: a `$[[ X ]]`, and an
-    // edge whose other end the library does not hold. A table listing what is not there is this.
+    // A reference uses a name and an annotation creates a name. Creating a name cannot fail because the
+    // name does not exist. A reference is therefore the one part of the notation that can be wrong by
+    // absence: a `$[[ X ]]`, or an edge whose other end is not in the library. A table that lists a
+    // missing chapter is this fault.
     for (const one of structure.mentions) {
         if (structure.reaches(one.name, one.book) !== undefined) continue;
         wrong.push({ fault: faults.unknownReference, at: wrote(structure, one.by).at, file: one.at.file, says: `line ${one.at.line} refers to "${structure.spells(one.name, one.book)}", and nothing in this library is called that` });
     }
 
-    // ---- a name somebody made is a name somebody spends ----
+    // ---- every name that an annotation creates is used ----
     //
     // Doug, 2026-09-20: "it should also refuse when nothing references a mention in the whole
-    // library. It is unnecessary in that case and we want a compact library." A chapter is spent by
-    // its table and a book by its catalogue; a mention `[[[ X ]]]` is spent only by a reference.
+    // library. It is unnecessary in that case and we want a compact library." The table of a book uses
+    // the name of a chapter, and a catalogue uses the name of a book. Only a reference uses the name
+    // of a mention `[[[ X ]]]`.
     for (const spot of structure.spots.values()) {
         if (spot.kind !== 'anchor' || structure.referred.has(spot.id)) continue;
         const naming = structure.names.get(`${called(structure, spot.book)}${separator}${called(structure, spot.id)}`)?.find(one => one.spot === spot.id);
         wrong.push({ fault: faults.unreferencedMention, at: spot.at, file: spot.file, says: `"${called(structure, spot.id)}" is named${naming === undefined ? '' : ` at line ${naming.at.line}`} and nothing in the library refers to it — a name nobody spends is unnecessary, and a library is compact` });
     }
 
-    // ---- a catalogue answers for what stands under it ----
+    // ---- a catalogue has an answering form for every book below it ----
     //
-    // THE TWO-WAY RULE. A book saying "I am catalogued by X" is half of a connection and X saying
-    // "I catalogue that book" is the other half; either alone is a claim nothing corroborates.
-    // Measured before this held: two books in Doug's library reachable from no page a reader could
-    // see, with every check green.
+    // The two-way rule. A book that states "I am catalogued by X" is one half of a connection, and X
+    // stating "I catalogue that book" is the other half. One half alone is a claim that no other file
+    // confirms. Measured before this rule existed: two books in Doug's library were reachable from no
+    // page that a reader could open, and every check passed.
     //
-    // A BOOK THAT IS ITS OWN CATALOGUE IS ONE EXCEPTION, because both ends of that connection are the
-    // same book — which is exactly what makes it the ground rather than a claim. AND AN AUTHOR IS THE
-    // OTHER: the language has no answer for one since 2026-09-25, so a By is the whole of its edge and
-    // who may author is the colouring's to say.
+    // A book that is its own catalogue is one exception, because both ends of that connection are the
+    // same book, which makes the book the root and not a claim. An author is the other exception: the
+    // notation has had no answering form for an author since 2026-09-25, so a By is the whole edge, and
+    // the colouring decides which books may author.
     for (const edge of structure.edges.values()) {
         if (edge.relation === 'author' || edge.from === edge.to || edge.ends.length > 1) continue;
         const half = edge.ends[0];
@@ -233,44 +239,43 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
         });
     }
 
-    // AND A BOOK IS FILED ONLY UNDER ONE THAT IS ABOUT SOMETHING. Doug, 2026-09-25: "Any book can be
+    // A book is filed only under a book that has an About. Doug, 2026-09-25: "Any book can be
     // About something, but that allows other books to then be able to use it as a subject catalogue."
-    // A cover says what its book is about with a second title form, naming the book; the library's
-    // own, which catalogues itself, owes it as well.
+    // A cover states the About of its book with a second title form that names the book. The catalogue
+    // of the library, which catalogues itself, needs one as well.
     for (const edge of structure.edges.values()) {
         if (edge.relation !== 'subject' || structure.about.has(edge.from)) continue;
         const half = edge.ends.find(h => h.end === 'target') ?? edge.ends[0];
         wrong.push({ fault: faults.notASubject, at: wrote(structure, edge.to).at, file: half.at.file, says: `line ${half.at.line} files "${called(structure, edge.to)}" under "${called(structure, edge.from)}", which is about nothing — a book is a subject when its cover says what it is about, [[ ${called(structure, edge.from)} ]] after its title` });
     }
 
-    // ---- the table of contents, which is where a book answers for what it holds ----
+    // ---- the table of contents, which contains the answering forms of a book ----
     //
     // Doug, 2026-09-18: "have you validated one edge of the cataloguing graph because it is present
-    // in the table of contents of the catalogues — we need that part too." It was not: every
-    // catalogue edge was corroborated by an annotation somewhere in the book's apparatus, and the
-    // same line written on the cover would have passed identically. The table was doing nothing.
+    // in the table of contents of the catalogues — we need that part too." The compiler had not: an
+    // annotation in any dot-chapter of the book confirmed every catalogue edge, and the same line
+    // written on the cover passed in the same way. The table had no role in the check.
 
-    // A TABLE REFERS TO EVERY CHAPTER OF ITS BOOK, ITSELF AMONG THEM. Doug, 2026-10-05: "The table
+    // A table refers to every chapter of its book, including itself. Doug, 2026-10-05: "The table
     // needs to refer to all chapters including itself. Might as well be there, though frequently it
-    // will be placed in some interesting place." The table is the link aggregator — "it can present
-    // them, but it could also expose them to be consumed by the rest of the system" — and the
-    // compiler counts a link only where it is written, in the table's file, in the notation. The rule
-    // stood until 2026-09-26, when a table became drawable from what its chapters mention, and was
-    // struck that day; a drawn table writes its links now and draws them too. The cover is not asked
-    // for: its title names the book.
+    // will be placed in some interesting place." The table is the link aggregator: "it can present
+    // them, but it could also expose them to be consumed by the rest of the system". The compiler
+    // counts a link only where it is written: in the file of the table, in the notation. The rule
+    // applied until 2026-09-26, when a table could be rendered from the mentions of its chapters, and
+    // it was removed on that day. A rendered table now writes its links and renders them too. The cover
+    // needs no entry, because its title names the book.
     for (const spot of structure.spots.values()) {
         if (spot.kind !== 'chapter' || structure.lists.get(spot.book)?.has(spot.id) === true) continue;
         const table = wrote(structure, `${spot.book}/.table.tsx`);
         wrong.push({ fault: faults.chapterNotListed, at: table.at, file: table.file, says: `"${called(structure, spot.id)}" is a chapter of "${called(structure, spot.book)}" and its table of contents does not refer to it — a table refers to every chapter of its book, itself among them, $[[ ./${called(structure, spot.id)} ]]` });
     }
 
-    // AND THE ANSWERING HALF OF A CATALOGUE EDGE IS WRITTEN IN THE TABLE. A catalogue saying
-    // elsewhere that it holds a book is a claim in the wrong place: the table of contents is what a
-    // reader reads, so it is where the claim has to stand to be worth anything. Doug, 2026-09-19: "the
-    // table needs links to its chapters and the books that those chapters are synopses of." A link
-    // into each book's own synopsis was asked for besides, as NO-SYNOPSIS, until 2026-10-05: every
-    // book holds a synopsis and its own table refers to it, so the catalogue's link to the book is
-    // enough.
+    // The answering half of a catalogue edge is written in the table. A statement in another file that
+    // the catalogue contains a book is in the wrong place: a reader reads the table of contents, so
+    // the statement has to be there. Doug, 2026-09-19: "the table needs links to its chapters and the
+    // books that those chapters are synopses of." Until 2026-10-05 the compiler also required a link
+    // to the synopsis of each book, as NO-SYNOPSIS. Every book has a synopsis and its own table refers
+    // to it, so the link from the catalogue to the book is sufficient.
     for (const edge of structure.edges.values()) {
         if (edge.relation !== 'subject' || edge.from === edge.to) continue;
         const answering = edge.ends.find(one => one.end === 'source');
@@ -280,9 +285,9 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
 
     // ---- the catalogue is a tree ----
     for (const book of books) {
-        // THE LIBRARY CATALOGUES ITSELF, AND THAT IS THE ROOT RATHER THAN A RING. It is caught here
-        // as well as in the loop below, because the walk starts with the book already seen — so the
-        // root's own self-edge reads as a cycle on the very first step.
+        // The library catalogues itself, and that book is the root and not a cycle. The case is handled
+        // here as well as in the loop below, because the traversal starts with the book already visited,
+        // so the self-edge of the root would be read as a cycle at the first step.
         const above = structure.subjectOf.get(book.id);
         if (above === undefined || above === book.id) continue;
         const seen = new Set<SpotId>([book.id]);
@@ -291,18 +296,18 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
             if (seen.has(here)) { wrong.push({ fault: faults.circularCatalogue, at: book.at, file: book.file, says: `walking up from "${called(structure, book.id)}" through its catalogues comes back to "${called(structure, here)}" without reaching the library — the canonical catalogue is a tree` }); break; }
             seen.add(here);
             const next = structure.subjectOf.get(here);
-            // THE LIBRARY IS ITS OWN CATALOGUE, AND THAT IS WHERE THE WALK STOPS. A self-edge at the
-            // root is the terminating case rather than a ring — found by running this against Doug's
-            // own library, where every book reported a circular catalogue because the walk reached
-            // the library, saw it point at itself, and called that a cycle.
+            // The library is its own catalogue, and the traversal stops there. A self-edge at the root is
+            // the terminating case and not a cycle. Found by running this check on Doug's own library, in
+            // which every book reported a circular catalogue, because the traversal reached the library,
+            // found its self-edge and reported a cycle.
             if (next === undefined || next === here) break;
             here = next;
         }
     }
 
-    // AND THE LIBRARY'S OWN CATALOGUE IS THE ONE BOOK THAT CATALOGUES ITSELF — filed under what it is
-    // about, which is itself. A book filed under nothing is not the library by default; it is a book
-    // nobody has filed. Doug, 2026-10-02: "make sure that the compiler enforces that we need to have
+    // The catalogue of the library is the one book that catalogues itself: it is filed under its own
+    // About. A book that is filed under no book is not the library by default. It is a book that no
+    // catalogue has filed. Doug, 2026-10-02: "make sure that the compiler enforces that we need to have
     // a library catalogue."
     const library = books.filter(book => structure.subjectOf.get(book.id) === book.id);
     const unfiled = books.filter(book => structure.subjectOf.get(book.id) === undefined);
@@ -318,7 +323,7 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
         for (const root of roots)
             wrong.push({ fault: faults.twoLibraries, at: root.at, file: root.file, says: `"${called(structure, root.id)}" stands at the top, ${library.includes(root) ? 'cataloguing itself' : 'catalogued by nothing'}, and so ${roots.length > 2 ? 'do' : 'does'} ${roots.filter(other => other !== root).map(other => `"${called(structure, other.id)}"`).join(', ')} — one of these is the library and the rest belong under it` });
 
-    // ---- a topic is one of the OTHER catalogues a book stands in ----
+    // ---- a topic is one of the OTHER catalogues that list a book ----
     for (const [id, topics] of structure.topicsOf)
         for (const topic of topics) {
             if (structure.subjectOf.get(id) !== topic) continue;
@@ -340,10 +345,10 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
             if (author === undefined) { wrong.push({ fault: faults.noAuthor, at: book.at, file: book.file, says: `"${called(structure, book.id)}" says nowhere who wrote it — every book names its author` }); continue; }
             if (structure.authors.has(author)) continue;
 
-            // WHY IT MAY NOT AUTHOR, said as the rule rather than as a set membership. Doug, 2026-09-25:
-            // "1. A book that is by its subject — There can be only one of those. 2. Any book
-            // catalogued by one that is a subject." So an author that is not the one book by its
-            // subject failed at its subject, which is nothing or not that book.
+            // The reason that a book may not author, stated as the rule and not as membership of a set.
+            // Doug, 2026-09-25: "1. A book that is by its subject — There can be only one of those. 2. Any
+            // book catalogued by one that is a subject." An author that is not the one book by its own
+            // subject fails the rule at its subject, which is missing or is another book.
             const above = structure.subjectOf.get(author);
             const because = above === undefined
                 ? `"${called(structure, author)}" is catalogued by nothing`

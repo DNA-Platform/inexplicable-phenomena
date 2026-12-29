@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { read } from '../.test/galleys';
 import { assembled } from './book';
 
-// WHAT THE COMPILER WRITES FOR A BOOK: a module whose `book` is a function calling each chapter
-// function once, in the order of its files, inside the class `.book.tsx` declares — Doug, 2026-09-25:
+// The module that the compiler writes for a book: its `book` is a function that calls each chapter
+// function once, in the order of the files, inside the class that `.book.tsx` declares. Doug, 2026-09-25:
 // "We will write them as functions - empty function components - and they will be called when a
 // book renders. So too for books."
 const { found } = read();
@@ -32,7 +32,7 @@ describe('the module the compiler writes for a book', () => {
     });
 
     // Doug, 2026-10-17: "Why can't we have 027-2? We might want to use sequential numbering to order chapters."
-    // The file keeps its name; the symbol the module imports it by begins with a letter.
+    // The file keeps its name, and the symbol under which the module imports it starts with a letter.
     it('imports a chapter whose name after its number opens with a digit by a symbol that opens with a letter', () => {
         const numbered = paper === undefined ? undefined : { ...paper, files: [...paper.files, 'o27-2-semantic-frames.tsx'] };
         const written = numbered === undefined ? '' : assembled(numbered, '../paper');
@@ -42,8 +42,8 @@ describe('the module the compiler writes for a book', () => {
         expect(symbols.every(symbol => /^[A-Za-z_$]/u.test(symbol))).toBe(true);
     });
 
-    // Found 2026-10-18 binding every conversation of his: an artifact titled in Russian made a version chapter
-    // `o1-объединенная-карта-северной-онтарио-v1.tsx`, and `\w` being ASCII left its dashes in the symbol.
+    // Found 2026-10-18 while binding all of his conversations: an artifact with a Russian title produced a version chapter
+    // `o1-объединенная-карта-северной-онтарио-v1.tsx`, and because `\w` matches only ASCII, its dashes remained in the symbol.
     it('imports a chapter named in any alphabet by a symbol that is an identifier', () => {
         const files = ['o1-объединенная-карта-северной-онтарио-v1.tsx', '2-mc²-and-energy.tsx', '3-²-alone.tsx', '4-हिन्दी-भाषा.tsx'];
         const named = paper === undefined ? undefined : { ...paper, files: [...paper.files, ...files] };
@@ -55,9 +55,9 @@ describe('the module the compiler writes for a book', () => {
             expect(() => new Function(`let ${declared[1]};`), declared[1]).not.toThrow();
     });
 
-    // THE BINDER APPENDS NOTHING — Sprint 92, Doug, 2026-09-28: "append is the authors. You remove the
-    // flexibility if you have the binder do it." A file beside a chapter reaches the page through the literal
-    // the transform inserts, or an Append the author writes; the module knows only the chapters.
+    // The binder appends nothing. Sprint 92, Doug, 2026-09-28: "append is the authors. You remove the
+    // flexibility if you have the binder do it." A file beside a chapter is on the page through a literal that
+    // the transform inserts, or through an Append that the author writes. The module has only the chapters.
     it('appends nothing to a chapter, however many files stand beside it', () => {
         const manual = found.books.find(book => book.folder === 'manual');
         const written = manual === undefined ? '' : assembled(manual, '../manual');

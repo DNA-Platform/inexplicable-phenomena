@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { configure } from '../configuration/configuration';
 import { bring, describe, kept, origin } from './origin';
 
-// A COPY SYNCS FROM THE ORIGIN ITS .pubconfig NAMES, and from nowhere else. A .binding that
-// names none is a master, and nothing syncs into a master.
+// A copy syncs from the origin that its .pubconfig names, and from no other source. A .binding that
+// names no origin is a master, and no sync writes into a master.
 const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const configured = configure(here).manifest.origin;
 if (configured === undefined) {

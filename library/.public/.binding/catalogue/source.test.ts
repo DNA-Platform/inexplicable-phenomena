@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { annotating } from './annotations';
 import { source } from './source';
 
-// WHAT THE SOURCE PROMISES ABOUT WHERE WRITING STANDS IN A FILE — the parser locates, and only what
-// it locates is ever read for the notation. Sprint 90, on the finding that a scanner over raw source
-// catalogued a comment as a title while the transform, which parsed, never saw it.
+// The promises of the source about the location of text in a file: the parser locates the runs, and only
+// those runs are read for the notation. Sprint 90, after the finding that a scanner over raw source
+// catalogued a comment as a title, while the transform, which parsed the file, did not see that comment.
 const file = 'C:/a-library/a-book/1-a-chapter.tsx';
 
 const chapter = [
@@ -69,8 +69,8 @@ describe('the scanner over a source', () => {
     });
 });
 
-// A LITERAL IS READ IN PROSE, BY A NAME OF THE CHAPTER'S OWN, AND EVERY OTHER SPELLING IS REFUSED
-// WITH ITS REASON. Sprint 92.
+// A literal is read in prose, by a name that belongs to the chapter, and every other form of it is refused
+// with the reason. Sprint 92.
 describe('the scanner over literals', () => {
     const text = [
         `export default () => (`,
@@ -125,7 +125,7 @@ describe('the element a prose run stands in', () => {
         expect(read.runs.find(run => run.text.includes('A sentence'))?.element).toBe('Paragraph');
     });
 
-    // SO THE STRUCTURE CAN ASK WHAT STANDS AROUND A HEADING, and whose word each thing is. Sprint 118, U4.
+    // The structure uses this to find the elements around a heading, and the module that defines each element. Sprint 118, U4.
     it('keeps every element by its start with what it stands in and what it holds, a self-closing one among them, and each imported name with its module', () => {
         const section = [...read.elements.values()].find(one => one.name === 'Section');
         expect(section?.children).toEqual(['Opaque', 'Heading', 'Paragraph']);

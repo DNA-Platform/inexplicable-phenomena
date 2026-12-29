@@ -1,52 +1,52 @@
-// WHAT A FILE NAME MEANS IN A LIBRARY. Every rule for reading one is stated here, once, because two
-// passes ask these questions and a rule with two homes is a rule that will eventually disagree with
-// itself: the inventory asks them to account for what a book holds, and the resource phase asks them
-// to find the file a chapter placed. Neither may answer differently.
+// The meaning of a file name in a library. Every rule for reading a file name is defined once, here,
+// because two passes use the rules and must not differ: the inventory uses them to account for the
+// files of a book, and the resource phase uses them to find the file that a chapter placed.
 
-// THE THREE DOT CHAPTERS, AND EVERY BOOK HAS ALL THREE. Doug, 2026-09-18: "Every book has to have
-// three dot chapters. The compiler cares!" — so this is a requirement and not a convention, and
-// `catalogue/specification.ts` fails the bind for a book missing any of them.
+// The three dot-chapters. Every book has all three. Doug, 2026-09-18: "Every book has to have
+// three dot chapters. The compiler cares!" This is a requirement and not a convention, and
+// `catalogue/specification.ts` fails the bind for a book that lacks one of them.
 //
-// `.book.tsx` IS NOT ONE OF THEM, because it is not a chapter — it is the book, the thing the other
-// three are chapters OF, and the inventory already refuses a folder that has no `.book.tsx` by not
-// calling it a book at all.
+// `.book.tsx` is not one of them, because it is not a chapter. It is the book that contains the
+// three chapters. The inventory already refuses a folder with no `.book.tsx`: it does not treat
+// the folder as a book.
 export const dotChapters = ['.cover.tsx', '.synopsis.tsx', '.table.tsx'];
 
-// WHAT A BOOK IS MADE OF BESIDES ITS NUMBERED CHAPTERS, in the order it is bound.
+// The files of a book other than its numbered chapters, in the order in which they are bound.
 export const apparatus = ['.book.tsx', ...dotChapters];
 
-// A CHAPTER IS A NUMBERED .tsx, and a file accompanying a writing carries the writing's extension-free
-// name, one separator character of the author's choosing, an identifier and its type —
-// `5-the-plate.version1.tsx`, `5-the-plate-figures.tsx` — or the writing's name and its type alone,
-// `5-the-plate.ts`, an empty identifier. Doug, 2026-09-28: "Any file that has the extension-free name
-// of the chapter as its prefix. The rest of the name is its filename, skipping one character as a
-// separator… It is empty, identify it by its extension"; and "just skip a character, let them use what
-// they want, and we make the dot a convention and recommendation." So a numbered .tsx is a chapter
-// unless it accompanies another — its name being another chapter's name, a character, and more —
-// which `accountOfFiles` decides with every candidate in hand; and a .tsx accompanying a chapter
-// always carries an identifier, since the name alone would be the chapter's.
+// A chapter is a numbered .tsx. The name of a file that accompanies a writing consists of the name of
+// the writing without its extension, one separator character that the author chooses, an identifier
+// and a type: `5-the-plate.version1.tsx`, `5-the-plate-figures.tsx`. It may also consist of the name of
+// the writing and a type only, `5-the-plate.ts`, with an empty identifier. Doug, 2026-09-28: "Any file
+// that has the extension-free name of the chapter as its prefix. The rest of the name is its filename,
+// skipping one character as a separator… It is empty, identify it by its extension"; and "just skip a
+// character, let them use what they want, and we make the dot a convention and recommendation." A
+// numbered .tsx is therefore a chapter unless it accompanies another chapter, which is the case when
+// its name is the name of another chapter, one character and more text. `accountOfFiles` decides
+// this with every candidate available. A .tsx that accompanies a chapter always has an identifier,
+// because the name alone would be the name of the chapter.
 //
-// AND A CHAPTER UNDER THE BIG DOT IS BOUND AT THE END. Doug, 2026-10-06: "this 90 prefix pattern
+// A chapter with the `o` prefix is bound at the end. Doug, 2026-10-06: "this 90 prefix pattern
 // isn't working for me. We are going to prefix with o, like a big dot… You can do o1, o2, o3... and
-// even oo1 oo2 oo3... if needed" — so `o1-the-sheet.tsx` is a chapter bound after every numbered one,
-// and `oo1-…` after every `o`.
+// even oo1 oo2 oo3... if needed". `o1-the-sheet.tsx` is a chapter bound after every numbered chapter,
+// and `oo1-…` is bound after every `o` chapter.
 export const isChapter = (file: string): boolean =>
     /^o*\d/u.test(file) && file.endsWith('.tsx');
 
-// WHETHER A FILE'S BASE ACCOMPANIES A WRITING'S NAME: the same name, or the name, one character and
-// at least what `least` asks — nothing for an ordinary file, one character for a .tsx that must not
-// be the chapter itself.
+// Checks whether the base name of a file accompanies the name of a writing: the same name, or the
+// name, one character and at least `least` more characters. `least` is zero for an ordinary file and
+// one for a .tsx, which must not be the chapter itself.
 export const accompanies = (base: string, name: string, least = 0): boolean =>
     base === name || (base.startsWith(name) && base.length >= name.length + 1 + least);
 
-// WHAT ACCOMPANIES A WRITING: the file, the identifier between the writing's name and the type, and
-// the type with its dot. Doug: "the identifier (part after chapter name then separator before
+// A file that accompanies a writing: the file, the identifier between the name of the writing and the
+// type, and the type with its dot. Doug: "the identifier (part after chapter name then separator before
 // extension) and type (extension like .tsx), that can be passed as props to the annotation."
 export type Accompanying = { file: string; identifier: string; type: string };
 
 export const isTests = ({ identifier }: Accompanying): boolean => /(?:^|[^\p{L}\p{N}])tests$/u.test(identifier);
 
-// TWO FILES UNDER ONE IDENTIFIER AND TYPE, named for the diagnostic that refuses them.
+// Two files with one identifier and one type, named for the diagnostic that refuses them.
 export type Clashing = Accompanying & { writing: string };
 
 export const accompanying = (file: string, writing: string): Accompanying => {
@@ -56,22 +56,23 @@ export const accompanying = (file: string, writing: string): Accompanying => {
     return { file, identifier: base === name ? '' : base.slice(name.length + 1), type: file.slice(file.lastIndexOf('.')) };
 };
 
-// A DECLARATION IS NOT AN OFFENCE: `.d.ts` is emitted rather than written, and no author put it there.
+// A declaration file is not a fault: `.d.ts` is emitted by the compiler, and no author wrote it.
 export const isDeclaration = (file: string): boolean => file.endsWith('.d.ts');
 
-// AND A RESOURCE CARRIES ANY EXTENSION — Doug, 2026-10-15: "We absolutely need to support tsx as a
-// resource type, and any other extension too." A closed list once kept a stray out, `2-the-source.tsx.bak`
-// landing on a real chapter's name; the stray is refused where every resource is, by nothing in the
-// chapter inserting or importing it.
+// A resource may have any extension. Doug, 2026-10-15: "We absolutely need to support tsx as a
+// resource type, and any other extension too." A closed list once excluded a stray file,
+// `2-the-source.tsx.bak`, that matched the name of a real chapter. The stray file is now refused by the
+// rule for every resource: no chapter inserts it or imports it.
 
-// WHICH RESOURCES ARE SERVED AS THEMSELVES, AT AN ADDRESS, AND WHAT A SERVER SENDS WITH EACH: a
-// picture since Sprint 89, and a document since Sprint 125 — Doug, 2026-11-10: "Yes we need the
-// paper in the library. We need to be able to read it." And a sketch since 2026-12-15, the HTML a
-// design book keeps beside a chapter, so that one file can be opened at a device its address names —
-// Doug: "a served html page is a perfectly good resource that the binder can serve". Imported as the
-// bundler emits them, an address, copied into the face beside the book's pages, and read by nobody
-// for references, since their bytes are not writing. Every other resource is text and is inserted
-// where a literal names it.
+// The resources that are served as files at an address, and the content type that a server sends
+// with each: a picture since Sprint 89, and a document since Sprint 125. Doug, 2026-11-10: "Yes we
+// need the paper in the library. We need to be able to read it." A sketch since 2026-12-15, the HTML
+// that a design book has beside a chapter, so that one file can be opened at a device that its
+// address names. Doug: "a served html page is a perfectly good resource that the binder can serve".
+// These resources are imported in the form that the bundler emits, an address. The render copies
+// them into the face beside the pages of the book, and no pass reads them for references, because
+// their bytes are not writing. Every other resource is text, and a literal inserts it at its
+// position.
 export const contentTypes: Record<string, string> = {
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
@@ -81,16 +82,17 @@ export const contentTypes: Record<string, string> = {
 };
 export const byAddress = (type: string): boolean => type in contentTypes;
 
-// WHAT IS LEFT WHEN A FILE'S FINAL EXTENSION COMES OFF, which is how a resource is matched to the
-// writing it accompanies: `1-the-plates.tsx.tsx` leaves `1-the-plates.tsx`, which is a chapter's whole
-// name, and `2-the-source.ts` leaves `2-the-source`, which is the name it carries without one. Both
-// are held by whoever matches, so one rule reads either spelling without knowing which it has.
+// The name of a file without its final extension, which is used to match a resource to the writing
+// that it accompanies. `1-the-plates.tsx.tsx` gives `1-the-plates.tsx`, which is the whole name of a
+// chapter, and `2-the-source.ts` gives `2-the-source`, which is the name of the chapter without its
+// extension. The matching code has both forms, so one rule reads either spelling.
 export const withoutFinalExtension = (file: string): string => file.replace(/\.[^.]+$/u, '');
 
-// THE ORDER CHAPTERS ARE BOUND IN, which is their number and not their spelling. A book may number
-// its chapters 1, 2, 3 or 1.1, 1.2, 2 — so the comparison is a walk down two lists of numbers rather
-// than a string comparison that would put 10 before 2. The big dots come first in the list, as a
-// count, so every `o` chapter follows every numbered one and every `oo` follows every `o`.
+// The order in which chapters are bound, which follows their numbers and not their spelling. A book
+// may number its chapters 1, 2, 3 or 1.1, 1.2, 2, so the comparison goes through two lists of numbers
+// and is not a string comparison, which would put 10 before 2. The number of `o` characters is the
+// first element of the list, so every `o` chapter follows every numbered chapter and every `oo`
+// chapter follows every `o` chapter.
 const numbered = (file: string): number[] => {
     const [, dots, rest] = /^(o*)([^-]*)/u.exec(file)!;
     return [dots.length, ...rest.split('.').map(Number)];

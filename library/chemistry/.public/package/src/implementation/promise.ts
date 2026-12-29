@@ -2,7 +2,7 @@ import type { $Promise } from './types';
 import { $cancelled$ } from './symbols';
 
 // ===========================================================================
-// $promise — cancellable promise
+// $promise: cancellable promise
 // ===========================================================================
 
 export function $promise<T = any>(executor: (resolve: (value?: T) => void) => void): $Promise<T> {

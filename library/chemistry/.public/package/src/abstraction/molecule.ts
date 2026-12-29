@@ -1,25 +1,25 @@
 import { $template$, $molecule$, $isChemicalBase$, looks } from "../implementation/symbols";
 import { $Bond, $Reflection } from "./bond";
 
-// Properties that apply to every particle regardless of where they sit in the
-// prototype chain. $show/$hide live on $Particle — above the $isChemicalBase$
-// ceiling that collectProperties() stops at — so normal discovery never finds
-// them. This list ensures they get bonded.
+// Properties that apply to every particle, wherever they are in the prototype
+// chain. $show/$hide are on $Particle, above the $isChemicalBase$ boundary at
+// which collectProperties() stops, so normal discovery does not find them. This
+// list ensures that they are bonded.
 const universalProperties = ['$show', '$hide', '$look'];
 
-// Members the framework owns, which are never state. Each of these holds a
-// function the framework calls itself, and a function-valued member would
-// otherwise be bonded as a REAGENT — cached at the moment it is formed and
-// answered as a bound wrapper, so what the framework got back would be neither
-// the function it was handed nor the one it was handed later.
+// Members of the framework, which are never state. Each of them has a function
+// that the framework calls. A member with a function value would otherwise be
+// bonded as a reagent: the function would be cached when the bond is formed, and
+// a read would return a bound wrapper. The framework would then get neither the
+// function that was assigned nor a function that is assigned later.
 const framework = new Set(['toString', '$form', '$new', '$on']);
 
-// $Molecule — structural description of a chemical.
+// $Molecule is the structural description of a chemical.
 //
-// Walks a chemical's prototype chain and derives the set of reactive bonds
-// for it. The walk stops when it finds a prototype tagged with the
-// $isChemicalBase$ sentinel — that's how we avoid importing $Chemical here
-// (which would create a chemical ↔ molecule cycle).
+// It walks the prototype chain of a chemical and derives the set of reactive
+// bonds for it. The walk stops at a prototype that has the $isChemicalBase$
+// sentinel, so this file does not import $Chemical (an import would create a
+// cycle between chemical and molecule).
 export class $Molecule {
     get reactive() { return this._reactive; }
     private _reactive = false;
@@ -49,8 +49,8 @@ export class $Molecule {
         if (this._reactive && !refresh) return;
         const chemical = this._chemical;
         const template = chemical[$template$];
-        // A MEMBER IS JUDGED BY WHERE IT STANDS: what the instance holds is a field,
-        // a value even when it is a function; only a function on the prototype is a method.
+        // The location of a member determines its type: an own property of the instance is a field,
+        // which is a value even when it is a function. Only a function on the prototype is a method.
         if (template !== chemical) {
             template[$molecule$]._reactivate(false);
             const own = this.selectProperties(chemical);

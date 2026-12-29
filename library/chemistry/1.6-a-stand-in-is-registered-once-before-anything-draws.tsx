@@ -10,17 +10,17 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            One line at the top of a module says what stands in for a part in a place: $(Book, PublicTheme)(Theme) reads, for a Book, a Public Theme is the library's Theme. The base Book asks for its theme as it defines itself, so every Book gets the library's.
+            A registration is one line at the top level of a module. It names the stand-in for a component within a class. $(Book, PublicTheme)(Theme) means: within a Book, a request for PublicTheme resolves to the Theme of the library. The base Book requests its theme when it is defined, so every Book gets the Theme of the library.
         </Paragraph>
         <Code
             identifier="candle"
             type=".tsx"
         />
         <Paragraph>
-            A registration is configuration, refused while anything draws. A subclass inherits what was registered for its base unless it registers its own, as a Design registers the Design Theme.
+            A registration is configuration, and $Chemistry rejects a registration made during a render. A subclass inherits the registrations of its base class unless it makes its own, as Design registers the Design Theme.
         </Paragraph>
         <Paragraph>
-            The manual calls it <Means>$[[ what stands for a thing in a place ]]( Public Reference Manual / what stands for a thing in a place )</Means>.
+            The manual describes a registration as <Means>$[[ a stand-in for a component within a class ]]( Public Reference Manual / a stand-in for a component within a class )</Means>.
         </Paragraph>
         <Append
             identifier="abstraction"

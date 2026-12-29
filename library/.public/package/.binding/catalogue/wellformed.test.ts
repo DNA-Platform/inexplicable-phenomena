@@ -7,25 +7,27 @@ import type { Book, Library } from '../inventory/library';
 import { structure } from './structure';
 import { faults, wellformed } from './wellformed';
 
-// WHAT MAKES A LIBRARY WELL-FORMED, PROVED AGAINST A LIBRARY BUILT TO BREAK.
+// The rules that make a library well-formed, tested against libraries that were built to fail.
 //
-// Doug, 2026-09-18: ".binder should ship with a test suite of its components." This is the one that
-// matters most, because every check in `wellformed.ts` is a claim about a shape that cannot be
-// exercised by the library we happen to have — Doug's holds together, so running the compiler over
-// it proves only that it raises nothing over something correct.
+// Doug, 2026-09-18: ".binder should ship with a test suite of its components." This suite matters
+// most, because every check in `wellformed.ts` is a claim about a structure that the existing library
+// cannot exercise: Doug's library is valid, so running the compiler on it proves only that the
+// compiler reports no fault for a correct library.
 //
-// EACH CASE IS A LIBRARY THAT IS WRONG IN EXACTLY ONE WAY, and the promise is that the compiler says
-// WHICH way. A suite that only asserts "some fault" would pass on a compiler that raised everything.
+// Each case is a library that is wrong in exactly one way, and the promise is that the compiler
+// reports WHICH way. A suite that asserted only "some fault" would pass with a compiler that reported
+// every fault.
 //
-// AND THE FIXTURE IS WRITTEN IN THIS CODE'S SPELLING — a chapter a function returning its Chapter,
-// every title a title form, every listing a reference. The compiler reads the notation and no tag,
-// so the elements are there for a reader; one case titles its chapters in a library's own element to
-// prove it. A fixture that does not speak the real language tests a reader nobody ships.
+// The fixture is written in the forms of this code: a chapter is a function that returns its Chapter,
+// every title is a title form, and every listing is a reference. The compiler reads the notation and
+// no tag, so the elements are present for a reader. One case writes the titles of its chapters in an
+// element of a library to prove it. A fixture that does not use the real notation would test a parser
+// that is not shipped.
 
 type Made = {
     folder: string;
     name: string;
-    // THE WORDS A COVER SHOWS, when its title names the book apart from them, `[[ shown ]]( name )`.
+    // The words that a cover shows, when its title names the book separately from them: `[[ shown ]]( name )`.
     shown?: string;
     author: string;
     catalogue?: string;
@@ -39,8 +41,9 @@ type Made = {
     chapters?: string[];
     titledIn?: string;
     shared?: string[];
-    // A FILE BESIDE THE FIRST EXTRA CHAPTER, by identifier and type, and the literals that chapter
-    // writes — so a file nobody names and a name nobody has can each be a library wrong in one way.
+    // A file beside the first extra chapter, by identifier and type, and the literals that the chapter
+    // writes, so that a file that no literal names, and a literal that names no file, can each be a
+    // library that is wrong in one way.
     resource?: string;
     inserts?: string[];
 };
@@ -67,8 +70,8 @@ const built = (books: Made[]): Library => {
             ...(one.about === true ? [`<About>[[ ${one.name} ]]</About>`] : []),
             ...(one.retitled === undefined ? [] : [`<About>${one.retitled}</About>`]),
         ]));
-        // THE SYNOPSIS IMPORTS ITS SHARED RESOURCE, as a chapter imports a tool beside it, so the
-        // resource counts as used and the case is about what the resource writes, not whether it is there.
+        // The synopsis imports its shared resource, as a chapter imports a tool beside it, so the
+        // resource counts as used, and the case tests the content of the resource and not its presence.
         writeFileSync(join(path, '.synopsis.tsx'), (one.shared === undefined ? '' : `import './.synopsis.tsx.tsx';\n`) + page([
             '<Synopsis />',
             '<Title>[[ Synopsis ]]</Title>',
@@ -76,8 +79,9 @@ const built = (books: Made[]): Library => {
             ...(one.anchors ?? []).map(anchor => `<Paragraph><Mention>[[[ ${anchor} ]]]</Mention> stands here.</Paragraph>`),
         ]));
         const files = ['.book.tsx', '.cover.tsx', '.synopsis.tsx', '.table.tsx'];
-        // AND ANY FURTHER CHAPTER A CASE ASKS FOR, titled as the case says, so a title can be made to
-        // answer twice in one book — in the element the case names, the framework's by default.
+        // Any further chapter that a case requests, with the title that the case gives, so that one name
+        // can be given to two chapters of one book. The title is written in the element that the case
+        // names, which is the element of the framework by default.
         const element = one.titledIn ?? 'Title';
         const resources = new Map<string, Accompanying[]>();
         (one.chapters ?? []).forEach((name, at) => {
@@ -92,9 +96,10 @@ const built = (books: Made[]): Library => {
                 resources.set(file, [{ file: beside, identifier: one.resource.slice(0, dot), type: one.resource.slice(dot) }]);
             }
         });
-        // A TABLE REFERS TO EVERY CHAPTER OF ITS BOOK AND ANSWERS FOR WHAT IT CATALOGUES — the two things
-        // the compiler asks of it. Beside each answer it refers to that book's own synopsis unless a case
-        // says not, as a catalogue may and as the compiler asked until Sprint 99.
+        // A table refers to every chapter of its book and has the answering form for each book that it
+        // catalogues, which are the two rules of the compiler for a table. Beside each answering form it
+        // refers to the synopsis of that book unless a case omits it. A catalogue can do that, and the
+        // compiler required it until Sprint 99.
         const listed = one.lists ?? [one.name, 'Synopsis', 'Table of Contents', ...(one.chapters ?? [])];
         writeFileSync(join(path, '.table.tsx'), page([
             '<TableOfContents />',
@@ -106,7 +111,7 @@ const built = (books: Made[]): Library => {
                 return `<Paragraph><Means>${answer}</Means>${synopsis}</Paragraph>`;
             }),
         ]));
-        // AND A RESOURCE BESIDE THE SYNOPSIS, holding whatever lines the case gives it.
+        // A resource beside the synopsis, with the lines that the case gives.
         if (one.shared !== undefined) {
             writeFileSync(join(path, '.synopsis.tsx.tsx'), page(one.shared));
             resources.set('.synopsis.tsx', [{ file: '.synopsis.tsx.tsx', identifier: 'tsx', type: '.tsx' }]);
@@ -119,9 +124,9 @@ const built = (books: Made[]): Library => {
 
 const faultsOf = (books: Made[]): string[] => wellformed(structure(built(books))).map(fault => fault.fault ?? 'SPEC');
 
-// A LIBRARY THAT HOLDS TOGETHER, AND A PERSONA WHO WRITES INSIDE IT. Every case below is this one
-// with a single thing taken away, so a fault names what was taken rather than the shape of the test.
-// The library and the log are about themselves, since books are filed under each.
+// A valid library, and a persona who writes in it. Every case below is this library with one part
+// removed, so that a fault names the removed part and not the structure of the test. The library and
+// the log are each about themselves, because books are filed under each.
 const whole = (): Made[] => [
     { folder: 'the-library', name: 'A Library', author: '*[[ A Log ]]', catalogue: '**[[ A Library ]]', about: true, holds: ['[[ A Log ]]**', '[[ Some Projects ]]**', '[[ A Paper ]]**'] },
     { folder: 'log', name: 'A Log', author: '*[[ A Log ]]', catalogue: '**[[ A Library ]]', about: true, holds: ['[[ A Persona ]]**'] },
@@ -137,12 +142,12 @@ describe('a well-formed library', () => {
         expect(faultsOf(whole())).toEqual([]);
     });
 
-    // A COVER'S SECOND TITLE FORM NAMES THE SUBJECT ITS BOOK REPRESENTS, which need not be its title.
-    // Doug, 2026-09-27: "YES a book that represents a subject is not necessarily named a subject. The
-    // Encyclopedia of Math might represent the subject of Math!" — and 2026-10-02, initializing his own
+    // The second title form of a cover names the subject that its book represents, which can differ from
+    // its title. Doug, 2026-09-27: "YES a book that represents a subject is not necessarily named a subject. The
+    // Encyclopedia of Math might represent the subject of Math!" And on 2026-10-02, when he initialized his
     // library: "Dougs Library will be <About> The Library. The autobiography, to be named, will be
-    // <About> The Librarian." So `**[[ A Library ]]` files under the book about A Library, whatever it
-    // is called, and `*[[ A Log ]]` is the book about A Log.
+    // <About> The Librarian." `**[[ A Library ]]` therefore files a book under the book that is about A
+    // Library, whatever its title, and `*[[ A Log ]]` names the book that is about A Log.
     it('files books under the name a cover says its book is about, which need not be the book\'s title', () => {
         const books = whole();
         books[0].name = 'Dougs Library';
@@ -172,7 +177,7 @@ describe('a well-formed library', () => {
         expect(faultsOf(books)).toEqual([]);
     });
 
-    // THE COMPILER READS THE FORM AND NEVER THE TAG — Doug, 2026-09-25: "You can't! They might
+    // The compiler reads the form and never the tag. Doug, 2026-09-25: "You can't! They might
     // subclass them. That's why they are in special files."
     it('reads a chapter titled in a library\'s own element exactly as one titled in the framework\'s', () => {
         const books = whole();
@@ -183,8 +188,8 @@ describe('a well-formed library', () => {
     });
 });
 
-// WHO MAY AUTHOR, in Doug's two clauses of 2026-09-25: "1. A book that is by its subject - There
-// can be only one of those 2. Any book catalogued by one that is a subject."
+// The books that may be an author, in the two clauses that Doug gave on 2026-09-25: "1. A book that is by
+// its subject - There can be only one of those 2. Any book catalogued by one that is a subject."
 describe('authorship', () => {
     it('raises a fault for a persona the library catalogues, since only the autobiography\'s books may author', () => {
         const books = whole();
@@ -195,7 +200,7 @@ describe('authorship', () => {
         expect(faultsOf(books)).toEqual([faults.mayNotAuthor]);
     });
 
-    // A second persona under the log writes, though it names the first persona as its own author.
+    // A second persona under the log may be an author, although it names the first persona as its own author.
     it('lets a book catalogued by the autobiography write, whoever it names as its own author', () => {
         const books: Made[] = [...whole(), { folder: 'second', name: 'A Second Persona', author: '*[[ A Persona ]]', catalogue: '**[[ A Log ]]' }];
         books[1].holds = [...(books[1].holds ?? []), '[[ A Second Persona ]]**'];
@@ -204,8 +209,8 @@ describe('authorship', () => {
         expect(faultsOf(books)).toEqual([]);
     });
 
-    // ONE STEP, NOT A WALK: a diary the persona catalogues stands two steps under the log, so the
-    // persona may author and the diary may not.
+    // The rule covers one step and not a chain: a diary that the persona catalogues is two steps under the
+    // log, so the persona may be an author and the diary may not.
     it('lets no book write whose subject is not the autobiography, however near it stands', () => {
         const books: Made[] = [...whole(), { folder: 'diary', name: 'A Diary', author: '*[[ A Persona ]]', catalogue: '**[[ A Persona ]]' }];
         books[3].about = true;
@@ -251,8 +256,8 @@ describe('the catalogue', () => {
         expect(said[0].says).toContain('files "A Persona" under "A Log", which is about nothing');
     });
 
-    // AN ANCHOR IS A NAME LIKE A CHAPTER'S, and the rule that raises two chapters called one thing
-    // raises an anchor allocated under a chapter's name — once for each of the two namings.
+    // An anchor is a name, as the name of a chapter is, and the rule that reports two chapters with one name
+    // also reports an anchor allocated with the name of a chapter, once for each of the two allocations.
     // Doug, 2026-09-20: "Chapters & mentions per book, book titles across the library. These are hard
     // constraints otherwise the reference can't work."
     it('raises two chapters answering to one name in one book', () => {
@@ -287,11 +292,11 @@ describe('the catalogue', () => {
     });
 });
 
-// THE TABLE OF CONTENTS IS THE LINK AGGREGATOR — Doug, 2026-10-05: "The table needs to refer to all
+// The table of contents aggregates the links. Doug, 2026-10-05: "The table needs to refer to all
 // chapters including itself. Might as well be there, though frequently it will be placed in some
-// interesting place. And it should refer to all books." And of how it is checked: "We can't have the
+// interesting place. And it should refer to all books." And about the way to check it: "We can't have the
 // binder validate TSX. It uses its templating language to validate, and the writer can use that
-// anywhere." Each case is the library whole with one link taken out of one table.
+// anywhere." Each case is the valid library with one link removed from one table.
 describe('a table of contents, the link aggregator', () => {
     it('holds when every table refers to every chapter of its book and answers for every book of its subject', () => {
         const books = whole();
@@ -382,9 +387,9 @@ describe('a table of contents, the link aggregator', () => {
         expect(faultsOf(books)).toEqual([faults.notInTheTable]);
     });
 
-    // THE SYNOPSIS RULE WENT WITH SPRINT 99 — Doug, 2026-10-05: "The synopsis rule can go if the chapter
-    // rule is there right because the synopsis will have to be there?" It will: every book holds a
-    // synopsis, and its own table refers to it. So a catalogue's row may be a link and nothing more.
+    // The synopsis rule was removed in Sprint 99. Doug, 2026-10-05: "The synopsis rule can go if the chapter
+    // rule is there right because the synopsis will have to be there?" It will be there: every book has a
+    // synopsis, and its own table refers to it. A row of a catalogue can therefore be only a link.
     it('asks a catalogue\'s table for a link to each book and for nothing into it', () => {
         const books = whole();
         books[0].synopsised = false;
@@ -406,10 +411,10 @@ describe('a table of contents, the link aggregator', () => {
     });
 });
 
-// THE PRINCIPLES OF A URL, EACH AS A SCENARIO THE COMPILER RAISES — Doug, 2026-09-20: "Use
+// The principles of a URL, each as a scenario that the compiler reports. Doug, 2026-09-20: "Use
 // principles of urls. Do you ever get the same? Then validate that that scenario is impossible."
 describe('one address, one thing', () => {
-    // NOT `A. Paper`: a title is read through the notation now, where `.` escapes what follows it.
+    // Not `A. Paper`: a title is now parsed with the notation, in which `.` escapes what follows it.
     it('raises two books whose names meet at one path', () => {
         const books = whole();
         books[2].name = 'A-Paper';
@@ -431,9 +436,9 @@ describe('one address, one thing', () => {
         expect(faultsOf(books)).toEqual([faults.sameAddress, faults.sameAddress]);
     });
 
-    // A COVER'S ADDRESS IS ITS BOOK'S AND NAMES NO FRAGMENT, so the page gives its title the id its words
-    // make — Sprint 111, U17. A conversation is keyed `claude--<title>--<id>` and shown in its title, and a
-    // chapter of it called by that title would wear the same id on the same page.
+    // The address of a cover is the address of its book and has no fragment, so the page gives the title of the
+    // cover the id that its shown words produce. Sprint 111, U17. A conversation has the key `claude--<title>--<id>`
+    // and shows its title, and a chapter of it with that title as its name would have the same id on the same page.
     it('raises a cover shown in the words a chapter of its book is called, since both wear one id on its page', () => {
         const books = whole();
         books[2].shown = 'The Projects';
@@ -487,8 +492,8 @@ describe('names', () => {
         expect(new Set(faultsOf(books))).toEqual(new Set([faults.duplicateTitle]));
     });
 
-    // A FILE TITLES ONE THING. A cover's second title form is its About and names its own book; one
-    // naming anything else is a second title.
+    // A file has one title. The second title form of a cover is its About and names its own book. A second
+    // title form that names another book is a second title.
     it('raises a cover whose second title form names another book', () => {
         const books = whole();
         books[2].retitled = '[[ A Paper ]]';
@@ -496,8 +501,8 @@ describe('names', () => {
         expect(faultsOf(books)).toEqual([faults.titledTwice]);
     });
 
-    // AND A SUBJECT IS REPRESENTED BY ONE BOOK. Two covers saying their books are about one name are
-    // two books where a reference can reach only one.
+    // One book represents a subject. Two covers that state that their books are about one name are two books,
+    // and a reference can resolve to only one.
     it('raises two covers saying their books are about one name', () => {
         const books = whole();
         books[2].retitled = '[[ A Subject ]]';
@@ -514,10 +519,10 @@ describe('names', () => {
     });
 });
 
-// THE LIBRARY'S OWN CATALOGUE IS REQUIRED — Doug, 2026-10-02, initializing his library: "I want you to
-// make sure that the compiler enforces that we need to have a library catalogue." The top is filed
-// under what it is about, which is itself; a book filed under nothing is not a library, it is a book
-// nobody has filed.
+// The catalogue of the library is required. Doug, 2026-10-02, when he initialized his library: "I want you to
+// make sure that the compiler enforces that we need to have a library catalogue." The top book is filed
+// under its subject, which is itself. A book that is filed under no book is not a library: it is a book
+// that is not filed.
 describe('the library catalogue', () => {
     it('raises a top filed under nothing, since the library\'s own catalogue stands under itself', () => {
         const books = whole();
@@ -537,8 +542,8 @@ describe('the library catalogue', () => {
     });
 });
 
-// A LITERAL NAMES A FILE BESIDE ITS CHAPTER, AND EVERY FILE BESIDE A CHAPTER IS NAMED. Sprint 92, on
-// Doug's ruling: "the compiler can now enforce that all resources are used… every resource file
+// A literal names a file beside its chapter, and a literal names every file beside a chapter. Sprint 92, on
+// Doug's decision: "the compiler can now enforce that all resources are used… every resource file
 // (except this, which is optional) must be specified."
 describe('the files beside a chapter', () => {
     it('holds together when a chapter inserts the file beside it, and when it inserts its own source', () => {
@@ -551,7 +556,7 @@ describe('the files beside a chapter', () => {
     });
 
     // Doug, 2026-10-15: "We absolutely need to support tsx as a resource type, and any other extension
-    // too." A type no library knew holds together when inserted; a stray backup is raised as unused.
+    // too." A file of an unknown type is valid when a chapter inserts it. A stray backup file is reported as unused.
     it('holds together a file of any type the chapter inserts, and raises a stray one it does not', () => {
         const inserted = whole();
         inserted[2].chapters = ['A Chapter'];
@@ -598,8 +603,8 @@ describe('the files beside a chapter', () => {
     });
 });
 
-// THE ONE THAT CAUGHT A REAL REGRESSION. When the structure changed to reading elements, four of the
-// cases above went silently green — it found no books at all, and every check passed over nothing.
+// This case caught a real regression. When the structure changed to reading elements, four of the
+// cases above passed wrongly: the structure found no books, and every check passed with no input.
 describe('a library the compiler could not read', () => {
     it('is a fault and never a pass', () => {
         expect(faultsOf([])).toEqual([faults.noLibrary]);

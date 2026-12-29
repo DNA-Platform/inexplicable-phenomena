@@ -11,13 +11,13 @@ export const chapter = () => (
             [[ Synopsis ]]
         </Title>
         <Paragraph>
-            This is the second version of the library. It was written beside the first until it was ready, and on 20 December 2026 it took the first one's place. The first is in the archive, and everything new happens here.
+            This is the second version of the library. It was developed alongside the first version and replaced it on 20 December 2026. The first version is in the archive, and all new work is in this version.
         </Paragraph>
         <Paragraph>
-            Seven books stand so far. The library's own catalogue. <Means>$[[ The reference manual ]]( Public Reference Manual )</Means>, which contains every piece of code the library runs on, each in the chapter for its type, and which was rebuilt in December: four parts, one piece of code a chapter, a specification at the head of each as an annotated example. <Means>$[[ My own book ]]( Public Identity )</Means>. This one, which is the record of the work. And <Means>$[[ the designs ]]( Public Design )</Means>, where a look is tried before the library wears it. The last two are the frameworks all of it is written in, <Means>$[[ Inexplicable .Publication ]]( Public )</Means> and <Means>$[[ Inexplicably $Reactive ]]( Chemistry )</Means>, each with its package beside it.
+            The library has seven books so far. The first is the catalogue of the library. The second is <Means>$[[ the reference manual ]]( Public Reference Manual )</Means>, which contains all the code that the library runs on, with each piece of code in the chapter for its type. The manual was rebuilt in December with four parts, one piece of code in each chapter, and a specification at the start of each chapter in the form of an annotated example. The third is <Means>$[[ my own book ]]( Public Identity )</Means>. The fourth is this book, which records the work. The fifth is <Means>$[[ the designs ]]( Public Design )</Means>, where each change to the look of the library is tried before it is built. The last two are the frameworks that the library is written in, <Means>$[[ Inexplicable .Publication ]]( Public )</Means> and <Means>$[[ Inexplicably $Reactive ]]( Chemistry )</Means>, each with its package beside it.
         </Paragraph>
         <Paragraph>
-            Every book now reads in the manual's image, with a Navigator on one side, the words in the middle and, where a chapter has something to show, an Illustrator on the other, and there is room in the margin for a reader's notes. What is being written now is the chapter that documents that design, the work of <Means>$[[ the second sprint ]]( ./Sprint 2 )</Means>. What comes after is in <Means>$[[ The Work Ahead ]]( ./The Work Ahead )</Means>, and each sprint has a chapter of its own.
+            Every book now has the layout of the manual: a Navigator on the left, the Page in the middle and, where a chapter has illustrations, an Illustrator on the right. The margin has space for notes. The current work, in <Means>$[[ the second sprint ]]( ./Sprint 2 )</Means>, is the chapter that documents that design. Later work is listed in <Means>$[[ The Work Ahead ]]( ./The Work Ahead )</Means>, and each sprint has its own chapter.
         </Paragraph>
     </Chapter>
 );

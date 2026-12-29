@@ -33,7 +33,7 @@ const next = async () => {
     await page.evaluate(() => [...document.querySelectorAll('.pd-catalogue-head .pd-turns > .pd-interactive')][1].click());
     await settle(1400);
 };
-const here = () => page.evaluate(() => document.querySelector('.pd-catalogue-entry.pa-here')?.className.replace('pd-catalogue-entry pd-catalogue-', '').split(' ')[0] ?? null);
+const here = () => page.evaluate(() => document.querySelector('.pd-annotation-catalogue .pd-catalogue-entry.pa-here')?.className.replace('pd-catalogue-entry pd-catalogue-', '').split(' ')[0] ?? null);
 
 try {
     const ids = await page.evaluate(() => {
@@ -94,7 +94,7 @@ try {
     check('at the top of the page nothing is marked and the turns are never greyed', await here() === null && facts.turns.every(one => one === false), facts.turns);
     await photograph(page, 'catalogue', { width: 300 });
 
-    await page.evaluate(() => document.querySelector('.pd-catalogue-entry .pd-interactive:nth-child(2)').click());
+    await page.evaluate(() => document.querySelector('.pd-annotation-catalogue .pd-catalogue-entry .pd-interactive:nth-child(2)').click());
     await settle(1400);
     const bookmarked = await page.evaluate(id => Math.round(document.getElementById(id).getBoundingClientRect().top), ids.figure);
     check('a visited bookmark lands at the top of the window, its row marked', bookmarked >= -2 && bookmarked <= 60 && await here() === 'bookmark', { top: bookmarked });
@@ -156,17 +156,31 @@ try {
         return { symbol, cross, tip: one.querySelector('.pd-tip').textContent };
     });
     check('pointing at a note\'s mark turns it into an × in a square, in Visual Studio Code Red Light', deleting.symbol === '0' && deleting.cross === '1' && deleting.tip === 'Delete this note', deleting);
-    const before = await page.evaluate(() => document.querySelectorAll('.pd-catalogue-entry').length);
+    const before = await page.evaluate(() => document.querySelectorAll('.pd-annotation-catalogue .pd-catalogue-entry').length);
     await page.mouse.down();
     await page.mouse.up();
     await settle(600);
-    const after = await page.evaluate(() => document.querySelectorAll('.pd-catalogue-entry').length);
+    const after = await page.evaluate(() => document.querySelectorAll('.pd-annotation-catalogue .pd-catalogue-entry').length);
     check('a press there deletes the note', after === before - 1, { before, after });
     await seed(page, { notes: 0, shown: false });
     await page.evaluate(() => document.querySelector('.pa-page.pa-open .pd-wireframe .pd-bookmark-interactive').click());
     await settle(600);
     const named = await page.evaluate(() => document.querySelector('.pd-catalogue-bookmark > .pd-interactive:nth-child(2)')?.firstChild?.textContent);
     check('a bookmark on the regions figure is listed by the name of the figure', named === 'The Three Regions', named);
+    await page.evaluate(id => document.getElementById(id).querySelector('.pd-bookmark-interactive').click(), ids.figure);
+    await settle(600);
+    const both = await page.evaluate(() => ({
+        rows: [...document.querySelectorAll('.pd-annotation-catalogue .pd-catalogue-entry')].map(row => row.className.replace(/pd-catalogue-(entry )?/gu, '').split(' ')[0]),
+        pressed: document.querySelectorAll('.pa-page.pa-open .pd-bookmark-interactive[aria-pressed="true"]').length,
+    }));
+    check('a second bookmark leaves the first, and both are listed first, in the order of the book', both.pressed === 2 && both.rows.slice(0, 2).join(' ') === 'bookmark bookmark' && both.rows.filter(one => one === 'bookmark').length === 2, both);
+    await page.evaluate(() => document.querySelector('.pd-catalogue-bookmark > .pd-interactive:first-child').click());
+    await settle(600);
+    const left = await page.evaluate(() => ({
+        rows: [...document.querySelectorAll('.pd-catalogue-bookmark > .pd-interactive:nth-child(2)')].map(one => one.firstChild?.textContent),
+        pressed: document.querySelectorAll('.pa-page.pa-open .pd-bookmark-interactive[aria-pressed="true"]').length,
+    }));
+    check('deleting one bookmark in the catalogue leaves the other', left.pressed === 1 && left.rows.length === 1 && left.rows[0] !== 'The Three Regions', left);
 } finally {
     await seed(page, { notes: 0, shown: false }).catch(() => undefined);
     report();

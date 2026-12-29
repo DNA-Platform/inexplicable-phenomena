@@ -10,17 +10,19 @@ export type Rendering = {
 
 export const rendering = {
     fields: ['title', 'stylesheets', 'fonts', 'icon', 'arrival', 'budget', 'parallel'] as (keyof Rendering & string)[],
-    // A CHILD DRAWS A BATCH OF PAGES AND KEEPS EVERY CHEMICAL IT MAKES, as a child that specifies does
-    // — measured 2026-10-14 on one project of twenty conversations: the heap after each page, collected
-    // first, climbed from 224 MB to 6.3 GB and never fell, half a gigabyte retained for every megabyte of
-    // chapter source. So a child draws pages whose books together hold at most this many megabytes of
-    // source, and a book larger than that draws alone. Smaller bounds what one process holds; bigger
-    // amortises the seconds a process costs before it draws anything.
+    // A child renders a batch of pages and retains every chemical that it creates, as a child that
+    // specifies does. Measured 2026-10-14 on one project of twenty conversations: the heap after each
+    // page, after a garbage collection, rose from 224 MB to 6.3 GB and never fell, with half a gigabyte
+    // retained for every megabyte of chapter source. A child therefore renders pages whose books have
+    // together at most `budget` megabytes of source, and a book larger than that is rendered alone. A
+    // smaller value bounds the memory of one process. A larger value spreads the startup seconds of a
+    // process over more pages.
     //
-    // AND HOW MANY CHILDREN DRAW AT ONCE. One unless the library says more, since what a child holds is
-    // the budget's and what a machine has free is not the binder's to know; the render's line says the
-    // most a child held, which is the number to set this by — 2026-10-16, when nine children drew
-    // Doug's library one after another on fourteen cores.
+    // `parallel` is the number of children that render at the same time. It is one unless the library
+    // sets more, because the budget bounds the memory of a child, and the binder cannot determine the free
+    // memory of a machine. The line that the render prints has the peak memory of a child, which is the
+    // number to set this from. 2026-10-16, when nine children rendered Doug's library one after another
+    // on fourteen cores.
     defaults: { title: 'A Library', stylesheets: [], fonts: [], budget: 8, parallel: 1 } as Rendering,
     check(value: Rendering): string | undefined {
         if (typeof value.title !== 'string' || value.title.trim() === '') return 'title must be a non-empty string';

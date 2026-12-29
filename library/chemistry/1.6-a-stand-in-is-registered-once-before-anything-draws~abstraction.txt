@@ -1,9 +1,9 @@
   ┌─────────────┐
   │ Book        │  $(Book, PublicTheme)(Theme)
-  └──────┬──────┘    for a Book, a Public Theme is the library's Theme
+  └──────┬──────┘    within a Book, PublicTheme is the library's Theme
          △ is a
   ┌──────┴──────┐
   │ Design      │  $(Design, PublicTheme)(DesignTheme)
-  └─────────────┘    its own, in place of the one it would inherit
+  └─────────────┘    its own registration, replacing the inherited one
 
-    one line at the top of a module, before anything draws
+    one line at the top level of a module, before any render

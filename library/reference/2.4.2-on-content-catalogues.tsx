@@ -7,17 +7,20 @@ export const chapter = () => (
         <Part>On Manuals</Part>
         <Title>
             [[ On Content Catalogues ]]
-            <Subtitle>Which Show Where You Are</Subtitle>
+            <Subtitle>The Table of Contents as a Tree</Subtitle>
         </Title>
         <Code
             identifier="part"
             type=".tsx"
         />
         <Paragraph>
-            A Content Catalogue is a cross between a file tree and a <Means>$[[ Table of Contents ]]( ./On Contents )</Means>. Each <Means>$[[ Part ]]( ./On Parts )</Means> of it is written in the Table of Contents as a section headed by a Fold, as above, and each <Means>$[[ Chapter ]]( ./On Chapters )</Means> as an entry under it.
+            A Content Catalogue renders a <Means>$[[ Table of Contents ]]( ./On Contents )</Means> as a file tree. In the Table of Contents, each <Means>$[[ Part ]]( ./On Parts )</Means> is a section with a Fold as its heading, as shown above, and each <Means>$[[ Chapter ]]( ./On Chapters )</Means> is an entry in that section.
         </Paragraph>
         <Paragraph>
-            Everything in it is collapsed but the Part the reader is in. A press on a Part, or on anything in it, opens that level and closes the other Parts. An arrow opens and closes its own level and nothing else, so a reader can move around freely. A Chapter with several files shows them while it is open.
+            The tree expands only the Part that contains the current Chapter. Clicking a Part, or an item in it, expands that level and collapses the other Parts. An arrow expands or collapses only its own level. The current Chapter lists its files if it has more than one.
+        </Paragraph>
+        <Paragraph>
+            In the Navigator, the <Means>$[[ Section Catalogue ]]( ./On Section Catalogues )</Means> of the current chapter and the <Means>$[[ Annotation Catalogue ]]( ./On Annotation Catalogues )</Means> are below the Content Catalogue. The three are the Contents, Sections and Annotations panes, and each pane has a head of the same form.
         </Paragraph>
         <Listing identifier="code" />
         <Listing identifier="browser-tests" />

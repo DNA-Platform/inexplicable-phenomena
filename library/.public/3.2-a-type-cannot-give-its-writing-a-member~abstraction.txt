@@ -1,5 +1,5 @@
   ┌─────────────┐
   │ Chapter     │  ‹Cover›¹
   └─────────────┘
-    its annotations are searched for a Cover;
-    the Cover is never a member of its own
+    code searches its Annotations for Cover;
+    the chapter has no member for its cover

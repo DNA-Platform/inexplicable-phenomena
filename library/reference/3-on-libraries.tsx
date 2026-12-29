@@ -9,7 +9,7 @@ export const chapter = () => (
         <Part>On Libraries</Part>
         <Title>
             [[ On Libraries ]]
-            <Subtitle>Which Catalogue Themselves</Subtitle>
+            <Subtitle>The Subject at the Top of Every Catalogue</Subtitle>
         </Title>
         <Specification />
         <Paragraph>

@@ -1,8 +1,10 @@
-// The hydration cache — the one store persisted chemicals live in, read whole
-// and eagerly at module load so persisted things can be the first referents.
-// Keyed by pid — the persistence id; today it is backed by localStorage, one day a server hands the
-// same shape over. A chemical enrolls by being atomic; the false transition
-// clears its record; the bond setter alerts changed() on every committed write.
+// The hydration cache: the single store of the persisted chemicals. It is read
+// whole at module load, so that persisted chemicals can be the first referents.
+// The key is the pid, the persistence id. The store is localStorage today, and a
+// server can supply the same structure later. A chemical with a pid enrolls at
+// its first recall, or at a change while [persist] is true. Setting [persist] to
+// false clears its record, and the bond setter calls changed() on every
+// committed write of a persistent chemical.
 
 import { $backing$, $defaults$, $molecule$, $reaction$, $template$, persist } from './symbols';
 
@@ -104,20 +106,21 @@ export const hydration = {
         });
     },
 
-    // ANSWERS WHETHER IT RECALLED ANYTHING, because a chemical that recalled has something to show
-    // and a chemical that found no record has not. The seats that draw act on the difference; the
-    // seats that only restore ignore it.
+    // Returns whether it recalled a record, because a chemical that recalled has new values to
+    // render and a chemical with no record has none. The callers that render use the result,
+    // and the callers that only restore ignore it.
     overwrite(chemical: any): boolean {
         const pid = this.pidOf(chemical);
         if (pid === undefined) return false;
         enroll(pid, chemical);
         const kept = held[pid];
         if (kept === undefined) return false;
-        // WHAT IT DREW BEFORE IT REMEMBERED, kept on the constructed one and read
-        // by every derivative: a page hydrating a prerender draws these first,
-        // because the server had nothing to remember. Merged at every recall,
-        // earlier values winning, because an atom's own fields initialise after
-        // its constructor recalled and are only seen by the recall a microtask later.
+        // The defaults: the values that the chemical had before its recall. They are
+        // stored on the constructed instance and read by every derivative. A page that
+        // hydrates a prerender renders these first, because the server had no stored
+        // values. They are merged at every recall, and earlier values take precedence,
+        // because the own fields of an atom are initialized after its constructor
+        // recalled and are visible only to the recall one microtask later.
         if (Object.getPrototypeOf(chemical) === chemical.constructor?.prototype)
             chemical[$defaults$] = { ...this.formationOf(chemical), ...(Object.prototype.hasOwnProperty.call(chemical, $defaults$) ? chemical[$defaults$] : {}) };
         recalling = true;

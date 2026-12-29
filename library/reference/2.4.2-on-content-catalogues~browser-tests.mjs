@@ -173,6 +173,10 @@ try {
     const enteringAnother = await openParts();
     check('entering a new part shuts every other part, leaving open only the one being read', enteringAnother.includes('On Books') && !enteringAnother.includes('On Chapters') && !enteringAnother.includes('On Libraries'), { enteringAnother });
 
+    await arrive(page, `${library}public-reference-manual/#on-editors`);
+    const filled = await page.evaluate(() => [...document.querySelectorAll('nav .pa-table-of-contents a.pd-canonical-interactive')].filter(one => one.getClientRects().length > 0 && getComputedStyle(one, '::before').backgroundColor !== 'rgba(0, 0, 0, 0)').map(one => one.parentElement.textContent.replace('☐', '').trim()));
+    check('the open chapter\'s square alone is filled, even in a part within a part', filled.join() === 'On Editors', { filled });
+
     await arrive(page, `${library}public-reference-manual/#on-tests`);
     const files = () => page.evaluate(() => [...document.querySelectorAll('nav .pa-table-of-contents .pd-leaf')].filter(one => one.getClientRects().length > 0).map(one => one.textContent));
     const press = () => page.evaluate(() => [...document.querySelectorAll('nav .pa-table-of-contents .pd-folder')].find(one => one.textContent.includes('On Tests'))?.querySelector('.pd-toggle')?.click());

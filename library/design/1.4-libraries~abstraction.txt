@@ -1,5 +1,5 @@
 [ Levels ]
-  a writing contains the one before it
+  a Writing contains the one before it
 
   Letter ◆ Word ◆ Sentence ◆ Paragraph ◆ Section ◆ Chapter ◆ Book
 
@@ -8,7 +8,7 @@
   Book ───▶ Subject ───▶ Library
 
 [ Library ]
-  the annotations on its Cover are what a Book is
+  the Annotations on its Cover give a Book its type
 
   Book      ‹Author›  ‹Subject›            catalogued in its Subject
   Subject   ‹Author›  ‹Subject›  ‹About›   about itself, so it catalogues
@@ -25,5 +25,5 @@
      ├── Means     ‹Reference›  words that refer
      └── Mention   ‹Referent›   words that can be referred to
 
-     a reference is held to a place that exists,
+     a reference must resolve to a place that exists,
      and a referent is mentioned once

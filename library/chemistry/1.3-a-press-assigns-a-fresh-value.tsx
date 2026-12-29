@@ -10,17 +10,17 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A press is a method of the chemical, handed to onClick itself or through an arrow, that writes a fresh value to the field holding the state, never changing the old value in place.
+            A click handler is a method of the chemical, passed to onClick directly or through an arrow function. It assigns a new value to the field that stores the state, and it never mutates the old value in place.
         </Paragraph>
         <Code
             identifier="switchboard"
             type=".tsx"
         />
         <Paragraph>
-            $Chemistry binds every method with a reactive name, hears a write and compares it by value, so an equal value draws nothing, and it draws all one press wrote once, when the press returns.
+            $Chemistry binds every method that has a reactive name. It detects each write and compares the new value with the old value, so a write of an equal value renders nothing. It renders all the writes of one handler together, once, when the handler returns.
         </Paragraph>
         <Paragraph>
-            The manual's Switch is <Means>$[[ a word a reader presses ]]( Public Reference Manual / a word a reader presses )</Means>, and its press writes its Book's annotations as a new list.
+            The Switch of the manual is <Means>$[[ a word shown as a button ]]( Public Reference Manual / a word shown as a button )</Means>, and its click handler assigns a new list to the annotations of its Book.
         </Paragraph>
         <Append
             identifier="abstraction"

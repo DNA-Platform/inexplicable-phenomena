@@ -5,9 +5,10 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { manifest } from './manifest';
 import { departed, removal } from './removal';
 
-// A BIND REMOVES WHAT IT NO LONGER WRITES FROM WHERE IT WROTE IT: its own modules from the host, a
-// reader's pages and assets from the face. The two were one folder until 2026-12-14, when a compilation
-// folder let the face stand elsewhere, so one root had served both.
+// A bind removes the files that it no longer writes from the folder to which it wrote them: its own modules
+// from the host, and the pages and assets for a reader from the face. The host and the face were one folder
+// until 2026-12-14, when a compilation folder allowed the face to be another folder, so one root had been
+// used for both.
 
 const made: string[] = [];
 afterAll(() => { for (const one of made) rmSync(one, { recursive: true, force: true }); });

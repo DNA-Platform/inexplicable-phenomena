@@ -8,14 +8,14 @@ export const chapter = () => (
         <Part>On Designs</Part>
         <Title>
             [[ On Wireframes ]]
-            <Subtitle>The Regions of a Screen, Pressed One at a Time</Subtitle>
+            <Subtitle>The Regions of a Screen on Each Device</Subtitle>
         </Title>
         <Wireframe
             identifier="manual"
             type=".json"
         />
         <Paragraph>
-            A Wireframe shows the regions of a screen in a frame, one frame per device, from a file beside its chapter. A press on a device renders the frame again for it, and the regions move to their places. A press on a region shows its caption; a region with a second place on a device moves there, and the regions it covers fade. All of its captions are laid out in one place and only the current one is visible, so the figure is the same size in every state and at every width.
+            A Wireframe shows the regions of a screen in a frame, one frame per device, from a file beside its chapter. It first shows the device that matches the current screen, if the file defines a screen for that device, and otherwise the first device. Clicking a device renders the frame for that device, and the regions move to their positions on it. A region with no position on a device is omitted. Clicking a region shows its caption, or its caption for the current device if it has one. A region with a second position on a device moves to that position, and the regions that it covers fade. All captions occupy the same space and only the current caption is visible, so the figure has the same size in every state and at every width.
         </Paragraph>
         <Listing identifier="code" />
         <Append

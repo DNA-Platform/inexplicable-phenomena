@@ -4,10 +4,10 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { manifest } from '../manifest/manifest';
 import { bound, pulled, type Galley } from './galleys';
 
-// THE GATES BEFORE THE RENDER. Sprint 118, D5, on the night Sprint 117 lost a render of 3,204 s to three headings:
-// a heading's id worn twice is refused at the catalogue before any page is drawn, naming both places; and when the
-// proof refuses a page for a fault the catalogue cannot see, the record keeps every page that passed, so the next
-// bind draws the refused page alone, and the bind is refused all the same until the page is mended.
+// The checks before the render. Sprint 118, D5, after Sprint 117 lost a render of 3,204 s because of three headings.
+// The catalogue refuses an id that two headings have, before any page is rendered, and names both places. When the
+// proof refuses a page for a fault that the catalogue cannot detect, the record keeps every page that passed, so
+// the next bind renders only the refused page, and the bind still fails until the page is corrected.
 const refused = (galley: Galley): string => {
     try {
         return bound(galley);
@@ -39,8 +39,9 @@ describe('a heading whose id a title already wears', () => {
         expect(green).toMatch(/^proof +\d+ pages read back/mu);
     });
 
-    // A WORD OF THE LIBRARY'S DRAWS AS IT LIKES, so a heading beside one is the proof's: the first full bind of
-    // Sprint 118 refused 32 conversations whose message headings never wear an id. Sprint 118, U4.
+    // An element that a library defines can render anything, so the proof checks a heading that is beside such an
+    // element: the first full bind of Sprint 118 refused 32 conversations whose message headings never have an id.
+    // Sprint 118, U4.
     it('is left to the proof where the heading stands beside a word of the library\'s: the catalogue passes it, the page is drawn, and the proof refuses the id worn twice', () => {
         edited(galley, '<Heading>The evidence, weighed</Heading>', '<Catchword />\n            <Heading>The Evidence</Heading>');
         const output = refused(galley);

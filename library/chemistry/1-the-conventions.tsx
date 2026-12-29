@@ -8,7 +8,7 @@ export const chapter = () => (
         <Part>The Conventions</Part>
         <Title>[[ The Conventions ]]</Title>
         <Paragraph>
-            How $Chemistry is meant to be used, one convention a chapter, each drawn in characters and each reaching the place in the <Means>$[[ manual ]]( Public Reference Manual )</Means> whose code shows it.
+            This part lists the conventions for using $Chemistry. Each chapter states one convention, illustrates it with a text diagram, and links to the place in the <Means>$[[ manual ]]( Public Reference Manual )</Means> whose code is an example of it.
         </Paragraph>
     </Chapter>
 );

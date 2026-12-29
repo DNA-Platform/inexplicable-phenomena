@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A look is given by subclassing the type, never the writing it is on. The manual's Cover is <Means>$[[ a face of the package's Cover ]]( Public Reference Manual / a face of the package's Cover )</Means>, and the chapter it is on is the same chapter.
+            To give a type a different look, subclass the type and not the Writing that has it. The Cover of the manual is <Means>$[[ a face of the package's Cover ]]( Public Reference Manual / a face of the package's Cover )</Means>, and the class of the chapter that carries it does not change.
         </Paragraph>
         <Append
             identifier="abstraction"

@@ -5,18 +5,19 @@ import { excluded } from '../configuration/exclude';
 import { isBook, book } from './books';
 import { faceOf, fold, hostOf, isHost, type Book, type Library } from './library';
 
-// EVERY BOOK IN THE LIBRARY, AT EVERY DEPTH, AND THREE THINGS THE WALK NEVER ENTERS: a folder whose
-// name is excluded, the never-set and whatever `.pubconfig` adds; the face, which is where a library
-// is compiled TO rather than part of what it holds; and any other folder that holds a binding or
-// carries the NAME of the library's own host, so that name is a good utility folder anywhere beneath.
-// The host itself is skipped while it is the face, and walked like any other folder, a book if it
-// carries one, once `.pubconfig` compiles the library elsewhere.
+// The walk finds every book in the library, at every depth. It never enters three kinds of folder: a
+// folder whose name is excluded, by the fixed set `never` or by an addition in `.pubconfig`; the face,
+// which is the folder that a library is compiled TO and is not part of the library; and any other
+// folder that contains a binding or has the NAME of the host of the library, so that a folder with
+// that name can be a utility folder at any depth. The host itself is skipped while it is the face.
+// After `.pubconfig` compiles the library to another folder, the host is walked like any other
+// folder, and it is a book if it has a .book.tsx.
 //
-// A FOLDER NEED NOT BE A BOOK TO BE WALKED THROUGH. Only a folder carrying .book.tsx is a book;
-// every other folder is organizational and the walk goes on beneath it, so books may be grouped
-// however their library likes. And the walk goes on beneath a BOOK too, because a book inside a
-// book is a book of its own and keeps its own route. A library's root is never a book: a .book.tsx
-// standing there is a base its books are written with, and a library need not have one.
+// A folder that is not a book is still walked. Only a folder with a .book.tsx is a book. Every other
+// folder is organizational, and the walk continues below it, so a library can group its books in any
+// way. The walk also continues below a BOOK, because a book inside a book is a separate book with
+// its own route. The root of a library is never a book: a .book.tsx there is a base that the books
+// of the library extend, and a library does not need one.
 type Standing = { host: string; face: string; name: string };
 
 const skipped = (path: string, name: string, standing: Standing): boolean => {
@@ -49,11 +50,11 @@ export const walk = (library: string, chosen: Configuration): Library => {
     return { root: library, books };
 };
 
-// WHETHER THE WALK READS WHAT STANDS AT A PATH: every folder from the library down to it is one the walk
-// enters. The watchers ask this, so they answer for what the inventory holds, and for nothing the binder
-// writes or another binder keeps, which matters once the host is a book with a package beside its chapters.
-// A BINDING ARRIVING OR LEAVING is read, though nothing beneath it is: it turns the folder it stands in into a
-// host the walk skips, or back into a folder it walks.
+// Checks whether the walk reads a path: the walk enters every folder from the library down to the path.
+// The watchers call this, so they react to the files of the inventory and not to files that the binder
+// writes or that belong to another binder. This matters when the host is a book with a package beside
+// its chapters. A binding that is added or removed is read, although no file under it is: the change
+// makes its parent folder a host that the walk skips, or a folder that the walk enters again.
 export const reads = (library: string, chosen: Configuration): ((path: string) => boolean) => {
     const standing = standingOf(library, chosen);
     return (path: string): boolean => {

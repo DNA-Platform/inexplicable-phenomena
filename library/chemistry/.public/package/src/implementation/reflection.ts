@@ -1063,14 +1063,14 @@ function createParams(count: number, rest: boolean): { rest: boolean }[] {
     return result;
 }
 
-// THE MEMBER PATH AN ARROW READS — the second half of what `() => this.type` is.
-// The expression carries two artefacts at once: its TYPE says what may be
-// assigned into the target, and its SOURCE says which member the target is. The
-// compiler reads the first; this reads the second.
+// Returns the member path that an arrow function reads, which is the second use of
+// `() => this.type`. The expression has two uses: its type determines the values
+// that can be assigned to the target, and its source identifies the member that is
+// the target. The compiler reads the type, and this function reads the source.
 //
-// Rooted at `this`, and that is a property rather than a restriction: a minifier
-// renames locals and leaves member names alone, so a path from `this` survives a
-// production build where one from a name in scope would not.
+// The path must start at `this`, which is an advantage and not only a restriction:
+// a minifier renames local variables and does not rename members, so a path from
+// `this` is intact in a production build, and a path from a local name would not be.
 const reads = /^\s*(?:\{\s*return\s+)?this((?:\.[a-zA-Z_$][a-zA-Z0-9_$]*)+)\s*;?\s*\}?\s*$/;
 
 export function pathOf(func: Function): string[] | undefined {

@@ -2,14 +2,14 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Configuration } from '../configuration/configuration';
 
-// THE RIGHT CHAPTER AT FIRST PAINT IS THE LIBRARY'S TO SAY. A print knows the page's address and never
-// its fragment, so a page is drawn with the book's default chapter open and the app moves to the fragment
-// once the book listens — Doug, 2026-10-11: "when you go to a # chapter you see the latitude first. It is
-// a bit jarring." Which chapter, which rows and which layers that move touches are said in a library's own
-// classes, so the move is written in a file of the library and named in its configuration, as its
-// stylesheets are: one function of the document and the address, which every page calls in its head
-// before it is first painted. Doug, 2026-12-21: "the file should be in the library... I'd like this in the
-// config for now." The binder carries the call and knows nothing of what is called.
+// The library decides the chapter that is open at the first paint. A print has the address of the page and
+// never its fragment, so a page is rendered with the default chapter of the book open, and the app moves to
+// the fragment after the book mounts. Doug, 2026-10-11: "when you go to a # chapter you see the latitude
+// first. It is a bit jarring." The chapter, the rows and the layers that the move changes are defined by the
+// classes of a library, so the move is code in a file of the library, and the configuration of the library
+// names the file, as it names the stylesheets: one function of the document and the address, which every
+// page calls in its head before the first paint. Doug, 2026-12-21: "the file should be in the library...
+// I'd like this in the config for now." The binder inserts the call and has no knowledge of the function.
 export const arrivalOf = (binding: string, chosen: Configuration): string => {
     const named = chosen.rendering.arrival;
     if (named === undefined) return '';

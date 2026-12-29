@@ -10,19 +10,19 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A subject writes classes only for its own types of book and chapter, and uses everything else as it is written, or varies it with a face or a type of a type. It customises in six places, each with one home.
+            A subject defines classes only for its own types of book and chapter. It uses every other class and type unchanged, or varies a type with a face or a subtype. A subject makes changes in six places, and each change has one location.
         </Paragraph>
         <Paragraph>
             <List />
-            <Line>A type of book is a subclass of the library's Book, named on the one line of each book's .book.tsx. Its defaults are in its $Define, the types it adds to its writings in its $Bound, and what it requires of its chapters in its specification.</Line>
-            <Line>A type of chapter is a final subclass of the library's one Chapter, returned by the subject's chapter files. Its structure is a property, the order of what it renders is its write(), and it carries every abstract type with no line written.</Line>
-            <Line>Inside a chapter, an element that renders something different extends the writing it is, as the package's Code is a Figure, and a role or a mark is a type, as a Result or a Thought is.</Line>
-            <Line>An abstract type is used as it is, with the library's faces, and a variant a subject needs, an index of notation or a table by date, is a face of the type or a type of that type, in the subject's own manual.</Line>
-            <Line>A look is a theme registered on the type of book, as a Book that needs a look of its own <Means>$[[ has a Theme of its own ]]( Public Reference Manual / has a Theme of its own )</Means>, or a face of an abstract type, imported by the chapter file. A subject's accents, or one book's, are data and never a class.</Line>
-            <Line>An option is a subclass of Option, an annotation on the book, set by a Switch, <Means>$[[ a word a reader presses ]]( Public Reference Manual / a word a reader presses )</Means>, and it is beside the type of book that offers it.</Line>
+            <Line>A type of book is a subclass of the Book class of the library, and the one line of the .book.tsx file of each book declares it. Its defaults are in its $Define method, the types that it adds to its Writings are in its $Bound method, and its requirements for its chapters are in its specification.</Line>
+            <Line>A type of chapter is a final subclass of the Chapter class of the library, and the chapter files of the subject return it. Its structure is a property, its write() method sets the order of the content that it renders, and it can carry every abstract type with no added code.</Line>
+            <Line>Inside a chapter, an element that renders different content extends the class of the Writing that it is, as Code in the package extends Figure. A role or a mark is a type, as Result and Thought are.</Line>
+            <Line>A subject uses an abstract type unchanged, with the faces of the library. A variant that a subject needs, such as an index of notation or a table ordered by date, is a face or a subtype of the abstract type, and its code is in the manual of the subject.</Line>
+            <Line>A look is either a theme registered on the type of book, as a Book that needs a different look <Means>$[[ has a Theme of its own ]]( Public Reference Manual / has a Theme of its own )</Means>, or a face of an abstract type, which the chapter file imports. The accents of a subject, or of one book, are data and not a class.</Line>
+            <Line>An option is a subclass of Option, which is an Annotation on the book. A Switch, <Means>$[[ a word shown as a button ]]( Public Reference Manual / a word shown as a button )</Means>, sets the option, and the code of the option is beside the type of book that provides it.</Line>
         </Paragraph>
         <Paragraph>
-            A subject never writes a base for its chapters. A post or a sprint written once for every subject could not extend it, and the same class would be written again for each.
+            A subject never defines a base class for its chapters. A Post or a Sprint that is written once for all subjects could not extend that base class, so the same class would have to be duplicated for each subject.
         </Paragraph>
         <Append
             identifier="abstraction"

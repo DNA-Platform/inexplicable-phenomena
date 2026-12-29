@@ -7,38 +7,38 @@ import { walk } from '../inventory/walk';
 import type { Library } from '../inventory/library';
 import { catalogue, type Catalogue } from '../catalogue/catalogue';
 
-// THE TEST LIBRARY, AND HOW A TEST GETS ONE IT CAN BIND.
+// The test library, and the way in which a test gets a copy that it can bind.
 //
 // Doug, 2026-09-19: "we need it to be a part of .binder, well groomed, and use for test purposes at
-// all levels." The books beside this file ARE the library — five of them, one filed under its own
-// subject, one its own author, a persona Libby vouches for, and a paper with every kind of
-// reference in it. A test that only needs to READ a library reads them where they stand, through
-// `walk(fixture, configured())`. A test that needs to BIND one needs the geometry a real library
-// has — books, a face, and the binder inside the face — and that is what `pulled` puts together: a
-// GALLEY, as a printer pulls a proof to correct before the book is bound — these books, this binder's
-// own source beside them, in a folder of their own under `.test/.galleys/`.
+// all levels." The books beside this file ARE the library. There are seven books. Among them, one is
+// filed under its own subject, one is its own author, one is a persona that Libby catalogues, and one
+// is a paper with every kind of reference. A test that only READS a library reads the books in this
+// folder, with `walk(fixture, configured())`. A test that BINDS a library needs the layout of a real
+// library: books, a face, and the binder inside the face. `pulled` creates that layout as a GALLEY,
+// named after the proof that a printer makes for correction before a book is bound: these books, with
+// the source of this binder beside them, in a separate folder under `.test/.galleys/`.
 //
-// UNDER THE BINDER AND NOT IN THE MACHINE'S TEMP FOLDER, because of where the packages are. This
-// binder installs nothing of its own; `vite`, `tsx` and the framework all resolve by walking UP to
-// the repository's `node_modules`, and a copy standing in the temp folder walks up to nothing.
-// Measured 2026-09-19: "Cannot find package 'vite'", from a binder that was byte-identical to this
-// one. A galley under `.test` walks up through the same folders this file does.
+// A galley is under the binder and not in the temp folder of the machine, because of the location of
+// the packages. This binder installs no packages of its own: `vite`, `tsx` and the framework resolve
+// through the parent folders UP to the `node_modules` of the repository, and a copy in the temp
+// folder has no such parent. Measured 2026-09-19: "Cannot find package 'vite'", from a binder that
+// was byte-identical to this one. A galley under `.test` has the same parent folders as this file.
 //
-// NOTHING HERE IS SYNTHETIC. The books are real files a reader could open, and a galley is bound by
-// the same binder, from the same source, that binds every other library.
+// No part of the test library is synthetic. The books are real files that a reader could open, and a
+// galley is bound by the same binder, from the same source, that binds every other library.
 export const fixture = resolve(dirname(fileURLToPath(import.meta.url)));
 export const home = resolve(fixture, '..');
 export const galleys = join(fixture, '.galleys');
 
-// THE TEST LIBRARY'S OWN CONFIGURATION, WHEREVER IT IS READ. It names its own root and its own
-// title, and never the host binder's: the first time the suite ran inside a library's copy of the
-// binder, `configure(home)` read that library's `.pubconfig`, which named a root the test library
-// does not have, and every unit suite failed at import. One setting, written once, used by the
-// unit suites here and by a galley's `.pubconfig` below.
+// The configuration of the test library, which is the same wherever the suite runs. It names the root
+// and the title of the test library and never those of the host binder. The first time the suite ran
+// inside the copy of the binder of a library, `configure(home)` read the `.pubconfig` of that library,
+// which named a root that the test library does not have, and every unit suite failed at import. The
+// settings are written once here and used by the unit suites and by the `.pubconfig` of a galley below.
 const settings = { root: 'The Library', title: 'The Test Library' };
 
-// AND ONE EXCLUSION: a galley is not a book of the test library, and a walk of `.test` that found
-// one would find its five books twice.
+// One exclusion: a galley is not a book of the test library, and a walk of `.test` that entered a
+// galley would find the books of the test library twice.
 export const configured = (): Configuration => {
     const chosen = configure(fixture);
 
@@ -49,7 +49,7 @@ export const configured = (): Configuration => {
     };
 };
 
-// THE TEST LIBRARY READ WHERE IT STANDS — what a unit suite starts from.
+// Reads the test library in its own folder. A unit suite starts from this.
 export const read = (): { chosen: Configuration; found: Library; card: Catalogue } => {
     const chosen = configured();
     const found = walk(fixture, chosen);
@@ -59,14 +59,14 @@ export const read = (): { chosen: Configuration; found: Library; card: Catalogue
 
 export type Galley = { root: string; library: string; face: string; binding: string; remove(): void };
 
-// WHAT THE BINDER'S SOURCE IS, as opposed to what a bind leaves behind or a package manager installs
-// — and never `.test` itself, so a galley does not carry a galley.
+// Checks whether a path is source of the binder, and not output of a bind or an install of a package
+// manager. `.test` itself is never source, so that a galley does not contain a galley.
 const source = (from: string): boolean =>
     !/[\\/](node_modules|\.test|application[\\/]books)([\\/]|$)|[\\/]\.(graph|manifest)\.json$|[\\/]\.shell\.html$|[\\/]application[\\/](books|routes|stylesheets)\.ts$/u.test(from);
 
-// COPIED FILE BY FILE, because the galley stands inside the binder it is a copy of, and `cpSync`
-// refuses a folder whose destination is under its source before it ever asks the filter. A walk
-// that never enters `.test` has no self to copy into.
+// The source is copied file by file, because the galley is inside the binder that it copies, and `cpSync`
+// refuses a folder whose destination is under its source before it calls the filter. A walk that never
+// enters `.test` cannot copy the galley into itself.
 const copied = (from: string, into: string): void => {
     mkdirSync(into, { recursive: true });
     for (const entry of readdirSync(from, { withFileTypes: true })) {
@@ -87,37 +87,37 @@ export const pulled = (): Galley => {
     for (const entry of readdirSync(fixture, { withFileTypes: true }))
         if (entry.isDirectory() && entry.name !== '.galleys') cpSync(join(fixture, entry.name), join(library, entry.name), { recursive: true });
     copied(home, binding);
-    // THE TEST LIBRARY NAMES ITS ARRIVAL, as a library does: the file beside this suite, copied beside the
-    // galley's binding and named in its configuration, so every page a galley binds carries the call.
+    // The test library names its arrival file, as a library does: the file beside this suite is copied beside the
+    // binding of the galley and named in its configuration, so every page that a galley binds has the call.
     cpSync(join(fixture, 'arrival.js'), join(face, 'arrival.js'));
     writeFileSync(join(binding, '.pubconfig'), `${JSON.stringify({ inventory: { root: settings.root }, rendering: { title: settings.title, arrival: '../arrival.js' } }, null, 2)}\n`);
 
     return { root, library, face, binding, remove: (): void => rmSync(root, { recursive: true, force: true }) };
 };
 
-// A STAGED LIBRARY, BOUND — the whole binder run over it, with any words the binder takes, `fresh` among
-// them, and what it printed handed back.
+// Binds a galley: runs the whole binder on it, with any arguments of the binder, including `fresh`,
+// and returns the output of the bind.
 //
-// WITHOUT THE TEST RUNNER'S `NODE_ENV`. Vitest sets it to `test`; a bind decides for itself what
-// each phase runs as, and the prerender's children insist on `production`.
+// The bind runs without the `NODE_ENV` of the test runner. Vitest sets it to `test`. A bind sets the
+// mode of each phase itself, and the children of the prerender require `production`.
 export const bound = (galley: Galley, words: string[] = []): string => {
     const { NODE_ENV: _, ...environment } = process.env;
 
     return execFileSync('npx', ['tsx', 'binding.ts', ...words], { cwd: galley.binding, encoding: 'utf8', shell: true, stdio: ['ignore', 'pipe', 'pipe'], env: environment });
 };
 
-// THE SAME LIBRARY, LARGER: one of its books copied N times under N names, each listed where the
-// specification requires. Doug: "we need scale." A duplicated book keeps its chapters, its
-// references and its shape, so what is measured over a thousand of them is the compiler over a
-// thousand real books rather than over a thousand stubs.
+// The same library at a larger size: one of its books is copied N times with N names, and each copy is
+// listed in the place that the specification requires. Doug: "we need scale." A duplicated book keeps its
+// chapters, its references and its structure, so a measurement with a thousand copies measures the
+// compiler with a thousand real books and not with a thousand stubs.
 export type Copies = { of: string; name: string; subject: string };
 
 export const duplicated = (galley: Galley, copies: Copies, count: number): string[] => {
     const named: string[] = [];
     const at = (folder: string): string => join(galley.library, folder);
-    // THE ROW IS FOUND BY THE HALF THAT NAMES THE BOOK, `[[ name ]]**`, since Sprint 88 gave every
-    // row words apart from the name in its other half — measured 2026-09-28: an exact match of the
-    // whole row had not matched since, and the performance project had been red unrun.
+    // The row is found by the half that names the book, `[[ name ]]**`, because Sprint 88 added words other
+    // than the name to the other half of every row. Measured 2026-09-28: an exact match of the whole row had
+    // not matched since that sprint, and the performance project had been failing without anyone running it.
     const listing = (table: string, name: string, rows: string[]): void => {
         const lines = readFileSync(table, 'utf8').split('\n');
         const at = lines.findIndex(line => line.includes(`[[ ${name} ]]**`));
@@ -126,8 +126,8 @@ export const duplicated = (galley: Galley, copies: Copies, count: number): strin
         writeFileSync(table, lines.join('\n'));
     };
 
-    // A CATALOGUE'S ROW ANSWERS FOR A BOOK, which `catalogue/wellformed.ts` requires of every
-    // catalogued book, AND REFERS TO ITS SYNOPSIS, as the test library's own rows do.
+    // A row of a catalogue has the answering form for a book, which `catalogue/wellformed.ts` requires for
+    // every catalogued book, and refers to the synopsis of the book, as the rows of the test library do.
     const row = (name: string): string => `            <Paragraph><Word><Content>[[ ${name} ]]**</Content></Word> <Word><Content>$[[ ${name} / Synopsis ]]</Content></Word></Paragraph>`;
     const rows: string[] = [];
     for (let k = 1; k <= count; k++) {
@@ -136,9 +136,10 @@ export const duplicated = (galley: Galley, copies: Copies, count: number): strin
         cpSync(at(copies.of), at(folder), { recursive: true });
         for (const file of ['.cover.tsx', '.synopsis.tsx', '.table.tsx'])
             writeFileSync(join(at(folder), file), readFileSync(join(at(folder), file), 'utf8').split(copies.name).join(name));
-        // A COPY NAMES NO PLACES. The original's headings are mentions because another book hops to
-        // them; nobody hops to a copy's, and a mention nobody spends is refused — so a copy's chapters
-        // keep the headings as plain words. Measured 2026-09-28: 400 UNREFERENCED-MENTION over 200 copies.
+        // A copy allocates no mentions. The headings of the original are mentions because another book refers to
+        // them. No book refers to the headings of a copy, and a mention with no reference is refused, so the
+        // chapters of a copy keep the headings as plain words. Measured 2026-09-28: 400 UNREFERENCED-MENTION for
+        // 200 copies.
         for (const file of readdirSync(at(folder)).filter(one => /^\d/u.test(one) && one.endsWith('.tsx')))
             writeFileSync(join(at(folder), file), readFileSync(join(at(folder), file), 'utf8').replace(/\[\[\[\s*([^\]\n]*?)\s*\]\]\]/gu, '$1'));
         rows.push(row(name));

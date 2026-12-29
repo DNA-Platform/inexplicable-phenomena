@@ -1,4 +1,4 @@
-  subclass, for what a writing is made as    compose, for the types on it
+  subclass, for the class of a Writing       compose, for the types on it
 
   ┌─────────────┐                            ┌─────────────┐
   │ Book        │  the library's, once       │ Chapter     │  ‹Cover›¹  ‹Synopsis›¹
@@ -7,7 +7,7 @@
          ├── Reference Manual   its parts
          └── Design             its devices  ┌─────────────┐
                                              │ Sprint      │  the same types, with
-                                             └─────────────┘  no line written
+                                             └─────────────┘  no added code
   ┌─────────────┐
   │ Chapter     │  the library's, once       ‹Appendix›  on a part of the
   └──────┬──────┘                                        table of contents

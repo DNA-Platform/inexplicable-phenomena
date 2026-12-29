@@ -1,5 +1,5 @@
-var O=Object.defineProperty;var o=(k,C)=>O(k,"name",{value:C,configurable:!0});import{jsxs as n,jsx as e}from"react/jsx-runtime";import{$ as S}from"@dna-platform/chemistry";import{$ as P}from"./2.4-on-manuals~code-Bq0-vWQz.js";import{Title as s,Author as R,Subject as A,Section as m,Paragraph as t,Content as p,Parenthetical as I,Word as v,Part as d,Means as a,Mention as u,Append as i,Code as h,Heading as y,Image as M}from"@dna-platform/public";import{C as l,a as T,T as w,b as B,c as N,F as f,P as b,j as c,m as g,k as r}from"./1.1-on-contents~code-CjqTBUVh.js";import{c as E}from"./.synopsis-B-A7ckDj.js";import{H as D,W as F,S as q,Q as j,G as L,M as W,C as z}from"./2.3.1-on-object-models~code-BPJPfyEj.js";import{A as H,D as $,C as x}from"./2.3.4-on-code-abstractions~code-9nFkvY3e.js";import"styled-components";import"highlight.js";import"react";const _=o(()=>n(l,{children:[e(T,{}),n(s,{children:["[The .Public Reference Manual](/inexplicable-phenomena/public-reference-manual/)",e(w,{children:"The"}),e(w,{children:".Public"}),e(w,{children:"Reference"}),e(w,{children:"Manual"})]}),e(R,{children:"[Doug](/inexplicable-phenomena/public-identity/)"}),e(A,{children:"[Inexplicable Phenomena](/inexplicable-phenomena/public-library/)"}),e(B,{children:"This library is closed under books."})]}),"chapter$D"),G=o(()=>n(l,{children:[e(N,{}),e(s,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#table-of-contents)"}),n(m,{children:[e(f,{children:"[On Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),e(t,{children:e(p,{children:"[On Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"})}),e(t,{children:e(p,{children:"[On Covers](/inexplicable-phenomena/public-reference-manual/#on-covers)"})}),e(t,{children:e(p,{children:"[On Interactions](/inexplicable-phenomena/public-reference-manual/#on-interactions)"})}),e(t,{children:e(p,{children:"[On Margins](/inexplicable-phenomena/public-reference-manual/#on-margins)"})}),e(t,{children:e(p,{children:"[On Navigations](/inexplicable-phenomena/public-reference-manual/#on-navigations)"})}),e(t,{children:e(p,{children:"[On Parts](/inexplicable-phenomena/public-reference-manual/#on-parts)"})}),e(t,{children:e(p,{children:"[On Running Heads](/inexplicable-phenomena/public-reference-manual/#on-running-heads)"})}),e(t,{children:e(p,{children:"[On Summaries](/inexplicable-phenomena/public-reference-manual/#on-summaries)"})}),e(t,{children:e(p,{children:"[On Synopses](/inexplicable-phenomena/public-reference-manual/#on-synopses)"})}),n(t,{children:[e(I,{}),e(v,{children:e(p,{children:"[Public Reference Manual](/inexplicable-phenomena/public-reference-manual/)"})}),e(v,{children:e(p,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#synopsis)"})}),e(v,{children:e(p,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#table-of-contents)"})})]})]}),n(m,{children:[e(f,{children:"[On Books](/inexplicable-phenomena/public-reference-manual/#on-books)"}),e(t,{children:e(p,{children:"[On Autobiographies](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"})}),e(t,{children:e(p,{children:"[On Biographies](/inexplicable-phenomena/public-reference-manual/#on-biographies)"})}),n(m,{children:[e(f,{children:"[On Designs](/inexplicable-phenomena/public-reference-manual/#on-designs)"}),e(t,{children:e(p,{children:"[On Object Models](/inexplicable-phenomena/public-reference-manual/#on-object-models)"})}),e(t,{children:e(p,{children:"[On Wireframes](/inexplicable-phenomena/public-reference-manual/#on-wireframes)"})}),e(t,{children:e(p,{children:"[On Abstractions](/inexplicable-phenomena/public-reference-manual/#on-abstractions)"})}),e(t,{children:e(p,{children:"[On Code Abstractions](/inexplicable-phenomena/public-reference-manual/#on-code-abstractions)"})})]}),n(m,{children:[e(f,{children:"[On Manuals](/inexplicable-phenomena/public-reference-manual/#on-manuals)"}),e(t,{children:e(p,{children:"[On Annotation Catalogues](/inexplicable-phenomena/public-reference-manual/#on-annotation-catalogues)"})}),e(t,{children:e(p,{children:"[On Appendices](/inexplicable-phenomena/public-reference-manual/#on-appendices)"})}),e(t,{children:e(p,{children:"[On Content Catalogues](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"})}),e(t,{children:e(p,{children:"[On Editors](/inexplicable-phenomena/public-reference-manual/#on-editors)"})}),e(t,{children:e(p,{children:"[On Listings](/inexplicable-phenomena/public-reference-manual/#on-listings)"})}),e(t,{children:e(p,{children:"[On Specifications](/inexplicable-phenomena/public-reference-manual/#on-specifications)"})}),e(t,{children:e(p,{children:"[On Switches](/inexplicable-phenomena/public-reference-manual/#on-switches)"})}),e(t,{children:e(p,{children:"[On Tests](/inexplicable-phenomena/public-reference-manual/#on-tests)"})})]}),e(t,{children:e(p,{children:"[On Subject Catalogues](/inexplicable-phenomena/public-reference-manual/#on-subject-catalogues)"})}),e(t,{children:e(p,{children:"[On Subjects](/inexplicable-phenomena/public-reference-manual/#on-subjects)"})})]}),n(m,{children:[e(f,{children:"[On Libraries](/inexplicable-phenomena/public-reference-manual/#on-libraries)"}),e(t,{children:e(p,{children:"[On Journeys](/inexplicable-phenomena/public-reference-manual/#on-journeys)"})}),e(t,{children:e(p,{children:"[On References](/inexplicable-phenomena/public-reference-manual/#on-references)"})}),e(t,{children:e(p,{children:"[On Interactives](/inexplicable-phenomena/public-reference-manual/#on-interactives)"})}),e(t,{children:e(p,{children:"[On Themes](/inexplicable-phenomena/public-reference-manual/#on-themes)"})}),e(t,{children:e(p,{children:"[On Workbenches](/inexplicable-phenomena/public-reference-manual/#on-workbenches)"})})]}),n(m,{children:[e(f,{children:"[On Languages](/inexplicable-phenomena/public-reference-manual/#on-languages)"}),e(t,{children:e(p,{children:"[On $Chemistry](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"})}),e(t,{children:e(p,{children:"[On .Public](/inexplicable-phenomena/public-reference-manual/#on-public)"})})]})]}),"chapter$C"),J=o(()=>n(l,{children:[e(b,{}),e(d,{children:"On Chapters"}),n(s,{children:["[On Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)",e(c,{children:"Which Describe Themselves"})]}),e(g,{}),n(t,{children:["The library is closed under books, which means that everything there is to know about the library can be found in one of its books, including the code used to create this site. Much of it is in this ",e(a,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"}),", or in the ",e(a,{children:"[Appendix](/inexplicable-phenomena/public-reference-manual/#on-appendices)"})," of any ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"}),"."]}),n(t,{children:["A ",e(a,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"})," is a type of ",e(a,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),". So is a ",e(a,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#on-synopses)"}),", and so is a ",e(a,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"}),". Each is ",e(u,{children:"[a type on one Chapter](/inexplicable-phenomena/public-reference-manual/#a-type-on-one-chapter)"}),", never a subclass of it."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: On Chapters                           // a chapter has exactly one
-# Subtitle?: Which Describe Themselves         // optional, marked by the ?
+var S=Object.defineProperty;var o=(k,C)=>S(k,"name",{value:C,configurable:!0});import{jsxs as n,jsx as e}from"react/jsx-runtime";import{$ as O}from"@dna-platform/chemistry";import{$ as P}from"./2.4-on-manuals~code-9RyT-qUz.js";import{Title as s,Author as A,Subject as R,Section as m,Paragraph as a,Content as p,Parenthetical as T,Word as v,Part as c,Means as t,Mention as u,Append as i,Code as h,Heading as y,Image as I}from"@dna-platform/public";import{C as l,a as M,T as w,b as B,c as N,F as f,P as b,j as d,m as g,k as r}from"./1.1-on-contents~code--kjYFygH.js";import{c as E}from"./.synopsis-DIyfy9uf.js";import{H as q,W as D,S as j,Q as F,G as L,M as W,C as z}from"./2.3.1-on-object-models~code-B6OJxCeI.js";import{A as H,D as $,C as x}from"./2.3.4-on-code-abstractions~code-ibVorudG.js";import"styled-components";import"highlight.js";import"react";const _=o(()=>n(l,{children:[e(M,{}),n(s,{children:["[The .Public Reference Manual](/inexplicable-phenomena/public-reference-manual/)",e(w,{children:"The"}),e(w,{children:".Public"}),e(w,{children:"Reference"}),e(w,{children:"Manual"})]}),e(A,{children:"[Doug](/inexplicable-phenomena/public-identity/)"}),e(R,{children:"[Inexplicable Phenomena](/inexplicable-phenomena/public-library/)"}),e(B,{children:"This library is closed under books."})]}),"chapter$E"),G=o(()=>n(l,{children:[e(N,{}),e(s,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#table-of-contents)"}),n(m,{children:[e(f,{children:"[On Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),e(a,{children:e(p,{children:"[On Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"})}),e(a,{children:e(p,{children:"[On Covers](/inexplicable-phenomena/public-reference-manual/#on-covers)"})}),e(a,{children:e(p,{children:"[On Interactions](/inexplicable-phenomena/public-reference-manual/#on-interactions)"})}),e(a,{children:e(p,{children:"[On Margins](/inexplicable-phenomena/public-reference-manual/#on-margins)"})}),e(a,{children:e(p,{children:"[On Navigations](/inexplicable-phenomena/public-reference-manual/#on-navigations)"})}),e(a,{children:e(p,{children:"[On Parts](/inexplicable-phenomena/public-reference-manual/#on-parts)"})}),e(a,{children:e(p,{children:"[On Running Heads](/inexplicable-phenomena/public-reference-manual/#on-running-heads)"})}),e(a,{children:e(p,{children:"[On Summaries](/inexplicable-phenomena/public-reference-manual/#on-summaries)"})}),e(a,{children:e(p,{children:"[On Synopses](/inexplicable-phenomena/public-reference-manual/#on-synopses)"})}),n(a,{children:[e(T,{}),e(v,{children:e(p,{children:"[Public Reference Manual](/inexplicable-phenomena/public-reference-manual/)"})}),e(v,{children:e(p,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#synopsis)"})}),e(v,{children:e(p,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#table-of-contents)"})})]})]}),n(m,{children:[e(f,{children:"[On Books](/inexplicable-phenomena/public-reference-manual/#on-books)"}),e(a,{children:e(p,{children:"[On Autobiographies](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"})}),e(a,{children:e(p,{children:"[On Biographies](/inexplicable-phenomena/public-reference-manual/#on-biographies)"})}),n(m,{children:[e(f,{children:"[On Designs](/inexplicable-phenomena/public-reference-manual/#on-designs)"}),e(a,{children:e(p,{children:"[On Object Models](/inexplicable-phenomena/public-reference-manual/#on-object-models)"})}),e(a,{children:e(p,{children:"[On Wireframes](/inexplicable-phenomena/public-reference-manual/#on-wireframes)"})}),e(a,{children:e(p,{children:"[On Abstractions](/inexplicable-phenomena/public-reference-manual/#on-abstractions)"})}),e(a,{children:e(p,{children:"[On Code Abstractions](/inexplicable-phenomena/public-reference-manual/#on-code-abstractions)"})})]}),n(m,{children:[e(f,{children:"[On Manuals](/inexplicable-phenomena/public-reference-manual/#on-manuals)"}),e(a,{children:e(p,{children:"[On Annotation Catalogues](/inexplicable-phenomena/public-reference-manual/#on-annotation-catalogues)"})}),e(a,{children:e(p,{children:"[On Appendices](/inexplicable-phenomena/public-reference-manual/#on-appendices)"})}),e(a,{children:e(p,{children:"[On Content Catalogues](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"})}),e(a,{children:e(p,{children:"[On Editors](/inexplicable-phenomena/public-reference-manual/#on-editors)"})}),e(a,{children:e(p,{children:"[On Listings](/inexplicable-phenomena/public-reference-manual/#on-listings)"})}),e(a,{children:e(p,{children:"[On Section Catalogues](/inexplicable-phenomena/public-reference-manual/#on-section-catalogues)"})}),e(a,{children:e(p,{children:"[On Specifications](/inexplicable-phenomena/public-reference-manual/#on-specifications)"})}),e(a,{children:e(p,{children:"[On Switches](/inexplicable-phenomena/public-reference-manual/#on-switches)"})}),e(a,{children:e(p,{children:"[On Tests](/inexplicable-phenomena/public-reference-manual/#on-tests)"})})]}),e(a,{children:e(p,{children:"[On Subject Catalogues](/inexplicable-phenomena/public-reference-manual/#on-subject-catalogues)"})}),e(a,{children:e(p,{children:"[On Subjects](/inexplicable-phenomena/public-reference-manual/#on-subjects)"})})]}),n(m,{children:[e(f,{children:"[On Libraries](/inexplicable-phenomena/public-reference-manual/#on-libraries)"}),e(a,{children:e(p,{children:"[On Journeys](/inexplicable-phenomena/public-reference-manual/#on-journeys)"})}),e(a,{children:e(p,{children:"[On References](/inexplicable-phenomena/public-reference-manual/#on-references)"})}),e(a,{children:e(p,{children:"[On Interactives](/inexplicable-phenomena/public-reference-manual/#on-interactives)"})}),e(a,{children:e(p,{children:"[On Themes](/inexplicable-phenomena/public-reference-manual/#on-themes)"})}),e(a,{children:e(p,{children:"[On Workbenches](/inexplicable-phenomena/public-reference-manual/#on-workbenches)"})})]}),n(m,{children:[e(f,{children:"[On Languages](/inexplicable-phenomena/public-reference-manual/#on-languages)"}),e(a,{children:e(p,{children:"[On $Chemistry](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"})}),e(a,{children:e(p,{children:"[On .Public](/inexplicable-phenomena/public-reference-manual/#on-public)"})})]})]}),"chapter$D"),J=o(()=>n(l,{children:[e(b,{}),e(c,{children:"On Chapters"}),n(s,{children:["[On Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)",e(d,{children:"The Types of Chapter Every Book Requires"})]}),e(g,{}),n(a,{children:["The library is closed under books, which means that everything there is to know about the library can be found in one of its books, including the code used to create this site. Much of it is in this ",e(t,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"}),", or in the ",e(t,{children:"[Appendix](/inexplicable-phenomena/public-reference-manual/#on-appendices)"})," of any ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"}),"."]}),n(a,{children:["A ",e(t,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),", a ",e(t,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#on-synopses)"})," and a ",e(t,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"})," are types of ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),". Each is ",e(u,{children:"[a type on one Chapter](/inexplicable-phenomena/public-reference-manual/#a-type-on-one-chapter)"}),", and none is a subclass of Chapter."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: On Chapters                           // a chapter has exactly one
+# Subtitle?: The Types of Chapter Every Book Requires  // optional
 - Book: The Book that Specifies Itself         // link to the book
 - Author: The Author that Authors Herself      // link to the author's book
 - Subject: The Subject that Catalogues Itself  // link to the subject
@@ -71,7 +71,7 @@ export class SubtitleSpecification extends AnnotationSpecification {
 
 export const Chapter = $($Chapter);
 export const Subtitle = $($Subtitle);
-`})]}),"chapter$B"),V=o(()=>n(l,{children:[e(d,{children:"On Chapters"}),n(s,{children:["[On Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)",e(c,{children:"Which List Themselves"})]}),e(g,{}),n(t,{children:["A Table of Contents lists the ",e(a,{children:"[Parts](/inexplicable-phenomena/public-reference-manual/#on-parts)"})," and ",e(a,{children:"[Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," of its Book in their order, and in a parenthesis it lists the Book's ",e(a,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),", its ",e(a,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#on-synopses)"})," and itself."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: Table of Contents                     // a book has exactly one
+`})]}),"chapter$C"),V=o(()=>n(l,{children:[e(c,{children:"On Chapters"}),n(s,{children:["[On Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)",e(d,{children:"The Parts and Chapters of a Book, in Order"})]}),e(g,{}),n(a,{children:["A Table of Contents lists the ",e(t,{children:"[Parts](/inexplicable-phenomena/public-reference-manual/#on-parts)"})," and ",e(t,{children:"[Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," of its Book in their order, and in a parenthesis it lists the Book's ",e(t,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),", its ",e(t,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#on-synopses)"})," and itself."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: Table of Contents                     // a book has exactly one
 - Book: The Book that Specifies Itself         // link to the book
 - Type: Chapter < Table of Contents            // a type of chapter
 
@@ -82,8 +82,8 @@ export const Subtitle = $($Subtitle);
 - On Chapters                                  // one link for every chapter
 - On Covers
 
-(The Book that Specifies Itself, Synopsis,     // and the three
- Table of Contents)                            // it does not count
+(The Book that Specifies Itself, Synopsis,     // the three chapters
+ Table of Contents)                            // that have no number
 `}),e(i,{identifier:"code",type:".tsx",children:`import { $, selection } from '@dna-platform/chemistry';
 import { $TableOfContents as $PublicTableOfContents } from '@dna-platform/public';
 
@@ -98,7 +98,7 @@ export class $TableOfContents extends $PublicTableOfContents {
 }
 
 export const TableOfContents = $($TableOfContents);
-`})]}),"chapter$A"),U=o(()=>n(l,{children:[e(d,{children:"On Chapters"}),n(s,{children:["[On Covers](/inexplicable-phenomena/public-reference-manual/#on-covers)",e(c,{children:"Which Name Their Books"})]}),e(g,{}),n(t,{children:["A Cover is the ",e(a,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," a Book opens on: its title, its author, its subject and, if it has one, a tagline of a single line. A Book whose Cover has an About is a ",e(a,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"}),". The manual's Cover is ",e(u,{children:"[a face of the package's Cover](/inexplicable-phenomena/public-reference-manual/#a-face-of-the-packages-cover)"}),", and the Book renders it as a front, ",e(u,{children:"[in place of what the cover renders](/inexplicable-phenomena/public-reference-manual/#in-place-of-what-the-cover-renders)"}),". A press on the front opens the first Chapter."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: The Book that Specifies Itself          // the name of the book
+`})]}),"chapter$B"),U=o(()=>n(l,{children:[e(c,{children:"On Chapters"}),n(s,{children:["[On Covers](/inexplicable-phenomena/public-reference-manual/#on-covers)",e(d,{children:"The Title, Author and Subject of a Book"})]}),e(g,{}),n(a,{children:["A Cover is the ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," that a Book opens on. It contains the title, the author and the subject of the Book, and optionally a tagline of one line. A Book whose Cover has an About is a ",e(t,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"}),". The manual's Cover is ",e(u,{children:"[a face of the package's Cover](/inexplicable-phenomena/public-reference-manual/#a-face-of-the-packages-cover)"}),", and the Book renders it as a front, ",e(u,{children:"[in place of what the cover renders](/inexplicable-phenomena/public-reference-manual/#in-place-of-what-the-cover-renders)"}),". Clicking the front opens the first Chapter."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: The Book that Specifies Itself          // the name of the book
 - Author: The Author that Authors Herself        // link to the author's book
 - Subject: The Subject that Catalogues Itself    // link to the subject
 - About?: The Book that Specifies Itself         // optional: makes it a subject
@@ -271,7 +271,7 @@ const frontLine = FrontLine;
 const frontAuthor = FrontAuthor;
 const frontTagline = FrontTagline;
 const frontImprint = FrontImprint;
-`})]}),"chapter$z"),K=o(()=>n(l,{children:[e(d,{children:"On Chapters"}),n(s,{children:["[On Navigations](/inexplicable-phenomena/public-reference-manual/#on-navigations)",e(c,{children:"Which Point Both Ways"})]}),e(h,{identifier:"words",type:".tsx"}),n(t,{children:["Every ",e(a,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," has a place in the order of its Book. Above it and below it, three marks go to the Chapter before it, the ",e(a,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"})," and the Chapter after it, and every Chapter but the ",e(a,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"})," carries them. On the Table of Contents itself, the first goes back to the Cover."]}),e(r,{identifier:"code"}),e(i,{identifier:"words",type:".tsx",children:`import { Next, Previous, Reference, Word } from '@dna-platform/public';
+`})]}),"chapter$A"),K=o(()=>n(l,{children:[e(c,{children:"On Chapters"}),n(s,{children:["[On Navigations](/inexplicable-phenomena/public-reference-manual/#on-navigations)",e(d,{children:"Links to the Previous and Next Chapters"})]}),e(h,{identifier:"words",type:".tsx"}),n(a,{children:["Every ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," has a position in the order of its Book. At the top and at the bottom of a Chapter, three links go to the previous Chapter, the ",e(t,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"})," and the next Chapter. Every Chapter except the ",e(t,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"})," has these links. On the Table of Contents, the first link goes to the Cover."]}),e(r,{identifier:"code"}),e(i,{identifier:"words",type:".tsx",children:`import { Next, Previous, Reference, Word } from '@dna-platform/public';
 
 export const navigation = (
     <>
@@ -377,13 +377,13 @@ export const Navigation = $($Navigation);
 export const Navigated = $($Navigated);
 
 const navigation = Navigation;
-`})]}),"chapter$y"),X=o(()=>n(l,{children:[e(d,{children:"On Chapters"}),n(s,{children:["[On Parts](/inexplicable-phenomena/public-reference-manual/#on-parts)",e(c,{children:"Which Are Types"})]}),e(g,{}),n(t,{children:["A Part is a type, and its ",e(a,{children:"[Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," are the types of it. Its Cover is a Chapter titled as the Part is named, and it is not counted among the Chapters."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: On Books                              // a part's cover is a chapter,
-- Part: On Books                               // titled as its part is named
-- Type: Chapter < Part Cover                   // and it is not counted
+`})]}),"chapter$z"),Y=o(()=>n(l,{children:[e(c,{children:"On Chapters"}),n(s,{children:["[On Parts](/inexplicable-phenomena/public-reference-manual/#on-parts)",e(d,{children:"Groups of Chapters"})]}),e(g,{}),n(a,{children:["A Part groups the ",e(t,{children:"[Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," of a Reference Manual. Each Part documents one type, and each Chapter of the Part documents a specific type of it. The Cover of a Part is a Chapter whose title is the name of the Part, and it has no chapter number."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: On Books                              // a part's cover is a chapter,
+- Part: On Books                               // its title is the part's name,
+- Type: Chapter < Part Cover                   // and it has no chapter number
 
 ---                                            // the head ends here
 
-- Part?: On Books                              // a name a chapter carries
+- Part?: On Books                              // a chapter names its part
 `}),e(i,{identifier:"code",type:".tsx",children:`import { ElementType, KeyboardEvent, ReactNode, SyntheticEvent } from 'react';
 import { $, $check } from '@dna-platform/chemistry';
 import { $Annotation, $Chapter, $Content, $Format, $Heading, $Paragraph, $Part, $Referent, $Section, $Word, $Writing, AnnotationSpecification, ContainerProps, specify } from '@dna-platform/public';
@@ -515,7 +515,7 @@ export const PartCover = $($PartCover);
 
 const anonymous = Anonymous;
 const toggle = Toggle;
-`})]}),"chapter$x"),Y=o(()=>n(l,{children:[e(d,{children:"On Chapters"}),n(s,{children:["[On Running Heads](/inexplicable-phenomena/public-reference-manual/#on-running-heads)",e(c,{children:"Which Follow the Reader"})]}),e(h,{identifier:"head",type:".tsx"}),n(t,{children:["A Running Head is the name of the ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," at the top of every ",e(a,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),", followed by a square. The name links to where the Book starts, and the square links to the ",e(a,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),"."]}),n(t,{children:[e(u,{children:"[A Book renders its Running Head itself](/inexplicable-phenomena/public-reference-manual/#a-book-renders-its-running-head-itself)"}),", as above, so no Chapter declares one."]}),e(r,{identifier:"code"}),e(i,{identifier:"head",type:".tsx",children:`import { $Chapter } from './1-on-chapters~code.tsx';
+`})]}),"chapter$y"),X=o(()=>n(l,{children:[e(c,{children:"On Chapters"}),n(s,{children:["[On Running Heads](/inexplicable-phenomena/public-reference-manual/#on-running-heads)",e(d,{children:"The Name of the Book at the Top of Every Chapter"})]}),e(h,{identifier:"head",type:".tsx"}),n(a,{children:["A Running Head is the name of the ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," at the top of every ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),", followed by a square. The name links to the Chapter at which the Book starts, and the square links to the ",e(t,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),"."]}),n(a,{children:[e(u,{children:"[A Book renders its Running Head itself](/inexplicable-phenomena/public-reference-manual/#a-book-renders-its-running-head-itself)"}),", as above, so no Chapter declares one."]}),e(r,{identifier:"code"}),e(i,{identifier:"head",type:".tsx",children:`import { $Chapter } from './1-on-chapters~code.tsx';
 import { RunningHead } from './1.5-on-running-heads~code.tsx';
 
 export const head = (cover: $Chapter, start: $Chapter) => (
@@ -609,13 +609,13 @@ export const RunningHead = $($RunningHead);
 export const Label = $($Label);
 
 const label = Label;
-`})]}),"chapter$w"),Z=o(()=>n(l,{children:[e(d,{children:"On Chapters"}),n(s,{children:["[On Synopses](/inexplicable-phenomena/public-reference-manual/#on-synopses)",e(c,{children:"Which Fit a Book in a Paragraph"})]}),e(g,{}),n(t,{children:["A Synopsis is one paragraph on what its Book is, and a ",e(a,{children:"[Subject Catalogue](/inexplicable-phenomena/public-reference-manual/#on-subject-catalogues)"})," has the Synopsis of each Book it catalogues."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: Synopsis                              // a book has exactly one
-- Book: The Book that Specifies Itself         // the book it is a synopsis of
+`})]}),"chapter$x"),Z=o(()=>n(l,{children:[e(c,{children:"On Chapters"}),n(s,{children:["[On Synopses](/inexplicable-phenomena/public-reference-manual/#on-synopses)",e(d,{children:"A One-Paragraph Description of a Book"})]}),e(g,{}),n(a,{children:["A Synopsis is a one-paragraph description of its Book, and a ",e(t,{children:"[Subject Catalogue](/inexplicable-phenomena/public-reference-manual/#on-subject-catalogues)"})," contains the Synopsis of each Book that it catalogues."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: Synopsis                              // a book has exactly one
+- Book: The Book that Specifies Itself         // the book that it describes
 - Type: Chapter < Synopsis                     // a type of chapter
 
 ---                                            // the head ends here
 
-What the book is, in a paragraph.
+One paragraph that describes the book.
 `}),e(i,{identifier:"code",type:".tsx",children:`import { $, selection } from '@dna-platform/chemistry';
 import { $Synopsis as $PublicSynopsis } from '@dna-platform/public';
 
@@ -626,7 +626,7 @@ export class $Synopsis extends $PublicSynopsis {
 }
 
 export const Synopsis = $($Synopsis);
-`})]}),"chapter$v"),Q=o(()=>n(l,{children:[e(d,{children:"On Chapters"}),n(s,{children:["[On Margins](/inexplicable-phenomena/public-reference-manual/#on-margins)",e(c,{children:"Where a Reader Writes"})]}),n(t,{children:["A Margin is an annotation on a title, a heading, a paragraph or a figure, and gives its writing its ",e(a,{children:"[Interactives](/inexplicable-phenomena/public-reference-manual/#on-interactives)"}),", the list a reader presses in. It ",e(u,{children:"[renders a note's square in its writing's Interactives](/inexplicable-phenomena/public-reference-manual/#renders-a-notes-square-in-its-writings-interactives)"}),", below the switches and filled with Doug's Opalescent Lilac once the note is written. A press on the square opens a note, a square within the square while it is open, and a second press saves the note and shuts it, set just under the writing in the margin's colour and twelve lines high at most, so writing a long note never moves the page. Any number may be open at once, and the Notes atom stores which, so an open note stays open across a refresh. A margin has its place: the book, the chapter, the writing's position in it and its first words. The Navigator's head and the Illustrator's bar have one too, for a note on the region as a whole."]}),n(t,{children:["The notes are stored in the browser by ",e(u,{children:"[the Notes atom](/inexplicable-phenomena/public-reference-manual/#the-notes-atom)"}),", so they survive a refresh, until they are harvested. Every ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," ",e(u,{children:"[adds a margin to every writing](/inexplicable-phenomena/public-reference-manual/#adds-a-margin-to-every-writing)"})," of every chapter when it is bound, and the notes switch in every list of Interactives shows them or hides them everywhere at once: two squares, one before the other, turning Doug's Tiffany Blue while they show, and no list has a note's square while they are hidden. It starts off, and the Notes atom stores it beside the notes, so it is as the reader left it."]}),e(t,{children:"Two utilities are beside this chapter. Harvest prints what was answered and chosen in the designs and the notes stored in the review browser, every note or those at the places it is given, with the tabs of the library open in it, and clears them, or moves them, and the bookmarks, folds and highlights stored beside them, to the new name of a renamed chapter or book. Answer writes a short reply into a note, on its own line after the sentence it answers, or asks a question where there is no note yet, and turns the notes on with every note it wrote expanded, so either is read without a press, and opens the page at a chapter when it is given one. Both first save a note still being written, which a reload would throw away, and reload every tab of the library after they write, since each tab has its own copy of the notes and saves the whole of it whenever it writes."}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(r,{identifier:"harvest"}),e(r,{identifier:"answer"}),e(i,{identifier:"code",type:".tsx",children:`import { ElementType, Fragment, KeyboardEvent, MouseEvent, ReactElement, ReactNode } from 'react';
+`})]}),"chapter$w"),Q=o(()=>n(l,{children:[e(c,{children:"On Chapters"}),n(s,{children:["[On Margins](/inexplicable-phenomena/public-reference-manual/#on-margins)",e(d,{children:"Interactives and Notes Beside a Writing"})]}),n(a,{children:["A Margin is an Annotation on a title, a heading, a paragraph or a figure. It adds a list of ",e(t,{children:"[Interactives](/inexplicable-phenomena/public-reference-manual/#on-interactives)"})," to its Writing. It ",e(u,{children:"[renders a note's square in its writing's Interactives](/inexplicable-phenomena/public-reference-manual/#renders-a-notes-square-in-its-writings-interactives)"}),", below the switches, and the square has an Opalescent Lilac fill after a person writes the note. Clicking the square opens a note directly below the Writing, in the color of the Margin and at most twelve lines high, so a long note never changes the layout of the page. While the note is open, a second square is inside the first, and clicking the square again saves the note and closes it. Any number of notes can be open at the same time, and the Notes atom stores which notes are open, so an open note stays open after a refresh. A Margin is identified by its place: the book, the chapter, the position of the Writing in the chapter and its first words. The head of the Navigator and the bar of the Illustrator each have a Margin too, for a note about the whole region."]}),n(a,{children:["In the browser, ",e(u,{children:"[the Notes atom](/inexplicable-phenomena/public-reference-manual/#the-notes-atom)"})," stores the notes, so they survive a refresh until they are harvested. Every ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," ",e(u,{children:"[adds a margin to every writing](/inexplicable-phenomena/public-reference-manual/#adds-a-margin-to-every-writing)"})," of every chapter when it is bound. The notes switch in every list of Interactives shows or hides the notes of the whole library at once. Its icon is two squares, one in front of the other, and it is Tiffany Blue while the notes are shown. While the notes are hidden, no list of Interactives has a square for a note. The switch is off by default, and the Notes atom stores its state with the notes, so the state persists between visits."]}),e(a,{children:"Two utilities are beside this chapter. Harvest prints the answers and choices made in the designs and the notes stored in the review browser. It prints every note, or only the notes at the places passed to it, and it lists the library tabs that are open in that browser. It can also clear the notes, or move the notes and the bookmarks, folds and highlights stored with them to the new name of a renamed chapter or book. Answer writes a short reply into a note, on a new line after the sentence that it answers, or writes a question at a place that has no note yet. It then turns the notes on with every note that it wrote expanded, so each can be read without a click, and it opens the page at a chapter when one is passed to it. Before writing, both utilities save any note that is still being edited, because a reload would discard it. After writing, they reload every library tab, because each tab has its own copy of the notes and saves the whole copy whenever it writes."}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(r,{identifier:"harvest"}),e(r,{identifier:"answer"}),e(i,{identifier:"code",type:".tsx",children:`import { ElementType, Fragment, KeyboardEvent, MouseEvent, ReactElement, ReactNode } from 'react';
 import { $, $Atom, $check } from '@dna-platform/chemistry';
 import { $Annotation, $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section, $Summary, $Title, $Word, $Writing, AnnotationSpecification, html, identifier, specify } from '@dna-platform/public';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
@@ -675,6 +675,8 @@ export class $Notes extends $Atom {
 }
 
 export const notes = new $Notes();
+
+export const phone = '(max-width: 40rem) and (hover: none)';
 
 export class $Margin extends $Format {
     specification = new MarginSpecification();
@@ -844,7 +846,7 @@ export class $Margin extends $Format {
         const writing = this.writing;
         if (writing === undefined) return;
         const SummaryInteraction = $(summaryInteraction);
-        const said = interactions.of(this.$place).map(([kind, content]) => interaction(kind, content)).filter((given): given is ReactElement => given !== undefined);
+        const said = matchMedia(phone).matches ? [] : interactions.of(this.$place).map(([kind, content]) => interaction(kind, content)).filter((given): given is ReactElement => given !== undefined);
         writing.$is = this.holding ? [...said, <SummaryInteraction />] : said;
         const element = document.getElementById(String(writing.id.value ?? ''));
         if (element !== null) this.measure(element);
@@ -1389,7 +1391,7 @@ for (const one of tabs) {
     if (process.argv.includes('--open-notes')) for (const place of state.places ?? []) console.log(\`    \${place}\`);
 }
 console.log('');
-const chosen = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(name => /-design-(answers|settings)$/u.test(name)).map(name => [name, localStorage.getItem(name)])));
+const chosen = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(name => /-(design|content)-(answers|settings)$/u.test(name)).map(name => [name, localStorage.getItem(name)])));
 for (const [name, choices] of Object.entries(chosen)) console.log(\`## \${name}\\n\\n\${choices}\\n\`);
 if (names.length === 0) console.log('no notes');
 for (const name of names) console.log(\`## \${name}\\n\\n\${notes[name]}\\n\`);
@@ -1464,7 +1466,7 @@ const given = JSON.parse(readFileSync(file, 'utf8'));
 
 const browser = await puppeteer.connect({ browserURL: \`http://localhost:\${port}\`, defaultViewport: null });
 const pages = await browser.pages();
-const page = pages.find(one => one.url().includes('localhost:5173') && !one.url().includes('/design/')) ?? pages.find(one => one.url().includes('localhost:5173'));
+const page = pages.find(one => one.url().includes('localhost:5173') && !one.url().includes('.html')) ?? pages.find(one => one.url().includes('localhost:5173'));
 if (page === undefined) {
     console.log('no library page is open in the browser on port', port);
     browser.disconnect();
@@ -1489,7 +1491,7 @@ const result = await page.evaluate(given => {
     const unfound = [];
     let written = 0;
     for (const answer of given) {
-        const store = answer.place.split(' / ')[0].endsWith(' design') ? designs : notes;
+        const store = /\\b(?:design|content)$/u.test(answer.place.split(' / ')[0]) ? designs : notes;
         if (typeof answer.set === 'string') {
             if (answer.set === '') {
                 delete store[answer.place];
@@ -1545,7 +1547,7 @@ await Promise.all(tabs.map(async one => {
 
 console.log(result.error ?? \`\${result.written} answers written into the notes\${result.unfound.length > 0 ? \`; not found: \${result.unfound.join(' | ')}\` : ''}\`);
 browser.disconnect();
-`})]}),"chapter$u"),ee=o(()=>n(l,{children:[e(d,{children:"On Chapters"}),n(s,{children:["[On Interactions](/inexplicable-phenomena/public-reference-manual/#on-interactions)",e(c,{children:"What a Reader Adds to a Writing"})]}),n(t,{children:["An Interaction is a type a reader adds to a writing by reading it: a highlight on the words a reader chose, a ",e(a,{children:"[summary](/inexplicable-phenomena/public-reference-manual/#on-summaries)"})," shown while a paragraph is held. Each is an annotation added through the one way in from outside, so a writing carries what its reader did as it carries what was written, and what was written never changes. A highlight is shown with the browser's own highlights, over the words and never in them."]}),n(t,{children:["What a reader added is stored in the browser by the Interactions atom, under the place of its ",e(a,{children:"[Margin](/inexplicable-phenomena/public-reference-manual/#on-margins)"}),", with every step taken, so a reader can go back through them. A note is the reader's own writing and is stored apart, by the Notes atom. Three ways of reading are shown with no annotation added: a Trace on a chapter names the ideas a reader may follow from paragraph to paragraph, the rest fading while one is followed; Focus dims a paragraph's other sentences around the one pointed at; and Lighting lights a name wherever it is while it is pointed at, in the figures and the words. Each is shown with the browser's own highlights, so the writing never changes."]}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"code",type:".tsx",children:`import { ReactElement } from 'react';
+`})]}),"chapter$v"),ee=o(()=>n(l,{children:[e(c,{children:"On Chapters"}),n(s,{children:["[On Interactions](/inexplicable-phenomena/public-reference-manual/#on-interactions)",e(d,{children:"Annotations Added While Reading"})]}),n(a,{children:["An Interaction is a type that a person adds to a Writing while reading it: a highlight on selected words, or a ",e(t,{children:"[summary](/inexplicable-phenomena/public-reference-manual/#on-summaries)"})," shown while a person holds the pointer down on a paragraph. Each Interaction is an Annotation that is added to a Writing from outside it, so a Writing carries its Interactions in the same way that it carries the types that its author wrote, and the authored text never changes. A highlight uses the highlight feature of the browser, which draws over the text and does not change the markup."]}),n(a,{children:["The Interactions atom stores each Interaction in the browser, under the place of its ",e(t,{children:"[Margin](/inexplicable-phenomena/public-reference-manual/#on-margins)"}),", together with the history of steps, so each step can be undone. A note is text that a person writes, and the Notes atom stores it separately. Three reading aids add no Annotation. A Trace on a chapter names phrases that recur from paragraph to paragraph, and while one phrase is followed, the rest of the text fades. Focus dims the other sentences of a paragraph around the sentence under the pointer, after the pointer has rested on it. Lighting highlights every occurrence of a name, in the figures and in the text, while the pointer is on that name. Each aid uses the highlight feature of the browser, so the markup of the Writing never changes."]}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"code",type:".tsx",children:`import { ReactElement } from 'react';
 import { $, $Atom } from '@dna-platform/chemistry';
 import { $Annotation, $Writing, html } from '@dna-platform/public';
 
@@ -1897,9 +1899,12 @@ const reading = async () => {
             return { x: left + 2, y: top + height / 2 };
         }, ids.sentences);
         await page.mouse.move(spot.x, spot.y, { steps: 4 });
-        await settle(400);
+        await settle(40);
+        const early = await page.evaluate(() => CSS.highlights.get('pa-unfocused')?.size ?? 0);
+        await settle(360);
         const dimmed = await page.evaluate(() => CSS.highlights.get('pa-unfocused')?.size ?? 0);
         check('pointing at a sentence dims the paragraph\\'s other sentences, with nothing pressed first', dimmed > 0, { dimmed });
+        check('the dimming waits until the pointer has rested on the sentence, so a pointer passing over it changes nothing', early === 0, { early });
         await page.mouse.move(4, spot.y, { steps: 4 });
         await settle(300);
         check('and pointing away from the paragraph takes the dimming away', !(await page.evaluate(() => CSS.highlights.has('pa-unfocused'))), {});
@@ -2069,6 +2074,7 @@ const highlighting = async scale => {
         await page.mouse.move(...spot.from);
         await page.mouse.down();
         await page.mouse.move(...spot.to, { steps: 8 });
+        await settle(300);
         const selecting = await page.screenshot({ clip: spot.clip, captureBeyondViewport: false, encoding: 'base64' });
         await page.mouse.up();
         await settle(600);
@@ -2103,7 +2109,7 @@ try {
 } finally {
     report();
 }
-`})]}),"chapter$t"),ne=o(()=>n(l,{children:[e(d,{children:"On Chapters"}),n(s,{children:["[On Summaries](/inexplicable-phenomena/public-reference-manual/#on-summaries)",e(c,{children:"What a Paragraph Comes To"})]}),n(t,{children:["A Summary is an annotation on a paragraph and contains what it comes to, in a sentence or two its author writes. Held, a paragraph shows its summary in its own place, the words it summarizes greyed beyond it, and let go it is whole again; that is an ",e(a,{children:"[Interaction](/inexplicable-phenomena/public-reference-manual/#on-interactions)"}),", and a paragraph with no summary has none to show."]}),e(r,{identifier:"code"}),e(i,{identifier:"code",type:".tsx",children:`import { ReactNode } from 'react';
+`})]}),"chapter$u"),ne=o(()=>n(l,{children:[e(c,{children:"On Chapters"}),n(s,{children:["[On Summaries](/inexplicable-phenomena/public-reference-manual/#on-summaries)",e(d,{children:"One-Sentence Summaries of Paragraphs"})]}),n(a,{children:["A Summary is an Annotation on a paragraph. It contains a summary of the paragraph in one or two sentences, written by the author of the paragraph. While a person holds the pointer down on a paragraph, the paragraph shows its Summary in place of its text, with the summarized text greyed out after it, and releasing the pointer shows the full text again. This behavior is an ",e(t,{children:"[Interaction](/inexplicable-phenomena/public-reference-manual/#on-interactions)"}),". A paragraph without a Summary shows no summary when held."]}),e(r,{identifier:"code"}),e(i,{identifier:"code",type:".tsx",children:`import { ReactNode } from 'react';
 import { $ } from '@dna-platform/chemistry';
 import { $Summary as $PublicSummary, html } from '@dna-platform/public';
 
@@ -2120,7 +2126,7 @@ export class $Summary extends $PublicSummary {
 }
 
 export const Summary = $($Summary);
-`})]}),"chapter$s"),te=o(()=>n(l,{children:[e(b,{}),e(d,{children:"On Books"}),n(s,{children:["[On Books](/inexplicable-phenomena/public-reference-manual/#on-books)",e(c,{children:"Which Are Made of Chapters"})]}),e(h,{identifier:"book",type:".tsx"}),n(t,{children:["A ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," is a composition of different types of ",e(a,{children:"[Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),", and it is a Book by the one line above, which names its class. Book and Chapter are ",e(u,{children:"[subclassed once, at the base](/inexplicable-phenomena/public-reference-manual/#subclassed-once-at-the-base)"}),", and every kind of chapter follows."]}),n(t,{children:["A Book opens at its first Chapter, the one after its ",e(a,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),", its ",e(a,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#on-synopses)"})," and its ",e(a,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"}),", and the ",e(a,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"})," beside it shows the same contents. On a phone, where the catalogue is put away, the square between the turns goes to them."]}),n(t,{children:["A Book listens for its reader's keys and presses ",e(u,{children:"[once it is on the page](/inexplicable-phenomena/public-reference-manual/#once-it-is-on-the-page)"}),", and stops when it leaves."]}),n(t,{children:["Its arrow keys read alike in every book. Left and right go round the tabs of the Illustrator, and up and down go from figure to figure, stopping at the first and at the last, while the Illustrator stays where it was left. Where no Illustrator is open, left and right walk the ",e(a,{children:"[Journey](/inexplicable-phenomena/public-reference-manual/#on-journeys)"}),"."]}),n(t,{children:["A Book may be of a type: an ",e(a,{children:"[Autobiography](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"}),", a ",e(a,{children:"[Biography](/inexplicable-phenomena/public-reference-manual/#on-biographies)"}),", a ",e(a,{children:"[Design](/inexplicable-phenomena/public-reference-manual/#on-designs)"}),", a ",e(a,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"}),", a ",e(a,{children:"[Subject Catalogue](/inexplicable-phenomena/public-reference-manual/#on-subject-catalogues)"})," or a ",e(a,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"}),". Every other Book is normal."]}),e(t,{children:"Each Book has an aesthetic of its own, to complement its meaning. A Book has a purpose in the library, and the way it presents knowledge, in all its forms, should reflect that purpose."}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"book",type:".tsx",children:`export { $Book as default } from './2-on-books~code.tsx';
+`})]}),"chapter$t"),te=o(()=>n(l,{children:[e(b,{}),e(c,{children:"On Books"}),n(s,{children:["[On Books](/inexplicable-phenomena/public-reference-manual/#on-books)",e(d,{children:"Compositions of Chapters"})]}),e(h,{identifier:"book",type:".tsx"}),n(a,{children:["A ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," is a composition of ",e(t,{children:"[Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," of different types. The line of code above declares a Book by naming its class. Book and Chapter are ",e(u,{children:"[subclassed once, at the base](/inexplicable-phenomena/public-reference-manual/#subclassed-once-at-the-base)"}),", and every type of Chapter applies to the subclass."]}),n(a,{children:["A Book opens at its first Chapter, which is the Chapter after its ",e(t,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),", its ",e(t,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#on-synopses)"})," and its ",e(t,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"}),". The ",e(t,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"})," beside the Chapter shows the contents of the Book. On a phone the catalogue is hidden, and the square between the previous and next links opens the contents."]}),n(a,{children:["A Book listens for key presses and clicks ",e(u,{children:"[once it is on the page](/inexplicable-phenomena/public-reference-manual/#once-it-is-on-the-page)"}),", and stops listening when it is removed from the page."]}),n(a,{children:["The arrow keys work the same way in every book. Left and right cycle through the tabs of the Illustrator. Up and down scroll the Page from figure to figure and stop at the first and the last figure, and the Illustrator does not scroll. When no Illustrator is open, left and right step backward and forward through the ",e(t,{children:"[Journey](/inexplicable-phenomena/public-reference-manual/#on-journeys)"}),"."]}),n(a,{children:["A Book can have a type: an ",e(t,{children:"[Autobiography](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"}),", a ",e(t,{children:"[Biography](/inexplicable-phenomena/public-reference-manual/#on-biographies)"}),", a ",e(t,{children:"[Design](/inexplicable-phenomena/public-reference-manual/#on-designs)"}),", a ",e(t,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"}),", a ",e(t,{children:"[Subject Catalogue](/inexplicable-phenomena/public-reference-manual/#on-subject-catalogues)"})," or a ",e(t,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"}),". Every other Book is normal."]}),e(a,{children:"Each Book has an aesthetic of its own, to complement its meaning. A Book has a purpose in the library, and the way it presents knowledge, in all its forms, should reflect that purpose."}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"book",type:".tsx",children:`export { $Book as default } from './2-on-books~code.tsx';
 `}),e(i,{identifier:"code",type:".tsx",children:`import { ReactNode } from 'react';
 import { $, $Chemical, next } from '@dna-platform/chemistry';
 import { $Append, $Book as $PublicBook, $Chapter as $PublicChapter, $Cover, $Figure, $Heading, $Paragraph, $Part, $Referent, $Section, $TableOfContents, $Writing, Paginated as paginated, Theme as PublicTheme } from '@dna-platform/public';
@@ -2134,10 +2140,11 @@ import { Illustrator as illustrator, PoppedOut, tabsOf } from './2.4.4-on-listin
 import { appendixOf } from './2.4.1-on-appendices~code.tsx';
 import { $Editor, $EditorMode, Editor as editor, EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 import { $Branch, $ContentCatalogue, $PartNavigation, Branch as branch, ContentCatalogue as contentCatalogue } from './2.4.2-on-content-catalogues~code.tsx';
-import { $Margin, margins, NavigatorInteractives, notes, withMargin, writings } from './1.7-on-margins~code.tsx';
+import { $Margin, margins, NavigatorInteractives, notes, phone, withMargin, writings } from './1.7-on-margins~code.tsx';
 import { $Trace, interactions, offsetOf, rangeOf, textsOf } from './1.8-on-interactions~code.tsx';
 import { ArrowInteractive as arrowInteractive, Interactive as interactive } from './3.4-on-interactives~code.tsx';
-import { $AnnotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
+
+type Sentence = { place: string; element: HTMLElement; start: number; end: number; length: number };
 
 const holds = (writing: $Writing, spot: string): boolean =>
     writing.annotations.expressed($Referent)?.identifier === spot
@@ -2149,7 +2156,9 @@ export class $Book extends $PublicBook {
     protected _holding?: $Margin;
     protected _from?: [number, number];
     protected _quiet = false;
+    protected _touched = false;
     protected _focused?: string;
+    protected _focusing?: [string | undefined, ReturnType<typeof setTimeout>];
     protected _lit?: string;
     protected _over?: string;
     protected _part?: string;
@@ -2167,9 +2176,7 @@ export class $Book extends $PublicBook {
     get margins(): $Margin[] {
         return this.text.find($Chapter).flatMap(chapter => writings(chapter)).flatMap(writing => writing.annotations.find($Margin));
     }
-    get catalogue(): $AnnotationCatalogue | undefined {
-        return this.table?.annotations.expressed($ContentCatalogue)?.text.find($AnnotationCatalogue)[0];
-    }
+    get catalogue(): $ContentCatalogue | undefined { return this.table?.annotations.expressed($ContentCatalogue); }
     get followed(): { phrase: string; places: string[]; at: number } | undefined {
         try {
             return this.following === '' ? undefined : JSON.parse(this.following);
@@ -2440,7 +2447,8 @@ export class $Book extends $PublicBook {
     down(event: PointerEvent): void {
         clearTimeout(this._hold);
         this._quiet = false;
-        if (interactions.plain || event.button !== 0 || !event.isPrimary || !(event.target instanceof Element) || event.target.closest('button, textarea') !== null) return;
+        this._touched = event.pointerType === 'touch';
+        if (this._touched || interactions.plain || event.button !== 0 || !event.isPrimary || !(event.target instanceof Element) || event.target.closest('button, textarea') !== null) return;
         const margin = this.marginOf(event.target);
         if (margin === undefined || !margin.summarizes || !this.within(event, margin)) return;
         this._from = [event.clientX, event.clientY];
@@ -2460,26 +2468,40 @@ export class $Book extends $PublicBook {
 
     focusAt(event: PointerEvent): void {
         if (interactions.plain || event.pointerType === 'touch') return;
+        const sentence = this.sentenceAt(event);
+        const focused = sentence?.place;
+        if (this._focusing !== undefined && this._focusing[0] === focused) return;
+        clearTimeout(this._focusing?.[1]);
+        this._focusing = undefined;
+        if (focused === this._focused) return;
+        this._focusing = [focused, setTimeout(() => this.focusOn(sentence), 150)];
+    }
+
+    focusOn(sentence: Sentence | undefined): void {
+        this._focusing = undefined;
+        this._focused = sentence?.place;
+        if (sentence === undefined) {
+            CSS.highlights.delete('pa-unfocused');
+            return;
+        }
+        const { element, start, end, length } = sentence;
+        const ranges = [start > 0 ? rangeOf(element, 0, start) : undefined, end < length ? rangeOf(element, end, length) : undefined].filter((one): one is StaticRange => one !== undefined);
+        CSS.highlights.set('pa-unfocused', new Highlight(...ranges));
+    }
+
+    sentenceAt(event: PointerEvent): Sentence | undefined {
         const margin = this.marginOf(event.target);
         const writing = margin?.writing;
         const element = writing instanceof $Paragraph ? document.getElementById(String(writing.id.value ?? '')) : null;
         const caret = element === null ? null : document.caretRangeFromPoint(event.clientX, event.clientY);
-        if (element === null || margin === undefined || caret === null || !this.within(event, margin)) {
-            if (this._focused !== undefined) CSS.highlights.delete('pa-unfocused');
-            this._focused = undefined;
-            return;
-        }
+        if (element === null || margin === undefined || caret === null || !this.within(event, margin)) return undefined;
         const at = offsetOf(element, caret.startContainer, caret.startOffset);
         const text = textsOf(element).map(one => one.data).join('');
         const bounds = [0, ...[...text.matchAll(/[.!?](?=\\s+[A-Z\\u201c"(])/gu)].map(one => (one.index ?? 0) + 1), text.length];
         const after = bounds.findIndex((end, index) => index > 0 && at < end);
         const end = bounds[after === -1 ? bounds.length - 1 : after];
         const start = bounds[(after === -1 ? bounds.length - 1 : after) - 1];
-        const focused = \`\${element.id} \${start}\`;
-        if (focused === this._focused) return;
-        this._focused = focused;
-        const ranges = [start > 0 ? rangeOf(element, 0, start) : undefined, end < text.length ? rangeOf(element, end, text.length) : undefined].filter((one): one is StaticRange => one !== undefined);
-        CSS.highlights.set('pa-unfocused', new Highlight(...ranges));
+        return { place: \`\${element.id} \${start}\`, element, start, end, length: text.length };
     }
 
     light(target: EventTarget | null): void {
@@ -2510,7 +2532,7 @@ export class $Book extends $PublicBook {
 
     select(): void {
         const selection = getSelection();
-        if (interactions.plain || selection === null || selection.isCollapsed || selection.rangeCount === 0) return;
+        if (this._touched || interactions.plain || selection === null || selection.isCollapsed || selection.rangeCount === 0) return;
         const range = selection.getRangeAt(0);
         const margin = this.marginOf(range.startContainer);
         const writing = margin?.writing;
@@ -2578,8 +2600,7 @@ export class $Book extends $PublicBook {
 
     bookmarkAt(margin: $Margin): void {
         const set = interactions.content(margin.$place, 'bookmark') !== undefined;
-        const others = Object.keys(interactions.all).filter(place => place !== margin.$place && place.startsWith(this.placed) && interactions.content(place, 'bookmark') !== undefined);
-        this.applyAt(interactions.change([...others.map((place): [string, string, undefined] => [place, 'bookmark', undefined]), [margin.$place, 'bookmark', set ? undefined : '']]));
+        this.applyAt(interactions.change([[margin.$place, 'bookmark', set ? undefined : '']]));
     }
 
     reset(margin: $Margin): void {
@@ -2705,6 +2726,8 @@ export class $Book extends $PublicBook {
         const select = (): void => this.select();
         const guard = (event: MouseEvent): void => this.guard(event);
         const place = (): void => this.place();
+        const restore = (): void => this.restore();
+        const phones = matchMedia(phone);
         let locating = 0;
         const scrolled = (): void => {
             cancelAnimationFrame(locating);
@@ -2723,6 +2746,7 @@ export class $Book extends $PublicBook {
         const pages = new ResizeObserver(place);
         for (const page of document.querySelectorAll('.pa-page')) pages.observe(page);
         document.fonts.addEventListener('loadingdone', place);
+        phones.addEventListener('change', restore);
         addEventListener('scroll', scrolled, { passive: true });
         addEventListener('scrollend', ended);
         addEventListener('pointerover', over);
@@ -2738,6 +2762,7 @@ export class $Book extends $PublicBook {
         void this[next]('unmount').then(() => {
             pages.disconnect();
             document.fonts.removeEventListener('loadingdone', place);
+            phones.removeEventListener('change', restore);
             removeEventListener('scroll', scrolled);
             removeEventListener('scrollend', ended);
             removeEventListener('pointerover', over);
@@ -2764,6 +2789,7 @@ export class $Book extends $PublicBook {
     protected override turn(): void {
         scrollTo(0, 0);
         if (this.spot !== undefined && this.bookmark?.mention?.identifier !== this.$bookmark) document.getElementById(this.spot)?.scrollIntoView();
+        this.relocate();
         if (this.$bookmark !== undefined) journey.arrive(this.$bookmark);
         const [place, ...kept] = journey.opening.split('\\n');
         if (place !== '' && place === this.$bookmark) {
@@ -2796,7 +2822,7 @@ export class $Book extends $PublicBook {
 
     protected override $Bound(): void {
         const table = this.table;
-        if (table !== undefined && table.annotations.expressed($ContentCatalogue) === undefined && (this.is($EditorMode) || this.appendix.length > 0)) {
+        if (table !== undefined && this.catalogue === undefined && (this.is($EditorMode) || this.appendix.length > 0)) {
             const ContentCatalogue = $(contentCatalogue);
             table.annotations.add(this,
                 <ContentCatalogue />
@@ -2810,7 +2836,7 @@ export class $Book extends $PublicBook {
         for (const chapter of this.text.find($Chapter))
             if (!chapter.is($Cover) && !chapter.is($TableOfContents)) margins(chapter, this);
         super.$Bound();
-        const navigation = table?.annotations.expressed($ContentCatalogue)?.text.find($PartNavigation)[0];
+        const navigation = this.catalogue?.text.find($PartNavigation)[0];
         if (navigation === undefined) return;
         withMargin(navigation, \`\${this.title?.name ?? ''} / Navigator\`, this, NavigatorInteractives);
     }
@@ -2920,21 +2946,21 @@ try {
     await browser.close();
     report();
 }
-`})]}),"chapter$r"),ae=o(()=>n(l,{children:[e(d,{children:"On Books"}),n(s,{children:["[On Autobiographies](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)",e(c,{children:"Which Their Subjects Write"})]}),e(g,{}),n(t,{children:["An Autobiography is a ",e(a,{children:"[Biography](/inexplicable-phenomena/public-reference-manual/#on-biographies)"})," whose author is what it is About, said on its ",e(a,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),"."]}),e(i,{identifier:"specification",type:".md",children:`# Title: The Author that Authors Herself       // an author is a book
-- Author: The Author that Authors Herself      // by what it is about
-- Subject: The Library that References Itself  // filed where she stands
-- About: The Author that Authors Herself       // about herself
-- Type: Chapter < Cover, Autobiography         // said on its cover
+`})]}),"chapter$s"),ae=o(()=>n(l,{children:[e(c,{children:"On Books"}),n(s,{children:["[On Autobiographies](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)",e(d,{children:"Biographies Written by Their Subject"})]}),e(g,{}),n(a,{children:["An Autobiography is a ",e(t,{children:"[Biography](/inexplicable-phenomena/public-reference-manual/#on-biographies)"})," whose Author is the person that the About on its ",e(t,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"})," names."]}),e(i,{identifier:"specification",type:".md",children:`# Title: The Author that Authors Herself       // an author is a book
+- Author: The Author that Authors Herself      // written by its subject
+- Subject: The Library that References Itself  // catalogued in the library
+- About: The Author that Authors Herself       // about its author
+- Type: Chapter < Cover, Autobiography         // declared on its cover
 
 ---                                            // the head ends here
-`})]}),"chapter$q"),ie=o(()=>n(l,{children:[e(d,{children:"On Books"}),n(s,{children:["[On Biographies](/inexplicable-phenomena/public-reference-manual/#on-biographies)",e(c,{children:"Which Someone Else Writes"})]}),e(g,{}),n(t,{children:["A Biography is a ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," about a life, by an author other than the person it is about. It is About itself, which makes it a ",e(a,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"})," too."]}),e(i,{identifier:"specification",type:".md",children:`# Title: The Life Another Writes               // a biography is a book
-- Author: The Author that Authors Herself      // by another
+`})]}),"chapter$r"),ie=o(()=>n(l,{children:[e(c,{children:"On Books"}),n(s,{children:["[On Biographies](/inexplicable-phenomena/public-reference-manual/#on-biographies)",e(d,{children:"Books About a Person"})]}),e(g,{}),n(a,{children:["A Biography is a ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," about a life, by an author other than the person it is about. It is About itself, which makes it a ",e(t,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"})," too."]}),e(i,{identifier:"specification",type:".md",children:`# Title: The Life Another Writes               // a biography is a book
+- Author: The Author that Authors Herself      // written by another person
 - Subject: The Subject that Catalogues Itself  // the subject it is catalogued in
-- About: The Life Another Writes               // about itself, a subject too
+- About: The Life Another Writes               // About makes it a subject too
 - Type: Chapter < Cover, Biography             // declared on its cover
 
 ---                                            // the head ends here
-`})]}),"chapter$p"),re=o(()=>n(l,{children:[e(b,{}),e(d,{children:"On Designs"}),n(s,{children:["[On Designs](/inexplicable-phenomena/public-reference-manual/#on-designs)",e(c,{children:"Where the Look of a Book Is Tried"})]}),e(h,{identifier:"book",type:".tsx"}),n(t,{children:["A Design is a ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," of the designs of Books, its own first. A chapter of it is one design, and beside the chapter stand its versions. It reads and looks as a ",e(a,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"})," does, with its chapters in a ",e(a,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"}),", and stands beside the manual rather than beneath it, since a design needs no ",e(a,{children:"[Parts](/inexplicable-phenomena/public-reference-manual/#on-parts)"}),"."]}),e(t,{children:"A Book is a Design by the one line above, which names its class."}),n(t,{children:["A chapter of a Design is written as any ",e(a,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," is. It has a Viewer where a Reference Manual has a ",e(a,{children:"[Listing](/inexplicable-phenomena/public-reference-manual/#on-listings)"}),", and its versions are the files appended beside it. The first Design is ",e(a,{children:"[.Public Design](/inexplicable-phenomena/public-design/)"}),", and its first designs are of this manual, in ",e(a,{children:"[Manuals](/inexplicable-phenomena/public-design/#manuals)"}),"."]}),e(h,{identifier:"chapter",type:".tsx"}),e(t,{children:"A design starts from the Book as it is. Its first version is a snapshot of the Book, each version after it changes one thing, and the Book is updated from the version that is chosen."}),e(t,{children:"The Viewer shows a design on a desktop, and beneath it on a tablet and a phone, each shown on its device from the design's own address, the device named in it. Any other design of the chapter stands on a screen of its own beneath the phone. A press on one opens that address in a browser tab of its own, and each device has a square for a note on the version."}),n(t,{children:["A Device is what a design is shown on, ",e(u,{children:"[one at a time](/inexplicable-phenomena/public-reference-manual/#one-at-a-time)"}),". It is an annotation on the Book, set when a reader chooses it, and it puts a class on the Book that the theme reads. Whatever a reader presses is a ",e(a,{children:"[Switch](/inexplicable-phenomena/public-reference-manual/#on-switches)"}),", and a Switch sets an annotation. So a Design that needs another device declares one and lists it."]}),e(h,{identifier:"device",type:".tsx"}),n(t,{children:["In the code, Design is the Book. Design Alone is what a reader has pressed, an annotation as a Device is. The Viewer is a Listing that shows a design where a Listing shows code: its previews when it stands in the Illustrator, and one device when the Illustrator stands alone. The Design Theme is the manual's ",e(a,{children:"[Theme](/inexplicable-phenomena/public-reference-manual/#on-themes)"})," with the Viewer's rules added, and it is the Theme of a Design by a registration, as ",e(a,{children:"[On $Chemistry](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"})," shows."]}),e(t,{children:"A design begins as a snapshot. A utility beside this chapter opens a Book in a browser and writes what is shown there, with its rules, into one file that the Viewer can show and a hand can change. A second captures a chapter again into its own design, replacing the page and the styles the page uses, and leaves every feature as it was. Each is given the place it captures and names no Book of its own."}),e(r,{}),e(i,{identifier:"book",type:".tsx",children:`export { $Design as default } from './2.3-on-designs~code.tsx';
+`})]}),"chapter$q"),re=o(()=>n(l,{children:[e(b,{}),e(c,{children:"On Designs"}),n(s,{children:["[On Designs](/inexplicable-phenomena/public-reference-manual/#on-designs)",e(d,{children:"Books That Contain Designs"})]}),e(h,{identifier:"book",type:".tsx"}),n(a,{children:["A Design is a ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," that contains the designs of Books, including its own design. Each chapter of a Design is one design, and the versions of that design are files beside the chapter. A Design has the layout of a ",e(t,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"}),", with its chapters in a ",e(t,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"}),". Design extends Book and does not extend Reference Manual, because a Design needs no ",e(t,{children:"[Parts](/inexplicable-phenomena/public-reference-manual/#on-parts)"}),"."]}),e(a,{children:"The line of code above declares a Design by naming its class."}),n(a,{children:["A chapter of a Design is written like any other ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),". Where a chapter of a Reference Manual has a ",e(t,{children:"[Listing](/inexplicable-phenomena/public-reference-manual/#on-listings)"}),", a chapter of a Design has a Viewer, and its versions are the files appended to the chapter. The first Design is ",e(t,{children:"[.Public Design](/inexplicable-phenomena/public-design/)"}),", and its first designs are of this manual, in ",e(t,{children:"[Manuals](/inexplicable-phenomena/public-design/#manuals)"}),"."]}),e(h,{identifier:"chapter",type:".tsx"}),e(a,{children:"A design starts from the Book as it is. The first version is a snapshot of the Book, each later version changes one feature, and the Book is updated from the selected version."}),e(a,{children:"The Viewer shows a design on a desktop, and below it on a tablet and a phone. Each device loads the design from its own address, and the address contains the name of the device. Any other design of the chapter is on a separate screen below the phone. Clicking a device opens its address in a new browser tab, and each device has a square for a note about the version."}),n(a,{children:["A Device is the screen on which a design is shown, ",e(u,{children:"[one at a time](/inexplicable-phenomena/public-reference-manual/#one-at-a-time)"}),". A Device is an Annotation on the Book. Selecting a Device sets it, and it adds a class to the Book that the theme reads. Every option of a Book is selected with a ",e(t,{children:"[Switch](/inexplicable-phenomena/public-reference-manual/#on-switches)"}),", and a Switch sets an Annotation. A Design that needs another device declares a Device and lists it."]}),e(h,{identifier:"device",type:".tsx"}),n(a,{children:["In the code, Design is the Book. Design Alone is an Annotation that a Switch sets, as a Device is. The Viewer is a Listing that shows a design instead of code. It shows the previews when it is in the Illustrator, and one device when the Illustrator is shown without the Page. The Design Theme is the ",e(t,{children:"[Theme](/inexplicable-phenomena/public-reference-manual/#on-themes)"})," of the manual with the rules of the Viewer added, and a registration makes it the Theme of a Design, as ",e(t,{children:"[On $Chemistry](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"})," shows."]}),e(a,{children:"A design starts as a snapshot. A utility beside this chapter opens a Book in a browser and saves the rendered page and its styles to one HTML file. The Viewer displays that file, and a developer can edit it. A second utility captures a chapter again into its existing design: it replaces the page and the styles that the page uses, and it leaves every feature unchanged. Each utility takes the place to capture as an argument and contains the name of no Book."}),e(r,{}),e(i,{identifier:"book",type:".tsx",children:`export { $Design as default } from './2.3-on-designs~code.tsx';
 `}),e(i,{identifier:"chapter",type:".tsx",children:`import { Append, Paragraph, Part, Title } from '@dna-platform/public';
 import { Viewer } from './2.3-on-designs~code.tsx';
 import { Chapter } from './1-on-chapters~code.tsx';
@@ -3531,7 +3557,7 @@ try {
     report();
     await browser.close();
 }
-`})]}),"chapter$o"),oe=o(()=>n(l,{children:[e(d,{children:"On Designs"}),n(s,{children:["[On Object Models](/inexplicable-phenomena/public-reference-manual/#on-object-models)",e(c,{children:"The Design of a Codebase, Read and Annotated"})]}),e(h,{identifier:"class",type:".json"}),n(t,{children:["An Object Model is a ",e(a,{children:"[Design](/inexplicable-phenomena/public-reference-manual/#on-designs)"})," of a codebase: its classes in their hierarchy, each with its members and its specification. It is built from a model, a file beside the Chapter in which every class is an entry like the one above, captured off the code by a utility beside this chapter, which is given a Book, reads the code with the language's own parser and writes the model beside every Chapter of that Book that appends one, so what it shows is what is in the code and not what was remembered of it. A class the design plans and the code does not yet have is read off a design file the same way, and marked."]}),e(D,{margin:!0}),e(t,{children:"A Hierarchy is the figure: a card for each class, under the class it extends, with an arrow that folds the classes under it, a press on the name that shows its members, and a square in its margin that opens a note. What is noted is kept in the browser and harvested by hand. In the words a Hierarchy starts at one class, and in the Object Model it starts at every root. The one above is this chapter's own model."}),e(r,{identifier:"code"}),e(r,{identifier:"capture"}),e(i,{identifier:"capture",type:".mjs",children:`import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+`})]}),"chapter$p"),oe=o(()=>n(l,{children:[e(c,{children:"On Designs"}),n(s,{children:["[On Object Models](/inexplicable-phenomena/public-reference-manual/#on-object-models)",e(d,{children:"The Classes of a Codebase"})]}),e(h,{identifier:"class",type:".json"}),n(a,{children:["An Object Model is a ",e(t,{children:"[Design](/inexplicable-phenomena/public-reference-manual/#on-designs)"})," of a codebase: the classes in their hierarchy, each with its members and its specification. An Object Model is built from a model, which is a file beside the Chapter. Every class is an entry in the model, like the entry above. A utility beside this chapter generates the model from the code. The utility takes a Book, parses the code with the parser of the language, and writes a model beside every Chapter of that Book that appends one, so the Object Model shows the code as it is. A class that a design plans and the code does not have yet is read from a design file in the same way, and it is marked as planned."]}),e(q,{margin:!0}),e(a,{children:"A Hierarchy is the figure for a model. It has a card for each class, placed under the class that it extends. A card has an arrow that collapses its subclasses, a name that shows the members of the class when clicked, and a square in its margin that opens a note. The browser stores the notes, and a developer harvests them with a utility. In the text a Hierarchy starts from one class, and in the Object Model it starts from every root class. The Hierarchy above shows the model of this chapter."}),e(r,{identifier:"code"}),e(r,{identifier:"capture"}),e(i,{identifier:"capture",type:".mjs",children:`import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Project } from 'ts-morph';
@@ -4079,10 +4105,10 @@ export const ObjectModel = $($ObjectModel);
 const detailed = Detailed;
 const hierarchy = Hierarchy;
 const objectModel = ObjectModel;
-`})]}),"chapter$n"),se=o(()=>n(l,{children:[e(d,{children:"On Designs"}),n(s,{children:["[On Wireframes](/inexplicable-phenomena/public-reference-manual/#on-wireframes)",e(c,{children:"The Regions of a Screen, Pressed One at a Time"})]}),e(F,{identifier:"manual",type:".json"}),e(t,{children:"A Wireframe shows the regions of a screen in a frame, one frame per device, from a file beside its chapter. A press on a device renders the frame again for it, and the regions move to their places. A press on a region shows its caption; a region with a second place on a device moves there, and the regions it covers fade. All of its captions are laid out in one place and only the current one is visible, so the figure is the same size in every state and at every width."}),e(r,{identifier:"code"}),e(i,{identifier:"manual",type:".json",children:`{
+`})]}),"chapter$o"),se=o(()=>n(l,{children:[e(c,{children:"On Designs"}),n(s,{children:["[On Wireframes](/inexplicable-phenomena/public-reference-manual/#on-wireframes)",e(d,{children:"The Regions of a Screen on Each Device"})]}),e(D,{identifier:"manual",type:".json"}),e(a,{children:"A Wireframe shows the regions of a screen in a frame, one frame per device, from a file beside its chapter. It first shows the device that matches the current screen, if the file defines a screen for that device, and otherwise the first device. Clicking a device renders the frame for that device, and the regions move to their positions on it. A region with no position on a device is omitted. Clicking a region shows its caption, or its caption for the current device if it has one. A region with a second position on a device moves to that position, and the regions that it covers fade. All captions occupy the same space and only the current caption is visible, so the figure has the same size in every state and at every width."}),e(r,{identifier:"code"}),e(i,{identifier:"manual",type:".json",children:`{
     "title": "A Chapter of the Manual",
     "devices": {
-        "desktop": { "caption": "A desktop: the contents, the chapter and its code. Press a region.", "ratio": 1.75 },
+        "desktop": { "caption": "A desktop: the contents, the chapter and its code.", "ratio": 1.75 },
         "phone": { "caption": "A phone: the same three, one above the other.", "ratio": 0.5 }
     },
     "regions": [
@@ -4090,7 +4116,7 @@ const objectModel = ObjectModel;
             "name": "Contents",
             "kind": "navigator",
             "lines": 7,
-            "says": "The contents: every part and chapter, the open one marked.",
+            "says": "The contents list every part and chapter and mark the open chapter.",
             "boxes": { "desktop": [3, 5, 17, 90], "phone": [5, 4, 90, 12] }
         },
         {
@@ -4105,19 +4131,20 @@ const objectModel = ObjectModel;
             "name": "Code",
             "kind": "illustrator",
             "lines": 10,
-            "says": "The chapter's code, beside it. Press again to bring the chapter back.",
+            "says": "The code of the chapter. Clicking the region slides the code over the chapter, and clicking the region again slides the code back.",
             "boxes": { "desktop": [68, 5, 29, 90], "phone": [5, 68, 90, 28], "desktop slid": [22, 5, 75, 90] }
         }
     ]
 }
 `}),e(i,{identifier:"code",type:".tsx",children:`import { CSSProperties, ReactNode } from 'react';
-import { $, $Chemical } from '@dna-platform/chemistry';
+import { $, $Chemical, next } from '@dna-platform/chemistry';
 import { $Figure } from '@dna-platform/public';
 
 export interface Region {
     name: string;
     kind: string;
     says: string;
+    captions?: Record<string, string>;
     lines: number;
     covered?: boolean;
     plates?: number[];
@@ -4126,7 +4153,7 @@ export interface Region {
 
 export interface Plan {
     title: string;
-    devices: Record<string, { caption: string; ratio: number }>;
+    devices: Record<string, { caption: string; ratio: number; media?: string }>;
     regions: Region[];
 }
 
@@ -4147,6 +4174,10 @@ export class $Wireframe extends $Figure {
     $Wireframe(...chemicals: $Chemical[]) {
         this.$Writing(...chemicals);
         this.containers.replace(this, 'span', 'div');
+        void this[next]('mount').then(() => {
+            const fits = Object.entries(this.plan.devices).find(([, device]) => device.media !== undefined && matchMedia(device.media).matches);
+            if (this.$device === '' && fits !== undefined) this.$device = fits[0];
+        });
     }
 
     override write(): ReactNode {
@@ -4155,7 +4186,7 @@ export class $Wireframe extends $Figure {
         const device = devices.includes(this.$device) ? this.$device : devices[0] ?? '';
         const chosen = plan.regions.find(region => region.name === this.$chosen);
         const style = { '--ratio': plan.devices[device]?.ratio ?? 1 } as CSSProperties;
-        const captions = [...devices.map(name => ({ says: plan.devices[name].caption, said: chosen === undefined && name === device })), ...plan.regions.map(region => ({ says: region.says, said: region === chosen }))];
+        const captions = [...devices.map(name => ({ says: plan.devices[name].caption, said: chosen === undefined && name === device })), ...plan.regions.flatMap(region => [{ says: region.says, said: region === chosen && region.captions?.[device] === undefined }, ...Object.entries(region.captions ?? {}).map(([name, says]) => ({ says, said: region === chosen && name === device }))])];
         return (
             <>
                 <span className="pd-wireframe-head">
@@ -4196,7 +4227,9 @@ export class $Wireframe extends $Figure {
     }
 
     region(region: Region, device: string, chosen: Region | undefined): ReactNode {
-        const [left, top, width, height] = (this.$slid ? region.boxes[\`\${device} slid\`] : undefined) ?? region.boxes[device] ?? [0, 0, 0, 0];
+        const box = (this.$slid ? region.boxes[\`\${device} slid\`] : undefined) ?? region.boxes[device];
+        if (box === undefined) return null;
+        const [left, top, width, height] = box;
         const covered = this.$slid && region.covered === true;
         return (
             <button
@@ -4250,13 +4283,13 @@ export class $Wireframe extends $Figure {
 }
 
 export const Wireframe = $($Wireframe);
-`})]}),"chapter$m"),le=o(()=>n(l,{children:[e(d,{children:"On Designs"}),n(s,{children:["[On Abstractions](/inexplicable-phenomena/public-reference-manual/#on-abstractions)",e(c,{children:"Illustrations Set in Characters"})]}),e(H,{identifier:"example",type:".txt"}),n(t,{children:["An Abstraction is an illustration set in characters, light on dark, from a file beside the chapter it illustrates, and any book may have one. A file has one abstraction or several, each under its name in brackets, and they go down the Illustrator one under another, each in a border of its own. A Drawing is the figure that renders one of them in the passage that discusses it, numbered and captioned, and the same number and caption are at its foot in the Illustrator. A press on one there, on its name or on a name in its first line scrolls the Page to its figure, so the Illustrator shows the chapter's illustrated contents, and a press on a figure brings its abstraction up. A ",e(a,{children:"[Code Abstraction](/inexplicable-phenomena/public-reference-manual/#on-code-abstractions)"})," is an Abstraction of a design book's code."]}),e($,{identifier:"example",type:".txt",name:"The Three Regions",children:"The three regions of a book, set in characters"}),e(r,{identifier:"code"}),e(r,{identifier:"unit-tests"}),e(i,{identifier:"example",type:".txt",children:`[ The Three Regions ]
+`})]}),"chapter$n"),le=o(()=>n(l,{children:[e(c,{children:"On Designs"}),n(s,{children:["[On Abstractions](/inexplicable-phenomena/public-reference-manual/#on-abstractions)",e(d,{children:"Diagrams Made of Text Characters"})]}),e(H,{identifier:"example",type:".txt"}),n(a,{children:["An Abstraction is a diagram made of text characters, light on a dark background, from a file beside the chapter that it illustrates. Any book can have one. A file contains one or more abstractions, each under its name in brackets, and the Illustrator shows them in one column, each with its own border. A Drawing is the figure that renders one abstraction in the passage that discusses it, with a number and a caption, and the Illustrator shows the same number and caption below the abstraction. Clicking an abstraction in the Illustrator, its name, or a name in its first line scrolls the Page to its figure, so the Illustrator works as a list of the illustrations of the chapter. Clicking a figure scrolls the Illustrator to its abstraction. A ",e(t,{children:"[Code Abstraction](/inexplicable-phenomena/public-reference-manual/#on-code-abstractions)"})," is an Abstraction of the code of a design book."]}),e($,{identifier:"example",type:".txt",name:"The Three Regions",children:"The three regions of a book, as an abstraction"}),e(a,{children:"An abstraction is in the file of the chapter that discusses its subject, under the name of that subject, and that chapter renders it as a figure. The library tests beside this chapter check that every file of abstractions in the library has a chapter beside it and a figure for each of its names."}),e(r,{identifier:"code"}),e(r,{identifier:"unit-tests"}),e(r,{identifier:"library-tests"}),e(i,{identifier:"example",type:".txt",children:`[ The Three Regions ]
   ┌───────────┐  ┌──────────────────────┐  ┌─────────────────┐
   │ Navigator │  │ Page                 │  │ Illustrator     │
   │           │  │                      │  │  ┌───────────┐  │
-  │ contents  │  │ the chapter, read    │  │  │ a listing │  │
-  │ and where │  │ as a document        │  │  └───────────┘  │
-  │ you are   │  │                      │  │  ┌───────────┐  │
+  │ contents  │  │ the open chapter     │  │  │ a listing │  │
+  │ of the    │  │                      │  │  └───────────┘  │
+  │ book      │  │                      │  │  ┌───────────┐  │
   │           │  │                      │  │  │ a listing │  │
   └───────────┘  └──────────────────────┘  │  └───────────┘  │
                                            └─────────────────┘
@@ -4979,7 +5012,77 @@ describe('the glossary records where a name comes from', () => {
         assert.equal(glossary.find('fold')?.address, 'manual');
     });
 });
-`})]}),"chapter$l"),de=o(()=>n(l,{children:[e(d,{children:"On Designs"}),n(s,{children:["[On Code Abstractions](/inexplicable-phenomena/public-reference-manual/#on-code-abstractions)",e(c,{children:"Code Designed Beside the Interface"})]}),e(x,{identifier:"example",type:".txt"}),n(t,{children:["A Code Abstraction is an ",e(a,{children:"[Abstraction](/inexplicable-phenomena/public-reference-manual/#on-abstractions)"})," of code, in a design book beside the chapter that designs it. A box is a class, read from the glossary captured off the code beside this chapter, where each class carries a reference, checked by the binder, to the place that documents it: its chapter in this manual, its design, or On .Public for a class of the package. A press on the box opens that place in a tab of its own, and the box is a Quiet reference."]}),e(r,{identifier:"code"}),e(i,{identifier:"example",type:".txt",children:`[ Book ]
+`}),e(i,{identifier:"library-tests",type:".ts",children:`import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+import { platesOf } from './2.3.3-on-abstractions~code.tsx';
+
+const library = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const compiled = join(library, '.public', '.public');
+const skipped = new Set(['node_modules', '.git', '.binding', 'package', '.lib']);
+const named = (file: string): string => relative(library, file).split(sep).join('/');
+
+const files: string[] = [];
+const walk = (folder: string): void => {
+    for (const entry of readdirSync(folder, { withFileTypes: true })) {
+        const at = join(folder, entry.name);
+        if (entry.isDirectory()) {
+            if (!skipped.has(entry.name) && at !== compiled) walk(at);
+        } else if (entry.name.endsWith('~abstraction.txt')) files.push(at);
+    }
+};
+walk(library);
+
+const chapterOf = (file: string): string => join(dirname(file), \`\${basename(file).slice(0, basename(file).indexOf('~'))}.tsx\`);
+
+const said = (element: ts.JsxOpeningElement | ts.JsxSelfClosingElement, attribute: string): string | undefined => {
+    const found = element.attributes.properties.find(one => ts.isJsxAttribute(one) && one.name.getText() === attribute);
+    return found !== undefined && ts.isJsxAttribute(found) && found.initializer !== undefined && ts.isStringLiteral(found.initializer) ? found.initializer.text : undefined;
+};
+
+const drawingsIn = (chapter: string): string[] => {
+    const source = ts.createSourceFile(chapter, readFileSync(chapter, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const names: string[] = [];
+    const visit = (node: ts.Node): void => {
+        if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && node.tagName.getText() === 'Drawing' && (said(node, 'identifier') ?? 'abstraction') === 'abstraction') {
+            names.push(said(node, 'name') ?? '');
+        }
+        ts.forEachChild(node, visit);
+    };
+    visit(source);
+    return names;
+};
+
+describe('every abstraction in the library is drawn in its chapter', () => {
+    it('finds the files of abstractions', () => {
+        assert.notEqual(files.length, 0);
+    });
+
+    it('has a chapter beside every file of abstractions', () => {
+        assert.deepEqual(files.filter(file => !existsSync(chapterOf(file))).map(named), []);
+    });
+
+    it('draws every named abstraction as a figure in its chapter', () => {
+        const undrawn = files.filter(file => existsSync(chapterOf(file))).flatMap(file => {
+            const drawn = drawingsIn(chapterOf(file));
+            return platesOf(readFileSync(file, 'utf8'))
+                .filter(plate => plate.name !== '' && !drawn.includes(plate.name))
+                .map(plate => \`\${named(file)} [ \${plate.name} ]\`);
+        });
+        assert.deepEqual(undrawn, []);
+    });
+
+    it('says click, tap, on or off in an abstraction, and press only as the name of a method', () => {
+        const pressed = files.flatMap(file => readFileSync(file, 'utf8').split(/\\r?\\n/u)
+            .map((line, at) => /\\bpress(?:es|ed|ing)?\\b(?!\\()/iu.test(line) ? \`\${named(file)}:\${at + 1}\` : '')
+            .filter(place => place !== ''));
+        assert.deepEqual(pressed, []);
+    });
+});
+`})]}),"chapter$m"),ce=o(()=>n(l,{children:[e(c,{children:"On Designs"}),n(s,{children:["[On Code Abstractions](/inexplicable-phenomena/public-reference-manual/#on-code-abstractions)",e(d,{children:"Code Designed Beside the Interface"})]}),e(x,{identifier:"example",type:".txt"}),n(a,{children:["A Code Abstraction is an ",e(t,{children:"[Abstraction](/inexplicable-phenomena/public-reference-manual/#on-abstractions)"})," of code, in a design book beside the chapter that designs the code. Each box is a class. The class comes from the glossary beside this chapter, which a utility generates from the code. In the glossary each class has a reference, checked by the binder, to the place that documents the class: its chapter in this manual, its design, or On .Public for a class of the package. Clicking a box opens that place in a new tab, and the box is a Quiet reference."]}),e(r,{identifier:"code"}),e(i,{identifier:"example",type:".txt",children:`[ Book ]
   ┌─────────────┐
   │ Book        │  ‹Theme›¹  ‹Paginated›
   └──────┬──────┘
@@ -5165,6 +5268,7 @@ export const glossary: Entry[] = [
     { name: '$Switch', where: 'manual', chapter: 'On Switches', typed: false, planned: false, says: '', reference: '$[[ On Switches ]]( Public Reference Manual / On Switches )' },
     { name: '$Tab', where: 'manual', chapter: 'On Switches', typed: false, planned: false, says: '', reference: '$[[ On Switches ]]( Public Reference Manual / On Switches )' },
     { name: '$AnnotationCatalogue', where: 'manual', chapter: 'On Annotation Catalogues', typed: false, planned: false, says: '', reference: '$[[ On Annotation Catalogues ]]( Public Reference Manual / On Annotation Catalogues )' },
+    { name: '$SectionCatalogue', where: 'manual', chapter: 'On Section Catalogues', typed: false, planned: false, says: '', reference: '$[[ On Section Catalogues ]]( Public Reference Manual / On Section Catalogues )' },
     { name: '$Journey', where: 'manual', chapter: 'On Journeys', typed: false, planned: false, says: '', reference: '$[[ On Journeys ]]( Public Reference Manual / On Journeys )' },
     { name: '$Theme', where: 'manual', chapter: 'On Themes', typed: true, planned: false, says: 'a theme is an annotation on a book', reference: '$[[ On Themes ]]( Public Reference Manual / On Themes )' },
     { name: '$Interactive', where: 'manual', chapter: 'On Interactives', typed: false, planned: false, says: '', reference: '$[[ On Interactives ]]( Public Reference Manual / On Interactives )' },
@@ -5214,7 +5318,7 @@ export class $CodeAbstraction extends $Abstraction {
 }
 
 export const CodeAbstraction = $($CodeAbstraction);
-`})]}),"chapter$k"),ce=o(()=>n(l,{children:[e(b,{}),e(d,{children:"On Manuals"}),n(s,{children:["[On Manuals](/inexplicable-phenomena/public-reference-manual/#on-manuals)",e(c,{children:"Where a Library Keeps Its Code"})]}),e(h,{identifier:"book",type:".tsx"}),n(t,{children:["A Reference Manual is special: it gets its own ",e(a,{children:"[Parts](/inexplicable-phenomena/public-reference-manual/#on-parts)"}),". Every other ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," is normal."]}),n(t,{children:["It is where the library keeps the code it uses across its Books, and every ",e(a,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"})," has one of its own. Nothing a library is made of is outside a Book, which is how the library stays closed under books. A Book is a Reference Manual by the one line above, which names its class."]}),n(t,{children:["It reads in an ",e(a,{children:"[editor](/inexplicable-phenomena/public-reference-manual/#on-editors)"}),": the ",e(a,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"})," on the left, the words in the middle, and the files of the open Chapter on the right, in a ",e(a,{children:"[Listing](/inexplicable-phenomena/public-reference-manual/#on-listings)"}),". A ",e(a,{children:"[Design](/inexplicable-phenomena/public-reference-manual/#on-designs)"})," reads the same way, and shows designs where this shows code. A Chapter may open on a ",e(a,{children:"[Specification](/inexplicable-phenomena/public-reference-manual/#on-specifications)"}),", what a reader presses is a ",e(a,{children:"[Switch](/inexplicable-phenomena/public-reference-manual/#on-switches)"}),", and what one Book alone needs stands in an ",e(a,{children:"[Appendix](/inexplicable-phenomena/public-reference-manual/#on-appendices)"}),". These are the Chapters of this Part."]}),n(m,{children:[e(y,{children:"Where Code Is Placed"}),e(t,{children:"Where code is placed determines who may build on it. A Reference Manual is open: its code is there to be used by every Book of its Subject, and to be subclassed and changed by the manual of another. An Appendix is closed, as a private member of a class is: its code serves one Book, and nothing outside that Book uses it or subclasses it."}),e(t,{children:"Most Books come again. Another Subject has a Design and a Reference Manual of its own, so the question to ask of any code is whether the next such Book would use it or change it. If it would, the code is here, beside the Chapter whose subject it serves, as that Chapter's code, its tests or a utility. Only what would mean nothing outside its Book, such as the tests of that Book's own chapters, is in the Book's Appendix."}),e(t,{children:"Code in a manual names no Book. Whatever it needs of one is given to it, so it serves the next Book as it served the first. Where a Subject needs it to differ, that Subject's manual subclasses it and overrides, and what it extends is left alone. Code is never copied out of an Appendix: once a second Book needs it, it moves here."})]}),n(m,{children:[e(y,{children:"How a Reference Manual Is Organized"}),n(t,{children:["A ",e(a,{children:"[Part](/inexplicable-phenomena/public-reference-manual/#on-parts)"})," is a type, and its ",e(a,{children:"[Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," are the types of it. A type with types of its own is a Part inside its Part, and nothing nests deeper than that. Everything but the ",e(a,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),", the ",e(a,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#on-synopses)"})," and the ",e(a,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"})," is in a Part, and wherever a Part contains Parts, everything beside them is a Part. A Part reads like a Chapter, with a catalogue of what it contains."]}),e(t,{children:"Every Part and every Chapter is titled On and a plural. The Parts are in an order set by hand, and the Chapters in each are in alphabetical order. The Table of Contents lists each Part and what is in it."}),e(h,{identifier:"table",type:".tsx"}),e(t,{children:"A Chapter's file is its number and its title, and the binder orders the numbers one by one, so the second Chapter of the fifth Part inside the second is 2.5.2. The mover renames a Chapter with its files and rewrites everything that names it, so the order costs nothing to maintain. It prints what it would do before it does it."}),e(h,{identifier:"moves",type:".sh"}),n(t,{children:["An organization is tried first as a sketch in ",e(a,{children:"[.Public Design](/inexplicable-phenomena/public-design/)"}),"."]})]}),n(m,{children:[e(y,{children:"How a Chapter of It Is Written"}),e(t,{children:"Every Part and every Chapter opens the same way: something code-like on the right, then its title, its subtitle and a code block. It is a design goal to satisfy, and it makes us ask of each one what there is to show."}),n(t,{children:["A Chapter opens with its Part, then its Specification where it has one, then its words. A type is capitalized, and it is a link the first time it is named. A type already in the package has its code in the package, and its Chapter has its Specification. A type of a type extends it, as an ",e(a,{children:"[Autobiography](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"})," is a type of ",e(a,{children:"[Biography](/inexplicable-phenomena/public-reference-manual/#on-biographies)"}),"."]}),n(t,{children:["A code block stands in the words, for the lines being spoken of, and the files themselves stand in the Listing. Every file beside a Chapter is appended to it, and a file a code block shows is not listed again. The languages a Chapter is written in are ",e(a,{children:"[$Chemistry](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"})," and ",e(a,{children:"[.Public](/inexplicable-phenomena/public-reference-manual/#on-public)"}),"."]}),e(h,{identifier:"chapter",type:".tsx"})]}),e(r,{}),e(i,{identifier:"book",type:".tsx",children:`export { $ReferenceManual as default } from './2.4-on-manuals~code.tsx';
+`})]}),"chapter$l"),de=o(()=>n(l,{children:[e(b,{}),e(c,{children:"On Manuals"}),n(s,{children:["[On Manuals](/inexplicable-phenomena/public-reference-manual/#on-manuals)",e(d,{children:"The Code of a Library"})]}),e(h,{identifier:"book",type:".tsx"}),n(a,{children:["A Reference Manual is a ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," whose Chapters are grouped into ",e(t,{children:"[Parts](/inexplicable-phenomena/public-reference-manual/#on-parts)"}),". A Book of any other type has no Parts."]}),n(a,{children:["A Reference Manual contains the code that the library uses in more than one Book, and every ",e(t,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"})," has its own Reference Manual. Every part of a library, including its code, is in a Book, which is the meaning of closed under books. The line of code above declares a Reference Manual by naming its class."]}),n(a,{children:["A Reference Manual has the layout of an ",e(t,{children:"[editor](/inexplicable-phenomena/public-reference-manual/#on-editors)"}),": the ",e(t,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"})," on the left, the text in the middle, and the files of the current Chapter on the right, in a ",e(t,{children:"[Listing](/inexplicable-phenomena/public-reference-manual/#on-listings)"}),". A ",e(t,{children:"[Design](/inexplicable-phenomena/public-reference-manual/#on-designs)"})," has the same layout and shows designs instead of code. A Chapter can start with a ",e(t,{children:"[Specification](/inexplicable-phenomena/public-reference-manual/#on-specifications)"}),", a ",e(t,{children:"[Switch](/inexplicable-phenomena/public-reference-manual/#on-switches)"})," selects an option, and code that only one Book uses is in an ",e(t,{children:"[Appendix](/inexplicable-phenomena/public-reference-manual/#on-appendices)"}),". These are the Chapters of this Part."]}),n(m,{children:[e(y,{children:"Where Code Is Placed"}),e(a,{children:"Where code is placed determines who may build on it. A Reference Manual is open: its code is there to be used by every Book of its Subject, and to be subclassed and changed by the manual of another. An Appendix is closed, as a private member of a class is: its code serves one Book, and nothing outside that Book uses it or subclasses it."}),e(a,{children:"Most types of Book occur in more than one Subject. Another Subject has its own Design and its own Reference Manual, so the question for any piece of code is whether the same type of Book in another Subject would use the code or change it. If so, the code belongs in a Reference Manual, beside the Chapter whose subject it supports, as the code, the tests or a utility of that Chapter. Code that has no use outside its Book, such as the tests of the chapters of that Book, belongs in the Appendix of the Book."}),e(a,{children:"Code in a Reference Manual contains the name of no Book. It receives what it needs from a Book as arguments, so it works for the next Book as it does for the first. Where a Subject needs different behavior, the Reference Manual of that Subject subclasses the code and overrides it, and the base code does not change. Code is never copied from an Appendix. When a second Book needs the code, the code moves to a Reference Manual."})]}),n(m,{children:[e(y,{children:"How a Reference Manual Is Organized"}),n(a,{children:["Each ",e(t,{children:"[Part](/inexplicable-phenomena/public-reference-manual/#on-parts)"})," documents one type, and each of its ",e(t,{children:"[Chapters](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," documents a specific type of it. A type that has specific types of its own is a Part inside its Part, and that is the deepest level of nesting. Every Chapter except the ",e(t,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),", the ",e(t,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#on-synopses)"})," and the ",e(t,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"})," is in a Part, and where a Part contains Parts, every other item in it is also a Part. A Part has the layout of a Chapter, with a catalogue of its contents."]}),e(a,{children:"The title of every Part and every Chapter is On followed by a plural noun. The author sets the order of the Parts, and the Chapters in each Part are in alphabetical order. The Table of Contents lists each Part and its contents."}),e(h,{identifier:"table",type:".tsx"}),e(a,{children:"The file name of a Chapter is its number and its title. The binder orders Chapters by number, one level at a time, so the second Chapter of the fifth Part inside the second Part is 2.5.2. The mover renames a Chapter together with its files and rewrites every reference to it, so reordering needs no manual edits. The mover prints its planned changes before it makes them."}),e(h,{identifier:"moves",type:".sh"}),n(a,{children:["A new organization is first tried as a sketch in ",e(t,{children:"[.Public Design](/inexplicable-phenomena/public-design/)"}),"."]})]}),n(m,{children:[e(y,{children:"How a Chapter of It Is Written"}),e(a,{children:"Every Part and every Chapter starts in the same way: code or a code-like illustration on the right, then the title, the subtitle and a code block. This is a design goal. It forces a decision, for each Chapter, about what to show."}),n(a,{children:["A Chapter starts with its Part, then its Specification if it has one, then its text. The name of a type is capitalized, and its first occurrence is a link. A type that is already in the package has its code in the package, and its Chapter has its Specification. A type of a type extends that type, as an ",e(t,{children:"[Autobiography](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"})," is a type of ",e(t,{children:"[Biography](/inexplicable-phenomena/public-reference-manual/#on-biographies)"}),"."]}),n(a,{children:["A code block appears in the text and shows the lines under discussion, and the Listing shows the complete files. Every file beside a Chapter is appended to the Chapter, and a file that a code block shows is not listed again. A Chapter is written in two languages, ",e(t,{children:"[$Chemistry](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"})," and ",e(t,{children:"[.Public](/inexplicable-phenomena/public-reference-manual/#on-public)"}),"."]}),e(h,{identifier:"chapter",type:".tsx"})]}),e(r,{}),e(i,{identifier:"book",type:".tsx",children:`export { $ReferenceManual as default } from './2.4-on-manuals~code.tsx';
 `}),e(i,{identifier:"table",type:".tsx",children:`import { Content, Paragraph, Section } from '@dna-platform/public';
 import { Fold } from './1.4-on-parts~code.tsx';
 
@@ -5406,7 +5510,7 @@ function fail(message) {
     console.error(message);
     process.exit(1);
 }
-`})]}),"chapter$j"),pe=o(()=>n(l,{children:[e(d,{children:"On Manuals"}),n(s,{children:["[On Appendices](/inexplicable-phenomena/public-reference-manual/#on-appendices)",e(c,{children:"What a Book Alone Needs"})]}),e(h,{identifier:"table",type:".tsx"}),n(t,{children:["An Appendix is the part of any ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," that contains what the Book alone needs, most often the tests of its own chapters. It is a ",e(a,{children:"[Part](/inexplicable-phenomena/public-reference-manual/#on-parts)"})," of the ",e(a,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"})," declared as one, as above, with a cover of its own titled Appendix, numbered under a big dot, o1, and its Chapters o1.1, o1.2 and on, so that it comes after every numbered Chapter."]}),e(t,{children:"The Appendix is not one of the Chapters. A Book's standard Chapters stand together under Chapters, and the Appendix stands beside them, at the same level, never among them."}),n(t,{children:["A Chapter of an Appendix reads as a ",e(a,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"})," reads, in an ",e(a,{children:"[Editor](/inexplicable-phenomena/public-reference-manual/#on-editors)"})," beside its files, whatever the rest of its Book reads like. So the code of a Reference Manual serves every Appendix, and code that one Book alone needs stands in that Book's Appendix rather than in a manual. An Appendix is closed: nothing outside its Book uses what stands there, and nothing subclasses it. Code another Book could build on stands in a manual."]}),e(r,{}),e(i,{identifier:"table",type:".tsx",children:`import { Content, Paragraph, Section } from '@dna-platform/public';
+`})]}),"chapter$k"),pe=o(()=>n(l,{children:[e(c,{children:"On Manuals"}),n(s,{children:["[On Appendices](/inexplicable-phenomena/public-reference-manual/#on-appendices)",e(d,{children:"Code That Only One Book Uses"})]}),e(h,{identifier:"table",type:".tsx"}),n(a,{children:["An Appendix is the part of any ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," that contains code that only that Book uses, most often the tests of its own chapters. It is a ",e(t,{children:"[Part](/inexplicable-phenomena/public-reference-manual/#on-parts)"})," of the ",e(t,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"}),", declared as shown above. Its cover has the title Appendix and the number o1, and its Chapters are numbered o1.1, o1.2 and so on, so the Appendix comes after every numbered Chapter."]}),e(a,{children:"The Appendix is not one of the Chapters. The Table of Contents lists the standard Chapters of a Book under Chapters, and lists the Appendix next to that group, at the same level."}),n(a,{children:["A Chapter of an Appendix has the layout of a ",e(t,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"}),": an ",e(t,{children:"[Editor](/inexplicable-phenomena/public-reference-manual/#on-editors)"})," with the files of the Chapter beside the text, whatever layout the rest of its Book has. The code of a Reference Manual therefore works for every Appendix, and code that only one Book uses is in the Appendix of that Book and not in a manual. An Appendix is closed: no code outside its Book uses or subclasses the code in it. Code that another Book could reuse belongs in a Reference Manual."]}),e(r,{}),e(i,{identifier:"table",type:".tsx",children:`import { Content, Paragraph, Section } from '@dna-platform/public';
 import { Fold } from './1.4-on-parts~code.tsx';
 import { Appendix } from './2.4.1-on-appendices~code.tsx';
 
@@ -5452,7 +5556,7 @@ export const appendixOf = (book: $Book): $Chapter[] =>
     (book.table?.text.find($Section) ?? []).flatMap(section => section.annotations.expressed($Appendix)?.chapters ?? []);
 
 export const Appendix = $($Appendix);
-`})]}),"chapter$i"),he=o(()=>n(l,{children:[e(d,{children:"On Manuals"}),n(s,{children:["[On Content Catalogues](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)",e(c,{children:"Which Show Where You Are"})]}),e(h,{identifier:"part",type:".tsx"}),n(t,{children:["A Content Catalogue is a cross between a file tree and a ",e(a,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"}),". Each ",e(a,{children:"[Part](/inexplicable-phenomena/public-reference-manual/#on-parts)"})," of it is written in the Table of Contents as a section headed by a Fold, as above, and each ",e(a,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," as an entry under it."]}),e(t,{children:"Everything in it is collapsed but the Part the reader is in. A press on a Part, or on anything in it, opens that level and closes the other Parts. An arrow opens and closes its own level and nothing else, so a reader can move around freely. A Chapter with several files shows them while it is open."}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"part",type:".tsx",children:`import { Content, Paragraph, Section } from '@dna-platform/public';
+`})]}),"chapter$j"),he=o(()=>n(l,{children:[e(c,{children:"On Manuals"}),n(s,{children:["[On Content Catalogues](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)",e(d,{children:"The Table of Contents as a Tree"})]}),e(h,{identifier:"part",type:".tsx"}),n(a,{children:["A Content Catalogue renders a ",e(t,{children:"[Table of Contents](/inexplicable-phenomena/public-reference-manual/#on-contents)"})," as a file tree. In the Table of Contents, each ",e(t,{children:"[Part](/inexplicable-phenomena/public-reference-manual/#on-parts)"})," is a section with a Fold as its heading, as shown above, and each ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," is an entry in that section."]}),e(a,{children:"The tree expands only the Part that contains the current Chapter. Clicking a Part, or an item in it, expands that level and collapses the other Parts. An arrow expands or collapses only its own level. The current Chapter lists its files if it has more than one."}),n(a,{children:["In the Navigator, the ",e(t,{children:"[Section Catalogue](/inexplicable-phenomena/public-reference-manual/#on-section-catalogues)"})," of the current chapter and the ",e(t,{children:"[Annotation Catalogue](/inexplicable-phenomena/public-reference-manual/#on-annotation-catalogues)"})," are below the Content Catalogue. The three are the Contents, Sections and Annotations panes, and each pane has a head of the same form."]}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"part",type:".tsx",children:`import { Content, Paragraph, Section } from '@dna-platform/public';
 import { Fold } from './1.4-on-parts~code.tsx';
 
 export const part = (
@@ -5475,7 +5579,8 @@ import { Label as label } from './1.5-on-running-heads~code.tsx';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
 import { $Editor } from './2.4.3-on-editors~code.tsx';
 import { $Option, Tab as tab } from './2.4.6-on-switches~code.tsx';
-import { AnnotationCatalogue as annotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
+import { $AnnotationCatalogue, AnnotationCatalogue as annotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
+import { $SectionCatalogue, SectionCatalogue as sectionCatalogue } from './2.4.9-on-section-catalogues~code.tsx';
 import { SwapInteractive as swapInteractive } from './3.4-on-interactives~code.tsx';
 
 export class $Navigation extends $Atom {
@@ -5716,12 +5821,12 @@ export class $PartNavigation extends $Paragraph {
 export class $ContentCatalogue extends $Format {
     specification = new ContentCatalogueSpecification();
     override style = selection.div\`
-        & > .pd-parts, & > .pd-annotation-catalogue, & > .pd-divider, .pd-files, a.pd-canonical-interactive, .pd-toggle { display: none; }
+        & > .pd-parts, & > .pd-annotation-catalogue, & > .pd-divider, .pd-section-catalogue, .pd-files, a.pd-canonical-interactive, .pd-toggle { display: none; }
         .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) { display: grid; grid-template-rows: auto fit-content(60%) 9px minmax(0, 1fr); grid-template-areas: 'head' 'tree' 'divider' 'annotations'; height: 100%; }
         .pd-book.pa-editing &[data-split]:has(> .pd-annotation-catalogue:not(:empty)) { grid-template-rows: auto minmax(0, 1fr) 9px minmax(0, calc((1 - var(--split)) * 100% - 9px)); }
         .pd-book.pa-editing &[data-swapped]:has(> .pd-annotation-catalogue:not(:empty)) { grid-template-rows: minmax(0, calc(var(--split, .5) * 100%)) 9px auto minmax(0, 1fr); grid-template-areas: 'annotations' 'divider' 'head' 'tree'; }
         .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) > .pd-parts { grid-area: head; }
-        .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) > :not(.pd-parts, .pd-divider, .pd-annotation-catalogue) { grid-area: tree; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+        .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) > .pd-places { grid-area: tree; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
         .pd-book.pa-editing & > .pd-annotation-catalogue:not(:empty) { display: block; grid-area: annotations; min-height: 0; margin: 0; padding: 0 0 10px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, \${({ theme }) => theme.ink} 18%, \${({ theme }) => theme.paper}) transparent; overscroll-behavior: contain; }
         .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) > .pd-divider { display: block; grid-area: divider; position: relative; cursor: row-resize; touch-action: none; outline: 0; }
         .pd-book.pa-editing & > .pd-divider::before { content: ''; position: absolute; inset-inline: 0; inset-block-start: 4px; block-size: 1px; background: color-mix(in srgb, \${({ theme }) => theme.ink} 9%, \${({ theme }) => theme.paper}); transition: background .15s ease; }
@@ -5751,13 +5856,23 @@ export class $ContentCatalogue extends $Format {
         .pd-book.pa-editing & .pd-catalogue-figure { flex: none; margin-inline-start: .6em; font-size: 12px; color: color-mix(in srgb, \${({ theme }) => theme.ink} 45%, \${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & .pd-catalogue-entry:is(:hover, .pa-here) { color: \${({ theme }) => theme.ink}; }
         .pd-book.pa-editing & .pd-catalogue-entry.pa-here { border-inline-start-color: \${({ theme }) => theme.link}; }
+        .pd-book.pa-editing & .pd-section-catalogue:not(:empty) { display: block; margin: 0; padding: 0 0 14px; border-block-start: 1px solid color-mix(in srgb, \${({ theme }) => theme.ink} 7%, \${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue a { color: inherit; text-decoration: none; }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-turns { color: color-mix(in srgb, \${({ theme }) => theme.ink} 25%, \${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-turns > a { color: color-mix(in srgb, \${({ theme }) => theme.ink} 60%, \${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-turns > a:hover { color: \${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-group { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: \${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a { display: flex; flex: 1; align-items: center; min-width: 0; }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a::before { content: ''; flex: none; box-sizing: border-box; width: 8px; height: 8px; margin-inline: 4px; border: 1px solid color-mix(in srgb, \${({ theme }) => theme.ink} 45%, \${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .pd-book.pa-editing & :is(a.pd-canonical-interactive:has(+ a > .pd-paragraph.pa-open), .pd-catalogue-entry.pa-here > a)::before { border-color: oklch(from \${({ theme }) => theme.dougsTiffanyBlue} .58 max(c, .085) h); background: color-mix(in srgb, \${({ theme }) => theme.dougsTiffanyBlue} 45%, transparent); }
         .pd-book.pa-editing & { font: 400 13px/22px \${({ theme }) => theme.font}; color: color-mix(in srgb, \${({ theme }) => theme.ink} 78%, \${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & > .pd-parts:not(:empty), .pd-book.pa-editing & .pd-catalogue-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: nowrap; align-items: center; min-height: 33px; margin: 0; padding: 0 10px 0 1.5rem; background: \${({ theme }) => theme.tint}; box-shadow: inset 0 -1px 0 color-mix(in srgb, \${({ theme }) => theme.ink} 7%, \${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-paper & > .pd-parts:not(:empty), .pd-book.pa-editing.pa-paper & .pd-catalogue-head { background: \${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, \${({ theme }) => theme.ink} 8%, \${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-band & > .pd-parts:not(:empty), .pd-book.pa-editing.pa-band & .pd-catalogue-head { box-shadow: none; }
         .pd-book.pa-editing.pa-rule & > .pd-parts:not(:empty), .pd-book.pa-editing.pa-rule & .pd-catalogue-head { background: \${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, \${({ theme }) => theme.dougsTiffanyBlue} 70%, \${({ theme }) => theme.paper}); }
         .pd-book.pa-editing.pa-wash & > .pd-parts:not(:empty), .pd-book.pa-editing.pa-wash & .pd-catalogue-head { background: \${({ theme }) => theme.paper}; box-shadow: inset 0 -1px 0 color-mix(in srgb, \${({ theme }) => theme.ink} 6%, \${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & > :not(.pd-parts, .pd-divider) { padding: 10px 12px 14px 1.5rem; }
+        .pd-book.pa-editing & > .pd-places > :not(.pd-section-catalogue) { padding: 10px 12px 14px 1.5rem; }
         .pd-book.pa-editing & > .pd-parts > .pd-navigator-interactives { order: 1; flex: none; margin-inline: auto .3em; }
         .pd-book.pa-editing & > .pd-parts > .pd-navigator-interactives > * { opacity: 1; visibility: visible; }
         .pd-book.pa-editing & > .pd-parts:has(> .pd-navigator-interactives) .pd-turns { margin-inline-start: 0; }
@@ -5819,16 +5934,20 @@ export class $ContentCatalogue extends $Format {
     protected get layer(): ElementType {
         if (this._layer !== undefined) return this._layer;
         const Style = this.style as ElementType;
-        const [head, catalogue] = [...this.text];
+        const [head, sections, annotations] = [...this.text];
         const Head = $(head);
-        const Catalogue = $(catalogue);
+        const Sections = $(sections);
+        const Annotations = $(annotations);
         return this._layer = ({ className, children }: { className?: string; children?: ReactNode }) => (
             <Style
                 className={className}
                 ref={(element: HTMLElement | null) => this.hold(element)}
             >
                 <Head />
-                {children}
+                <div className="pd-places">
+                    {children}
+                    <Sections />
+                </div>
                 <span
                     className="pd-divider"
                     role="separator"
@@ -5840,7 +5959,7 @@ export class $ContentCatalogue extends $Format {
                     onPointerUp={event => this.drop(event)}
                     onKeyDown={event => this.nudge(event)}
                 />
-                <Catalogue />
+                <Annotations />
             </Style>
         );
     }
@@ -5869,6 +5988,15 @@ export class $ContentCatalogue extends $Format {
 
     fold(group: string, closed?: boolean): void {
         navigation.fold(group, closed);
+    }
+
+    locate(): void {
+        this.text.find($SectionCatalogue)[0]?.locate();
+        this.text.find($AnnotationCatalogue)[0]?.locate();
+    }
+
+    release(): void {
+        this.text.find($AnnotationCatalogue)[0]?.release();
     }
 
     grab(event: PointerEvent<HTMLElement>): void {
@@ -5925,9 +6053,11 @@ export class $ContentCatalogue extends $Format {
     protected override $Define(): void {
         super.$Define();
         const PartNavigation = $(partNavigation);
+        const SectionCatalogue = $(sectionCatalogue);
         const AnnotationCatalogue = $(annotationCatalogue);
         this.text.add(this,
             <PartNavigation />,
+            <SectionCatalogue />,
             <AnnotationCatalogue />
         );
     }
@@ -6221,6 +6351,10 @@ try {
     const enteringAnother = await openParts();
     check('entering a new part shuts every other part, leaving open only the one being read', enteringAnother.includes('On Books') && !enteringAnother.includes('On Chapters') && !enteringAnother.includes('On Libraries'), { enteringAnother });
 
+    await arrive(page, \`\${library}public-reference-manual/#on-editors\`);
+    const filled = await page.evaluate(() => [...document.querySelectorAll('nav .pa-table-of-contents a.pd-canonical-interactive')].filter(one => one.getClientRects().length > 0 && getComputedStyle(one, '::before').backgroundColor !== 'rgba(0, 0, 0, 0)').map(one => one.parentElement.textContent.replace('☐', '').trim()));
+    check('the open chapter\\'s square alone is filled, even in a part within a part', filled.join() === 'On Editors', { filled });
+
     await arrive(page, \`\${library}public-reference-manual/#on-tests\`);
     const files = () => page.evaluate(() => [...document.querySelectorAll('nav .pa-table-of-contents .pd-leaf')].filter(one => one.getClientRects().length > 0).map(one => one.textContent));
     const press = () => page.evaluate(() => [...document.querySelectorAll('nav .pa-table-of-contents .pd-folder')].find(one => one.textContent.includes('On Tests'))?.querySelector('.pd-toggle')?.click());
@@ -6237,7 +6371,7 @@ try {
     report();
     await browser.close();
 }
-`})]}),"chapter$h"),ue=o(()=>n(l,{children:[e(d,{children:"On Manuals"}),n(s,{children:["[On Editors](/inexplicable-phenomena/public-reference-manual/#on-editors)",e(c,{children:"Which Put the Code Beside the Words"})]}),e(h,{identifier:"book",type:".tsx"}),n(t,{children:["A ",e(a,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"})," is read in an Editor, with the ",e(a,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"})," on the left, the words in the middle and the files on the right. A Book is read in the Editor when it carries Editor Mode, as above, which a Reference Manual does."]}),n(t,{children:["A Chapter of any Book's ",e(a,{children:"[Appendix](/inexplicable-phenomena/public-reference-manual/#on-appendices)"})," is read in the Editor as well. In a narrower window the Illustrator is beneath the chapter, under the words, and on a phone the Navigator is put away and room is left at the right of the words for the margin's Interactives."]}),n(t,{children:["A Book opens from its ",e(a,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"})," in one transition. The Cover fades where it stands, and only when it has gone do the Running Head, the Navigator, the words and the Illustrator arrive, together and in one fade. The two are never on the screen at once."]}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"book",type:".tsx",children:`import { $ } from '@dna-platform/chemistry';
+`})]}),"chapter$i"),ue=o(()=>n(l,{children:[e(c,{children:"On Manuals"}),n(s,{children:["[On Editors](/inexplicable-phenomena/public-reference-manual/#on-editors)",e(d,{children:"A Layout with the Code Beside the Text"})]}),e(h,{identifier:"book",type:".tsx"}),n(a,{children:["A ",e(t,{children:"[Reference Manual](/inexplicable-phenomena/public-reference-manual/#on-manuals)"})," has the Editor layout: the ",e(t,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"})," on the left, the text in the middle and the files on the right. A Book has the Editor layout when it has Editor Mode, as shown above. A Reference Manual has Editor Mode."]}),n(a,{children:["A Chapter of any Book's ",e(t,{children:"[Appendix](/inexplicable-phenomena/public-reference-manual/#on-appendices)"})," also has the Editor layout. In a narrower window the Illustrator is below the text of the chapter. On a phone the Navigator is hidden, and space remains to the right of the text for the Interactives of the margin."]}),n(a,{children:["A Book opens from its ",e(t,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"})," in one transition. The Cover fades out in place. After it has gone, the Running Head, the Navigator, the text and the Illustrator fade in together. The Cover and the Chapter are never on the screen at the same time."]}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"book",type:".tsx",children:`import { $ } from '@dna-platform/chemistry';
 import { $Book } from './2-on-books~code.tsx';
 import { EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 
@@ -6350,10 +6484,19 @@ export class $Editor extends $Format {
             & > .pd-book.pa-editing .pd-drawing { container-type: inline-size; }
             & > .pd-book.pa-editing .pd-drawing :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); }
             & > .pd-book.pa-editing > .pd-running-head { min-block-size: calc(\${({ theme }) => theme.space} + \${({ theme }) => theme.band}); padding-block-start: \${({ theme }) => theme.space}; }
+            & .pd-running-head .pd-book-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            & .pd-running-head .pd-turns { flex: none; padding-inline-start: 1em; white-space: nowrap; }
             & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { display: none; }
             & > .pd-book.pa-editing.pa-words-away > :not(.pd-illustrator):not(.pd-container:has(.pa-table-of-contents)) { display: revert; }
             & > .pd-book.pa-editing > .pd-illustrator { position: static; height: auto; padding: 0 0 \${({ theme }) => theme.space}; }
             & > .pd-book.pa-editing > .pd-illustrator .pd-pane { max-height: 70vh; }
+            & > .pd-book.pa-editing > .pd-illustrator .pd-slide { display: none; }
+        }
+        @media (max-width: \${({ theme }) => theme.narrowWidth}) and (hover: none) {
+            & > .pd-book.pa-editing > * { padding-inline: 20px; }
+            & > .pd-book.pa-editing .pa-page .pd-interactives, & > .pd-book.pa-editing > .pd-illustrator .pd-illustrator-interactives { display: none; }
+            & > .pd-book.pa-editing .pa-page .pa-margin::before, & > .pd-book.pa-editing .pa-page .pa-margin::after { content: none; }
+            & > .pd-book.pa-editing .pd-drawing { margin-inline: 0; }
         }
     \`;
     get editing(): boolean {
@@ -6511,7 +6654,7 @@ for (const [width, height] of [[1536, 770], [1024, 768], [390, 844]]) {
     }
 }
 report();
-`})]}),"chapter$g"),ge=o(()=>n(l,{children:[e(d,{children:"On Manuals"}),n(s,{children:["[On Listings](/inexplicable-phenomena/public-reference-manual/#on-listings)",e(c,{children:"Which Show a Chapter's Files"})]}),e(h,{identifier:"chapter",type:".tsx"}),n(t,{children:["A Listing shows the files beside a ",e(a,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),", each appended to the Chapter, as above. Its bar names the files and has the ",e(a,{children:"[Switches](/inexplicable-phenomena/public-reference-manual/#on-switches)"})," that change how the code reads. A file that a code block already shows in the words is not listed again."]}),e(r,{identifier:"code"}),e(i,{identifier:"chapter",type:".tsx",children:`import { Append, Title } from '@dna-platform/public';
+`})]}),"chapter$h"),ge=o(()=>n(l,{children:[e(c,{children:"On Manuals"}),n(s,{children:["[On Listings](/inexplicable-phenomena/public-reference-manual/#on-listings)",e(d,{children:"The Files of a Chapter"})]}),e(h,{identifier:"chapter",type:".tsx"}),n(a,{children:["A Listing shows the files beside a ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),", each appended to the Chapter as shown above. The bar of a Listing has a tab for each file and the ",e(t,{children:"[Switches](/inexplicable-phenomena/public-reference-manual/#on-switches)"})," that change how the code is displayed. A file that a code block already shows in the text is not listed again."]}),e(r,{identifier:"code"}),e(i,{identifier:"chapter",type:".tsx",children:`import { Append, Title } from '@dna-platform/public';
 import { Chapter } from './1-on-chapters~code.tsx';
 import { Listing } from './2.4.4-on-listings~code.tsx';
 
@@ -7023,15 +7166,15 @@ const fileTab = FileTab;
 const illustratorBar = IllustratorBar;
 const tabCount = TabCount;
 const popOut = PopOut;
-`})]}),"chapter$f"),me=o(()=>n(l,{children:[e(d,{children:"On Manuals"}),n(s,{children:["[On Specifications](/inexplicable-phenomena/public-reference-manual/#on-specifications)",e(c,{children:"Which Are Examples"})]}),e(g,{}),n(t,{children:["A Specification is an example of the head that a ",e(a,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," of some type carries, with a line on the right of each field describing it."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: On Specifications                     // # begins a title or a subtitle
+`})]}),"chapter$g"),me=o(()=>n(l,{children:[e(c,{children:"On Manuals"}),n(s,{children:["[On Specifications](/inexplicable-phenomena/public-reference-manual/#on-specifications)",e(d,{children:"An Example of the Head of a Chapter"})]}),e(g,{}),n(a,{children:["A Specification is an example of the head of a ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," of one type, with a description to the right of each field."]}),e(r,{identifier:"code"}),e(i,{identifier:"specification",type:".md",children:`# Title: On Specifications                     // # begins a title or a subtitle
 - Field: the chapter's value for it            // - begins every other field
 - Optional?: a value the chapter may omit      // ? marks the field optional
-- Link: [the words shown](the address)         // a link, as it is written
+- Link: [the words shown](the address)         // a link in its source form
 
 ---                                            // the rule ends the head
 
-An annotation is two slashes and its words,    // as this one is
-to the right of its line.
+An annotation is two slashes and some text,    // like this one
+to the right of a line.
 `}),e(i,{identifier:"code",type:".tsx",children:`import hljs, { Mode } from 'highlight.js';
 import { $ } from '@dna-platform/chemistry';
 import { $Code, Highlighter, highlighting } from '@dna-platform/public';
@@ -7085,7 +7228,7 @@ export class $Specification extends $Code {
 }
 
 export const Specification = $($Specification);
-`})]}),"chapter$e"),fe=o(()=>n(l,{children:[e(d,{children:"On Manuals"}),n(s,{children:["[On Switches](/inexplicable-phenomena/public-reference-manual/#on-switches)",e(c,{children:"Which a Reader Presses"})]}),e(h,{identifier:"switch",type:".tsx"}),n(t,{children:["A Switch is ",e(u,{children:"[a word a reader presses](/inexplicable-phenomena/public-reference-manual/#a-word-a-reader-presses)"}),". It sets an ",e(a,{children:"[Annotation](/inexplicable-phenomena/public-reference-manual/#on-public)"})," on its Book, and a second press removes it. The one above, from the bar of a ",e(a,{children:"[Listing](/inexplicable-phenomena/public-reference-manual/#on-listings)"}),", wraps long lines of code."]}),n(t,{children:["A Tab is ",e(u,{children:"[a Switch in a family](/inexplicable-phenomena/public-reference-manual/#a-switch-in-a-family)"}),", so pressing one takes back the others."]}),e(r,{identifier:"code"}),e(i,{identifier:"switch",type:".tsx",children:`import { WrappedCode as wrappedCode } from './2.4.4-on-listings~code.tsx';
+`})]}),"chapter$f"),fe=o(()=>n(l,{children:[e(c,{children:"On Manuals"}),n(s,{children:["[On Switches](/inexplicable-phenomena/public-reference-manual/#on-switches)",e(d,{children:"Buttons That Set an Annotation on a Book"})]}),e(h,{identifier:"switch",type:".tsx"}),n(a,{children:["A Switch is ",e(u,{children:"[a word shown as a button](/inexplicable-phenomena/public-reference-manual/#a-word-shown-as-a-button)"}),". It is on while its ",e(t,{children:"[Annotation](/inexplicable-phenomena/public-reference-manual/#on-public)"})," is on its Book. Clicking a Switch sets the Annotation on the Book, and clicking it again removes the Annotation. The Switch shown above, from the bar of a ",e(t,{children:"[Listing](/inexplicable-phenomena/public-reference-manual/#on-listings)"}),", sets the Annotation that wraps long lines of code."]}),n(a,{children:["A Tab is ",e(u,{children:"[a Switch in a family](/inexplicable-phenomena/public-reference-manual/#a-switch-in-a-family)"}),": clicking it sets its own Annotation and removes the others of its family."]}),e(r,{identifier:"code"}),e(i,{identifier:"switch",type:".tsx",children:`import { WrappedCode as wrappedCode } from './2.4.4-on-listings~code.tsx';
 import { Switch } from './2.4.6-on-switches~code.tsx';
 
 export const wrap = (
@@ -7175,7 +7318,7 @@ export class $Tab extends $Switch {
 
 export const Switch = $($Switch);
 export const Tab = $($Tab);
-`})]}),"chapter$d"),be=o(()=>n(l,{children:[e(d,{children:"On Manuals"}),n(s,{children:["[On Annotation Catalogues](/inexplicable-phenomena/public-reference-manual/#on-annotation-catalogues)",e(c,{children:"Everything a Reader Left"})]}),n(t,{children:["An Annotation Catalogue stands beneath the ",e(a,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"})," in a book's Navigator and is shown as it is: a head of the same make, and rows of one line each, each marked where the tree has its squares with the shape of the ",e(a,{children:"[Interactive](/inexplicable-phenomena/public-reference-manual/#on-interactives)"})," that made it, and each under its chapter or its section the way a chapter stands under its part, folding as the tree's parts fold. The two share the Navigator: a divider between them drags to give either more of it, and a triangle in each head swaps them, each taking the size of the place it moves to, so the annotations can be given the larger. It lists what a reader has left in the book, the bookmark first, then every highlight and note in the order of the book. A press on a row goes to it and unfolds what hides it, and ◁ and ▷ go round them all, the last leading back to the first. Pointing at a mark turns it into an × in a square, in Visual Studio Code Red Light, and a press there deletes it, a note as well as an ",e(a,{children:"[Interaction](/inexplicable-phenomena/public-reference-manual/#on-interactions)"}),"."]}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"code",type:".tsx",children:`import { Fragment, ReactNode } from 'react';
+`})]}),"chapter$e"),be=o(()=>n(l,{children:[e(c,{children:"On Manuals"}),n(s,{children:["[On Annotation Catalogues](/inexplicable-phenomena/public-reference-manual/#on-annotation-catalogues)",e(d,{children:"A List of the Annotations in a Book"})]}),n(a,{children:["An Annotation Catalogue is the Annotations pane in the Navigator of a book, below the ",e(t,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"}),". It has a head of the same form as the Content Catalogue and rows of one line each. Each row starts with the shape of the ",e(t,{children:"[Interactive](/inexplicable-phenomena/public-reference-manual/#on-interactives)"})," that created its annotation, in the position where the tree has its squares. Each row is under its chapter or its section, in the same way that a chapter is under its part in the tree, and these groups collapse as the parts of the tree do. The Content Catalogue and the Annotation Catalogue share the height of the Navigator. Dragging the divider between them resizes both, and a triangle in each head swaps the two, each taking the size of the position that it moves to, so the annotations can have the larger space. The catalogue lists the annotations in the book: the bookmarks first, then every highlight and note, each group in the order of the book. Clicking a row scrolls to its annotation and expands any fold that hides it. The ◁ and ▷ buttons step through all the rows and wrap around from the last row to the first. Pointing at the shape of a row changes it to an × in a square, in Visual Studio Code Red Light, and clicking the × deletes the annotation of that row, whether it is a note or an ",e(t,{children:"[Interaction](/inexplicable-phenomena/public-reference-manual/#on-interactions)"}),"."]}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"code",type:".tsx",children:`import { Fragment, ReactNode } from 'react';
 import { $ } from '@dna-platform/chemistry';
 import { $Chapter, $Heading, $Paragraph, $Section, $Writing, html } from '@dna-platform/public';
 import { $Margin, notes } from './1.7-on-margins~code.tsx';
@@ -7446,7 +7589,7 @@ const next = async () => {
     await page.evaluate(() => [...document.querySelectorAll('.pd-catalogue-head .pd-turns > .pd-interactive')][1].click());
     await settle(1400);
 };
-const here = () => page.evaluate(() => document.querySelector('.pd-catalogue-entry.pa-here')?.className.replace('pd-catalogue-entry pd-catalogue-', '').split(' ')[0] ?? null);
+const here = () => page.evaluate(() => document.querySelector('.pd-annotation-catalogue .pd-catalogue-entry.pa-here')?.className.replace('pd-catalogue-entry pd-catalogue-', '').split(' ')[0] ?? null);
 
 try {
     const ids = await page.evaluate(() => {
@@ -7507,7 +7650,7 @@ try {
     check('at the top of the page nothing is marked and the turns are never greyed', await here() === null && facts.turns.every(one => one === false), facts.turns);
     await photograph(page, 'catalogue', { width: 300 });
 
-    await page.evaluate(() => document.querySelector('.pd-catalogue-entry .pd-interactive:nth-child(2)').click());
+    await page.evaluate(() => document.querySelector('.pd-annotation-catalogue .pd-catalogue-entry .pd-interactive:nth-child(2)').click());
     await settle(1400);
     const bookmarked = await page.evaluate(id => Math.round(document.getElementById(id).getBoundingClientRect().top), ids.figure);
     check('a visited bookmark lands at the top of the window, its row marked', bookmarked >= -2 && bookmarked <= 60 && await here() === 'bookmark', { top: bookmarked });
@@ -7569,23 +7712,37 @@ try {
         return { symbol, cross, tip: one.querySelector('.pd-tip').textContent };
     });
     check('pointing at a note\\'s mark turns it into an × in a square, in Visual Studio Code Red Light', deleting.symbol === '0' && deleting.cross === '1' && deleting.tip === 'Delete this note', deleting);
-    const before = await page.evaluate(() => document.querySelectorAll('.pd-catalogue-entry').length);
+    const before = await page.evaluate(() => document.querySelectorAll('.pd-annotation-catalogue .pd-catalogue-entry').length);
     await page.mouse.down();
     await page.mouse.up();
     await settle(600);
-    const after = await page.evaluate(() => document.querySelectorAll('.pd-catalogue-entry').length);
+    const after = await page.evaluate(() => document.querySelectorAll('.pd-annotation-catalogue .pd-catalogue-entry').length);
     check('a press there deletes the note', after === before - 1, { before, after });
     await seed(page, { notes: 0, shown: false });
     await page.evaluate(() => document.querySelector('.pa-page.pa-open .pd-wireframe .pd-bookmark-interactive').click());
     await settle(600);
     const named = await page.evaluate(() => document.querySelector('.pd-catalogue-bookmark > .pd-interactive:nth-child(2)')?.firstChild?.textContent);
     check('a bookmark on the regions figure is listed by the name of the figure', named === 'The Three Regions', named);
+    await page.evaluate(id => document.getElementById(id).querySelector('.pd-bookmark-interactive').click(), ids.figure);
+    await settle(600);
+    const both = await page.evaluate(() => ({
+        rows: [...document.querySelectorAll('.pd-annotation-catalogue .pd-catalogue-entry')].map(row => row.className.replace(/pd-catalogue-(entry )?/gu, '').split(' ')[0]),
+        pressed: document.querySelectorAll('.pa-page.pa-open .pd-bookmark-interactive[aria-pressed="true"]').length,
+    }));
+    check('a second bookmark leaves the first, and both are listed first, in the order of the book', both.pressed === 2 && both.rows.slice(0, 2).join(' ') === 'bookmark bookmark' && both.rows.filter(one => one === 'bookmark').length === 2, both);
+    await page.evaluate(() => document.querySelector('.pd-catalogue-bookmark > .pd-interactive:first-child').click());
+    await settle(600);
+    const left = await page.evaluate(() => ({
+        rows: [...document.querySelectorAll('.pd-catalogue-bookmark > .pd-interactive:nth-child(2)')].map(one => one.firstChild?.textContent),
+        pressed: document.querySelectorAll('.pa-page.pa-open .pd-bookmark-interactive[aria-pressed="true"]').length,
+    }));
+    check('deleting one bookmark in the catalogue leaves the other', left.pressed === 1 && left.rows.length === 1 && left.rows[0] !== 'The Three Regions', left);
 } finally {
     await seed(page, { notes: 0, shown: false }).catch(() => undefined);
     report();
     await browser.close();
 }
-`})]}),"chapter$c"),we=o(()=>n(l,{children:[e(d,{children:"On Manuals"}),n(s,{children:["[On Tests](/inexplicable-phenomena/public-reference-manual/#on-tests)",e(c,{children:"Which Keep the Code Honest"})]}),n(t,{children:["A test is a file beside the chapter whose code it tests, one file to a chapter, shown as the chapter's second tab after its code. Its name ends in tests, and the binder runs it, serving the library to it, whenever its book has changed since its tests last passed. So the code of this manual is tested beside the chapters that document it, and the ",e(a,{children:"[Appendix](/inexplicable-phenomena/public-reference-manual/#on-appendices)"})," of a book has only the tests of that book's own chapters."]}),e(t,{children:"Unit tests run the code itself, a class or a function made in memory with no browser, and are used wherever the logic can be tested that way; they are named unit tests and run first, in well under a second. Browser tests read the library as a reader does and check only what a browser alone can show. Each test checks one behaviour and is named as the sentence it checks; it arranges what it needs, acts once and asserts what it saw, and it is proved by breaking what it checks, once, and watching it fail."}),e(t,{children:"The reader opens the library in a browser, at the workbench or wherever the binder serves it, and records what a browser test promises, each sentence beside what was measured. The runner runs every test in the library, or those whose names it is given, unit tests first; the photographs are left in the computer's temporary folder."}),e(t,{children:"View is the test that outlives the code. It navigates as a reader does, by the words on the page and the accessible names of the controls, and nowhere does it name a class, an element or a file. It takes twenty seven views of the library, at rest and as it is used, on a laptop, a tablet and a phone, and compares each with the one that was approved. Where the words are the same the picture has to be the same, so every name in the code can change and every structure with it, and a reader would never know. Words that move by one pixel are caught, and what a browser paints a little differently each time is not. Where the words themselves have changed, the look is compared instead: its type, its colors, its lines and its columns. A view is approved by running the test with the word approve and the view's name, and only once the new look has been looked at. These are the approved ones, each at a quarter of its size."}),e(M,{identifier:"approved",type:".png"}),e(r,{}),e(i,{identifier:"reader",type:".mjs",children:`import { createRequire } from 'node:module';
+`})]}),"chapter$d"),we=o(()=>n(l,{children:[e(c,{children:"On Manuals"}),n(s,{children:["[On Tests](/inexplicable-phenomena/public-reference-manual/#on-tests)",e(d,{children:"Tests Beside the Code They Test"})]}),n(a,{children:["A test is a file beside the chapter whose code it tests. A chapter has one test file, shown as its second tab, after its code. The name of a test file ends in tests. The binder runs a test file, and serves the library to it, whenever its book has changed since its tests last passed. The code of this manual is therefore tested beside the chapters that document it, and the ",e(t,{children:"[Appendix](/inexplicable-phenomena/public-reference-manual/#on-appendices)"})," of a book contains only the tests of the chapters of that book."]}),e(a,{children:"Unit tests run the code directly: they create a class or call a function in memory, without a browser. They are used wherever the logic can be tested that way, they are named unit tests, and they run first, in well under a second. Browser tests open the library in a browser and check only behavior that needs a browser. Each test checks one behavior, and its name is a sentence that states that behavior. A test arranges what it needs, acts once and asserts the result. A test is proved once by breaking the behavior that it checks and confirming that the test fails."}),e(a,{children:"The reader utility opens the library in a browser, at the workbench or at the address where the binder serves it, and records the result of each browser test: the sentence of the test and the measured value. The runner utility runs every test in the library, or only the tests whose names are passed to it, with the unit tests first. The photographs are saved in the temporary folder of the computer."}),e(a,{children:"The View test does not depend on the structure of the code. It navigates by the text on the page and the accessible names of the interactives, and it refers to no class, element or file. It photographs twenty six views of the library, at rest and in use, on a laptop, a tablet and a phone, and compares each photograph with the approved photograph of that view. Where the text is the same, the photographs must match, so a refactor can change any name or structure in the code without changing the rendered page. The comparison detects text that moves by one pixel and ignores differences in how a browser renders the same content from one run to the next. Where the text has changed, the test compares the look instead: the typefaces, the colors, the lines and the columns. To approve a view, run the test with the word approve and the name of the view, after looking at the new photograph. The approved views are below, each at a quarter of its size."}),e(I,{identifier:"approved",type:".png"}),e(r,{}),e(i,{identifier:"reader",type:".mjs",children:`import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7767,10 +7924,10 @@ const noise = 4;
 const tile = 48;
 const laptop = { width: 1536, height: 864 };
 const tablet = { width: 820, height: 1180 };
-const phone = { width: 390, height: 844 };
+const phone = { width: 390, height: 844, isMobile: true, hasTouch: true };
 const books = 'public-design/#books';
 const regions = 'THE THREE REGIONS';
-const first = 'Books is a special chapter';
+const first = 'Every other chapter of this book designs one type of book';
 
 export const views = {
     'the library, its cover': [laptop, 'public-library/', async () => undefined],
@@ -7827,11 +7984,6 @@ export const views = {
     'on a tablet, a chapter of words': [tablet, 'public-identity/#my-sense-of-aesthetics', async () => undefined],
     'on a phone, the cover': [phone, 'public-library/', async () => undefined],
     'on a phone, a chapter of figures': [phone, books, async () => undefined],
-    'on a phone, a figure folded': [phone, books, async see => {
-        await see.over(regions);
-        await see.press('Fold');
-        await see.away();
-    }],
     'on a phone, the contents': [phone, 'public-reference-manual/#table-of-contents', async () => undefined],
     'on a phone, a chapter of words': [phone, 'public-identity/#my-sense-of-aesthetics', async () => undefined],
 };
@@ -8117,8 +8269,10 @@ export const keep = async seen => {
 };
 `}),e(i,{identifier:"approved",type:".json",children:`{
  "lines": [
+  "0 for 239",
   "1 color(srgb 0.605789 0.614333 0.613295)",
   "1 color(srgb 0.763473 0.7686 0.767977)",
+  "1 color(srgb 0.94481 0.946007 0.945861)",
   "1 oklch(0.325257 0.0182191 none / 0.12)",
   "1 oklch(0.325257 0.0182191 none / 0.4)",
   "1 oklch(0.472 0.042 183.1)",
@@ -8190,7 +8344,6 @@ export const keep = async seen => {
   "12 20.4 normal 400 monospace rgb(255, 212, 138)",
   "12 20.4 normal 400 monospace rgb(95, 138, 134)",
   "12 22 normal 400 Georgia color(srgb 0.448105 0.460066 0.458613)",
-  "12 for 344",
   "13 13 normal 400 Georgia oklch(0.520041 0.0139796 none)",
   "13 13 normal 400 Georgia oklch(0.71959 0.0168807 222.6)",
   "13 13 normal 500 JetBrains Mono rgb(154, 164, 179)",
@@ -8220,34 +8373,34 @@ export const keep = async seen => {
   "2 rgb(216, 196, 142)",
   "2 rgb(31, 78, 121)",
   "2 rgb(93, 74, 22)",
+  "20 for 350",
   "20.84 31.26 italic 400 Georgia oklch(0.345296 0.00597926 188.112)",
   "22.5 33.75 normal 400 Georgia oklch(0.345296 0.00597926 188.112)",
   "232 for 552",
   "24 for 203",
   "25.23 37.85 normal 400 Georgia oklch(0.345296 0.00597926 188.112)",
   "250 for 516",
-  "26 for 304",
   "271 for 473",
   "28 for 252",
   "28 for 334",
   "296 for 252",
   "296 for 656",
-  "30 for 308",
   "314 for 620",
-  "316 for 277",
-  "316 for 279",
+  "316 for 236",
   "316 for 301",
-  "316 for 303",
-  "316 for 310",
-  "316 for 338",
-  "316 for 351",
-  "316 for 392",
-  "316 for 532",
+  "316 for 305",
+  "316 for 322",
+  "316 for 328",
+  "316 for 337",
+  "316 for 365",
+  "316 for 414",
+  "316 for 541",
   "316 for 616",
-  "348 for 552",
-  "358 for 532",
+  "352 for 545",
+  "353 for 541",
   "368 for 511",
   "375 for 205",
+  "38 for 314",
   "38.18 42 normal 400 Georgia oklch(0.345296 0.00597926 188.112)",
   "448 for 252",
   "448 for 640",
@@ -8258,28 +8411,11 @@ export const keep = async seen => {
   "52.65 57.92 normal 400 Georgia oklch(0.345296 0.00597926 188.112)",
   "572 for 393",
   "593 for 349",
+  "6.99 8.39 normal 700 Figure Mono rgb(214, 225, 227)",
   "61 for 284",
   "68 for 294",
-  "7.13 8.56 italic 400 Figure Mono rgb(214, 225, 227)",
-  "7.13 8.56 normal 400 Figure Mono oklch(0.500715 0.0225992 222.6)",
-  "7.13 8.56 normal 400 Figure Mono oklch(0.610153 0.01974 222.6)",
-  "7.13 8.56 normal 400 Figure Mono oklch(0.750534 0.0648646 190.083)",
-  "7.13 8.56 normal 400 Figure Mono oklch(0.833534 0.0667109 90.05)",
-  "7.13 8.56 normal 400 Figure Mono rgb(214, 225, 227)",
-  "7.13 8.56 normal 700 Figure Mono oklch(0.816868 0.0143392 222.6)",
-  "7.13 8.56 normal 700 Figure Mono rgb(155, 227, 214)",
-  "7.13 8.56 normal 700 Figure Mono rgb(214, 225, 227)",
   "76 for 253",
   "8 for 219",
-  "8.15 9.78 italic 400 Figure Mono rgb(214, 225, 227)",
-  "8.15 9.78 normal 400 Figure Mono oklch(0.500715 0.0225992 222.6)",
-  "8.15 9.78 normal 400 Figure Mono oklch(0.610153 0.01974 222.6)",
-  "8.15 9.78 normal 400 Figure Mono oklch(0.750534 0.0648646 190.083)",
-  "8.15 9.78 normal 400 Figure Mono oklch(0.833534 0.0667109 90.05)",
-  "8.15 9.78 normal 400 Figure Mono rgb(214, 225, 227)",
-  "8.15 9.78 normal 700 Figure Mono oklch(0.816868 0.0143392 222.6)",
-  "8.15 9.78 normal 700 Figure Mono rgb(155, 227, 214)",
-  "8.15 9.78 normal 700 Figure Mono rgb(214, 225, 227)",
   "9.91 12.38 italic 400 Figure Mono rgb(214, 225, 227)",
   "9.91 12.38 normal 400 Figure Mono oklch(0.500715 0.0225992 222.6)",
   "9.91 12.38 normal 400 Figure Mono oklch(0.610153 0.01974 222.6)",
@@ -8309,10 +8445,10 @@ export const keep = async seen => {
    "size": [384, 216],
    "words": "1dtou6yppjgua",
    "look": {
-    "types": [94, 95, 103, 107, 138],
-    "columns": [139, 140],
-    "grounds": [184],
-    "lines": [0]
+    "types": [95, 96, 105, 109, 139],
+    "columns": [140, 141],
+    "grounds": [168],
+    "lines": [1]
    }
   },
   "the library, its first chapter": {
@@ -8320,10 +8456,10 @@ export const keep = async seen => {
    "size": [384, 216],
    "words": "2mo82jasrr4ey",
    "look": {
-    "types": [72, 82, 84, 87, 91, 104],
-    "columns": [106, 114],
-    "grounds": [180, 181, 184],
-    "lines": [1, 101]
+    "types": [74, 83, 85, 88, 92, 106],
+    "columns": [108, 115],
+    "grounds": [164, 165, 168],
+    "lines": [2, 102]
    }
   },
   "a book, its cover": {
@@ -8331,10 +8467,10 @@ export const keep = async seen => {
    "size": [384, 216],
    "words": "93qhudlqem1f",
    "look": {
-    "types": [94, 95, 103, 107, 138],
-    "columns": [139, 140],
-    "grounds": [184],
-    "lines": [0]
+    "types": [95, 96, 105, 109, 139],
+    "columns": [140, 141],
+    "grounds": [168],
+    "lines": [1]
    }
   },
   "a book, its contents": {
@@ -8342,10 +8478,10 @@ export const keep = async seen => {
    "size": [384, 216],
    "words": "46t9fi3rve07",
    "look": {
-    "types": [82, 87, 88, 91, 92, 104],
-    "columns": [132, 133, 134, 136],
-    "grounds": [184],
-    "lines": [1]
+    "types": [83, 88, 89, 92, 93, 106],
+    "columns": [133, 134, 135, 137],
+    "grounds": [168],
+    "lines": [2]
    }
   },
   "a part of the manual": {
@@ -8353,21 +8489,21 @@ export const keep = async seen => {
    "size": [384, 216],
    "words": "2k83nxxdxxugf",
    "look": {
-    "types": [16, 17, 42, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 77, 82, 83, 84, 87, 89, 91, 104],
-    "columns": [12, 106, 113, 114, 126],
-    "grounds": [172, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 100]
+    "types": [18, 19, 44, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 78, 83, 84, 85, 88, 90, 92, 106],
+    "columns": [14, 108, 114, 115, 126],
+    "grounds": [156, 164, 165, 168],
+    "lines": [2, 6, 7, 8, 101]
    }
   },
   "a chapter of the manual": {
    "at": [408, 240],
    "size": [384, 216],
-   "words": "1f2w6r1ghpuoe",
+   "words": "3dl8a4gol8qqs",
    "look": {
-    "types": [16, 41, 42, 49, 59, 67, 68, 69, 70, 72, 76, 77, 80, 81, 82, 83, 84, 87, 89, 91, 104],
-    "columns": [12, 106, 113, 114, 127],
-    "grounds": [172, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 99, 100, 101]
+    "types": [18, 43, 44, 51, 61, 69, 70, 71, 72, 74, 77, 78, 81, 82, 83, 84, 85, 88, 90, 92, 106],
+    "columns": [14, 108, 114, 115, 127],
+    "grounds": [156, 164, 165, 168],
+    "lines": [2, 6, 7, 8, 100, 101, 102]
    }
   },
   "a chapter of the project": {
@@ -8375,10 +8511,10 @@ export const keep = async seen => {
    "size": [384, 216],
    "words": "3aezxwvtln7pb",
    "look": {
-    "types": [16, 17, 72, 82, 84, 87, 89, 91, 104],
-    "columns": [106, 114],
-    "grounds": [180, 181, 184],
-    "lines": [1, 101]
+    "types": [18, 19, 74, 83, 85, 88, 90, 92, 106],
+    "columns": [108, 115],
+    "grounds": [164, 165, 168],
+    "lines": [2, 102]
    }
   },
   "a chapter of words and pictures": {
@@ -8386,153 +8522,153 @@ export const keep = async seen => {
    "size": [384, 216],
    "words": "2stqb35c5nf88",
    "look": {
-    "types": [16, 72, 82, 84, 87, 89, 91, 104],
-    "columns": [106, 114],
-    "grounds": [180, 181, 184],
-    "lines": [1, 101]
+    "types": [18, 74, 83, 85, 88, 90, 92, 106],
+    "columns": [108, 115],
+    "grounds": [164, 165, 168],
+    "lines": [2, 102]
    }
   },
   "a chapter of figures": {
    "at": [12, 468],
    "size": [384, 216],
-   "words": "x0qyg3t916xd",
+   "words": "3hf58134myiwm",
    "look": {
-    "types": [9, 10, 15, 16, 17, 41, 42, 44, 48, 49, 51, 53, 54, 57, 58, 59, 72, 75, 76, 77, 80, 82, 84, 87, 91, 104],
-    "columns": [106, 114, 116, 129, 137, 153],
-    "grounds": [172, 173, 174, 175, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 99, 100, 101]
+    "types": [11, 12, 17, 18, 19, 43, 44, 46, 50, 51, 53, 55, 56, 59, 60, 61, 74, 76, 77, 78, 81, 83, 84, 85, 88, 92, 106],
+    "columns": [0, 108, 115, 116, 129, 138, 146],
+    "grounds": [156, 157, 158, 159, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 100, 101, 102]
    }
   },
   "the title, pointed at": {
    "at": [408, 468],
    "size": [384, 216],
-   "words": "x0qyg3t916xd",
+   "words": "3hf58134myiwm",
    "look": {
-    "types": [9, 10, 15, 16, 17, 41, 42, 44, 48, 49, 51, 53, 54, 57, 58, 59, 72, 75, 76, 77, 80, 82, 84, 87, 91, 104],
-    "columns": [106, 114, 116, 129, 137, 153],
-    "grounds": [172, 173, 174, 175, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 99, 100, 101]
+    "types": [11, 12, 17, 18, 19, 43, 44, 46, 50, 51, 53, 55, 56, 59, 60, 61, 74, 76, 77, 78, 81, 83, 84, 85, 88, 92, 106],
+    "columns": [0, 108, 115, 116, 129, 138, 146],
+    "grounds": [156, 157, 158, 159, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 100, 101, 102]
    }
   },
   "a figure, pointed at": {
    "at": [804, 468],
    "size": [384, 216],
-   "words": "x0qyg3t916xd",
+   "words": "3hf58134myiwm",
    "look": {
-    "types": [9, 10, 15, 16, 17, 41, 42, 44, 48, 49, 51, 53, 54, 57, 58, 59, 72, 75, 76, 77, 80, 82, 84, 87, 91, 104],
-    "columns": [106, 114, 116, 129, 137, 153],
-    "grounds": [172, 173, 174, 175, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 99, 100, 101]
+    "types": [11, 12, 17, 18, 19, 43, 44, 46, 50, 51, 53, 55, 56, 59, 60, 61, 74, 76, 77, 78, 81, 83, 84, 85, 88, 92, 106],
+    "columns": [0, 108, 115, 116, 129, 138, 146],
+    "grounds": [156, 157, 158, 159, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 100, 101, 102]
    }
   },
   "a figure, folded and bookmarked": {
    "at": [1200, 468],
    "size": [384, 216],
-   "words": "3pl857zwp4hdk",
+   "words": "b7f0a3ruaj05",
    "look": {
-    "types": [15, 16, 17, 41, 42, 44, 48, 49, 51, 53, 54, 57, 58, 59, 72, 75, 76, 77, 80, 81, 82, 84, 87, 91, 96, 104],
-    "columns": [106, 114, 128, 129, 153],
-    "grounds": [172, 175, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 99, 100, 101]
+    "types": [17, 18, 19, 43, 44, 46, 50, 51, 53, 55, 56, 59, 60, 61, 74, 76, 77, 78, 81, 82, 83, 84, 85, 88, 92, 97, 106],
+    "columns": [0, 108, 115, 128, 129, 146],
+    "grounds": [156, 159, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 100, 101, 102]
    }
   },
   "a paragraph, pointed at": {
    "at": [12, 696],
    "size": [384, 216],
-   "words": "x0qyg3t916xd",
+   "words": "3hf58134myiwm",
    "look": {
-    "types": [9, 10, 15, 16, 17, 41, 42, 44, 48, 49, 51, 53, 54, 57, 58, 59, 72, 75, 76, 77, 80, 82, 84, 87, 91, 104],
-    "columns": [106, 114, 116, 129, 137, 153],
-    "grounds": [172, 173, 174, 175, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 99, 100, 101]
+    "types": [11, 12, 17, 18, 19, 43, 44, 46, 50, 51, 53, 55, 56, 59, 60, 61, 74, 76, 77, 78, 81, 83, 84, 85, 88, 92, 106],
+    "columns": [0, 108, 115, 116, 129, 138, 146],
+    "grounds": [156, 157, 158, 159, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 100, 101, 102]
    }
   },
   "a paragraph, highlighted": {
    "at": [408, 696],
    "size": [384, 216],
-   "words": "23vg13gbulne0",
+   "words": "tru0xm6v174f",
    "look": {
-    "types": [9, 10, 15, 16, 17, 41, 42, 44, 48, 49, 51, 53, 54, 57, 58, 59, 72, 75, 76, 77, 80, 82, 84, 87, 91, 104],
-    "columns": [106, 114, 116, 129, 137, 153],
-    "grounds": [172, 173, 174, 175, 179, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 99, 100, 101]
+    "types": [11, 12, 17, 18, 19, 43, 44, 46, 50, 51, 53, 55, 56, 59, 60, 61, 74, 76, 77, 78, 81, 83, 84, 85, 88, 92, 106],
+    "columns": [0, 108, 115, 116, 129, 138, 146],
+    "grounds": [156, 157, 158, 159, 163, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 100, 101, 102]
    }
   },
   "a paragraph, with a note open": {
    "at": [804, 696],
    "size": [384, 216],
-   "words": "3lrw805ifch7o",
+   "words": "3ga0bvr15bfkr",
    "look": {
-    "types": [9, 10, 15, 16, 17, 41, 42, 44, 48, 49, 53, 54, 57, 59, 72, 75, 76, 77, 80, 82, 84, 87, 91, 104],
-    "columns": [106, 114, 116, 129, 137, 153],
-    "grounds": [172, 173, 174, 175, 177, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 8, 99, 100, 101]
+    "types": [11, 12, 17, 18, 19, 43, 44, 50, 51, 55, 56, 59, 61, 74, 76, 77, 78, 81, 83, 84, 85, 88, 92, 106],
+    "columns": [0, 108, 115, 116, 129, 138, 146],
+    "grounds": [156, 157, 158, 159, 161, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 10, 100, 101, 102]
    }
   },
   "a paragraph, held for its summary": {
    "at": [1200, 696],
    "size": [384, 216],
-   "words": "3ufnrrkms4xuz",
+   "words": "23ut3sdh55kw1",
    "look": {
-    "types": [9, 10, 15, 16, 17, 41, 42, 44, 48, 49, 51, 53, 54, 57, 58, 59, 62, 72, 75, 76, 77, 80, 82, 84, 87, 90, 91, 104],
-    "columns": [106, 114, 116, 129, 137, 153],
-    "grounds": [172, 173, 174, 175, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 99, 100, 101]
+    "types": [11, 12, 17, 18, 19, 43, 44, 46, 50, 51, 53, 55, 56, 59, 60, 61, 64, 74, 76, 77, 78, 81, 83, 84, 85, 88, 91, 92, 106],
+    "columns": [0, 108, 115, 116, 129, 138, 146],
+    "grounds": [156, 157, 158, 159, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 100, 101, 102]
    }
   },
   "every figure folded": {
    "at": [12, 924],
    "size": [384, 216],
-   "words": "burg6ua5ew2b",
+   "words": "6xp54qixijjn",
    "look": {
-    "types": [15, 16, 17, 41, 42, 72, 75, 76, 77, 82, 84, 85, 86, 87, 96, 104],
-    "columns": [106, 114, 117, 118, 119, 120, 121, 122, 123, 124, 125, 153],
-    "grounds": [172, 175, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 100, 101]
+    "types": [17, 18, 19, 43, 44, 74, 76, 77, 78, 83, 84, 85, 86, 87, 88, 97, 106],
+    "columns": [0, 108, 115, 117, 118, 119, 120, 121, 122, 123, 124, 125, 146],
+    "grounds": [156, 159, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 101, 102]
    }
   },
   "the abstractions, in the Illustrator": {
    "at": [408, 924],
    "size": [384, 216],
-   "words": "3bd60u4tplocc",
+   "words": "vc719uoc50ys",
    "look": {
-    "types": [9, 10, 16, 17, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 44, 48, 49, 51, 53, 54, 57, 58, 59, 72, 75, 76, 77, 80, 81, 82, 84, 87, 91, 104, 163, 164, 165, 166, 167, 168, 169, 170, 171],
-    "columns": [13, 106, 114, 116, 129, 137, 153],
-    "grounds": [172, 173, 174, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 99, 100, 101]
+    "types": [11, 12, 18, 19, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 43, 44, 46, 50, 51, 53, 55, 56, 59, 60, 61, 74, 76, 77, 78, 81, 82, 83, 84, 85, 88, 92, 106, 147, 148, 149, 150, 151, 152, 153, 154, 155],
+    "columns": [0, 15, 108, 115, 116, 129, 138, 146],
+    "grounds": [156, 157, 158, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 100, 101, 102]
    }
   },
   "the illustrations, in the light": {
    "at": [804, 924],
    "size": [384, 216],
-   "words": "x0qyg3t916xd",
+   "words": "3hf58134myiwm",
    "look": {
-    "types": [9, 11, 14, 16, 17, 40, 43, 45, 46, 47, 50, 52, 55, 56, 60, 61, 72, 74, 76, 78, 79, 82, 84, 87, 91, 104],
-    "columns": [106, 114, 116, 129, 137, 153],
-    "grounds": [176, 178, 180, 181, 182, 183, 184],
-    "lines": [1, 2, 3, 7, 98, 101, 102]
+    "types": [11, 13, 16, 18, 19, 42, 45, 47, 48, 49, 52, 54, 57, 58, 62, 63, 74, 75, 77, 79, 80, 83, 84, 85, 88, 92, 106],
+    "columns": [0, 108, 115, 116, 129, 138, 146],
+    "grounds": [160, 162, 164, 165, 166, 167, 168],
+    "lines": [2, 3, 4, 5, 9, 99, 102, 103]
    }
   },
   "the Illustrator, over the words": {
    "at": [1200, 924],
    "size": [384, 216],
-   "words": "23oc6m1zycy3u",
+   "words": "ozgtwext4mwl",
    "look": {
-    "types": [15, 16, 17, 41, 42, 72, 76, 77, 84],
-    "columns": [106, 153],
-    "grounds": [172, 175, 180, 181, 184],
-    "lines": [1, 4, 5, 6, 100, 101]
+    "types": [17, 18, 19, 43, 44, 74, 77, 78, 84, 85],
+    "columns": [0, 108, 146],
+    "grounds": [156, 159, 164, 165, 168],
+    "lines": [2, 3, 6, 7, 8, 101, 102]
    }
   },
   "on a tablet, a chapter of figures": {
    "at": [12, 1152],
    "size": [205, 295],
-   "words": "38064ymyi7fhi",
+   "words": "1wqs7yv03fbtt",
    "look": {
-    "types": [9, 10, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 72, 75, 80, 81, 82, 84, 87, 91, 96, 104],
-    "columns": [105, 108, 110, 130],
-    "grounds": [172, 173, 174, 180, 181, 184],
-    "lines": [1, 99, 101]
+    "types": [11, 12, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 74, 76, 81, 82, 83, 84, 85, 88, 92, 97, 106],
+    "columns": [107, 110, 111, 130],
+    "grounds": [156, 157, 158, 164, 165, 168],
+    "lines": [2, 3, 100, 102]
    }
   },
   "on a tablet, a chapter of words": {
@@ -8540,10 +8676,10 @@ export const keep = async seen => {
    "size": [205, 295],
    "words": "wsxnnajdjbcs",
    "look": {
-    "types": [16, 72, 82, 84, 87, 89, 91, 104],
-    "columns": [105],
-    "grounds": [180, 181, 184],
-    "lines": [1, 101]
+    "types": [18, 74, 83, 85, 88, 90, 92, 106],
+    "columns": [107],
+    "grounds": [164, 165, 168],
+    "lines": [2, 102]
    }
   },
   "on a phone, the cover": {
@@ -8551,81 +8687,266 @@ export const keep = async seen => {
    "size": [97, 211],
    "words": "1dtou6yppjgua",
    "look": {
-    "types": [38, 39, 93, 97, 131],
-    "columns": [141, 152],
-    "grounds": [184],
-    "lines": [0]
+    "types": [40, 41, 94, 98, 132],
+    "columns": [143, 145],
+    "grounds": [168],
+    "lines": [1]
    }
   },
   "on a phone, a chapter of figures": {
    "at": [555, 1152],
    "size": [97, 211],
-   "words": "r14gr7i8ly11",
+   "words": "25y50f2j74f33",
    "look": {
-    "types": [9, 10, 75, 80, 82, 87, 91, 104],
-    "columns": [73, 115],
-    "grounds": [172, 173, 174, 180, 184],
-    "lines": [1]
-   }
-  },
-  "on a phone, a figure folded": {
-   "at": [664, 1152],
-   "size": [97, 211],
-   "words": "uvzhold3a84l",
-   "look": {
-    "types": [75, 80, 81, 82, 87, 91, 96, 104, 143, 144, 145, 146, 147, 148, 149, 150, 151, 154, 155, 156, 157, 158, 159, 160, 161, 162],
-    "columns": [73, 109],
-    "grounds": [172, 184],
-    "lines": [1, 99]
+    "types": [11, 12, 76, 81, 83, 88, 92, 106, 142],
+    "columns": [104, 131],
+    "grounds": [156, 157, 158, 168],
+    "lines": [2, 100]
    }
   },
   "on a phone, the contents": {
-   "at": [773, 1152],
+   "at": [664, 1152],
    "size": [97, 211],
    "words": "46t9fi3rve07",
    "look": {
-    "types": [82, 87, 88, 91, 92, 104],
-    "columns": [111, 112, 135, 142],
-    "grounds": [184],
-    "lines": [1]
+    "types": [83, 88, 89, 92, 93, 106],
+    "columns": [112, 113, 136, 144],
+    "grounds": [168],
+    "lines": [2]
    }
   },
   "on a phone, a chapter of words": {
-   "at": [882, 1152],
+   "at": [773, 1152],
    "size": [97, 211],
-   "words": "2rp8egleveym9",
+   "words": "tq60ft828uy7",
    "look": {
-    "types": [82, 87, 89, 91, 104],
-    "columns": [73],
-    "grounds": [184],
-    "lines": [1]
+    "types": [83, 88, 90, 92, 106],
+    "columns": [104],
+    "grounds": [168],
+    "lines": [2]
    }
   }
  }
 }
-`}),e(i,{identifier:"approved",type:".png",children:"/inexplicable-phenomena/reference/2.4.8-on-tests~approved.png"})]}),"chapter$b"),ve=o(()=>n(l,{children:[e(d,{children:"On Books"}),n(s,{children:["[On Subject Catalogues](/inexplicable-phenomena/public-reference-manual/#on-subject-catalogues)",e(c,{children:"Which Catalogue Books"})]}),e(g,{}),n(t,{children:["A Subject Catalogue has one ",e(a,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," for every Book of its ",e(a,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"}),", named for that Book and containing its ",e(a,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#on-synopses)"}),"."]}),e(i,{identifier:"specification",type:".md",children:`# Title: The Book that Specifies Itself        // named for the book it catalogues
+`}),e(i,{identifier:"approved",type:".png",children:"/inexplicable-phenomena/reference/2.4.8-on-tests~approved.png"})]}),"chapter$c"),ve=o(()=>n(l,{children:[e(c,{children:"On Manuals"}),n(s,{children:["[On Section Catalogues](/inexplicable-phenomena/public-reference-manual/#on-section-catalogues)",e(d,{children:"A List of the Sections of a Chapter"})]}),n(a,{children:["A Section Catalogue is the Sections pane in the Navigator of a book, between the ",e(t,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"})," and the ",e(t,{children:"[Annotation Catalogue](/inexplicable-phenomena/public-reference-manual/#on-annotation-catalogues)"}),", and its head has the same form as theirs. It lists the sections of the current ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," in order, under the name of the chapter, and each row links to its section. Clicking a row scrolls the Page to that section, and the back button of the browser returns to the previous position. The ◁ and ▷ buttons in the head go to the previous section and the next section."]}),e(a,{children:"The catalogue marks the row of the current section with a line at its edge and a filled square, in the same way that the Content Catalogue marks the current chapter. The mark moves to the matching row as the Page scrolls. A chapter with no sections has no Section Catalogue."}),e(r,{identifier:"code"}),e(r,{identifier:"browser-tests"}),e(i,{identifier:"code",type:".tsx",children:`import { ReactNode } from 'react';
+import { $ } from '@dna-platform/chemistry';
+import { $Chapter, $Paragraph, $Section, Reference as reference, Word as word } from '@dna-platform/public';
+import { Label as label } from './1.5-on-running-heads~code.tsx';
+import type { $Book } from './2-on-books~code.tsx';
+
+export class $SectionCatalogue extends $Paragraph {
+    here = -1;
+    get open(): $Chapter | undefined { return this.book?.bookmark; }
+    get sections(): $Section[] { return this.open?.text.find($Section).filter(section => section.mention !== undefined) ?? []; }
+
+    override write(): ReactNode {
+        const sections = this.sections;
+        if (sections.length === 0) return null;
+        const here = this.here;
+        const open = this.open;
+        const Label = $(label);
+        return (
+            <>
+                <span className="pd-catalogue-head">
+                    <Label>
+                        sections
+                    </Label>
+                    <span
+                        key={here}
+                        className="pd-turns"
+                    >
+                        {this.turn(sections[here - 1]?.mention?.identifier, '◁')}
+                        {this.turn(sections[here + 1]?.mention?.identifier, '▷')}
+                    </span>
+                </span>
+                <span
+                    key={open?.mention?.identifier}
+                    className="pd-catalogue-group"
+                >
+                    {this.turn(open?.mention?.identifier, open?.title?.name)}
+                </span>
+                {sections.map((section, at) => (
+                    <span
+                        key={section.mention?.identifier}
+                        className={at === here ? 'pd-catalogue-entry pa-here' : 'pd-catalogue-entry'}
+                    >
+                        {this.turn(section.mention?.identifier, section.canonical?.name)}
+                    </span>
+                ))}
+            </>
+        );
+    }
+
+    locate(): void {
+        const spots = this.sections.map(section => String(section.canonical?.id.value ?? ''));
+        const line = innerHeight * .4;
+        const passed = spots.findLastIndex(spot => (document.getElementById(spot)?.getBoundingClientRect().top ?? Infinity) <= line);
+        const ended = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
+        const here = ended ? Math.max(passed, spots.indexOf((this.book as $Book | undefined)?.spot ?? '')) : passed;
+        if (here !== this.here) this.here = here;
+    }
+
+    protected turn(identifier: string | undefined, words: ReactNode): ReactNode {
+        const Word = $(word);
+        const Reference = $(reference);
+        if (identifier === undefined) return <Word>{words}</Word>;
+        return (
+            <Word>
+                <Reference>{identifier}</Reference>
+                {words}
+            </Word>
+        );
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-section-catalogue');
+    }
+}
+
+export const SectionCatalogue = $($SectionCatalogue);
+`}),e(i,{identifier:"browser-tests",type:".mjs",children:`import { arrive, library, photograph, promises, read, seed, settle } from './2.4.8-on-tests~reader.mjs';
+
+const { browser, page } = await read();
+const { check, report } = promises('the Section Catalogue');
+
+const measure = () => page.evaluate(() => {
+    const box = element => {
+        const { left, top, width, height, bottom } = element.getBoundingClientRect();
+        return { left: Math.round(left), top: Math.round(top), width: Math.round(width), height: Math.round(height), bottom: Math.round(bottom) };
+    };
+    const shown = element => element !== null && element.getClientRects().length > 0;
+    const square = link => {
+        if (link === null) return null;
+        const style = getComputedStyle(link, '::before');
+        return \`\${style.borderTopColor} \${style.backgroundColor}\`;
+    };
+    const catalogue = document.querySelector('nav .pd-section-catalogue');
+    const group = catalogue?.querySelector('.pd-catalogue-group');
+    const open = document.querySelector('nav .pa-table-of-contents .pd-paragraph.pa-open')?.parentElement.closest('.pd-section > *');
+    return {
+        address: location.hash,
+        scroll: Math.round(scrollY),
+        line: innerHeight * .4,
+        viewport: innerHeight,
+        shown: shown(catalogue),
+        nav: box(document.querySelector('nav')),
+        heads: [...document.querySelectorAll('nav .pd-parts, nav .pd-catalogue-head')].filter(shown).map(head => ({ label: head.querySelector('.pd-label').textContent.trim(), ...box(head) })),
+        group: group === null || group === undefined ? null : { text: group.textContent.trim(), href: group.querySelector('a')?.getAttribute('href') ?? null },
+        rows: [...(catalogue?.querySelectorAll('.pd-catalogue-entry') ?? [])].map(row => ({
+            text: row.textContent.trim(),
+            href: row.querySelector('a')?.getAttribute('href') ?? null,
+            links: row.querySelectorAll('a').length,
+            here: row.classList.contains('pa-here'),
+            edge: getComputedStyle(row).borderInlineStartColor,
+            square: square(row.querySelector('a')),
+        })),
+        turns: [...(catalogue?.querySelectorAll('.pd-turns > *') ?? [])].map(turn => turn.getAttribute('href')),
+        nested: catalogue?.querySelectorAll('a a').length ?? 0,
+        headings: [...document.querySelectorAll('.pd-chapter.pa-open .pd-section .pd-heading')].filter(heading => heading.closest('nav') === null).map(heading => ({ id: heading.id, text: heading.textContent.trim(), top: Math.round(heading.getBoundingClientRect().top) })),
+        contents: open === null || open === undefined ? null : { edge: getComputedStyle(open).borderInlineStartColor, square: square(open.querySelector('a.pd-canonical-interactive')) },
+    };
+});
+const marked = seen => seen.rows.flatMap((row, at) => row.here ? [at] : []);
+const click = async selector => {
+    await page.evaluate(selector => document.querySelector(selector).click(), selector);
+    await settle(900);
+    return measure();
+};
+const row = at => \`nav .pd-section-catalogue .pd-catalogue-entry:nth-of-type(\${at + 3}) a\`;
+
+try {
+    let seen = await measure();
+    const rows = seen.rows;
+    check('the part lists the open chapter\\'s sections in the chapter\\'s order, each by its name', rows.length > 1 && rows.length === seen.headings.length && rows.every((one, at) => one.href === \`#\${seen.headings[at].id}\` && one.text !== '' && seen.headings[at].text.startsWith(one.text)), { rows: rows.map(one => one.text), headings: seen.headings.map(one => one.id) });
+    check('the rows stand under the chapter\\'s name, a link to the chapter\\'s top', seen.group?.text === 'Books' && seen.group.href?.endsWith('#books') === true, seen.group);
+    check('at the top of the chapter no section is marked, and only the forward turn goes anywhere', marked(seen).length === 0 && seen.turns[0] === null && seen.turns[1] === rows[0].href, { marked: marked(seen), turns: seen.turns });
+
+    seen = await click(row(4));
+    check('clicking a row turns the page to its section and puts the section\\'s address in the bar', seen.address === rows[4].href && seen.headings[4].top >= -1 && seen.headings[4].top <= seen.line, { address: seen.address, top: seen.headings[4].top });
+    check('that row alone is marked', marked(seen).join() === '4', { marked: marked(seen) });
+    check('the mark is the open chapter\\'s in the contents, the same line at the edge and the same square', seen.contents !== null && seen.rows[4].edge === seen.contents.edge && seen.rows[4].square === seen.contents.square && seen.rows[3].edge !== seen.rows[4].edge && seen.rows[3].square !== seen.rows[4].square, { row: [seen.rows[4].edge, seen.rows[4].square], unmarked: [seen.rows[3].edge, seen.rows[3].square], contents: seen.contents });
+    await photograph(page, 'sections', { width: 300 });
+
+    seen = await click('nav .pd-section-catalogue .pd-turns > :last-child');
+    const forward = seen.address;
+    seen = await click('nav .pd-section-catalogue .pd-turns > :first-child');
+    check('clicking a turn in the head steps one section, forward or back', forward === rows[5].href && seen.address === rows[4].href && marked(seen).join() === '4', { forward, back: seen.address });
+
+    await page.goBack();
+    await settle(900);
+    seen = await measure();
+    check('the browser\\'s back arrow turns the page back to the section before', seen.address === rows[5].href && marked(seen).join() === '5', { address: seen.address, marked: marked(seen) });
+
+    await page.evaluate(top => scrollTo(0, scrollY + top - 100), seen.headings[2].top);
+    await settle(500);
+    seen = await measure();
+    check('the mark follows the page as it scrolls, and the address stays', marked(seen).join() === '2' && seen.address === rows[5].href, { marked: marked(seen), address: seen.address });
+
+    const last = rows.length - 1;
+    await page.setViewport({ width: 1540, height: 3200 });
+    await settle(800);
+    seen = await click(row(last));
+    check('clicking the last row marks it at the end of the page, where its section cannot reach the top', seen.headings[last].top > seen.line && marked(seen).join() === String(last), { top: seen.headings[last].top, line: seen.line, marked: marked(seen) });
+    const ended = seen.scroll;
+    seen = await click(row(last - 1));
+    check('and clicking the row before it there moves the mark, though the page cannot move', seen.scroll === ended && seen.headings[last - 1].top > seen.line && marked(seen).join() === String(last - 1), { scroll: [ended, seen.scroll], top: seen.headings[last - 1].top, marked: marked(seen) });
+    await page.evaluate(() => scrollTo(0, scrollY - 400));
+    await settle(500);
+    seen = await measure();
+    check('the mark returns to the page once it is scrolled back from its end', marked(seen).join() !== String(last - 1), { marked: marked(seen) });
+    await page.setViewport({ width: 1540, height: 884 });
+    await settle(800);
+
+    seen = await click('nav .pa-table-of-contents a[href$="#designs"]:not(.pd-canonical-interactive)');
+    check('turning to another chapter lists that chapter\\'s sections', seen.group?.text === 'Designs' && seen.rows.length > 0 && seen.rows.length === seen.headings.length && seen.rows.every((one, at) => one.href === \`#\${seen.headings[at].id}\`) && marked(seen).length === 0, { group: seen.group, rows: seen.rows.map(one => one.text) });
+    seen = await click(row(0));
+    check('after the chapter and the section have changed, each row is one link and no link stands inside another', seen.rows.every(one => one.links === 1) && seen.nested === 0, { links: seen.rows.map(one => one.links), nested: seen.nested });
+
+    seen = await click('nav .pa-table-of-contents a[href$="#libraries"]:not(.pd-canonical-interactive)');
+    check('a chapter with no sections has no Sections part', seen.headings.length === 0 && !seen.shown && seen.heads.map(head => head.label).join() === 'contents', { headings: seen.headings.length, shown: seen.shown, heads: seen.heads.map(head => head.label) });
+
+    seen = await click('nav .pa-table-of-contents a[href$="#books"]:not(.pd-canonical-interactive)');
+    await seed(page, { notes: 3 });
+    seen = await measure();
+    const [contents, sections, annotations] = seen.heads;
+    check('with annotations the Navigator has three heads, one width and one height', seen.heads.map(head => head.label).join() === 'contents,sections,annotations' && [sections, annotations].every(head => head.left === contents.left && head.width === contents.width && head.height === contents.height), seen.heads);
+    check('the Navigator still stands inside the window, the annotations beneath the sections', seen.nav.bottom <= seen.viewport && annotations.top > sections.bottom, { nav: seen.nav.bottom, viewport: seen.viewport });
+    await photograph(page, 'sections-annotations', { width: 300 });
+
+    await page.setViewport({ width: 390, height: 844 });
+    await arrive(page, \`\${library}public-design/#table-of-contents\`);
+    const bare = await page.evaluate(() => [...document.querySelectorAll('.pd-section-catalogue')].filter(one => one.getClientRects().length > 0).length);
+    check('where the Table of Contents is the page itself, as on a phone, there is no Sections part', bare === 0, { shown: bare });
+} finally {
+    await page.setViewport({ width: 1540, height: 884 }).catch(() => undefined);
+    await seed(page, { notes: 0, shown: false }).catch(() => undefined);
+    report();
+    await browser.close();
+}
+`})]}),"chapter$b"),ye=o(()=>n(l,{children:[e(c,{children:"On Books"}),n(s,{children:["[On Subject Catalogues](/inexplicable-phenomena/public-reference-manual/#on-subject-catalogues)",e(d,{children:"A Chapter for Each Book of a Subject"})]}),e(g,{}),n(a,{children:["A Subject Catalogue has one ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"})," for every Book of its ",e(t,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"}),", named for that Book and containing its ",e(t,{children:"[Synopsis](/inexplicable-phenomena/public-reference-manual/#on-synopses)"}),"."]}),e(i,{identifier:"specification",type:".md",children:`# Title: The Book that Specifies Itself        // named for the book it catalogues
 - Book: The Subject that Catalogues Itself     // the book of the subject
 - Type: Chapter < Synopsis                     // it contains that book's synopsis
 - Index: 1                                     // one chapter for every book
 
 ---                                            // the head ends here
 
-What the book is, in a paragraph.
-`})]}),"chapter$a"),ye=o(()=>n(l,{children:[e(d,{children:"On Books"}),n(s,{children:["[On Subjects](/inexplicable-phenomena/public-reference-manual/#on-subjects)",e(c,{children:"Which Are Books About Books"})]}),e(g,{}),n(t,{children:["A Subject is a ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," with an About on its ",e(a,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),", and the Books of that Subject are catalogued in it."]}),e(i,{identifier:"specification",type:".md",children:`# Title: The Subject that Catalogues Itself    // a subject is a book
+One paragraph that describes the book.
+`})]}),"chapter$a"),$e=o(()=>n(l,{children:[e(c,{children:"On Books"}),n(s,{children:["[On Subjects](/inexplicable-phenomena/public-reference-manual/#on-subjects)",e(d,{children:"Books That Catalogue Books"})]}),e(g,{}),n(a,{children:["A Subject is a ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," with an About on its ",e(t,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"}),", and the Books of that Subject are catalogued in it."]}),e(i,{identifier:"specification",type:".md",children:`# Title: The Subject that Catalogues Itself    // a subject is a book
 - Author: The Author that Authors Herself      // link to the author's book
 - Subject: The Library that References Itself  // the subject it is filed under
-- About: The Subject that Catalogues Itself    // what makes it a subject
-- Type: Chapter < Cover                        // said on its cover
+- About: The Subject that Catalogues Itself    // About makes it a subject
+- Type: Chapter < Cover                        // declared on its cover
 
 ---                                            // the head ends here
-`})]}),"chapter$9"),$e=o(()=>n(l,{children:[e(b,{}),e(d,{children:"On Libraries"}),n(s,{children:["[On Libraries](/inexplicable-phenomena/public-reference-manual/#on-libraries)",e(c,{children:"Which Catalogue Themselves"})]}),e(g,{}),n(t,{children:["A Library is a ",e(a,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"})," filed under itself and About itself, the one at the top of every catalogue."]}),e(i,{identifier:"specification",type:".md",children:`# Title: The Library that References Itself    // a library is a subject
+`})]}),"chapter$9"),xe=o(()=>n(l,{children:[e(b,{}),e(c,{children:"On Libraries"}),n(s,{children:["[On Libraries](/inexplicable-phenomena/public-reference-manual/#on-libraries)",e(d,{children:"The Subject at the Top of Every Catalogue"})]}),e(g,{}),n(a,{children:["A Library is a ",e(t,{children:"[Subject](/inexplicable-phenomena/public-reference-manual/#on-subjects)"})," filed under itself and About itself, the one at the top of every catalogue."]}),e(i,{identifier:"specification",type:".md",children:`# Title: The Library that References Itself    // a library is a subject
 - Author: The Author that Authors Herself      // link to the author's book
 - Subject: The Library that References Itself  // filed under itself,
 - About: The Library that References Itself    // and about itself
-- Type: Chapter < Cover                        // said on its cover
+- Type: Chapter < Cover                        // declared on its cover
 
 ---                                            // the head ends here
-`})]}),"chapter$8"),xe=o(()=>n(l,{children:[e(d,{children:"On Libraries"}),n(s,{children:["[On Journeys](/inexplicable-phenomena/public-reference-manual/#on-journeys)",e(c,{children:"Which Remember the Way Back"})]}),e(h,{identifier:"walk",type:".tsx"}),n(t,{children:["A Journey is the path a reader takes through the ",e(a,{children:"[Library](/inexplicable-phenomena/public-reference-manual/#on-libraries)"})," in a day. It is ",e(u,{children:"[kept in the browser](/inexplicable-phenomena/public-reference-manual/#kept-in-the-browser)"}),", so it survives a refresh, and it starts again each morning."]}),e(t,{children:"The left and right arrow keys walk it back and forward wherever no Illustrator is open, and a press anywhere outside the words always does, to the left of the middle to go back and to the right to go forward. At either end it comes around again."}),e(r,{identifier:"code"}),e(i,{identifier:"walk",type:".tsx",children:`import { journey } from './3.1-on-journeys~code.tsx';
+`})]}),"chapter$8"),ke=o(()=>n(l,{children:[e(c,{children:"On Libraries"}),n(s,{children:["[On Journeys](/inexplicable-phenomena/public-reference-manual/#on-journeys)",e(d,{children:"Navigation History"})]}),e(h,{identifier:"walk",type:".tsx"}),n(a,{children:["A Journey is the sequence of places that a person visits in the ",e(t,{children:"[Library](/inexplicable-phenomena/public-reference-manual/#on-libraries)"})," in one day. It is ",e(u,{children:"[kept in the browser](/inexplicable-phenomena/public-reference-manual/#kept-in-the-browser)"}),", so it survives a refresh, and a new Journey starts each day."]}),e(a,{children:"When no Illustrator is open, the left and right arrow keys step backward and forward through the Journey. Clicking outside the text always does the same: a click to the left of the middle steps backward, and a click to the right steps forward. Stepping past either end wraps around to the other end."}),e(r,{identifier:"code"}),e(i,{identifier:"walk",type:".tsx",children:`import { journey } from './3.1-on-journeys~code.tsx';
 
 journey.arrive('#on-books');
 journey.arrive('#on-chapters');
@@ -8668,7 +8989,7 @@ export class $Journey extends $Atom {
 }
 
 export const journey = new $Journey();
-`})]}),"chapter$7"),ke=o(()=>n(l,{children:[e(d,{children:"On Libraries"}),n(s,{children:["[On Themes](/inexplicable-phenomena/public-reference-manual/#on-themes)",e(c,{children:"Which Give Every Book Its Look"})]}),e(h,{identifier:"narrower",type:".tsx"}),n(t,{children:["A Theme is how every ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," in the ",e(a,{children:"[Library](/inexplicable-phenomena/public-reference-manual/#on-libraries)"})," looks: one typeface, pencil-grey ink on white paper, and dark code. A Book that needs a look of its own ",e(u,{children:"[has a Theme of its own](/inexplicable-phenomena/public-reference-manual/#has-a-theme-of-its-own)"}),", which changes only what differs, as above, and it is registered for the Book as ",e(a,{children:"[On $Chemistry](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"})," shows."]}),e(t,{children:"Every color in the Theme carries a line on where it came from."}),e(r,{identifier:"code"}),e(i,{identifier:"narrower",type:".tsx",children:`import { $ } from '@dna-platform/chemistry';
+`})]}),"chapter$7"),Ce=o(()=>n(l,{children:[e(c,{children:"On Libraries"}),n(s,{children:["[On Themes](/inexplicable-phenomena/public-reference-manual/#on-themes)",e(d,{children:"The Look of Every Book"})]}),e(h,{identifier:"narrower",type:".tsx"}),n(a,{children:["A Theme defines the look of every ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," in the ",e(t,{children:"[Library](/inexplicable-phenomena/public-reference-manual/#on-libraries)"}),": one typeface, pencil-grey text on a white background, and code on a dark background. A Book that needs a different look ",e(u,{children:"[has a Theme of its own](/inexplicable-phenomena/public-reference-manual/#has-a-theme-of-its-own)"}),", which changes only the values that differ, as shown above, and a registration applies it to the Book, as ",e(t,{children:"[On $Chemistry](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"})," shows."]}),e(a,{children:"Every color in the Theme has a line that states its source."}),e(r,{identifier:"code"}),e(i,{identifier:"narrower",type:".tsx",children:`import { $ } from '@dna-platform/chemistry';
 import { $Theme } from './3.2-on-themes~code.tsx';
 
 export class $NarrowerTheme extends $Theme {
@@ -9216,7 +9537,7 @@ export class $Theme extends $PublicTheme {\r
 }\r
 \r
 export const Theme = $($Theme);\r
-`})]}),"chapter$6"),Ce=o(()=>n(l,{children:[e(d,{children:"On Libraries"}),n(s,{children:["[On Workbenches](/inexplicable-phenomena/public-reference-manual/#on-workbenches)",e(c,{children:"Which Serve the Library While It Is Written"})]}),e(h,{identifier:"run",type:".sh"}),n(t,{children:["A Workbench serves the ",e(a,{children:"[Library](/inexplicable-phenomena/public-reference-manual/#on-libraries)"})," live while it is written, from the command above. A change to a Chapter shows as soon as it is saved. A file beside a Chapter shows once its Chapter is touched, and a new Chapter once the Library is bound again."]}),e(r,{identifier:"workbench"}),e(i,{identifier:"run",type:".sh",children:`node "library/reference/3.3-on-workbenches~workbench.mjs"
+`})]}),"chapter$6"),Se=o(()=>n(l,{children:[e(c,{children:"On Libraries"}),n(s,{children:["[On Workbenches](/inexplicable-phenomena/public-reference-manual/#on-workbenches)",e(d,{children:"A Live Server for a Library in Development"})]}),e(h,{identifier:"run",type:".sh"}),n(a,{children:["A Workbench serves the ",e(t,{children:"[Library](/inexplicable-phenomena/public-reference-manual/#on-libraries)"})," live during development, with the command above. A saved change to a Chapter appears immediately. A change to a file beside a Chapter appears after its Chapter is saved again, and a new Chapter appears after the Library is bound again."]}),e(r,{identifier:"workbench"}),e(i,{identifier:"run",type:".sh",children:`node "library/reference/3.3-on-workbenches~workbench.mjs"
 `}),e(i,{identifier:"workbench",type:".mjs",children:`// The workbench: the library served live from its sources, a browser kept open on it, and a way to ask that
 // browser what a page looks like. Open it once and leave it open:
 //
@@ -9559,7 +9880,7 @@ else if (verb === 'look' || verb === 'close') {
     }
     console.log(await asked(verb === 'look' ? \`look?\${wanted}\` : 'close') ?? 'no workbench is open; open one by running this file with nothing after it');
 } else console.log('open the workbench with nothing after the file; then look <a book\\'s address>, or close');
-`})]}),"chapter$5"),Oe=o(()=>n(l,{children:[e(d,{children:"On Libraries"}),n(s,{children:["[On Interactives](/inexplicable-phenomena/public-reference-manual/#on-interactives)",e(c,{children:"What a Reader Presses"})]}),e(t,{children:"An Interactive is what a reader presses: a word shown as a button, with a label for anyone who cannot see it. Every control of a book is one."}),n(t,{children:["The Canonical Interactive is the one this library repeats, its canonical signifier, and where interaction is spoken of it is called the canonical: an open square, and a second open square inside it while what it opens is open. A ",e(a,{children:"[Margin](/inexplicable-phenomena/public-reference-manual/#on-margins)"})," renders one in its writing's Interactives and a card of an ",e(a,{children:"[Object Model](/inexplicable-phenomena/public-reference-manual/#on-object-models)"})," after its row, and the same sign is beside a file in the ",e(a,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"}),", around the book's name in the ",e(a,{children:"[Running Head](/inexplicable-phenomena/public-reference-manual/#on-running-heads)"}),", and in the turns. What a press does is set by the writing that renders it, so a reader who has learned the canonical once knows it everywhere, and one press does the most obvious thing."]}),e($,{name:"Shapes",children:"Every Interactive a shape, with a state on it"}),e(t,{children:"Every Interactive is a shape made of a square, a triangle or a line, all of one size in a line of one pixel, since a control that is only a glyph does not feel like something to press. Its outline shows what it is and its inside shows its state: empty while it is off, and once it is on the whole of it changes, part of it to its own color and the rest to the same color, seen through. The switch is a square cut from corner to corner; the notes are two squares, one before the other; Summarize is a paragraph with its last line short, on while it is held; the bookmark is a square with a notch, Doug's Tiffany Blue to its edge; the fold is a square with a minus, a plus once folded; the figures are a square with a line near its foot; the arrows are triangles and always hollow, since moving never stays on; and Reset is a triangle against a line, filling across its three presses. A tooltip names what each does, after a moment's pause."}),e($,{name:"Interactives",children:"The Interactives, and where each type of them goes"}),e(t,{children:"The Interactives are the list a writing's Interactives stand in, and where they go depends on the writing. Paragraph Interactives stand in the margin at a paragraph's top right corner: the switch, the notes, the note, Summarize where the paragraph has a summary, the turns and Reset. Figure Interactives stand in the same margin beside a figure, the bookmark first, then the notes, the note, the turns and Reset, and the fold stands alone inside the figure, in its corner, level with the bookmark. A figure folds to a band with its caption on it, or its first line where it has no caption, the fold staying where it was, and the paragraphs after the figure fold with it. Heading Interactives and Title Interactives stand at the end of their line, with the notes, the note, a heading's fold, a fold for every figure beneath them, the turns and Reset; Navigator Interactives stand in the Navigator's head and Illustrator Interactives in the Illustrator's bar, with the notes and the note. A list shows while its writing is pointed at, its margins included, and Reset is always the last of it."}),e(r,{identifier:"code"}),e(r,{identifier:"unit-tests"}),e(x,{}),e(i,{identifier:"code",type:".tsx",children:`import { MouseEvent, PointerEvent, ReactNode } from 'react';
+`})]}),"chapter$5"),Oe=o(()=>n(l,{children:[e(c,{children:"On Libraries"}),n(s,{children:["[On Interactives](/inexplicable-phenomena/public-reference-manual/#on-interactives)",e(d,{children:"The Buttons of a Book"})]}),n(a,{children:["A book has two types of button, and each has a label for screen readers. A button drawn as a shape is an Interactive. A button written as a word is a ",e(t,{children:"[Switch](/inexplicable-phenomena/public-reference-manual/#on-switches)"}),", which turns an option on and off. An ",e(t,{children:"[Interaction](/inexplicable-phenomena/public-reference-manual/#on-interactions)"})," is an Annotation that a person adds to a Writing while reading it: a highlight, a fold or a bookmark."]}),n(a,{children:["The Canonical Interactive is the Interactive that the library uses most often and its canonical signifier, and it is also called the canonical. It is an open square, with a second open square inside it while the content that it opens is open. A ",e(t,{children:"[Margin](/inexplicable-phenomena/public-reference-manual/#on-margins)"})," renders one in the Interactives of its Writing, and a card of an ",e(t,{children:"[Object Model](/inexplicable-phenomena/public-reference-manual/#on-object-models)"})," renders one after its row. The same sign is beside each file in the ",e(t,{children:"[Content Catalogue](/inexplicable-phenomena/public-reference-manual/#on-content-catalogues)"}),", around the name of the book in the ",e(t,{children:"[Running Head](/inexplicable-phenomena/public-reference-manual/#on-running-heads)"}),", and in the previous and next links. The Writing that renders a Canonical Interactive defines its action, and the action is always the most obvious one for that Writing, so the sign has the same meaning everywhere."]}),e($,{name:"Shapes",children:"The shape and the states of each Interactive"}),e(a,{children:"Every Interactive is a shape made of a square, a triangle or a line. All are the same size and have a line one pixel wide, because a button that is only a text glyph does not look clickable. The outline of an Interactive identifies it, and its fill shows its state. The fill is empty while the Interactive is off. When it is on, the whole icon changes color: one part is filled with the color of the Interactive, and the rest with the same color, partly transparent. The switch is a square divided from corner to corner. The notes icon is two squares, one in front of the other. Summarize is a paragraph with a short last line, and it is on while a person holds the pointer down. The bookmark is a square with a notch, and when it is set its fill and its outline are Tiffany Blue. The fold is a square with a minus sign, which becomes a plus sign when the figure is folded. The figures icon is a square with a line near its bottom edge. The arrows are triangles and are never filled, because navigation has no on state. Reset is a triangle against a line, and its fill has three states. A tooltip names the action of each Interactive after a short delay."}),e($,{name:"Interactives",children:"The types of Interactives and the position of each"}),e(a,{children:"Each Writing has its own list of Interactives, named for the class of the Writing, and the position of the list depends on that class. Paragraph Interactives are in the margin at the top right corner of a paragraph: the switch, the notes, the note, Summarize if the paragraph has a summary, the arrows and Reset. Figure Interactives are in the same margin beside a figure: the bookmark first, then the notes, the note, the arrows and Reset. The fold is the only Interactive inside the figure, in its corner, and it lines up with the bookmark. A figure folds to a band that shows its caption, or its first line if it has no caption. The fold does not move, and the paragraphs after the figure fold with the figure. Heading Interactives and Title Interactives are at the end of the line of the heading or the title: the notes, the note, the fold of a heading, a fold for every figure below it, the arrows and Reset. Navigator Interactives are in the head of the Navigator, and Illustrator Interactives are in the bar of the Illustrator, and each of these lists has the notes and the note. A list is visible while the pointer is on its Writing or on the margins of that Writing, and Reset is always the last item."}),e(r,{identifier:"code"}),e(r,{identifier:"unit-tests"}),e(x,{}),e(i,{identifier:"code",type:".tsx",children:`import { MouseEvent, PointerEvent, ReactNode } from 'react';
 import { $, $Chemical } from '@dna-platform/chemistry';
 import { $Word, ContainerProps } from '@dna-platform/public';
 
@@ -9921,18 +10242,18 @@ export const SwapInteractive = $($SwapInteractive);
   ⧉    the notes      two squares, on while the notes show
   ◩    the switch     cut corner to corner, on while reading is interactive
   ▭    Summarize      a paragraph with a short last line, on while held
-  ▯    the bookmark   a square with a notch, Doug's Tiffany Blue to its edge
+  ▯    the bookmark   a square with a notch, Tiffany Blue when set
   ⊟    the fold       a minus, and a plus once folded
-  ▢    the figures    a line near its foot, on once they are all folded
-  ◁▷   the arrows     always hollow, since moving never stays on
-  ◁    Reset          against a line, filling across its three presses
-     on, a shape changes whole: part to its color,
-     and the rest to the same color, seen through
-     a tooltip names what each does, after a moment's pause
+  ▢    the figures    a line near its bottom edge, on when all are folded
+  ◁▷   the arrows     never filled, since navigation has no on state
+  ◁    Reset          against a line, with three fill states
+     when on, the whole shape changes color: one part to its
+     color, and the rest to the same color, partly transparent
+     a tooltip names the action of each, after a short delay
 
 [ Interactives ]
   ┌──────────────┐
-  │ Interactives │  a writing's list of Interactives
+  │ Interactives │  the list of Interactives of a Writing
   └──────┬───────┘
          △ is a
          ├── Paragraph Interactives     in the margin, at the paragraph's corner
@@ -10064,7 +10385,7 @@ describe('a sign shows what a press will change', () => {
         assert.ok(canonical.shape(11).sign);
     });
 });
-`})]}),"chapter$4"),Se=o(()=>n(l,{children:[e(d,{children:"On Libraries"}),n(s,{children:["[On References](/inexplicable-phenomena/public-reference-manual/#on-references)",e(c,{children:"As Salient as They Are Useful"})]}),e(t,{children:"A reference links its words to what they mean, and the binder checks that every one leads to a place that exists, so a library can have as many as it needs. What it cannot afford is clutter. So a reference is as salient as it is useful, in one colour and five degrees."}),e(t,{children:"A Silent reference leaves no evidence at all, for self-referential moments kept for their pedantry and for easter eggs. A Quiet one changes the pointer and nothing else, for technical and less useful references, or for a page that carries many. A Glossed one shows its line under the pointer and lets it linger before it fades, so a reader who explores discovers what is there; how long it lingers is a knob of its own. A Marked one is set a shade darker, the pencil grey without the Tiffany blue the ink mixes in, and a Cited one is that grey with its line always, the strongest."}),n(t,{children:["A Means in running prose is Glossed unless it is marked otherwise, and the references of a table, a running head or a figure are Quiet. In order, the five read ",n(a,{children:[e(q,{}),"[silent](/inexplicable-phenomena/public-reference-manual/#on-references)"]}),", ",n(a,{children:[e(j,{}),"[quiet](/inexplicable-phenomena/public-reference-manual/#on-interactives)"]}),", ",n(a,{children:[e(L,{}),"[glossed](/inexplicable-phenomena/public-reference-manual/#on-public)"]}),", ",n(a,{children:[e(W,{}),"[marked](/inexplicable-phenomena/public-reference-manual/#on-themes)"]})," and ",n(a,{children:[e(z,{}),"[cited](/inexplicable-phenomena/public-reference-manual/#on-books)"]}),". Choosing how to express a reference is an art."]}),e(r,{identifier:"code"}),e(i,{identifier:"code",type:".tsx",children:`import { $, $check } from '@dna-platform/chemistry';
+`})]}),"chapter$4"),Pe=o(()=>n(l,{children:[e(c,{children:"On Libraries"}),n(s,{children:["[On References](/inexplicable-phenomena/public-reference-manual/#on-references)",e(d,{children:"As Salient as They Are Useful"})]}),e(a,{children:"A reference links its text to the place that defines it, and the binder checks that every reference resolves to a place that exists, so a library can have as many references as it needs. Many visible references clutter a page, so a reference is as salient as it is useful. A reference has one color and one of five degrees of salience."}),e(a,{children:"A Silent reference has no visible sign. It is for self-references that are included for completeness and for easter eggs. A Quiet reference changes only the pointer. It is for technical or less useful references, and for a page that has many references. A Glossed reference shows an underline while the pointer is on it, and the underline fades after a delay, so exploring a page with the pointer reveals its references. A setting controls the delay. A Marked reference is one shade darker than the text: the pencil grey without the Tiffany Blue that the text color mixes in. A Cited reference has that grey and a permanent underline, and it is the most salient degree."}),n(a,{children:["A Means in a paragraph is Glossed unless another degree is set, and the references in a table, a running head or a figure are Quiet. In order, the five degrees look like this: ",n(t,{children:[e(j,{}),"[silent](/inexplicable-phenomena/public-reference-manual/#on-references)"]}),", ",n(t,{children:[e(F,{}),"[quiet](/inexplicable-phenomena/public-reference-manual/#on-interactives)"]}),", ",n(t,{children:[e(L,{}),"[glossed](/inexplicable-phenomena/public-reference-manual/#on-public)"]}),", ",n(t,{children:[e(W,{}),"[marked](/inexplicable-phenomena/public-reference-manual/#on-themes)"]})," and ",n(t,{children:[e(z,{}),"[cited](/inexplicable-phenomena/public-reference-manual/#on-books)"]}),". Choosing how to express a reference is an art."]}),e(r,{identifier:"code"}),e(i,{identifier:"code",type:".tsx",children:`import { $, $check } from '@dna-platform/chemistry';
 import { $Annotation, $Reference, $Writing, AnnotationSpecification, specify } from '@dna-platform/public';
 
 export class $Salience extends $Annotation {
@@ -10115,7 +10436,7 @@ export const Quiet = $($Quiet);
 export const Glossed = $($Glossed);
 export const Marked = $($Marked);
 export const Cited = $($Cited);
-`})]}),"chapter$3"),Pe=o(()=>n(l,{children:[e(b,{}),e(d,{children:"On Languages"}),n(s,{children:["[On Languages](/inexplicable-phenomena/public-reference-manual/#on-languages)",e(c,{children:"In Which This Library Is Written"})]}),e(h,{identifier:"both",type:".tsx"}),n(t,{children:["This library is written in two languages, one on top of the other. $Chemistry is the language of ",e(a,{children:"[Chemicals](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"}),". .Public is the language of ",e(a,{children:"[Writings](/inexplicable-phenomena/public-reference-manual/#on-public)"}),", and it is written in $Chemistry."]}),e(t,{children:"In both, the dollar sign is the token of representation. $Book is the class that represents a Book, and Book is the Book itself, as it is written in a Chapter. A Chemical represents what renders itself, and a Writing represents what is written. Every Writing is a Chemical, so the library is closed under Books in its code as it is on its shelves."}),e(t,{children:"The file above is both at once: a Chemical whose view renders a Paragraph."}),e(i,{identifier:"both",type:".tsx",children:`import { $, $Chemical } from '@dna-platform/chemistry';
+`})]}),"chapter$3"),Ae=o(()=>n(l,{children:[e(b,{}),e(c,{children:"On Languages"}),n(s,{children:["[On Languages](/inexplicable-phenomena/public-reference-manual/#on-languages)",e(d,{children:"The Two Languages of This Library"})]}),e(h,{identifier:"both",type:".tsx"}),n(a,{children:["This library is written in two languages, one on top of the other. $Chemistry is the language of ",e(t,{children:"[Chemicals](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"}),". .Public is the language of ",e(t,{children:"[Writings](/inexplicable-phenomena/public-reference-manual/#on-public)"}),", and it is written in $Chemistry."]}),e(a,{children:"In both, the dollar sign is the token of representation. $Book is the class that represents a Book, and Book is the Book itself, as it is written in a Chapter. A Chemical represents what renders itself, and a Writing represents what is written. Every Writing is a Chemical, so the code of the library is closed under Books in the same way that its content is."}),e(a,{children:"The file above is both at once: a Chemical whose view renders a Paragraph."}),e(i,{identifier:"both",type:".tsx",children:`import { $, $Chemical } from '@dna-platform/chemistry';
 import { Paragraph } from '@dna-platform/public';
 
 export class $Greeting extends $Chemical {
@@ -10129,7 +10450,7 @@ export class $Greeting extends $Chemical {
 }
 
 export const Greeting = $($Greeting);
-`})]}),"chapter$2"),Re=o(()=>n(l,{children:[e(d,{children:"On Languages"}),n(s,{children:["[On $Chemistry](/inexplicable-phenomena/public-reference-manual/#on-chemistry)",e(c,{children:"The Language of Chemicals"})]}),e(h,{identifier:"fields",type:".tsx"}),e(t,{children:"A Chemical is a class that renders itself. Its fields are its state, its methods act on that state, and its view is how it is rendered. A change to a field renders the view again. There is no setState, no hook and no list of dependencies."}),n(t,{children:["The dollar sign ",e(u,{children:"[marks who may write](/inexplicable-phenomena/public-reference-manual/#marks-who-may-write)"}),". A field named $lit is one the outside may set, and a page sets it by writing lit. A field named warmth is the Chemical's own, and it is just as live. A field that begins with an underscore is inert: a write to it renders nothing again."]}),n(t,{children:["The dollar sign is reclaimed as the token of representation. $Lamp is the class, and ",e(u,{children:"[Lamp is what a page writes](/inexplicable-phenomena/public-reference-manual/#lamp-is-what-a-page-writes)"}),"."]}),e(t,{children:"$Chemistry joins the functional and the object-oriented. The view is a pure function of the object, and the object is where the state lives. We think in objects: a thing attaches to a class, so that a subclass can override it."}),n(t,{children:["The metaphor is chemistry. A Chemical bonds with the Chemicals written inside it. They ",e(u,{children:"[arrive in a constructor named for its class](/inexplicable-phenomena/public-reference-manual/#arrive-in-a-constructor-named-for-its-class)"}),", as the objects they are, and a change to one is a reaction that reaches whatever read it."]}),e(h,{identifier:"bond",type:".tsx"}),n(t,{children:["The same sign marks ",e(u,{children:"[what stands for a thing in a place](/inexplicable-phenomena/public-reference-manual/#what-stands-for-a-thing-in-a-place)"}),". For a ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," the ",e(a,{children:"[Theme](/inexplicable-phenomena/public-reference-manual/#on-themes)"})," is the library's, and for a ",e(a,{children:"[Design](/inexplicable-phenomena/public-reference-manual/#on-designs)"})," it is the Design Theme."]}),e(h,{identifier:"registration",type:".tsx"}),n(t,{children:["Every ",e(a,{children:"[Writing](/inexplicable-phenomena/public-reference-manual/#on-public)"})," is a Chemical, so a library is $Chemistry from its Books down to its letters."]}),n(t,{children:["$Chemistry has a book of its own, ",e(a,{children:"[Inexplicably $Reactive](/inexplicable-phenomena/chemistry/)"}),", with the conventions it is used by and the gaps it leaves."]}),e(t,{children:"The lamp and the chandelier are written for this manual, and the two registrations are the library's own. The counter is from The Reactivity Contract and the book from Structural Patterns, both in the Authorship book of $Chemistry's branch library, copied on 10 December 2026."}),e(r,{}),e(i,{identifier:"fields",type:".tsx",children:`import { $, $Chemical } from '@dna-platform/chemistry';
+`})]}),"chapter$2"),Re=o(()=>n(l,{children:[e(c,{children:"On Languages"}),n(s,{children:["[On $Chemistry](/inexplicable-phenomena/public-reference-manual/#on-chemistry)",e(d,{children:"The Language of Chemicals"})]}),e(h,{identifier:"fields",type:".tsx"}),e(a,{children:"A Chemical is a class that renders itself. Its fields are its state, its methods act on that state, and its view is how it is rendered. A change to a field renders the view again. There is no setState, no hook and no list of dependencies."}),n(a,{children:["The dollar sign ",e(u,{children:"[marks who may write](/inexplicable-phenomena/public-reference-manual/#marks-who-may-write)"}),". Code outside the Chemical can set a field named $lit, and a page sets it with the prop lit. A field named warmth is private to the Chemical and is reactive in the same way. A field whose name starts with an underscore is inert: writing to it does not render the view again."]}),n(a,{children:["The dollar sign is reclaimed as the token of representation. $Lamp is the class, and ",e(u,{children:"[Lamp is the component that a page uses](/inexplicable-phenomena/public-reference-manual/#lamp-is-the-component-that-a-page-uses)"}),"."]}),e(a,{children:"$Chemistry combines functional and object-oriented programming. The view is a pure function of the object, and the object contains the state. The design is object-oriented: behavior is attached to a class, so that a subclass can override it."}),n(a,{children:["The metaphor is chemistry. A Chemical bonds with the Chemicals written inside it. They ",e(u,{children:"[arrive in a constructor named for its class](/inexplicable-phenomena/public-reference-manual/#arrive-in-a-constructor-named-for-its-class)"})," as objects, and a change to one of them is a reaction that updates every view that read it."]}),e(h,{identifier:"bond",type:".tsx"}),n(a,{children:["The same sign registers ",e(u,{children:"[a stand-in for a component within a class](/inexplicable-phenomena/public-reference-manual/#a-stand-in-for-a-component-within-a-class)"}),". Within a ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"})," the ",e(t,{children:"[Theme](/inexplicable-phenomena/public-reference-manual/#on-themes)"})," is the Theme of the library, and within a ",e(t,{children:"[Design](/inexplicable-phenomena/public-reference-manual/#on-designs)"})," it is the Design Theme."]}),e(h,{identifier:"registration",type:".tsx"}),n(a,{children:[e(t,{children:"[Writing](/inexplicable-phenomena/public-reference-manual/#on-public)"})," extends Chemical, so every part of a library, from a Book to a Letter, is a Chemical."]}),n(a,{children:["$Chemistry has its own book, ",e(t,{children:"[Inexplicably $Reactive](/inexplicable-phenomena/chemistry/)"}),", which documents the conventions for using it and its gaps."]}),e(a,{children:"The lamp and the chandelier are written for this manual, and the two registrations are the library's own. The counter is from The Reactivity Contract and the book from Structural Patterns, both in the Authorship book of $Chemistry's branch library, copied on 10 December 2026."}),e(r,{}),e(i,{identifier:"fields",type:".tsx",children:`import { $, $Chemical } from '@dna-platform/chemistry';
 
 export class $Lamp extends $Chemical {
     $lit = false;
@@ -10235,7 +10556,7 @@ export class $Book extends $Chemical {
 
 export const Chapter = $($Chapter);
 export const Book = $($Book);
-`})]}),"chapter$1"),Ae=o(()=>n(l,{children:[e(d,{children:"On Languages"}),n(s,{children:["[On .Public](/inexplicable-phenomena/public-reference-manual/#on-public)",e(c,{children:"The Language of Writings"})]}),e(g,{identifier:"folder"}),n(t,{children:["Everything in a library is a Writing: a ",e(a,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"}),", a ",e(a,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),", a section, a paragraph, a sentence, a word, a letter. A Writing has its text and its annotations."]}),e(t,{children:"A Book is a folder, and a Chapter is a file in it, in the order of its number. Beside a Chapter stand its files, named for it."}),e(t,{children:"What a Chapter refers to is written in the library's notation. A name in double brackets is a place, and a reader can go there."}),e(g,{identifier:"notation"}),n(t,{children:["An annotation makes a Writing what it is. A Chapter is a ",e(a,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"})," because it carries the Cover annotation, and a Book is an ",e(a,{children:"[Autobiography](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"})," because its Cover carries the Autobiography annotation."]}),e(h,{identifier:"cover",type:".tsx"}),n(t,{children:["So a type is an annotation, and a type of a type extends it, as an Autobiography extends ",e(a,{children:"[Biography](/inexplicable-phenomena/public-reference-manual/#on-biographies)"}),". An annotation can put a class on its Writing, take another annotation out of force, render a note, and specify what the binder must refuse."]}),n(t,{children:["Book is layout. Chapters are logical parts. A Chapter's type is what it is, and its Book's layout renders it by that type. How it looks is a ",e(a,{children:"[Theme](/inexplicable-phenomena/public-reference-manual/#on-themes)"}),", which styles the classes on the Writings."]}),n(t,{children:["The binder is the library's compiler. It reads the files and the notation, gives every name an address, and refuses a library that is not well formed. A Writing is a ",e(a,{children:"[Chemical](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"}),"."]}),n(t,{children:["The folder is this manual's own, the cover is the one ",e(a,{children:"[On Autobiographies](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"})," specifies, and the chapter is written for this manual. The annotation is the package's own file, src/libraries/Biography.tsx, copied on 10 December 2026 with its imports written as they are in a library."]}),n(t,{children:[".public has a book of its own, ",e(a,{children:"[Inexplicable .Publication](/inexplicable-phenomena/public/)"}),", with the strategy it is designed by, the conventions it is used by and the gaps where a type cannot yet do what a subclass would."]}),e(r,{}),e(i,{identifier:"folder",type:".md",children:`reference/                      // a book is a folder
+`})]}),"chapter$1"),Te=o(()=>n(l,{children:[e(c,{children:"On Languages"}),n(s,{children:["[On .Public](/inexplicable-phenomena/public-reference-manual/#on-public)",e(d,{children:"The Language of Writings"})]}),e(g,{identifier:"folder"}),n(a,{children:["Every class of content in a library extends Writing: ",e(t,{children:"[Book](/inexplicable-phenomena/public-reference-manual/#on-books)"}),", ",e(t,{children:"[Chapter](/inexplicable-phenomena/public-reference-manual/#on-chapters)"}),", Section, Paragraph, Sentence, Word and Letter. A Writing has text and Annotations."]}),e(a,{children:"A Book is a folder, and a Chapter is a file in that folder, ordered by its number. The files of a Chapter are beside it, and their names start with the name of the Chapter."}),e(a,{children:"A Chapter writes its references in the notation of the library. A name in double brackets is a place, and it renders as a link to that place."}),e(g,{identifier:"notation"}),n(a,{children:["An Annotation gives a Writing its type. A Chapter is a ",e(t,{children:"[Cover](/inexplicable-phenomena/public-reference-manual/#on-covers)"})," because it has the Cover Annotation, and a Book is an ",e(t,{children:"[Autobiography](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"})," because its Cover carries the Autobiography Annotation."]}),e(h,{identifier:"cover",type:".tsx"}),n(a,{children:["A type is therefore an Annotation, and a type of a type extends that type, as Autobiography extends ",e(t,{children:"[Biography](/inexplicable-phenomena/public-reference-manual/#on-biographies)"}),". An Annotation can add a class to its Writing, disable another Annotation, render a note, and specify conditions that the binder must reject."]}),n(a,{children:["Book is layout, and Chapters are logical parts. The layout of a Book reads the type of each Chapter and renders the Chapter according to it. A ",e(t,{children:"[Theme](/inexplicable-phenomena/public-reference-manual/#on-themes)"})," defines the look by styling the classes on the Writings."]}),n(a,{children:["The binder is the compiler of the library. It reads the files and the notation, assigns an address to every name, and rejects a library that is not well formed. Writing extends ",e(t,{children:"[Chemical](/inexplicable-phenomena/public-reference-manual/#on-chemistry)"}),"."]}),n(a,{children:["The folder is this manual's own, the cover is the one ",e(t,{children:"[On Autobiographies](/inexplicable-phenomena/public-reference-manual/#on-autobiographies)"})," specifies, and the chapter is written for this manual. The annotation is the package's own file, src/libraries/Biography.tsx, copied on 10 December 2026 with its imports written as they are in a library."]}),n(a,{children:[".public has its own book, ",e(t,{children:"[Inexplicable .Publication](/inexplicable-phenomena/public/)"}),", which documents its design strategy, the conventions for using it, and the gaps where a type cannot yet do what a subclass does."]}),e(r,{}),e(i,{identifier:"folder",type:".md",children:`reference/                      // a book is a folder
     .book.tsx                   // the class of the book
     .cover.tsx                  // its cover, its synopsis and its table
     .synopsis.tsx
@@ -10246,9 +10567,9 @@ export const Book = $($Book);
     1.3-on-designs~code.tsx
     1.3-on-designs~theme.tsx
 `}),e(i,{identifier:"notation",type:".md",children:`[[ On Covers ]]                                 // a title: its name is its address
-[[ The Manual ]]( Public Reference Manual )     // the words shown, the name meant
+[[ The Manual ]]( Public Reference Manual )     // the text shown, the destination
 $[[ ./On Covers ]]                              // a chapter of this book, by title
-$[[ a cover ]]( ./On Covers )                   // the same, in a sentence's words
+$[[ a cover ]]( ./On Covers )                   // the same chapter, other text
 $[[ a design ]]( Public Design / On Designs )  // a chapter of another book
 *[[ Doug ]]( Public Identity )                  // an author, by the author's book
 **[[ Inexplicable Phenomena ]]                  // the subject it is filed under
@@ -10311,4 +10632,4 @@ export class AutobiographySpecification extends AnnotationSpecification {
 
 export const Biography = $($Biography);
 export const Autobiography = $($Autobiography);
-`})]}),"chapter"),Ie=S(P),He=o(()=>n(Ie,{children:[_(),E(),G(),J(),V(),U(),K(),X(),Y(),Z(),Q(),ee(),ne(),te(),ae(),ie(),re(),oe(),se(),le(),de(),ce(),pe(),he(),ue(),ge(),me(),fe(),be(),we(),ve(),ye(),$e(),xe(),ke(),Ce(),Oe(),Se(),Pe(),Re(),Ae()]}),"book");export{He as book};
+`})]}),"chapter"),Ie=O(P),_e=o(()=>n(Ie,{children:[_(),E(),G(),J(),V(),U(),K(),Y(),X(),Z(),Q(),ee(),ne(),te(),ae(),ie(),re(),oe(),se(),le(),ce(),de(),pe(),he(),ue(),ge(),me(),fe(),be(),we(),ve(),ye(),$e(),xe(),ke(),Ce(),Se(),Oe(),Pe(),Ae(),Re(),Te()]}),"book");export{_e as book};

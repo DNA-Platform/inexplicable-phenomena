@@ -10,10 +10,10 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            $Chemistry compares functions by their source, and every component it makes is the same arrow, so a component written over another is not a change: an accessor takes the new value and draws nothing, and a plain field keeps the old.
+            $Chemistry compares functions by their source code, and every component that it creates is the same arrow function. It therefore does not detect a change when one component is assigned over another: an accessor stores the new value and renders nothing, and a plain field keeps the old value.
         </Paragraph>
         <Paragraph>
-            The manual's Design shows its devices <Means>$[[ one at a time ]]( Public Reference Manual / one at a time )</Means>, and to change one it writes its Book's annotations twice, first without the devices and then with the one chosen. Whether $Chemistry should see the change is a pitch still open.
+            The Design of the manual shows its devices <Means>$[[ one at a time ]]( Public Reference Manual / one at a time )</Means>. To change the device, it assigns the annotations of its Book twice: first without any device, and then with the selected device. Whether $Chemistry should detect this change is an open proposal.
         </Paragraph>
         <Append
             identifier="abstraction"

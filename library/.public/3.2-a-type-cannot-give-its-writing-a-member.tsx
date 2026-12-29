@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            Code searches a chapter's annotations for a Cover where a subclass would offer the cover as a member. The package has that member once on the whole, a book's cover, and nowhere on the part; the code in <Means>$[[ On Chapters ]]( Public Reference Manual / On Chapters )</Means> searches that way.
+            Code searches the Annotations of a chapter for a Cover, where a subclass would provide the cover as a member. The package has that member in one place, the cover of a Book, and has no such member on a part. The code in <Means>$[[ On Chapters ]]( Public Reference Manual / On Chapters )</Means> uses this search.
         </Paragraph>
         <Append
             identifier="abstraction"

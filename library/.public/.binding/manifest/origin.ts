@@ -2,9 +2,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 
-// WHERE A COPY CAME FROM, and how to read the master there. The copy script writes it into
-// .pubconfig as manifest.origin — a path to the master, the package that carries one, or
-// github:<ref> — and sync reads it from there and nowhere else.
+// The origin of a copy, and the way to read the master at that origin. The copy script writes the
+// origin into .pubconfig as manifest.origin: a path to the master, the package that contains a
+// master, or github:<ref>. Sync reads the origin from .pubconfig only.
 export type Origin =
     | { kind: 'local'; at: string }
     | { kind: 'package'; name: string; at: string }
@@ -13,15 +13,16 @@ export type Origin =
 export const repository = 'DNA-Platform/inexplicable-phenomena';
 export const within = 'library/.public/package/.binding';
 
-// A COPY'S OWN FILES, never overwritten by its origin: its configuration, its record, what its own
-// assembly wrote, and ITS DEPENDENCIES — the master names the real packages, and a copy inside a
-// checkout points at the checkout instead, so a change is there the moment it is built rather than
-// the moment it is published. Everything else in the folder is the master's.
+// The files of a copy that its origin never overwrites: its configuration, its records, the files
+// that its own assembly wrote, and ITS DEPENDENCIES. The master names the published packages, and a
+// copy inside a checkout points to the checkout, so that a change is available when it is built and
+// not only when it is published. Every other file in the folder comes from the master.
 export const kept = new Set(['.graph.json', 'package.json', 'application/books.ts', '.pubconfig', '.manifest.json', 'application/routes.ts', 'application/stylesheets.ts']);
-// AND WHAT NO COPY CARRIES: what a package manager installs, what vite caches, and the galleys the
-// master's own regression pulls under `.test/.galleys` — each one a whole binder and a built site,
-// 12,159 files the first copy of Doug's library carried before this name stood here, 2026-10-02.
-// They are the master's proofs, and `.binding/.gitignore` already keeps them out of the record.
+// The folders that no copy includes: the installs of a package manager, the cache of vite, and the
+// galleys that the regression tests of the master create under `.test/.galleys`. Each galley is a
+// whole binder and a built site: the first copy of Doug's library included 12,159 such files before
+// `.galleys` was in this set, 2026-10-02. The galleys are test output of the master, and
+// `.binding/.gitignore` already excludes them from git.
 export const skipped = new Set(['node_modules', '.vite', '.galleys', '.pages']);
 
 export const forward = (path: string): string => path.split(sep).join('/');
@@ -81,9 +82,9 @@ export const listing = async (from: Origin): Promise<string[]> => (from.kind ===
 
 export const reading = async (from: Origin, path: string): Promise<Buffer> => (from.kind === 'github' ? readGithub(from.ref, path) : readFileSync(join(from.at, path)));
 
-// BRINGING THE MASTER'S FILES INTO A COPY — the one loop sync and copy share. A file the copy
-// keeps is never touched; a file already equal is left alone; a .gitignore is written when the
-// master shipped without one, because npm does not ship it.
+// Copies the files of the master into a copy. Sync and the copy script share this one loop. A file
+// in `keeping` is never written, a file that is already equal is not written, and a .gitignore is
+// written when the master arrived without one, because npm does not ship a .gitignore.
 export const bring = async (from: Origin, into: string, keeping: Set<string>): Promise<{ written: string[]; current: number }> => {
     const paths = await listing(from);
     const written: string[] = [];

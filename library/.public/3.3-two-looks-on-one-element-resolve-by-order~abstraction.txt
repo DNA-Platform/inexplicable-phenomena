@@ -1,4 +1,4 @@
   ┌─────────────┐
   │ Chapter     │  ‹Cover›¹  ‹Part Cover›
   └─────────────┘
-    two formats on one element: the one in front wins
+    two Formats on one element: the front one applies

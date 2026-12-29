@@ -7,13 +7,13 @@ export const chapter = () => (
         <Part>Appendix</Part>
         <Title>
             [[ Templates ]]
-            <Subtitle>A Design to Copy</Subtitle>
+            <Subtitle>A Template for a New Design</Subtitle>
         </Title>
         <Paragraph>
-            A design of something that is not in the library yet begins from this page. It has the library's Navigator, Page and Illustrator already, and every title, heading, figure and paragraph written in it has a margin with the interactives in it, so a note can be left anywhere. A press opens it, and its three short chapters describe it.
+            A design for a part of the library that does not exist yet starts from this page. The page already has the Navigator, the Page and the Illustrator of the library, and every title, heading, figure and paragraph in it has a margin with interactives, so a note can be added anywhere. Clicking the page opens it, and its three short chapters describe it.
         </Paragraph>
         <Paragraph>
-            A new design is a copy of the file, beside the chapter it designs, with a name in its identity and its own chapters and figures. The interactives of <Means>$[[ Books ]]( ./Books )</Means> are designed this way. A design that begins from a captured page instead is described in <Means>$[[ Designs ]]( ./Designs )</Means>.
+            A new design is a copy of this file, placed beside the chapter that it designs, with its own name, chapters and figures. The interactives of <Means>$[[ Books ]]( ./Books )</Means> were designed from this template. <Means>$[[ Designs ]]( ./Designs )</Means> describes a design that starts from a captured page instead.
         </Paragraph>
         <Viewer />
         <Append

@@ -1,19 +1,19 @@
-[ Under On Designs ]
+[ On Designs ]
   On Books
   ├── On Designs
   │     ├── On Object Models
   │     ├── On Wireframes
-  │     ├── On Abstractions        set in characters, any book
+  │     ├── On Abstractions        text diagrams, any book    
   │     └── On Code Abstractions   of code, in a design book
   └── On Manuals
         └── On Listings            code, beside the Page
 
-  nothing else moves
+  no other chapter moves
 
-[ A Part of Their Own ]
-  On Illustrations                 what every book shows beside its Page
+[ On Illustrations ]
+  On Illustrations                 every illustration beside the Page
   ├── On Listings                  code
-  ├── On Abstractions              set in characters, any book
+  ├── On Abstractions              text diagrams, any book    
   │     └── On Code Abstractions   of code, in a design book
   ├── On Object Models
   ├── On Wireframes

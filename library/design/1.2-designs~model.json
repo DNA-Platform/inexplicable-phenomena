@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-27",
+ "captured": "2026-12-28",
  "classes": [
   {
    "id": "package/$Annotation",
@@ -4502,8 +4502,20 @@
     },
     {
      "kind": "field",
+     "name": "_touched",
+     "signature": "_touched = false",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
      "name": "_focused",
      "signature": "_focused: string",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_focusing",
+     "signature": "_focusing: [string | undefined, ReturnType<typeof setTimeout>]",
      "scope": "protected"
     },
     {
@@ -4581,7 +4593,7 @@
     {
      "kind": "getter",
      "name": "catalogue",
-     "signature": "get catalogue(): $AnnotationCatalogue | undefined",
+     "signature": "get catalogue(): $ContentCatalogue | undefined",
      "scope": "public"
     },
     {
@@ -4746,6 +4758,18 @@
      "kind": "method",
      "name": "focusAt",
      "signature": "focusAt(event: PointerEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "focusOn",
+     "signature": "focusOn(sentence: Sentence | undefined): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "sentenceAt",
+     "signature": "sentenceAt(event: PointerEvent): Sentence | undefined",
      "scope": "public"
     },
     {
@@ -6412,6 +6436,18 @@
     },
     {
      "kind": "method",
+     "name": "locate",
+     "signature": "locate(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "release",
+     "signature": "release(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "grab",
      "signature": "grab(event: PointerEvent<HTMLElement>): void",
      "scope": "public"
@@ -7710,6 +7746,63 @@
      "name": "remove",
      "signature": "remove(entry: Entry): void",
      "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$SectionCatalogue",
+   "name": "$SectionCatalogue",
+   "base": "$Paragraph",
+   "baseId": "package/$Paragraph",
+   "where": "manual",
+   "file": "reference/2.4.9-on-section-catalogues~code.tsx",
+   "chapter": "On Section Catalogues",
+   "standing": "standing",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "here",
+     "signature": "here = -1",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "open",
+     "signature": "get open(): $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "sections",
+     "signature": "get sections(): $Section[]",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "locate",
+     "signature": "locate(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "turn",
+     "signature": "turn(identifier: string | undefined, words: ReactNode): ReactNode",
+     "scope": "protected"
     },
     {
      "kind": "constructor",

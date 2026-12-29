@@ -10,17 +10,17 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            What a handler writes is drawn only after the handler returns, and this[next] answers the asking chemical's own phase, so this[next]('layout') asked in the handler's body answers at once, before the draw its write causes.
+            The writes of a handler render only after the handler returns, and this[next] resolves on the phase of the chemical that calls it. A call to this[next]('layout') in the body of a handler therefore resolves immediately, before the render that the write causes.
         </Paragraph>
         <Code
             identifier="drawer"
             type=".tsx"
         />
         <Paragraph>
-            Asked after one yield it answers after the draw, provided the write reacted the chemical that asks.
+            A call made after one yield resolves after the render, provided that the write caused the calling chemical to render.
         </Paragraph>
         <Paragraph>
-            The manual's Tab, <Means>$[[ a Switch in a family ]]( Public Reference Manual / a Switch in a family )</Means>, keeps its listing's bar in view after a press by waiting two frames and then finding the bar by its class.
+            The Tab of the manual, <Means>$[[ a Switch in a family ]]( Public Reference Manual / a Switch in a family )</Means>, keeps the bar of its listing in view after a click. It waits two animation frames and then finds the bar by its class name.
         </Paragraph>
         <Append
             identifier="abstraction"

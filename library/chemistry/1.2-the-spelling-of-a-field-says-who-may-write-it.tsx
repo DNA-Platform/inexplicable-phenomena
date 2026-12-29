@@ -10,14 +10,14 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A field's name says who may write it. $lit, with a dollar, is one the page may set, by writing lit; warmth is the chemical's own, and as live; _presses, with an underscore, is inert, and a write to it draws nothing. The name decides unless @inert() or @reactive() says otherwise.
+            The name of a field determines which code can write to it. A page can set $lit, which starts with a dollar sign, through the prop lit. The field warmth is private to the chemical and is also reactive. The field _presses, which starts with an underscore, is inert, and a write to it renders nothing. The @inert() and @reactive() decorators override this naming rule.
         </Paragraph>
         <Code
             identifier="lamp"
             type=".tsx"
         />
         <Paragraph>
-            Only a property the instance holds is watched, so a field is declared with a value. Declared with ?: alone it is not there in this library's compilation, and a write to it never draws.
+            $Chemistry watches only the properties that exist on the instance, so a field must be declared with a value. A field declared only with ?: does not exist on the instance under the compiler settings of this library, and a write to it never renders.
         </Paragraph>
         <Paragraph>
             In the manual, the dollar sign <Means>$[[ marks who may write ]]( Public Reference Manual / marks who may write )</Means>.

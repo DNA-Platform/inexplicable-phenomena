@@ -7,14 +7,14 @@ export const chapter = () => (
         <Part>On Libraries</Part>
         <Title>
             [[ On Workbenches ]]
-            <Subtitle>Which Serve the Library While It Is Written</Subtitle>
+            <Subtitle>A Live Server for a Library in Development</Subtitle>
         </Title>
         <Code
             identifier="run"
             type=".sh"
         />
         <Paragraph>
-            A Workbench serves the <Means>$[[ Library ]]( ./On Libraries )</Means> live while it is written, from the command above. A change to a Chapter shows as soon as it is saved. A file beside a Chapter shows once its Chapter is touched, and a new Chapter once the Library is bound again.
+            A Workbench serves the <Means>$[[ Library ]]( ./On Libraries )</Means> live during development, with the command above. A saved change to a Chapter appears immediately. A change to a file beside a Chapter appears after its Chapter is saved again, and a new Chapter appears after the Library is bound again.
         </Paragraph>
         <Listing identifier="workbench" />
         <Append

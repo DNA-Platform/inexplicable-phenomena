@@ -7,20 +7,21 @@ import { hydration } from "../implementation/hydration";
 import { templating } from "../implementation/template";
 import { $Chemical } from "./chemical";
 
-// $Atom — the singleton chemical: every construction answers the class's one
-// template, and it persists — keyless, the class its aid — so using an atom
-// means it simply appears with what the hydration cache remembers. Derived
-// field initializers re-run on the template at every construction (the
-// return-override makes the template `this` in derived constructors), so the
-// overwrite lands again a microtask later.
+// $Atom is the singleton chemical: every construction returns the one template of
+// the class. An atom persists without a key, and the name of its class is its
+// pid, so an atom has the values of the hydration cache from its first use. The
+// field initializers of a derived class run again on the template at every
+// construction (the return override makes the template `this` in derived
+// constructors), so the constructor applies the stored values again one
+// microtask later.
 export class $Atom extends $Chemical {
     constructor() {
         super();
         const cls = (this as any)[$type$];
-        // THE SINGLETON IS THE CLASS'S TEMPLATE, MADE BY THE FRAMEWORK: an author's
-        // construction asks for it, making it under the framework's flag when none
-        // stands yet — and it MOUNTS ITSELF, the one instance and never a derivative
-        // of it, since a singleton has no per-mount state by definition.
+        // The singleton is the template of the class, and the framework creates it. A
+        // construction by an author returns it, and creates it under the templating
+        // flag when none exists yet. The template mounts itself, as the one instance,
+        // and never a derivative, because a singleton has no state for one mount.
         if (this[$isTemplate$]) {
             (this as any)[$direct$] = true;
             this[$molecule$].reactivate();
@@ -33,9 +34,9 @@ export class $Atom extends $Chemical {
             made = true;
         }
         const target = (cls[$$template$$] ?? this) as this;
-        // A CONSTRUCTION THAT MADE THE TEMPLATE IS THE FIRST, not a re-construction:
-        // the re-init guard is for the derived initializers of a LATER construction,
-        // which must not clobber what was recalled.
+        // A construction that created the template is the first construction, not a
+        // repeated one. The re-init guard is for the derived initializers of a later
+        // construction, which must not overwrite the recalled values.
         if (!made && (target as any)[$formed$]) {
             (target as any)[$molecule$].reactivate();
             (target as any)[$reinit$] = true;

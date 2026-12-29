@@ -8,24 +8,28 @@ export const chapter = () => (
         <Part>On Designs</Part>
         <Title>
             [[ On Abstractions ]]
-            <Subtitle>Illustrations Set in Characters</Subtitle>
+            <Subtitle>Diagrams Made of Text Characters</Subtitle>
         </Title>
         <Abstraction
             identifier="example"
             type=".txt"
         />
         <Paragraph>
-            An Abstraction is an illustration set in characters, light on dark, from a file beside the chapter it illustrates, and any book may have one. A file has one abstraction or several, each under its name in brackets, and they go down the Illustrator one under another, each in a border of its own. A Drawing is the figure that renders one of them in the passage that discusses it, numbered and captioned, and the same number and caption are at its foot in the Illustrator. A press on one there, on its name or on a name in its first line scrolls the Page to its figure, so the Illustrator shows the chapter's illustrated contents, and a press on a figure brings its abstraction up. A <Means>$[[ Code Abstraction ]]( ./On Code Abstractions )</Means> is an Abstraction of a design book's code.
+            An Abstraction is a diagram made of text characters, light on a dark background, from a file beside the chapter that it illustrates. Any book can have one. A file contains one or more abstractions, each under its name in brackets, and the Illustrator shows them in one column, each with its own border. A Drawing is the figure that renders one abstraction in the passage that discusses it, with a number and a caption, and the Illustrator shows the same number and caption below the abstraction. Clicking an abstraction in the Illustrator, its name, or a name in its first line scrolls the Page to its figure, so the Illustrator works as a list of the illustrations of the chapter. Clicking a figure scrolls the Illustrator to its abstraction. A <Means>$[[ Code Abstraction ]]( ./On Code Abstractions )</Means> is an Abstraction of the code of a design book.
         </Paragraph>
         <Drawing
             identifier="example"
             type=".txt"
             name="The Three Regions"
         >
-            The three regions of a book, set in characters
+            The three regions of a book, as an abstraction
         </Drawing>
+        <Paragraph>
+            An abstraction is in the file of the chapter that discusses its subject, under the name of that subject, and that chapter renders it as a figure. The library tests beside this chapter check that every file of abstractions in the library has a chapter beside it and a figure for each of its names.
+        </Paragraph>
         <Listing identifier="code" />
         <Listing identifier="unit-tests" />
+        <Listing identifier="library-tests" />
         <Append
             identifier="example"
             type=".txt"
@@ -43,6 +47,12 @@ export const chapter = () => (
             type=".ts"
         >
             ![[ unit-tests.ts ]]
+        </Append>
+        <Append
+            identifier="library-tests"
+            type=".ts"
+        >
+            ![[ library-tests.ts ]]
         </Append>
     </Chapter>
 );

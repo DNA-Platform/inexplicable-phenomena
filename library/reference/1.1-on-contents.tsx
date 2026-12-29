@@ -8,7 +8,7 @@ export const chapter = () => (
         <Part>On Chapters</Part>
         <Title>
             [[ On Contents ]]
-            <Subtitle>Which List Themselves</Subtitle>
+            <Subtitle>The Parts and Chapters of a Book, in Order</Subtitle>
         </Title>
         <Specification />
         <Paragraph>

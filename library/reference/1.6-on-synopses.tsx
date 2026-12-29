@@ -8,11 +8,11 @@ export const chapter = () => (
         <Part>On Chapters</Part>
         <Title>
             [[ On Synopses ]]
-            <Subtitle>Which Fit a Book in a Paragraph</Subtitle>
+            <Subtitle>A One-Paragraph Description of a Book</Subtitle>
         </Title>
         <Specification />
         <Paragraph>
-            A Synopsis is one paragraph on what its Book is, and a <Means>$[[ Subject Catalogue ]]( ./On Subject Catalogues )</Means> has the Synopsis of each Book it catalogues.
+            A Synopsis is a one-paragraph description of its Book, and a <Means>$[[ Subject Catalogue ]]( ./On Subject Catalogues )</Means> contains the Synopsis of each Book that it catalogues.
         </Paragraph>
         <Listing identifier="code" />
         <Append

@@ -22,46 +22,47 @@ export type Table = {
     root?: Route;
 };
 
-// THE URL A PAGE IS REACHED AT, from the base forward and ending in a slash, because that is the page
-// a reader lands on — GitHub Pages answers `/turing` with a redirect to `/turing/`. The catalogue
-// writes it into every reference, and the render hands it to the book as the bookmark of each page.
-// A CHAPTER'S ADDRESS CARRIES ITS FRAGMENT after the book's, `/book#chapter`, and is written as the
-// book's page with the fragment after its slash, `/book/#chapter` — Sprint 95, D1.
+// The URL of a page, from the base and ending in a slash, because that is the page at which a reader
+// arrives: GitHub Pages redirects `/turing` to `/turing/`. The catalogue writes this URL into every
+// reference, and the render sets it as the bookmark of the book for each page. The address of a
+// chapter has its fragment after the address of the book, `/book#chapter`, and its URL is the page
+// of the book with the fragment after the slash, `/book/#chapter`. Sprint 95, D1.
 export const pageOf = (base: string, address: string): string => {
     const [path, fragment] = address.split('#');
 
     return `${base}${path.replace(/^\//u, '')}/${fragment === undefined ? '' : `#${fragment}`}`;
 };
 
-// THE SLUG IS THE LIBRARY'S, `identifier.slug` in `@dna-platform/public`, AND THE COMPILER IMPORTS IT.
-// It stood here as the compiler's own from 2026-09-24 — "the compiler should handle all of this" —
-// until 2026-09-26, when an id became the name's: "Title should use the name to create the fragment
-// with the Identifier utility. The url should be completely arbitrary." A title, a mention and a
-// heading make their own id from their name with that function, so the fragment this compiler
-// writes into an address and the id the page wears are one function by construction. Letter for
-// letter the same slug, so no address a library answers to has moved.
+// The slug function is defined in the package, as `identifier.slug` in `@dna-platform/public`, and the
+// compiler imports it. The function was defined here, in the compiler, from 2026-09-24 ("the compiler
+// should handle all of this") until 2026-09-26, when an id became a function of the name: "Title
+// should use the name to create the fragment with the Identifier utility. The url should be completely
+// arbitrary." A title, a mention and a heading each create their id from their name with that
+// function, so the fragment that this compiler writes into an address and the id on the page come
+// from one function. The slug is the same, character for character, so no address of a library
+// changed.
 export const specifierOf = (binding: string, module: string): string => {
     const at = forward(relative(join(binding, 'application'), module)).replace(/\.tsx$/u, '');
 
     return at.startsWith('.') ? at : `./${at}`;
 };
 
-// WHERE EACH BOOK STANDS, AND EACH OF ITS CHAPTERS UNDER IT. A name is written the way a person
-// writes it and an address is a URL, so the slug happens here and nowhere before — `.pubconfig`
-// names the root book by its name.
+// The address of each book, and of each chapter under it. A name is written as a person writes it,
+// and an address is a URL, so the slug is computed here and in no earlier phase. `.pubconfig` names
+// the root book by its name.
 //
-// EVERY BOOK STANDS AT ITS OWN ADDRESS, AND THE ROOT IS A BOOK LIKE THE OTHERS. `root` answers a
-// different question — which book `/` lands on — and no book gives up its own address to answer it.
+// Every book has its own address, and the root book is a book like the others. `root` decides a
+// different matter, which is the book to which `/` leads, and no book loses its own address for it.
 // Doug, 2026-09-18: "When did you decide that the library catalogue shouldn't follow the same rule."
 //
-// AND A CHAPTER IS A FRAGMENT OF ITS BOOK, at `/book/#chapter`. Doug, 2026-09-30: "each book is a
+// A chapter is a fragment of its book, at `/book/#chapter`. Doug, 2026-09-30: "each book is a
 // separate application basically. It amounts to a new html page. The chapters should be part of a
 // single page app right? Only books need their own pages. It's a bug if not… Chapters and mentions
-// are more like bookmarks within the book that one can link to." The render writes one page per
-// book, every chapter in its print for a crawler, and the book's own app opens the chapter the
-// fragment names. Until Sprint 95 a chapter was a route of its book at `/book/chapter/`, a page of
-// its own holding the whole book. The cover has no fragment of its own: it is the chapter titled
-// with the book's name, and the book's address is where it stands.
+// are more like bookmarks within the book that one can link to." The render writes one page for each
+// book, with every chapter in its print for a crawler, and the app of the book opens the chapter
+// that the fragment names. Until Sprint 95 a chapter was a route of its book at `/book/chapter/`, a
+// separate page that contained the whole book. The cover has no fragment: it is the chapter whose
+// title is the name of the book, and its address is the address of the book.
 export type Named = { folder: string; name: string; chapters: { file: string; name: string }[] };
 
 export const resolution = (found: Library, named: Named[], chosen: Configuration): Table => {

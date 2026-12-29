@@ -2,28 +2,29 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Diagnostic } from '../inventory/library';
 
-// A PROOF IS THE SHEET YOU PULL BEFORE THE RUN. Everything before this task reads the SOURCE — the
-// books load, each writing is put to its specification, the names resolve. Nothing read what came
-// out the other end, so a page could specify perfectly and still be markup no browser will build.
+// The task `proof` reads the output of the bind. Every task before it reads the source: the books
+// load, each writing is checked against its specification, and the names resolve. No earlier task
+// reads the output, so a page could pass its specification and still be markup that no browser can
+// build.
 //
 // Doug, 2026-09-15: "this is supposed to be a compiler. When those things fail, we should get build
 // errors and no development should proceed." And: ".public is the library specification. If it's
-// not a library we don't move forward." A page whose links cannot be pressed is not a library, and
-// the binder is the only thing standing between that page and a reader.
+// not a library we don't move forward." A page whose links cannot be clicked is not a library, and
+// only the binder can stop that page before a reader receives it.
 //
-// WHAT IT COST TO LEARN THIS. Measured 2026-09-15: every printed synopsis rendered as
+// The defect that led to this check. Measured 2026-09-15: every printed synopsis rendered as
 // `<p class="pd-paragraph"><article class="pd-synopsis">`. The HTML parser closes an open paragraph
-// the instant a block-level start tag arrives, so the tree the browser built was never the tree the
-// server sent; React found the mismatch when it hydrated, discarded the entire `<main>`, and the
-// anchor under the pointer was gone between pointerdown and mousedown — so NO LINK ON ANY PAGE
-// COULD BE CLICKED, while every href measured correct and every keyboard activation worked. Four
-// specification suites passed over it. This is the check that would have said so in one second.
+// when a block-level start tag arrives, so the tree that the browser built differed from the tree
+// that the server sent. React found the mismatch during hydration and discarded the whole `<main>`,
+// and the anchor under the pointer was removed between pointerdown and mousedown. No link on any
+// page could be clicked, while every href was correct and every keyboard activation worked. Four
+// specification suites passed. This check reports the defect in one second.
 //
-// `proof` is a PROXY NAME, flagged for Doug.
+// `proof` is a proxy name. Doug has not approved it.
 
-// WHAT THE HTML PARSER REWRITES, and only that. This is not a validator and must not grow into one:
-// each rule below names markup where the DOM the browser builds DIFFERS from the markup it was
-// given, which is the precise condition that makes a page unhydratable.
+// The rules cover only the markup that the HTML parser rewrites. This is not a validator and must not
+// become one: each rule below names markup for which the DOM that the browser builds differs from the
+// markup that it received, which is exactly the condition that makes a page fail hydration.
 const closesAParagraph = new Set(['address', 'article', 'aside', 'blockquote', 'details', 'div', 'dl',
     'fieldset', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header',
     'hgroup', 'hr', 'main', 'menu', 'nav', 'ol', 'p', 'pre', 'section', 'table', 'ul']);
@@ -38,9 +39,10 @@ const kinds = (attrs: string): string => ((/class="([^"]*)"/.exec(attrs) ?? ['',
 
 const at = (tag: Tag): string => `<${tag.name}> (${kinds(tag.attrs)})`;
 
-// WHICH BUILT PAGE AN INTERNAL ADDRESS LEADS TO, and where on it. `/dougs-library/#the-books` is
-// the page `dougs-library/index.html` and the id `the-books`; `/` is the root page. Written from the
-// base the library is served under, because every address on every page is.
+// The built page to which an internal address leads, and the position on that page.
+// `/dougs-library/#the-books` is the page `dougs-library/index.html` and the id `the-books`, and `/`
+// is the root page. The address is read from the base under which the library is served, because
+// every address on every page starts with that base.
 const leads = (href: string, base: string): { page: string; fragment: string | undefined } | undefined => {
     if (!href.startsWith(base)) return undefined;
     const [path, fragment] = href.slice(base.length).split('#');
@@ -49,9 +51,9 @@ const leads = (href: string, base: string): { page: string; fragment: string | u
     return { page: `${folder === '' ? '' : `${folder}/`}index.html`, fragment: fragment === '' ? undefined : fragment };
 };
 
-// WHAT IS WRONG WITH WHERE A FRAGMENT LEADS, or nothing. Exactly one element may answer to it: none
-// and the link is dead; more than one and the browser lands a reader on whichever comes first, which
-// is how a link to a synopsis chapter arrived at a section of another chapter and looked right.
+// Returns the fault of the target of a fragment, or nothing. Exactly one element may have the id. With
+// none, the link is dead. With more than one, the browser scrolls to the first, which is how a link
+// to a synopsis chapter arrived at a section of another chapter and appeared correct.
 const answering = (ids: Map<string, number>, fragment: string, on: string): string | undefined => {
     const count = ids.get(fragment) ?? 0;
     if (count === 1) return undefined;
@@ -71,12 +73,12 @@ export const proof = (face: string, pages: string[], base = '/'): Diagnostic[] =
         wrong.push({ at: page, file: join(face, page), says });
     };
 
-    // EVERY PAGE'S IDS ARE GATHERED BEFORE ANY PAGE'S LINKS ARE JUDGED, because a link leads to a
-    // page that has not been read yet as often as to one that has. AND THEY ARE COUNTED, NOT
-    // COLLECTED: a set swallowed the second `my-library-log` on Doug's summit page (2026-09-20), the
-    // row's link was passed as answered, and the browser landed it on the first element wearing the
-    // id — a section of another chapter that happened to print the same synopsis. Doug: "It
-    // concerns me that navigation worked."
+    // The ids of every page are collected before the links of any page are checked, because a link
+    // leads to a page that is not yet read as often as to a page that is. The ids are counted and not
+    // only collected: a set dropped the second `my-library-log` on Doug's summit page (2026-09-20), the
+    // link of the row passed the check, and the browser scrolled to the first element with that id, a
+    // section of another chapter that printed the same synopsis. Doug: "It concerns me that navigation
+    // worked."
     const answers = new Map<string, Map<string, number>>();
     const leaving: { page: string; href: string }[] = [];
 
@@ -102,13 +104,13 @@ export const proof = (face: string, pages: string[], base = '/'): Diagnostic[] =
             const href = /\shref="#([^"]*)"/.exec(attrs);
             if (href !== null && href[1] !== '') fragments.push(href[1]);
 
-            // A LINK THAT ONLY WORKS FROM THE ROOT. Every page but the root is served from a folder
-            // of its own, so an address written without a leading slash is read against that folder.
+            // A link that works only from the root. Every page except the root is served from its own
+            // folder, so an address without a leading slash is resolved against that folder.
             const to = /\shref="([^"#][^"]*)"/.exec(attrs);
             if (to !== null && !/^([a-z]+:|\/)/.test(to[1]))
                 fault(page, `${at({ name, attrs })} addresses ${to[1]}, which is read from whatever folder the page is served in`);
-            // ONLY AN ANCHOR LEADS A READER SOMEWHERE. A `<link>` addresses a stylesheet, and the
-            // first run of this asked where its page was.
+            // Only an anchor leads a reader to a page. A `<link>` addresses a stylesheet, and the first
+            // run of this check looked for a page at the address of each one.
             if (to !== null && name === 'a' && to[1].startsWith('/')) leaving.push({ page, href: to[1] });
 
             if (empty.has(name) || attrs.trimEnd().endsWith('/')) continue;
@@ -124,9 +126,9 @@ export const proof = (face: string, pages: string[], base = '/'): Diagnostic[] =
             open.push({ name, attrs });
         }
 
-        // AND AN ID IS WORN ONCE, addressed or not. Doug, 2026-09-20: "it should refuse mentions
-        // that surface the same id" — two elements claiming one name on a page, and the first link
-        // written to it lands on whichever comes first.
+        // An id is used once on a page, whether or not a link addresses it. Doug, 2026-09-20: "it should
+        // refuse mentions that surface the same id". When two elements have one id on a page, a link to
+        // that id arrives at the first element.
         for (const [id, count] of ids)
             if (count > 1) fault(page, `#${id} is worn by ${count} elements on this page, and an id is worn once`);
 
@@ -136,14 +138,14 @@ export const proof = (face: string, pages: string[], base = '/'): Diagnostic[] =
         }
     }
 
-    // AND EVERY ADDRESS INTO THE LIBRARY LEADS TO A PAGE THE BINDER BUILT, at a place on it that
-    // exists — read off the pages rather than the catalogue, so it cannot agree with the catalogue
+    // Every address into the library leads to a page that the binder built, at an id that exists on
+    // that page. The check reads the pages and not the catalogue, so it cannot agree with the catalogue
     // by construction.
     //
-    // A LINK TO A FILE THE BIND PLACED IS ANSWERED BY THE FILE, Sprint 125: a document beside a
-    // chapter is served at its address, and the figure that shows it falls back to a link there
-    // where no viewer runs. A file is no page and wears no id, so the link is answered by the file
-    // standing in the face where the address says.
+    // A link to a file that the bind placed is valid when the file exists, Sprint 125. A document
+    // beside a chapter is served at its address, and the figure that shows it falls back to a link to
+    // that address when no viewer runs. A file is not a page and has no id, so the link is valid when
+    // the file is in the face at that address.
     const placed = (href: string): boolean => {
         if (!href.startsWith(base)) return false;
         const path = decodeURIComponent(href.slice(base.length).split('#')[0]);

@@ -10,26 +10,29 @@ import type { App, Chunk, Manifest, Shared } from '../manifest/manifest';
 import { addressed } from '../assembly/books';
 import { identifier } from '@dna-platform/public';
 
-// THE BUNDLE, KEPT BY BOOK. Until 2026-10-19 the bundle was one Vite build of the whole library on
-// every bind, unchanged binds included: at 1,019 books, 393 s alone and 1,101 s beside a browser, with
-// every page already kept. Doug: "We can't have an every build cost of 19 min." So the bundle is three
-// builds and a record, and a bind builds only what its record does not already hold:
+// The bundle is reused book by book. Until 2026-10-19 the bundle was one Vite build of the whole library
+// in every bind, including a bind with no change: at 1,019 books it took 393 s alone and 1,101 s beside
+// a browser, with every page already stored. Doug: "We can't have an every build cost of 19 min." The
+// bundle is now three builds and a record, and a bind builds only what its record does not already
+// contain:
 //
-//   the app     — the entry, its routes and its book index, which names every book's chunk by its
-//                 address; built when the app's own sources or any chunk's name changed;
-//   the books   — one Vite build with one input per STALE book, stale by the digest specify keeps,
-//                 each chunk named by its content; a chunk two books of one build share is kept as
-//                 long as any book's record names it; a book whose digest holds keeps its chunk;
-//   the shared  — one entry per package a book or the app imports bare, React, chemistry, the
-//                 package and the rest, built when the packages or the set of names changed.
+//   the app       the entry, its routes and its book index, which names the chunk of every book by its
+//                 address; built when the sources of the app or the name of any chunk changed;
+//   the books     one Vite build with one input for each STALE book, where the digest that specify
+//                 stores decides staleness and each chunk is named by its content; a chunk that two
+//                 books of one build share is kept while the record of any book names it; a book
+//                 whose digest is unchanged keeps its chunk;
+//   the shared    one entry for each package that a book or the app imports by a bare name (React,
+//                 chemistry, the package and the others), built when the packages or the set of
+//                 names changed.
 //
-// EVERY PACKAGE IS EXTERNAL TO A BOOK'S CHUNK AND TO THE APP, and the shell resolves the bare names
-// with an import map to the shared entries, so one React and one chemistry stand on a page however
-// many chunks it loads. A change to a manual's code stales every book through the graph's bases, as
-// before, so a chunk never outlives the code it imports by a stable name. The shell, the import map
-// and the app's script are this phase's to write; the render reads the shell it left.
+// Every package is external to the chunk of a book and to the app, and the shell resolves the bare names
+// to the shared entries with an import map, so a page has one React and one chemistry however many
+// chunks it loads. A change to the code of a manual makes every book stale through the bases of the
+// graph, as before, so a chunk is never older than the code that it imports by a stable name. This phase
+// writes the shell, the import map and the script of the app, and the render reads that shell.
 //
-// `bundling/bundling.ts` is a PROXY NAME, flagged for Doug.
+// `bundling/bundling.ts` is a proxy name. Doug has not approved it.
 
 const forward = (path: string): string => path.split(sep).join('/');
 const digestOf = (parts: (string | Buffer)[]): string => {
@@ -38,8 +41,8 @@ const digestOf = (parts: (string | Buffer)[]): string => {
     return hash.digest('hex').slice(0, 16);
 };
 
-// WHAT IS BARE: a package, imported by a name that is no path. A stylesheet or a picture a package
-// ships is bundled with whoever imports it, since an import map carries modules only.
+// A bare import is a package, imported by a name that is not a path. A stylesheet or a picture that a
+// package ships is bundled with its importer, because an import map resolves modules only.
 const assets = /\.(css|scss|svg|png|jpe?g|gif|webp|woff2?|ttf|json|txt|md)(\?.*)?$/u;
 export const bare = (id: string): boolean =>
     !id.startsWith('.') && !id.startsWith('/') && !/^[A-Za-z]:[\\/]/u.test(id) && !id.startsWith('\0') && !id.startsWith('virtual:') && !id.startsWith('vite/') && !assets.test(id);
@@ -53,8 +56,8 @@ const files = (built: Awaited<ReturnType<typeof build>>): string[] => {
     return all.flatMap(one => (one as Rollup.RollupOutput).output.map(file => file.fileName)).filter(name => name !== 'index.html').sort();
 };
 
-// THE CHUNKS A CHUNK NEEDS, walked through what each imports within the build, so a book's record
-// names every file its page will load.
+// The chunks that a chunk needs, found by following the imports of each chunk within the build, so that
+// the record of a book names every file that its page loads.
 const needed = (chunks: Rollup.OutputChunk[], entry: Rollup.OutputChunk): string[] => {
     const byName = new Map(chunks.map(one => [one.fileName, one]));
     const seen = new Set<string>();
@@ -66,12 +69,13 @@ const needed = (chunks: Rollup.OutputChunk[], entry: Rollup.OutputChunk): string
     visit(entry);
     return [...seen].sort();
 };
-// WHAT A CHUNK IMPORTS BARE, BINDING BY BINDING: a chunk's imports name both the packages it imports and
-// the other chunks of its own build, so a chunk of the build is never a package, whatever its name looks
-// like; and what is imported from a package is kept by name, since a shared entry must export exactly
-// those. React is a CommonJS package whose index hands everything to a required file, so an entry that is
-// the package itself exports nothing by name, and the page said so: "'react' does not provide an export
-// named 'lazy'", 2026-10-19. A facade that names the bindings lets Rollup find each one.
+// The bare imports of a chunk, with their bindings. The imports of a chunk name both the packages that it
+// imports and the other chunks of its own build, so a chunk of the build is never treated as a package,
+// whatever its name looks like. The bindings imported from a package are recorded by name, because a
+// shared entry must export exactly those names. React is a CommonJS package whose index passes everything
+// to a required file, so an entry that is the package itself exports nothing by name, and the page
+// reported it: "'react' does not provide an export named 'lazy'", 2026-10-19. A facade that names the
+// bindings lets Rollup find each one.
 const bareBindings = (chunks: Rollup.OutputChunk[], all: Rollup.OutputChunk[] = chunks): Record<string, string[]> => {
     const own = new Set(all.map(one => one.fileName));
     const held = new Map<string, Set<string>>();
@@ -95,8 +99,8 @@ const merged = (all: Record<string, string[]>[]): Record<string, string[]> => {
     return Object.fromEntries([...held.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, names]) => [id, [...names].sort()]));
 };
 
-// A SHARED ENTRY IS A FACADE: a module that imports a package by the names the library uses and exports
-// them again, so the entry's signature is those names whatever the package's own shape.
+// A shared entry is a facade: a module that imports a package by the names that the library uses and
+// exports them again, so the signature of the entry is those names, whatever the shape of the package.
 const facadeOf = (name: string, bindings: string[]): string => {
     const named = bindings.filter(one => one !== 'default' && one !== '*');
     const lines: string[] = [];
@@ -114,14 +118,14 @@ const facades = (bindings: Record<string, string[]>): Plugin => ({
     load(id: string) { return id.startsWith(facadePrefix) ? facadeOf(id.slice(facadePrefix.length), bindings[id.slice(facadePrefix.length)] ?? []) : null; },
 });
 
-// WHAT THE PACKAGES ARE, AS BYTES: each name resolved where the binding resolves it and its main file
-// hashed, so a published bump or a rebuilt checkout rebuilds the shared entries.
+// The packages as bytes: each name is resolved in the place in which the binding resolves it, and its
+// main file is hashed, so a published version bump or a rebuilt checkout rebuilds the shared entries.
 const packages = (binding: string, names: string[]): string => {
     const asked = createRequire(join(binding, 'package.json'));
     return digestOf(names.map(name => { try { return readFileSync(asked.resolve(name)); } catch { return name; } }));
 };
 
-// THE BUNDLER ITSELF IS AN INPUT TO EVERY RECORD, as the binder is to a page.
+// The bundler itself is an input to every record, as the binder is an input to a page.
 const bundlerDigest = (binding: string): string =>
     digestOf(['bundling/bundling.ts', 'vite.config.ts', 'assembly/books.ts'].map(file => { const at = join(binding, file); return existsSync(at) ? readFileSync(at) : 'gone'; }));
 
@@ -129,8 +133,9 @@ const standing = (face: string, named: string[]): boolean => named.length > 0 &&
 
 const named = (specifier: string): string => identifier.slug(specifier) || 'package';
 
-// THE APP'S BOOK INDEX BY ADDRESS, answered in the app's build alone: on disk the index imports each
-// book's module, which the children and the workbench load; the app loads each book's chunk.
+// The book index of the app, by address, served only in the build of the app. On the disk, the index
+// imports the module of each book, which the children and the workbench load. The app loads the chunk
+// of each book.
 const addressing = (binding: string, text: string): Plugin => {
     const id = forward(join(binding, 'application', 'books.ts'));
     return { name: 'binding:addressing', enforce: 'pre', load(asked: string) { return forward(asked) === id ? text : null; } };
@@ -155,7 +160,7 @@ export const bundling = async (
     const digests = new Map(graph.books.map(entry => [entry.folder, entry.digest]));
     const common = (): InlineConfig => ({ ...configured(), configFile: false, logLevel: 'warn' });
 
-    // THE BOOKS, STALE ONES BUILT A BATCH AT A TIME, the rest kept.
+    // The books: the stale books are built one batch at a time, and the others are reused.
     const chunks: Record<string, Chunk> = {};
     const stale: Record<string, string> = {};
     for (const book of found.books) {
@@ -184,7 +189,7 @@ export const bundling = async (
         }
     }
 
-    // THE APP, WITH THE INDEX BY ADDRESS; built when its sources, the index or the bundler changed.
+    // The app, with the index by address. It is built when its sources, the index or the bundler changed.
     const index = addressed(found, chunks, base);
     const chunkAddresses = `${base.replace(/\/$/u, '')}/assets/books/`;
     const appSources = ['application/main.tsx', 'application/opened.ts', 'application/routes.ts', 'application/stylesheets.ts', 'index.html', '.pubconfig']
@@ -198,16 +203,17 @@ export const bundling = async (
         const output = await build({
             ...config,
             plugins: [addressing(binding, index), ...(config.plugins ?? [])],
-            // A CHUNK'S ADDRESS IS EXTERNAL TO THE APP: a literal in a dynamic import is a module Rollup resolves,
-            // whatever a comment says, and an external one is left for the browser to load at that address.
+            // The address of a chunk is external to the app. A literal in a dynamic import is a module that Rollup
+            // resolves, whatever a comment states, and Rollup leaves an external module for the browser to load at
+            // that address.
             build: { ...config.build, modulePreload: false, rollupOptions: { input: join(binding, 'index.html'), external: (id: string) => bare(id) || id.startsWith(chunkAddresses), output: { format: 'es' } } },
         });
         app = { digest: appDigest, files: files(output), bindings: bareBindings(outputs(output)), shell: readFileSync(join(face, 'index.html'), 'utf8') };
         appBuilt = true;
     }
 
-    // THE SHARED ENTRIES, one facade per bare name the app or any chunk imports, exporting the bindings the
-    // library uses; built when the packages, the names or the bindings changed.
+    // The shared entries: one facade for each bare name that the app or a chunk imports, exporting the bindings
+    // that the library uses. They are built when the packages, the names or the bindings changed.
     const bindings = merged([app.bindings, ...Object.values(chunks).map(one => one.bindings)]);
     const names = Object.keys(bindings);
     const sharedDigest = digestOf([JSON.stringify(bindings), packages(binding, names.map(name => name.split('/').slice(0, name.startsWith('@') ? 2 : 1).join('/'))), bundler]);
@@ -232,8 +238,8 @@ export const bundling = async (
         sharedBuilt = true;
     }
 
-    // THE SHELL: the app's page with the import map before its script, kept beside the binding for
-    // every page to be written onto.
+    // The shell: the page of the app with the import map before its script, stored beside the binding as
+    // the template of every page.
     const shell = app.shell.replace('<script type="module"', () => `${importMap(shared, base)}\n    <script type="module"`);
     writeFileSync(join(binding, '.shell.html'), shell, 'utf8');
 

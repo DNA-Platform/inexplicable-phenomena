@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { proof } from './proof';
 
-// THE PROOF READS BUILT PAGES OFF THE DISK, so each promise here writes the two or three pages it
-// is about and asks the proof what it makes of them.
+// The proof reads built pages from the disk, so each promise here writes the two or three pages that it
+// tests and checks the report of the proof for them.
 const faces: string[] = [];
 
 const built = (pages: Record<string, string>): string => {
@@ -31,9 +31,9 @@ describe('where a link leads', () => {
         })).toEqual([]);
     });
 
-    // A LINK TO A FILE THE BIND PLACED, Sprint 125: a document beside a chapter is served at its address, and
-    // the figure that shows it falls back to a link there, which the file answers; a file nothing placed is no
-    // page and nothing answers.
+    // A link to a file that the bind placed, Sprint 125: a document beside a chapter is served at its address, and
+    // the figure that shows it falls back to a link to that address, which is valid when the file exists. A link
+    // to a file that the bind did not place has no target.
     it('passes a link to a file standing in the face at its address, and refuses one to a file that is not there', () => {
         const face = built({ 'index.html': '<a href="/manual/paper.pdf">the paper</a><a href="/manual/missing.pdf">missing</a>' });
         mkdirSync(join(face, 'manual'), { recursive: true });
@@ -54,8 +54,8 @@ describe('where a link leads', () => {
     });
 
     // Doug, 2026-09-20: "It concerns me that navigation worked. How could it if the synopsis shared
-    // a name with the title." It worked by landing on the first of two, and a set had hidden the
-    // second from this proof.
+    // a name with the title." Navigation worked because the browser scrolled to the first of two elements,
+    // and a set had dropped the second in this proof.
     it('refuses a link to an id that answers more than once, on this page or another', () => {
         expect(says({
             'index.html': '<a href="#twice">twice</a><h2 id="twice">A</h2><h2 id="twice">B</h2><a href="/other/#thrice">thrice</a>',

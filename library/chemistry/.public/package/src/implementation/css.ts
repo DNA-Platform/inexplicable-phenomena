@@ -1,8 +1,8 @@
-// THE NAMES CSS HAS, for an environment whose style object does not list them —
-// a shim under Node, or a browser behind the spec. Read only when the platform
-// says no, so the compile answers the same on both sides of a prerender.
+// The names of the CSS properties. styled.ts decides with this set whether a field is
+// CSS and does not consult the platform, so a prerender and the browser compile the
+// same sheet.
 // Generated from csstype 3.2.3 (StandardLonghandProperties, StandardShorthandProperties,
-// SvgProperties); regenerate the same way when csstype moves.
+// SvgProperties). Generate it again in the same way when csstype changes.
 export const names: ReadonlySet<string> = new Set([
     "accentColor", "alignContent", "alignItems", "alignSelf", "alignTracks",
     "alignmentBaseline", "all", "anchorName", "anchorScope", "animation",

@@ -345,9 +345,9 @@ html.pa-screen body { display: grid; grid-template-columns: repeat(4, 1fr); grid
             <p class="pd-paragraph" data-summary="Three parts, one size, one thin line.">Every icon is made from three parts. They are all one size and drawn with one thin line, so a list of them is as quiet as a line of text. <span class="ink" data-ink="shown" data-part="triangle">Triangles</span> that move you somewhere are always hollow, because moving never stays on.</p>
         </article>
         <article class="pd-chapter" data-chapter="interactions">
-            <h1 class="pd-title">Interactions<span class="pa-subtitle">Press, Hold, Point, Drag and Turn</span></h1>
+            <h1 class="pd-title">Interactions<span class="pa-subtitle">Click, Hold, Point, Drag and Turn</span></h1>
             <figure class="pd-figure" data-figure="ways" data-name="Six Ways"></figure>
-            <p class="pd-paragraph" data-summary="Six ways, and every one can be undone.">There are six ways to use an interactive, and every one of them can be undone. A press stays until you press again. A hold lasts only as long as you hold it.</p>
+            <p class="pd-paragraph" data-summary="Six ways, and every one can be undone.">There are six ways to use an interactive, and every one of them can be undone. A click stays until the next click. A hold lasts only as long as it is held.</p>
             <h2 class="pd-heading">How Long They Stay</h2>
             <figure class="pd-figure" data-figure="arrival" data-name="In Fast, Out Slow"></figure>
             <p class="pd-paragraph" data-summary="They come as you point and fade after you leave.">They arrive as soon as you point at a paragraph, and they take their time leaving. When you're only reading, the page is only words. The margins of this page follow whatever speed you choose above.</p>
@@ -357,7 +357,7 @@ html.pa-screen body { display: grid; grid-template-columns: repeat(4, 1fr); grid
             <figure class="pd-figure" data-figure="layers" data-name="Three Layers"></figure>
             <p class="pd-paragraph" data-summary="An icon is an outline, an inside and sometimes a sign.">An icon is an outline, an inside and sometimes a sign. Each layer changes without the others, so a new state never needs a new icon.</p>
             <figure class="pd-figure" data-figure="lists" data-name="The Lists"></figure>
-            <p class="pd-paragraph" data-summary="A list is a few of its own, and the same four at the end.">A list is a few interactives of its own and the same four at the end, always in the same order. Press any of them to add it or take it out, and <span class="ink" data-ink="shown" data-lists="paragraph">this paragraph's margin</span> changes with it.</p>
+            <p class="pd-paragraph" data-summary="A list is a few of its own, and the same four at the end.">A list is a few interactives of its own and the same four at the end, always in the same order. Clicking any of them adds it or takes it out, and <span class="ink" data-ink="shown" data-lists="paragraph">this paragraph's margin</span> changes with it.</p>
             <h2 class="pd-heading">All of Them at Once</h2>
             <figure class="pd-figure" data-figure="together" data-name="Any of Them, Together"></figure>
             <p class="pd-paragraph" data-summary="Each one changes only its own thing, so they all work together.">Each interactive changes only its own thing, so any of them can be on with any of the others, and the page still reads.</p>
@@ -1309,10 +1309,10 @@ const trial = { way: 'press', gone: [], from: -1, to: -1, dragging: false, ring:
 const used = (way, then) => value => { trial.way = way; then(value); design.refresh(); };
 const passage = 'Drag across some of these words and let them go.'.split(' ');
 const forms = [
-    { id: 'press', name: 'Press', states: ['open', 'folded'], edges: ['press'], back: 'press', at: () => states.fold, build: () => make('div', 'pd-sheet day',
+    { id: 'press', name: 'Click', states: ['open', 'folded'], edges: ['press'], back: 'press', at: () => states.fold, build: () => make('div', 'pd-sheet day',
         mark('fold', { tip: '', press: used('press', () => { states.fold = 1 - states.fold; }) }, () => looks('fold')),
         ...barred(52), classed(make('div', 'pd-band'), 'pa-folded', () => states.fold === 1), ...barred(96, 84, 60)) },
-    { id: 'again', name: 'Press again', states: ['closed', 'open', 'written'], edges: ['press', 'write'], back: 'delete', at: () => states.note, build: () => {
+    { id: 'again', name: 'Click again', states: ['closed', 'open', 'written'], edges: ['press', 'write'], back: 'delete', at: () => states.note, build: () => {
         const slip = make('div', 'pd-slip', make('span', ''));
         design.live(slip, () => { slip.classList.toggle('pa-open', states.note > 0); slip.firstChild.textContent = states.note === 2 ? 'Say this first.' : ''; });
         return make('div', 'pd-sheet day', mark('note', { tip: '', press: used('again', () => { states.note = cycle(states.note, 1, 3); }) }, () => looks('note')), ...barred(52, 96), slip, ...barred(90, 94, 60));
@@ -1343,11 +1343,11 @@ const forms = [
 ];
 design.figures.ways = figure => plate(figure, {
     caption: () => ({
-        press: 'It stays until you press again.',
+        press: 'It stays until the next click.',
         again: 'Closed, then open, then written: the same square says which.',
         hold: 'It lasts only as long as you hold it.',
-        point: 'Point at the mark and it offers to go. Press, and it does.',
-        drag: 'Nothing to press. The words you drag across are kept.',
+        point: 'The mark offers to go when it is pointed at, and goes when it is clicked.',
+        drag: 'Nothing to click. The words dragged across are kept.',
         turn: 'It always goes round, so there is never a dead end.',
     })[trial.way],
     body: [make('div', 'pd-ways', ...forms.map(form => classed(make('div', 'pd-way', words(form.name), form.build()), 'pa-used', () => trial.way === form.id)))],
@@ -1523,7 +1523,7 @@ design.figures.layers = figure => {
     plate(figure, {
         near: true,
         controls: [pair(change(-1), change(1), ['The icon before', 'The next icon'])],
-        caption: () => layered.together ? `${named[layered.id].name}, put together. Press it to take it apart.` : `${named[layered.id].name}, taken apart. Press it to put it together.`,
+        caption: () => layered.together ? `${named[layered.id].name}, put together. Clicking it takes it apart.` : `${named[layered.id].name}, taken apart. Clicking it puts it together.`,
         body: [make('div', 'pd-apart', stack, make('div', 'pd-layers', ...layers.map(layer => {
             const says = make('span');
             const button = make('button', '', make('span', '', layer.name), design.live(says, () => { says.textContent = layer.says(); }));
@@ -1561,7 +1561,7 @@ const compose = (kind, id) => {
 };
 design.figures.lists = figure => plate(figure, {
     controls: [mark('reset', { tip: () => 'Put the lists back', press: () => { listed.last = ''; Object.assign(design.lists, design.standard); design.set({ lists: undefined }); } })],
-    caption: () => listed.last || 'Press one to add it or take it out. This page follows.',
+    caption: () => listed.last || 'Clicking one adds it or takes it out. This page follows.',
     body: [make('div', 'pd-lists', ...Object.entries(kinds).map(([kind, name]) => {
         const row = make('div', 'pd-list', words(name), ...columns.map(id => {
             if (!named[id].fits.includes(kind)) return make('span');
@@ -1676,18 +1676,18 @@ const inkedWord = (ink, text, press, says) => {
     return classed(one, 'pa-lit', () => spoken.key === ink);
 };
 design.figures.words = figure => {
-    const leaving = inkedWord('going', 'this word', () => { spoken.gone = !spoken.gone; spoken.said = spoken.gone ? 'Gone. Press it again to bring it back.' : ''; design.refresh(); });
+    const leaving = inkedWord('going', 'this word', () => { spoken.gone = !spoken.gone; spoken.said = spoken.gone ? 'Gone. Clicking it again brings it back.' : ''; design.refresh(); });
     classed(leaving, 'pa-gone', () => spoken.gone);
     const passage = make('p', 'pd-passage',
-        'Press ', inkedWord('goes', 'Composition', () => go('composition')), ' and you leave for another chapter. Press ',
-        inkedWord('does', 'the notes', () => { change({ shown: !now().shown }); spoken.said = now().shown ? 'Every note on this page is shown.' : 'Every note on this page is hidden.'; design.refresh(); }), ' and they open or close right here. Point at ',
-        inkedWord('explains', 'an interactive', undefined, 'Anything in a margin or a head that answers a press.'), ' and it tells you what it means. Point at ',
+        'Clicking ', inkedWord('goes', 'Composition', () => go('composition')), ' leaves for another chapter. Clicking ',
+        inkedWord('does', 'the notes', () => { change({ shown: !now().shown }); spoken.said = now().shown ? 'Every note on this page is shown.' : 'Every note on this page is hidden.'; design.refresh(); }), ' opens or closes them right here. Pointing at ',
+        inkedWord('explains', 'an interactive', undefined, 'Anything in a margin or a head that answers a click.'), ' shows what it means. Pointing at ',
         (() => {
             const one = inkedWord('shown', 'the lilac');
             one.addEventListener('pointerenter', () => { worn.lit = 'lilac'; design.refresh(); });
             one.addEventListener('pointerleave', () => { worn.lit = ''; design.refresh(); });
             return one;
-        })(), ' and the list of colors shows you where it is. Press ', leaving, ' and it goes. Everything else is only for reading.');
+        })(), ' shows where it is in the list of colors. Clicking ', leaving, ' makes it go. Everything else is only for reading.');
     classed(passage, 'pa-keyed', () => spoken.key !== '');
     plate(figure, {
         ground: 'day',
@@ -1828,7 +1828,7 @@ design.illustrations.push({
     near: true,
     build(place) {
         const says = make('p', 'pd-twice');
-        design.live(says, () => { says.textContent = single.at === '' ? 'Each pair is seen as one color. Press one to use a single color in both places.' : metamers[Number(single.at)].alone; });
+        design.live(says, () => { says.textContent = single.at === '' ? 'Each pair is seen as one color. Clicking one uses a single color in both places.' : metamers[Number(single.at)].alone; });
         place.append(says, ...metamers.map(({ pair: both, places }, at) => {
             const fields = make('span', 'pd-fields');
             const strip = make('span', 'pd-strip-of-two', make('i'), make('i'));
@@ -1973,7 +1973,7 @@ design.figures.place = figure => {
         body.replaceChildren(...barred(...lines[kept.room]));
     });
     plate(figure, {
-        caption: () => kept.at < 0 ? 'Press the bookmark to keep this place.' : kept.came ? 'And there you are.' : kept.at === kept.room ? 'Kept, and listed. Now go to another chapter.' : 'Press its name in the list to come back.',
+        caption: () => kept.at < 0 ? 'Clicking the bookmark keeps this place.' : kept.came ? 'And there you are.' : kept.at === kept.room ? 'Kept, and listed. Now go to another chapter.' : 'Clicking its name in the list comes back.',
         body: [make('div', 'pd-scene day pa-split',
             make('div', 'pd-side', ...rooms.map((room, at) => {
                 const row = make('button', 'pd-row', mark('note'), words(room));
@@ -2029,7 +2029,7 @@ design.figures.mind = figure => {
         steps.replaceChildren(...history.steps.map((one, at) => make('i', at === history.at ? 'pa-lit' : '')));
     });
     plate(figure, {
-        caption: () => history.steps.length === 1 ? 'Drag across some words.' : history.stage === 1 ? 'All clear. Press reset again to put it back.' : history.steps.length < 4 ? 'Each one is a step. Drag across some more, then go back.' : 'Back and on go round, through every step you took.',
+        caption: () => history.steps.length === 1 ? 'Drag across some words.' : history.stage === 1 ? 'All clear. Clicking reset again puts it back.' : history.steps.length < 4 ? 'Each one is a step. Drag across some more, then go back.' : 'Back and on go round, through every step taken.',
         body: [make('div', 'pd-scene day', make('div', 'pd-text', make('h3', '', 'One Step at a Time'), passage, make('div', 'pd-margin', pair(go(-1), go(1), ['', '']), mark('reset', { press: clear, tip: '' }, () => ({ state: history.stage }))), steps))],
     });
 };

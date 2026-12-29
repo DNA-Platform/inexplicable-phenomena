@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A cover is not a subclass of Chapter; it is a type on one Chapter, as a synopsis and a table of contents are. Code tests whether a chapter carries the type and stores no flag. The manual's chapters are each <Means>$[[ a type on one Chapter ]]( Public Reference Manual / a type on one Chapter )</Means>.
+            Cover is not a subclass of Chapter. It is a type on one Chapter, as Synopsis and Table of Contents are. Code tests whether a chapter has the type and does not store a flag. In the manual, each of the three is <Means>$[[ a type on one Chapter ]]( Public Reference Manual / a type on one Chapter )</Means>.
         </Paragraph>
         <Append
             identifier="abstraction"

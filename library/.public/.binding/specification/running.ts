@@ -2,8 +2,8 @@ import { join } from 'node:path';
 import { startVitest } from 'vitest/node';
 import type { Diagnostic, Library } from '../inventory/library';
 
-// WHICH BOOK A TEST IS ABOUT, said in the test's own metadata and carried back by vitest — declared
-// here, where it is read, so a test that says it is typed and nothing is parsed out of a message.
+// The book that a test is about, which the test sets in its metadata and vitest returns. The field is
+// declared here, where it is read, so that a test that sets it is typechecked and no code parses a message.
 declare module 'vitest' {
     interface TaskMeta {
         book?: string;
@@ -12,12 +12,12 @@ declare module 'vitest' {
 
 type Result = { name: string; failed: boolean; says: string; at: string | undefined; file: string | undefined };
 
-// A LIBRARY IS CHECKED BY THE TEST FRAMEWORK, NOT BY A WRITING'S SPECIFICATION. A piece of writing
-// specifies ITSELF — that is the framework's own machinery, and each book still runs it. What holds
-// ACROSS books is a claim about what the compiler produced, which is what a test framework is for:
-// vitest is a dependency of every binding already, and it hands back each test by name with its
-// state, its message and where it stands — so nothing here encodes a failure in a string and reads
-// it back out. A library adds a rule by adding a test.
+// The test framework checks a library, and the specification of a writing does not. A writing
+// specifies ITSELF with the mechanism of the framework, and each book still runs it. A rule that
+// applies ACROSS books is a claim about the output of the compiler, which is the purpose of a test
+// framework. vitest is already a dependency of every binding, and it returns each test by name with
+// its state, its message and its file, so no code here encodes a failure in a string and parses it
+// again. A library adds a rule by adding a test.
 const walked = (task: { type: string; name: string; tasks?: unknown[]; result?: { state?: string; errors?: { message?: string }[] }; meta?: { book?: string }; file?: { filepath?: string } }, named: string[] = []): Result[] => {
     if (task.type === 'test')
         return [{
@@ -31,9 +31,9 @@ const walked = (task: { type: string; name: string; tasks?: unknown[]; result?: 
     return (task.tasks ?? []).flatMap(one => walked(one as never, task.type === 'suite' ? [...named, task.name] : named));
 };
 
-// WHERE A FAILURE LANDS: the book a test says it is about, on that book's first file — its cover
-// where it has one — and otherwise the test's own file. A test says which book it is about by
-// putting it in its own metadata, which vitest carries back here; it is never read out of a message.
+// The file to which a failure is assigned: the first file of the book that the test names, which is
+// the cover when the book has one, and otherwise the file of the test. A test names its book in its
+// metadata, which vitest returns here. The book is never parsed from a message.
 const placed = (found: Library, one: Result): Diagnostic => {
     const book = found.books.find(held => held.folder === one.at);
     if (book !== undefined) return { at: one.at as string, file: join(book.path, book.files[0] ?? '.book.tsx'), says: `${one.name} — ${one.says}` };

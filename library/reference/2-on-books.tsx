@@ -9,26 +9,26 @@ export const chapter = () => (
         <Part>On Books</Part>
         <Title>
             [[ On Books ]]
-            <Subtitle>Which Are Made of Chapters</Subtitle>
+            <Subtitle>Compositions of Chapters</Subtitle>
         </Title>
         <Code
             identifier="book"
             type=".tsx"
         />
         <Paragraph>
-            A <Means>$[[ Book ]]( ./On Books )</Means> is a composition of different types of <Means>$[[ Chapters ]]( ./On Chapters )</Means>, and it is a Book by the one line above, which names its class. Book and Chapter are <Mention>[[[ subclassed once, at the base ]]]</Mention>, and every kind of chapter follows.
+            A <Means>$[[ Book ]]( ./On Books )</Means> is a composition of <Means>$[[ Chapters ]]( ./On Chapters )</Means> of different types. The line of code above declares a Book by naming its class. Book and Chapter are <Mention>[[[ subclassed once, at the base ]]]</Mention>, and every type of Chapter applies to the subclass.
         </Paragraph>
         <Paragraph>
-            A Book opens at its first Chapter, the one after its <Means>$[[ Cover ]]( ./On Covers )</Means>, its <Means>$[[ Synopsis ]]( ./On Synopses )</Means> and its <Means>$[[ Table of Contents ]]( ./On Contents )</Means>, and the <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means> beside it shows the same contents. On a phone, where the catalogue is put away, the square between the turns goes to them.
+            A Book opens at its first Chapter, which is the Chapter after its <Means>$[[ Cover ]]( ./On Covers )</Means>, its <Means>$[[ Synopsis ]]( ./On Synopses )</Means> and its <Means>$[[ Table of Contents ]]( ./On Contents )</Means>. The <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means> beside the Chapter shows the contents of the Book. On a phone the catalogue is hidden, and the square between the previous and next links opens the contents.
         </Paragraph>
         <Paragraph>
-            A Book listens for its reader's keys and presses <Mention>[[[ once it is on the page ]]]</Mention>, and stops when it leaves.
+            A Book listens for key presses and clicks <Mention>[[[ once it is on the page ]]]</Mention>, and stops listening when it is removed from the page.
         </Paragraph>
         <Paragraph>
-            Its arrow keys read alike in every book. Left and right go round the tabs of the Illustrator, and up and down go from figure to figure, stopping at the first and at the last, while the Illustrator stays where it was left. Where no Illustrator is open, left and right walk the <Means>$[[ Journey ]]( ./On Journeys )</Means>.
+            The arrow keys work the same way in every book. Left and right cycle through the tabs of the Illustrator. Up and down scroll the Page from figure to figure and stop at the first and the last figure, and the Illustrator does not scroll. When no Illustrator is open, left and right step backward and forward through the <Means>$[[ Journey ]]( ./On Journeys )</Means>.
         </Paragraph>
         <Paragraph>
-            A Book may be of a type: an <Means>$[[ Autobiography ]]( ./On Autobiographies )</Means>, a <Means>$[[ Biography ]]( ./On Biographies )</Means>, a <Means>$[[ Design ]]( ./On Designs )</Means>, a <Means>$[[ Reference Manual ]]( ./On Manuals )</Means>, a <Means>$[[ Subject Catalogue ]]( ./On Subject Catalogues )</Means> or a <Means>$[[ Subject ]]( ./On Subjects )</Means>. Every other Book is normal.
+            A Book can have a type: an <Means>$[[ Autobiography ]]( ./On Autobiographies )</Means>, a <Means>$[[ Biography ]]( ./On Biographies )</Means>, a <Means>$[[ Design ]]( ./On Designs )</Means>, a <Means>$[[ Reference Manual ]]( ./On Manuals )</Means>, a <Means>$[[ Subject Catalogue ]]( ./On Subject Catalogues )</Means> or a <Means>$[[ Subject ]]( ./On Subjects )</Means>. Every other Book is normal.
         </Paragraph>
         <Paragraph>
             Each Book has an aesthetic of its own, to complement its meaning. A Book has a purpose in the library, and the way it presents knowledge, in all its forms, should reflect that purpose.

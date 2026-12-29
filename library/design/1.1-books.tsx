@@ -11,72 +11,72 @@ import { Quiet } from '../reference/3.5-on-references~code.tsx';
 
 export const chapter = () => (
     <Chapter>
-        <Trace phrases="three regions; parallel hierarchy; leaves behind; kept; bookmark; journey; subclass; composition; abstraction; annotation; theme; option; navigator; illustrator; margin" />
+        <Trace phrases="three regions; parallel hierarchy; kept; bookmark; journey; subclass; composition; abstraction; annotation; theme; option; navigator; illustrator; margin" />
         <Title>
             [[ Books ]]
         </Title>
         <Paragraph>
             <Parenthetical />
-            On a laptop the Navigator is 240 wide, the words are 656 with 56 of white on either side, and the Illustrator is 496.
+            On a laptop, the Navigator is 240 pixels wide, the text of the Page is 656 pixels wide with a margin of 56 pixels on each side, and the Illustrator is 496 pixels wide.
         </Paragraph>
         <Paragraph>
             <Parenthetical />
-            The page is white, and every illustration is dark.
+            The Page has a white background, and every illustration has a dark background.
         </Paragraph>
         <Paragraph>
             <Parenthetical />
-            The title, The Three Regions and the first paragraph fill the first screen, and nothing pushes them down.
+            The title, the figure The Three Regions and the first paragraph fit on the first screen, starting at the top of the Page.
         </Paragraph>
         <Paragraph>
             <Parenthetical />
-            The Three Regions answers a press on a region and a press on a device.
+            In The Three Regions, clicking a region shows the caption of that region, and clicking a device shows how that device arranges the regions.
         </Paragraph>
         <Paragraph>
             <Parenthetical />
-            The size of The Three Regions and the length of the page are the same whichever region or device is pressed, on a desktop, a tablet and a phone.
+            On a desktop, a tablet and a phone, clicking a region or a device changes neither the size of The Three Regions nor the length of the page.
         </Paragraph>
         <Wireframe
             identifier="regions"
             type=".json"
         />
         <Paragraph>
-            Books is a special chapter. Every other chapter of this book is the design of one type of book, and this one is the design of <Means>$[[ Inexplicable Phenomena ]]( Public Library )</Means>, the subject that represents the library itself. That subject has the canonical form of a chapter for every book the library catalogues, so its design comes first and applies to every book.
+            Every other chapter of this book designs one type of book. This chapter designs the Book abstraction that all of those types share, so its design applies to every book in the library.
             <Summary>
-                Books comes first because it is the design of the canonical chapter, which applies to every book and belongs to the subject that represents the library.
+                This chapter designs the Book abstraction that every type of book shares.
             </Summary>
         </Paragraph>
         <Paragraph>
-            Every book here is read through the three regions above, the Navigator to find your way, the Page to read and the Illustrator to look at what the chapter shows.
+            Every book has the three regions shown above. You navigate the book with the Navigator, read the chapter on the Page and look at the illustrations of the chapter in the Illustrator. Only the Page represents the page of a book, because a chapter is written on pages.
             <Summary>
-                Three regions: one to find your way, one to read and one to look.
+                A book has three regions: the Navigator, the Page and the Illustrator.
             </Summary>
         </Paragraph>
         <Drawing name="Regions">
-            The Book, laid out in three regions
+            The three regions of a Book
         </Drawing>
         <Paragraph>
             <Parenthetical />
-            The whole view is approved as it is, and no change to the names or the structure of the code may change what a reader sees.
+            The rendered view is approved as it is, and a change to the names or the structure of the code must not change it.
         </Paragraph>
         <Paragraph>
             <Parenthetical />
-            The icons are approved as they are, all of one size in a line of one pixel, with every arrow hollow.
+            The icons are approved as they are: every icon has the same size and a line one pixel wide, and no arrow is filled.
         </Paragraph>
         <Paragraph>
             <Parenthetical />
-            A bookmark that is set is Doug's Tiffany Blue to its edge.
+            When a bookmark is set, its fill and its outline are Tiffany Blue.
         </Paragraph>
         <Paragraph>
             <Parenthetical />
-            The fold stands alone in the corner of its figure, level with the bookmark, and a folded figure is a band where the figure was, with the fold still under the pointer and no word on it that the figure did not have.
+            The fold is the only icon in the corner of its figure, and it lines up with the bookmark. A folded figure is a band as wide as the figure, the fold does not move when the figure folds, and the band shows only text that the figure already had.
         </Paragraph>
         <Paragraph>
             <Parenthetical />
-            An interactive that is on changes whole, part of it to its color and the rest to the same color, seen through.
+            When an interactive is on, its whole icon changes color: one part is filled with the color of the interactive, and the rest is filled with the same color, partly transparent.
         </Paragraph>
         <Paragraph>
             <Parenthetical />
-            Every abstraction is light characters on a dark ground in a border of its own, and a press on it in the Illustrator turns the page to its figure.
+            Every abstraction is light monospaced text on a dark background with a border, and clicking an abstraction in the Illustrator scrolls the Page to the figure of that abstraction.
         </Paragraph>
         <Paragraph>
             The library is <Means>$[[ dedicated to Douglas Hofstadter ]]( Public Identity / My Dedication )</Means>. Its fixed points, this chapter among them, are an homage to Gödel, Escher, Bach, a book that has never been digitized, reflected here in the mirror of metaphorical media.
@@ -85,45 +85,45 @@ export const chapter = () => (
             </Summary>
         </Paragraph>
         <Paragraph>
-            Nothing new had to be invented for the regions. Each is something a book already had, its contents, its pages and its illustrations, given a place of its own. Everything else is what a reader leaves behind.
+            Each region corresponds to a part of a printed book: its table of contents, its pages and its illustrations. Everything else on the screen is an annotation that a person adds while reading.
             <Summary>
-                Each region is something a book already has, and the rest is what a reader leaves behind.
+                Each region corresponds to a part of a printed book, and everything else on the screen is an annotation.
             </Summary>
         </Paragraph>
         <Section>
             <Heading>The Book and Its Types</Heading>
             <Paragraph>
                 <Parenthetical />
-                Every book opens at its first chapter, with the Navigator beside it as the table of contents.
+                Clicking the cover of a book opens the first chapter of that book, and the Navigator shows the table of contents.
             </Paragraph>
             <Drawing name="Book">
-                The Book, what it has one of, what it is composed of and where its Appendix is
+                The composition of a Book, the types it requires and the position of its Appendix
             </Drawing>
             <Paragraph>
-                A Book is composed of <Means><Quiet />$[[ Chapters ]]( Public Reference Manual / On Chapters )</Means> of various types. Three types are required, and a Book has one chapter of each: a <Means><Quiet />$[[ Cover ]]( Public Reference Manual / On Covers )</Means>, a <Means><Quiet />$[[ Synopsis ]]( Public Reference Manual / On Synopses )</Means> and a table of <Means><Quiet />$[[ Contents ]]( Public Reference Manual / On Contents )</Means>. A Book has one Theme, and every type can be extended. Those are the parts anyone would name if asked what a book is. It opens at its first chapter, with the Navigator beside it as the table of contents. What the book alone needs is at its end, in its <Means><Quiet />$[[ Appendix ]]( ./Appendix )</Means>, which comes after the Chapters and is never one of them. <Means>$[[ The right abstraction affords the discovery of its own missing pieces ]]( Public Identity / My Semantics )</Means>, so a book without one of them looks unfinished to anyone who has ever held a book.
+                A Book is a composition of <Means><Quiet />$[[ Chapters ]]( Public Reference Manual / On Chapters )</Means>, in the same way that a Library is a composition of Books. A Chapter can have a type, and every type can be extended. Every Book requires three types of Chapter: a <Means><Quiet />$[[ Cover ]]( Public Reference Manual / On Covers )</Means>, a <Means><Quiet />$[[ Synopsis ]]( Public Reference Manual / On Synopses )</Means> and a <Means><Quiet />$[[ Table of Contents ]]( Public Reference Manual / On Contents )</Means>. A Book that lacks one of the three is visibly incomplete, because <Means>$[[ the right abstraction affords the discovery of its own missing pieces ]]( Public Identity / My Semantics )</Means>. Code that only one book uses is in the <Means><Quiet />$[[ Appendix ]]( ./Appendix )</Means> of that book.
                 <Summary>
-                    A book is composed of chapters of various types, three of them required, and anyone who has held a book can see when one is missing.
+                    A Book is a composition of Chapters of various types, and every Book requires a Cover, a Synopsis and a Table of Contents.
                 </Summary>
             </Paragraph>
             <Drawing name="Manual">
-                A type of book, a class beneath the Book
+                The Reference Manual, a subclass of Book
             </Drawing>
             <Paragraph>
-                A <Means>$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a Book with parts, and that is all it adds. The library's Book is <Means>$[[ subclassed once, at the base ]]( Public / Subclass Once, at the Base )</Means>, and a textbook, a project or a blog <Means>$[[ adds one box under Book and one under Chapter ]]( Public / Three Subjects, Worked )</Means>. The design book is designed in <Means>$[[ Designs ]]( ./Designs )</Means>, while <Means>$[[ Libraries ]]( ./Libraries )</Means> and <Means>$[[ Biographies ]]( ./Biographies )</Means> use the Book as it is. The Book was never the hard part. The chapter is, because a chapter has many types.
+                A <Means>$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a Book whose Chapters are grouped into Parts. The library <Means>$[[ subclasses Book once, at the base ]]( Public / Subclass Once, at the Base )</Means>, and a textbook, a project or a blog <Means>$[[ adds one subclass of Book and one subclass of Chapter ]]( Public / Three Subjects, Worked )</Means>. The design book is designed in <Means>$[[ Designs ]]( ./Designs )</Means>, and <Means>$[[ Libraries ]]( ./Libraries )</Means> and <Means>$[[ Biographies ]]( ./Biographies )</Means> use Book without a subclass. The next section describes the Chapter and its types.
                 <Summary>
-                    The library's Book is subclassed once, and every type of book stands beneath it. The hard part is the chapter, because a chapter has many types.
+                    The library subclasses Book once, and every type of book extends that subclass.
                 </Summary>
             </Paragraph>
         </Section>
         <Section>
             <Heading>The Chapter and Its Types</Heading>
             <Drawing name="Writing">
-                Writings, each containing the next
+                The classes of Writing, each composed of the next
             </Drawing>
             <Paragraph>
-                Everything in a book is a writing, and each writing contains the next, from the Book down to the Letter. What varies from book to book is an annotation on a writing, and is never made into a second class of writing.
+                Every class in this hierarchy extends Writing, and each class is composed of the next: a Book of Chapters, a Chapter of Sections, a Section of Paragraphs, and so on down to the Letter. A feature that differs between books is an Annotation on a Writing, and it never becomes another class of Writing.
                 <Summary>
-                    Everything in a book is a writing that contains the next smaller one. What varies between books is an annotation on a writing.
+                    Book, Chapter, Section and the classes below them extend Writing, and each is composed of the next. A feature that differs between books is an Annotation on a Writing.
                 </Summary>
             </Paragraph>
             <Drawing name="Chapter">
@@ -136,36 +136,36 @@ export const chapter = () => (
                 </Summary>
             </Paragraph>
             <Paragraph>
-                Had the types been subclasses, every library would have had to write them all again, which is the parallel hierarchy. Instead the library <Means>$[[ subclasses Chapter once ]]( Public / Subclassing and Composition )</Means> and every type follows, even for the chapters that do not exist yet.
+                If each type were a subclass of Chapter, every library that subclasses Chapter would have to subclass each type again. That duplication is a parallel hierarchy. Because a type is an Annotation, the library <Means>$[[ subclasses Chapter once ]]( Public / Subclassing and Composition )</Means>, and every type applies to the subclass without further code.
                 <Summary>
-                    With composition, a library subclasses Chapter once and every type follows.
+                    Because a type is an Annotation on a Chapter, a library subclasses Chapter once and every type applies to the subclass.
                 </Summary>
             </Paragraph>
             <Drawing name="Cover">
-                The Cover, and the Front the Book renders in its place
+                The Cover type, and the Front that the Book renders for it
             </Drawing>
             <Paragraph>
-                A writing's type is what it is, and the Book's layout renders it by that type: <Means>$[[ the layout reads types ]]( Public / The Layout Reads Types )</Means>. A type can wrap its writing, mark it and note on it, and can never replace it, so the Book renders a Front for its Cover <Means>$[[ in place of what the cover renders ]]( Public Reference Manual / in place of what the cover renders )</Means>.
+                The layout of a Book reads the types on each Writing and renders the Writing according to them: <Means>$[[ the layout reads types ]]( Public / The Layout Reads Types )</Means>. A type can wrap its Writing and add a mark or a note to it, but a type cannot replace what its Writing renders. For that reason the Book, and not the Cover type, renders a Front <Means>$[[ in place of what the cover renders ]]( Public Reference Manual / in place of what the cover renders )</Means>.
                 <Summary>
-                    A type is what a writing is, and the Book's layout renders it by type, which is why the Book renders a cover's front itself.
+                    The layout of a Book reads the types on each Writing. A type cannot replace what its Writing renders, so the Book renders the Front of a Cover.
                 </Summary>
             </Paragraph>
         </Section>
         <Section>
             <Heading>Annotations</Heading>
             <Drawing name="Annotation">
-                Annotations, sorted by what each does
+                The Annotation classes, grouped by function
             </Drawing>
             <Paragraph>
-                An Annotation is a type on a writing, and it adds one property, the one its class is named for. A Format wraps its writing in a layer and styles it, as a Theme or a <Means>$[[ Margin ]]( Public Reference Manual / On Margins )</Means> does. A Note contains what a person noted about its writing. A Subtitle or a Summary has a line of its own and renders it, and Note is planned as the base class of them all.
+                An Annotation is a type on a Writing. It adds one property to the Writing, and the class of the Annotation is named for that property. A Format wraps its Writing in a layer and styles it; Theme and <Means>$[[ Margin ]]( Public Reference Manual / On Margins )</Means> are Formats. A Note contains the text that a person wrote about its Writing. A Subtitle or a Summary has its own line of text and renders it. Note is planned as the base class of Thought, Subtitle, Tagline and Summary.
                 <Summary>
-                    An annotation adds one property to a writing, the one it is named for. A Format styles it, and a Note contains what a person noted about it.
+                    An Annotation adds one property to a Writing and is named for that property. A Format styles its Writing, and a Note contains the text that a person wrote about its Writing.
                 </Summary>
             </Paragraph>
             <Paragraph>
-                It has four powers and no others. It weighs in when the binder checks its writing, it acts on that writing each time it is written, it takes back whatever it did before acting again, and it <Means>$[[ shows itself through a layer or its note ]]( Public / A Type Draws Through a Layer or Its Note )</Means>, never in place of its writing.
+                An Annotation has four capabilities: it can validate its Writing at bind time, modify the Writing on each render, undo its previous modification, and <Means>$[[ render through a layer or a note ]]( Public / A Type Draws Through a Layer or Its Note )</Means>. It cannot render in place of its Writing.
                 <Summary>
-                    An annotation has four powers: to check its writing, act on it each time it is written, take back what it did, and show itself through a layer or a note, never in its place.
+                    An Annotation has four capabilities: it can validate its Writing at bind time, modify it on each render, undo its previous modification, and render through a layer or a note.
                 </Summary>
             </Paragraph>
         </Section>
@@ -173,22 +173,22 @@ export const chapter = () => (
             <Heading>The Navigator</Heading>
             <Paragraph>
                 <Parenthetical />
-                Annotations stands right beneath the Contents once something is left on the page, and the line around the Navigator and the line under the running head are one grey.
+                In the Navigator, the Sections pane is directly below the Contents pane when the current chapter has sections, and the Annotations pane is directly below both when the book has an annotation. The border of the Navigator and the border under the running head are the same grey.
             </Paragraph>
             <Drawing name="Navigator">
-                The Contents, as a reader moves through them
+                The structure of the Content Catalogue
             </Drawing>
             <Paragraph>
-                The Navigator is how a reader finds their way. It shows the <Means>$[[ Content Catalogue ]]( Public Reference Manual / On Content Catalogues )</Means>, the book's table of contents as a tree, almost exactly as a code editor shows its files, because <Means>$[[ an affordance a reader already knows is one they never have to learn ]]( Public Identity / My Sense of Organization )</Means>. Only the part being read is open, so the tree shows where a reader is and nothing else.
+                You navigate a book with the Navigator. It shows the <Means>$[[ Content Catalogue ]]( Public Reference Manual / On Content Catalogues )</Means>, which renders the table of contents of the book as a tree, in the same way that a code editor shows its files. The tree has that form because <Means>$[[ people who have used a code editor already know how to read it ]]( Public Identity / My Sense of Organization )</Means>. The tree expands only the part that contains the current chapter.
                 <Summary>
-                    The Navigator shows the contents as a tree, in a form people can already read, with only the part being read open.
+                    The Navigator shows the table of contents as a tree, like the file tree of a code editor, and expands only the part that contains the current chapter.
                 </Summary>
             </Paragraph>
             <Looks />
             <Paragraph>
-                Its look is an Option of the Book, one of five said <Means>$[[ one at a time ]]( Public Reference Manual / one at a time )</Means>. Whisper is the one in use.
+                The look of the Navigator is an Option of the Book. There are five looks, and a Book has <Means>$[[ one at a time ]]( Public Reference Manual / one at a time )</Means>. Whisper is the look in use.
                 <Summary>
-                    The Navigator's look is an option, one of five to try one at a time.
+                    The look of the Navigator is an Option of the Book, and a Book has one of five looks at a time.
                 </Summary>
             </Paragraph>
         </Section>
@@ -196,19 +196,19 @@ export const chapter = () => (
             <Heading>The Illustrator</Heading>
             <Paragraph>
                 <Parenthetical />
-                The devices run down one column, the desktop, the tablet, the phone and then any other design, each centered under the one before.
+                The Illustrator shows the devices in one column, in the order desktop, tablet, phone and then any other design, each centered below the previous one.
             </Paragraph>
             <Paragraph>
                 <Parenthetical />
-                Every device shows the page itself, on white, with none of the design's own panel.
+                Each device shows the page on a white background, without the panel of the design page.
             </Paragraph>
             <Paragraph>
                 <Parenthetical />
-                In interactives.html, the pixel grid under each icon keeps its size, whatever else is made smaller.
+                In interactives.html, the pixel grid under each icon keeps its size when other elements are made smaller.
             </Paragraph>
             <Paragraph>
                 <Parenthetical />
-                In interactives.html, the palette keeps its twelve colors as they are, Tiffany, Highlighter, Turquoise, Mint, Ice, Sky, Lilac, Rose, Honey, Brass, Pencil Grey and Code Red.
+                In interactives.html, the palette keeps its twelve colors: Tiffany, Highlighter, Turquoise, Mint, Ice, Sky, Lilac, Rose, Honey, Brass, Pencil Grey and Code Red.
             </Paragraph>
             <Paragraph>
                 <Parenthetical />
@@ -216,61 +216,61 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <Parenthetical />
-                In design.html, the page is centered in its device on a dark ground, with its panel beside it and never over it.
+                In design.html, the page is centered in its device on a dark background, and the panel is beside the device and never covers it.
             </Paragraph>
             <Paragraph>
                 <Parenthetical />
-                In design.html, a press on a link leaves the design in its device with its features still answering, and a place outside the chapter opens in a tab of its own.
+                In design.html, clicking a link leaves the design in its device with its features working, and a link to a place outside the chapter opens in a new tab.
             </Paragraph>
             <Drawing name="Illustrator">
-                One Illustrator, composed of its Illustrations
+                The Illustrator and the types of illustration
             </Drawing>
             <Paragraph>
-                The Illustrator shows a chapter's illustrations, in the sense in which a speaker illustrates a point. A <Means>$[[ Listing ]]( Public Reference Manual / On Listings )</Means> shows code, an <Means>$[[ Abstraction ]]( Public Reference Manual / On Abstractions )</Means> the shape of an idea in characters, the Viewer the design of a page, and an <Means>$[[ Object Model ]]( Public Reference Manual / On Object Models )</Means> the classes of a codebase. A new type of book adds a new illustration, and the Illustrator is unchanged.
+                The Illustrator shows the illustrations of a chapter, in the sense in which a speaker illustrates a point. A <Means>$[[ Listing ]]( Public Reference Manual / On Listings )</Means> shows code, an <Means>$[[ Abstraction ]]( Public Reference Manual / On Abstractions )</Means> shows a diagram made of text characters, the Viewer shows the design of a page, and an <Means>$[[ Object Model ]]( Public Reference Manual / On Object Models )</Means> shows the classes of a codebase. A new type of book can add a new type of illustration without a change to the Illustrator.
                 <Summary>
-                    The Illustrator is where a chapter shows what it means, in code, in abstractions and in designs. Every book shares the one.
+                    The Illustrator shows the illustrations of a chapter: code, abstractions and designs. Every type of book uses the same Illustrator.
                 </Summary>
             </Paragraph>
             <Paragraph>
-                <Means>$[[ The Illustrator is the immersive place for an illustration ]]( Public Identity / My Sense of Aesthetics )</Means>, and a figure is the same illustration in the line of reading, so a good page often has both. A press on an illustration in the Illustrator scrolls the page to its figure, and the way back is in the book's <Means>$[[ journey ]]( Public Reference Manual / On Journeys )</Means>. The page never moves the Illustrator, which stays where it was left however far the reading goes.
+                <Means>$[[ The Illustrator is the immersive place for an illustration ]]( Public Identity / My Sense of Aesthetics )</Means>, and a figure shows the same illustration inside the text, so a page often has both. Clicking an illustration in the Illustrator scrolls the Page to its figure, and the <Means>$[[ Journey ]]( Public Reference Manual / On Journeys )</Means> of the book records the previous position, so that a person can return to it. Scrolling the Page does not scroll the Illustrator.
                 <Summary>
-                    A figure is beside the words that discuss it, and the same illustration is in the Illustrator. A press in the Illustrator scrolls the page to it, and the page never moves the Illustrator.
+                    A figure shows an illustration inside the text, and the Illustrator shows the same illustration. Clicking the illustration in the Illustrator scrolls the Page to the figure, and scrolling the Page does not scroll the Illustrator.
                 </Summary>
             </Paragraph>
         </Section>
         <Section>
             <Heading>Class or Type</Heading>
             <Drawing name="Test">
-                The test, asked of this chapter's types and classes
+                The test, applied to the types and classes of this chapter
             </Drawing>
             <Paragraph>
-                Every abstraction in this chapter is put to <Means>$[[ the same test ]]( Public / The Test )</Means>, three questions in order, settled by the first yes. Could it be on more than one class of writing? Could a writing be it and something else of the same rank at once? Is it added after the writing is made? Then it is a type. Only an abstraction that needs what only a class provides becomes a class.
+                Every abstraction in this chapter is checked with <Means>$[[ the same test ]]( Public / The Test )</Means>: three questions, asked in order, and the first yes decides. Can the abstraction be on more than one class of Writing? Can a Writing be it and another abstraction of the same rank at the same time? Is it added after the Writing is created? If an answer is yes, the abstraction is a type. An abstraction becomes a class only when it needs a capability that only a class provides.
                 <Summary>
-                    Every abstraction is put to the same questions in the same order, and only one that needs what only a class provides becomes a class.
+                    Every abstraction is checked with the same three questions in the same order. An abstraction becomes a class only when it needs a capability that only a class provides.
                 </Summary>
             </Paragraph>
             <Paragraph>
-                The Drawing is one. A Figure renders the whole of its file and a Drawing renders one abstraction of it, which a type could wrap and mark but <Means>$[[ never render ]]( Public / A Type Cannot Change What Its Writing Writes )</Means>. And the sentence a subclass has to make true is true: a Drawing is a Figure.
+                The Drawing is a class. A Figure renders its whole file, and a Drawing renders one abstraction from that file. A type could wrap or mark that output, but a type can <Means>$[[ never render ]]( Public / A Type Cannot Change What Its Writing Writes )</Means> it. The subclass relation also holds: a Drawing is a Figure.
                 <Summary>
-                    A Drawing passes that test. It renders what a Figure cannot, and a Drawing is a Figure, so it is a class.
+                    A Drawing is a class: it renders one abstraction from the file of a Figure, which a type cannot do, and a Drawing is a Figure.
                 </Summary>
             </Paragraph>
         </Section>
         <Section>
             <Heading>The Theme</Heading>
             <Drawing name="Theme">
-                One paper, one ink and one type, and a book's accents
+                The Theme class, its subclasses and the planned Chapter Theme
             </Drawing>
             <Paragraph>
-                A theme is one paper, one ink and one type, and a book changes only its accents. Every color is named for something real, a 9B pencil, Hofstadter's black, Tiffany's blue. A theme is <Means>$[[ registered once ]]( Chemistry / A Stand-In Is Registered Once, Before Anything Draws )</Means> on a type of book, and every rule <Means>$[[ reaches its values through the theme that provides them ]]( Chemistry / A Theme Reaches Every Rule Through the Chemical That Provides It )</Means>.
+                A Theme sets one background color, one text color and one typeface, and a Book can change only the accent colors. Every color is named for a real object: a 9B pencil, Hofstadter's black, Tiffany's blue. A Theme is <Means>$[[ registered once ]]( Chemistry / A Stand-In Is Registered Once, Before Anything Draws )</Means> on a type of book, and every style rule <Means>$[[ reads its values from the Theme that provides them ]]( Chemistry / A Theme Reaches Every Rule Through the Chemical That Provides It )</Means>.
                 <Summary>
-                    A theme is a set of values: one paper, one ink, one type. A book changes only its accents, and every color is named for something real.
+                    A Theme sets one background color, one text color and one typeface. A Book can change only the accent colors, and every color is named for a real object.
                 </Summary>
             </Paragraph>
             <Paragraph>
-                Dark and light carry meaning here rather than decoration. <Means>$[[ Light is the Page and dark is the illustration ]]( Public Identity / My Sense of Aesthetics )</Means>, the place a reader reads beside the place a reader looks.
+                The library has one Theme and no separate light and dark modes. The one Theme combines the two: <Means>$[[ the Page has the white background of a blank page, and an illustration has the dark background of a code editor ]]( Public Identity / My Sense of Aesthetics )</Means>.
                 <Summary>
-                    Light is for reading and dark is for looking, so the page and the illustration stand against each other.
+                    One Theme combines what are usually the light and dark modes of a theme: the Page looks like a blank page, and an illustration looks like a code editor.
                 </Summary>
             </Paragraph>
         </Section>
@@ -278,48 +278,48 @@ export const chapter = () => (
             <Heading>What Survives a Refresh</Heading>
             <Paragraph>
                 <Parenthetical />
-                The squares beside a writing come within a fifth of a second, even from its margin, and take their time leaving.
+                The squares beside a Writing appear within 200 milliseconds of the pointer entering the Writing or its margin, and they stay for at least 400 milliseconds after the pointer leaves.
             </Paragraph>
             <Drawing name="Kept">
-                What survives a refresh: annotations on a writing
+                The state that survives a refresh
             </Drawing>
             <Paragraph>
-                What is worth keeping between visits comes in four: where a book was left open, the path taken through the library, what was pressed and what was written. <Means>$[[ A person is not in the library ]]( Public Identity / My Semantics )</Means>, only what the person leaves behind, and the library has words for all of it already: a bookmark, a journey, an option and a note.
+                The library stores four kinds of state between visits: the last open chapter of each book, the path that a person took through the library, the options that are on, and the notes that a person wrote. <Means>$[[ The library does not model a person ]]( Public Identity / My Semantics )</Means>. It models this state, and it already has a name for each kind: a bookmark, a journey, an option and a note.
                 <Summary>
-                    A bookmark, a journey, an option and a note. A person is not in the library; these are what the person leaves behind.
+                    The library stores four kinds of state between visits: a bookmark, a journey, the options that are on, and notes.
                 </Summary>
             </Paragraph>
             <Paragraph>
-                Kept is the type planned for all four. With Kept on a Book, its bookmark survives a refresh; with Kept on a Note, the note does. It needs nothing new, since <Means>$[[ an atom's fields survive ]]( Chemistry / State Shared Across a Page Is an Atom Made Once )</Means> by the same means and each of these is <Means>$[[ something an atom can keep ]]( Chemistry / An Atom Keeps Only Strings, Numbers, Booleans and Null )</Means>.
+                Kept is the type planned for all four. With Kept on a Book, the bookmark of the Book survives a refresh, and with Kept on a Note, the Note survives. Kept needs no new mechanism: <Means>$[[ the fields of an atom survive a refresh ]]( Chemistry / State Shared Across a Page Is an Atom Made Once )</Means> already, and each of the four is <Means>$[[ a value that an atom can store ]]( Chemistry / An Atom Keeps Only Strings, Numbers, Booleans and Null )</Means>.
                 <Summary>
-                    One word covers it: kept. With Kept on it, a book, a note or an option survives a refresh.
+                    Kept is the type planned for this state. With Kept on it, a Book, a Note or an Option survives a refresh.
                 </Summary>
             </Paragraph>
         </Section>
         <Section>
             <Heading>The Names</Heading>
             <Drawing name="Names">
-                The first name, and the name that fits
+                Original names and their replacements
             </Drawing>
             <Paragraph>
-                An abstraction is named for what it is, in a word anyone already uses, and most of the first names here were names of the screen. A viewer became the Illustrator, a sidebar the Content Catalogue and a diagram an Abstraction. A reader became what a reader leaves behind, which the language of books had named centuries ago.
+                An abstraction is named for what it is, with a word in common use. Most of the first names in this design described the screen instead. A viewer was renamed the Illustrator, a sidebar the Content Catalogue and a diagram an Abstraction. The name reader was replaced by Kept, the type planned for the state that a person adds.
                 <Summary>
-                    An abstraction should be named for what it is, in a word anyone already uses. Most of the first names here were names of the screen, and were replaced.
+                    An abstraction is named for what it is, with a word in common use. Most of the first names described the screen and were replaced.
                 </Summary>
             </Paragraph>
             <Paragraph>
-                The names in the illustrations are never remembered. A utility of the <Means>$[[ Reference Manual ]]( Public Reference Manual / On Object Models )</Means> captures every class off the code, so a name that is only planned is set in italics, and one the code has never heard of is set plain, which is exactly how an illustration catches a part of a design that still needs a name.
+                The names in the illustrations are checked against the code. A utility of the <Means>$[[ Reference Manual ]]( Public Reference Manual / On Object Models )</Means> captures every class from the code. An illustration then sets a planned name in italics and a name that the code does not contain in plain text, which shows the parts of a design that still need a name.
                 <Summary>
-                    The names in the illustrations are checked against the code. A planned one is in italics, and one the code does not know is plain.
+                    The names in the illustrations are checked against the code. A planned name is in italics, and a name that the code does not contain is in plain text.
                 </Summary>
             </Paragraph>
             <Drawing name="Names to Come">
-                The names still to be found
+                Names that still need a replacement
             </Drawing>
             <Paragraph>
-                A few names are still wrong, and in only two ways. Some are words of the screen, an editor, a viewer, a tab, a page, when <Means>$[[ the words of the domain explain themselves ]]( Public Identity / My Sense of Organization )</Means>. The rest are good words spent in the wrong place: <Means>$[[ a drawing is made by a hand holding a pencil ]]( Public Identity / My Semantics )</Means>, so a figure made of characters is an abstraction, in the text as much as beside it. Each will be found again by what it is in the library, and none will be invented.
+                A few names are still wrong, for one of two reasons. Some describe the screen (an editor, a viewer, a tab, a page) where <Means>$[[ a word from the domain would explain itself ]]( Public Identity / My Sense of Organization )</Means>. The others are accurate words used for the wrong abstraction: <Means>$[[ a drawing is made by a hand holding a pencil ]]( Public Identity / My Semantics )</Means>, so a figure made of text characters is an Abstraction, both in the text and in the Illustrator. Each of these names will be replaced by a term the library already uses.
                 <Summary>
-                    Some names are words of the screen, and some are good words spent in the wrong place. Each will be found again in the library, never invented.
+                    Some names describe the screen, and some are accurate words used for the wrong abstraction. Each will be replaced by a term the library already uses.
                 </Summary>
             </Paragraph>
         </Section>

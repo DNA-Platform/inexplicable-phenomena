@@ -3,12 +3,12 @@ import { dirname, join, parse, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bring, forward, kept } from './origin';
 
-// THE FIRST COPY. Pointed at a library folder, the master makes .public there — the library's
-// published face — and puts a copy of itself inside it as .binding, with a .pubconfig naming
-// where the copy came from, so `npm run sync` in the copy knows its origin from then on. A master
-// running from inside node_modules names itself by its package; one running from a checkout
-// names itself by the path from the copy back to it — relative when the two share a folder,
-// absolute when all they share is the drive.
+// The first copy. Given a library folder, the master creates .public in it, which is the published
+// face of the library, and writes a copy of itself into it as .binding, with a .pubconfig that names
+// the origin of the copy, so that `npm run sync` in the copy can read its origin. A master that runs
+// from node_modules names itself by its package. A master that runs from a checkout names itself by
+// the path from the copy to the master: a relative path when the two have a common folder, and an
+// absolute path when they have only the drive in common.
 const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const shared = (one: string, other: string): string => {
@@ -39,12 +39,13 @@ if (!existsSync(pointed)) {
     process.exit(1);
 }
 
-// THE FACE, MADE INSIDE THE LIBRARY POINTED TO — by ruling the library holds the books and its face
-// holds the binding and the built site. Doug, 2026-09-15: "it should have as many periods as is
-// needed to be up top" — the FEWEST that put it above everything already standing there, found by
-// asking rather than by counting, because a period is not the only thing that orders a name.
-// Nothing reads the name afterwards: a face is known by the binding it holds, so this is the only
-// place in the binder that spells one.
+// The face is created inside the given library. By decision, the library contains the books, and its
+// face contains the binding and the built site. Doug, 2026-09-15: "it should have as many periods as is
+// needed to be up top". The name gets the FEWEST periods that sort it above every entry that is
+// already in the folder. The loop compares the name with every entry and does not count periods,
+// because a period is not the only character that affects the order of a name. No code reads the
+// name later: a face is identified by the binding that it contains, so this is the only place in the
+// binder that writes the name of a face.
 const standing = readdirSync(pointed);
 let face = '.public';
 while (!standing.every(one => face < one)) face = `.${face}`;
@@ -55,9 +56,9 @@ if (existsSync(into) && readdirSync(into).length > 0) {
     process.exit(1);
 }
 
-// A FIRST COPY TAKES THE MANIFEST. `kept` is what a SYNC must not overwrite — a copy's own files,
-// its dependencies among them — and a copy that does not exist yet has none of its own, so keeping
-// the manifest back leaves it with no package.json and nothing to install from.
+// A first copy includes package.json. `kept` lists the files that a SYNC must not overwrite, which are
+// the files of the copy itself, including its dependencies. A copy that does not exist yet has no files
+// of its own, so a first copy without package.json would have nothing to install from.
 const keeping = new Set([...kept].filter(path => path !== 'package.json'));
 
 mkdirSync(into, { recursive: true });

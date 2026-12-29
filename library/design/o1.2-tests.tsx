@@ -7,13 +7,13 @@ export const chapter = () => (
         <Part>Appendix</Part>
         <Title>
             [[ Tests ]]
-            <Subtitle>Promises Read in a Browser</Subtitle>
+            <Subtitle>Tests of the Promises in This Book</Subtitle>
         </Title>
         <Paragraph>
-            A promise is a sentence about what a reader sees, and what was measured is beside it. The promises of this book are written in its chapters, each beside what it protects, in a paragraph marked <Means>$[[ Parenthetical ]]( Public Reference Manual / On Public )</Means>, which is read and never shown. Promises reads them out of the chapters and checks each, and it fails on a promise nobody checks and on a check nobody promised, so neither can go stale without the other. One that begins with the name of a design's file is kept by eye and listed as kept that way, since a design is where a look is tried and only a book is tested.
+            A promise is a sentence that states what the rendered page shows, and its test reports what was measured. The promises of this book are in its chapters, each next to the content that it protects, in a paragraph marked <Means>$[[ Parenthetical ]]( Public Reference Manual / On Public )</Means>, which the binder reads and the page does not show. The Promises test reads the promises from the chapters and checks each one. It fails when a promise has no check and when a check has no promise, so the two cannot drift apart. A promise that starts with the file name of a design is verified by eye and reported as such, because a design is a trial of a look and only a book is tested.
         </Paragraph>
         <Paragraph>
-            Only this book's own promises are tested here. The Navigator, the Interactives, the catalogue of annotations and every other abstraction this book shows are tested beside the chapters of the <Means>$[[ Reference Manual ]]( Public Reference Manual / On Tests )</Means> that define them, and the views of the whole library are approved there too.
+            This page tests only the promises of this book. The Navigator, the Interactives, the Annotation Catalogue and every other abstraction that this book shows are tested beside the chapters of the <Means>$[[ Reference Manual ]]( Public Reference Manual / On Tests )</Means> that define them, and the views of the whole library are approved there.
         </Paragraph>
         <Listing />
         <Append

@@ -11,10 +11,11 @@ import { Illustrator as illustrator, PoppedOut, tabsOf } from './2.4.4-on-listin
 import { appendixOf } from './2.4.1-on-appendices~code.tsx';
 import { $Editor, $EditorMode, Editor as editor, EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 import { $Branch, $ContentCatalogue, $PartNavigation, Branch as branch, ContentCatalogue as contentCatalogue } from './2.4.2-on-content-catalogues~code.tsx';
-import { $Margin, margins, NavigatorInteractives, notes, withMargin, writings } from './1.7-on-margins~code.tsx';
+import { $Margin, margins, NavigatorInteractives, notes, phone, withMargin, writings } from './1.7-on-margins~code.tsx';
 import { $Trace, interactions, offsetOf, rangeOf, textsOf } from './1.8-on-interactions~code.tsx';
 import { ArrowInteractive as arrowInteractive, Interactive as interactive } from './3.4-on-interactives~code.tsx';
-import { $AnnotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
+
+type Sentence = { place: string; element: HTMLElement; start: number; end: number; length: number };
 
 const holds = (writing: $Writing, spot: string): boolean =>
     writing.annotations.expressed($Referent)?.identifier === spot
@@ -26,7 +27,9 @@ export class $Book extends $PublicBook {
     protected _holding?: $Margin;
     protected _from?: [number, number];
     protected _quiet = false;
+    protected _touched = false;
     protected _focused?: string;
+    protected _focusing?: [string | undefined, ReturnType<typeof setTimeout>];
     protected _lit?: string;
     protected _over?: string;
     protected _part?: string;
@@ -44,9 +47,7 @@ export class $Book extends $PublicBook {
     get margins(): $Margin[] {
         return this.text.find($Chapter).flatMap(chapter => writings(chapter)).flatMap(writing => writing.annotations.find($Margin));
     }
-    get catalogue(): $AnnotationCatalogue | undefined {
-        return this.table?.annotations.expressed($ContentCatalogue)?.text.find($AnnotationCatalogue)[0];
-    }
+    get catalogue(): $ContentCatalogue | undefined { return this.table?.annotations.expressed($ContentCatalogue); }
     get followed(): { phrase: string; places: string[]; at: number } | undefined {
         try {
             return this.following === '' ? undefined : JSON.parse(this.following);
@@ -317,7 +318,8 @@ export class $Book extends $PublicBook {
     down(event: PointerEvent): void {
         clearTimeout(this._hold);
         this._quiet = false;
-        if (interactions.plain || event.button !== 0 || !event.isPrimary || !(event.target instanceof Element) || event.target.closest('button, textarea') !== null) return;
+        this._touched = event.pointerType === 'touch';
+        if (this._touched || interactions.plain || event.button !== 0 || !event.isPrimary || !(event.target instanceof Element) || event.target.closest('button, textarea') !== null) return;
         const margin = this.marginOf(event.target);
         if (margin === undefined || !margin.summarizes || !this.within(event, margin)) return;
         this._from = [event.clientX, event.clientY];
@@ -337,26 +339,40 @@ export class $Book extends $PublicBook {
 
     focusAt(event: PointerEvent): void {
         if (interactions.plain || event.pointerType === 'touch') return;
+        const sentence = this.sentenceAt(event);
+        const focused = sentence?.place;
+        if (this._focusing !== undefined && this._focusing[0] === focused) return;
+        clearTimeout(this._focusing?.[1]);
+        this._focusing = undefined;
+        if (focused === this._focused) return;
+        this._focusing = [focused, setTimeout(() => this.focusOn(sentence), 150)];
+    }
+
+    focusOn(sentence: Sentence | undefined): void {
+        this._focusing = undefined;
+        this._focused = sentence?.place;
+        if (sentence === undefined) {
+            CSS.highlights.delete('pa-unfocused');
+            return;
+        }
+        const { element, start, end, length } = sentence;
+        const ranges = [start > 0 ? rangeOf(element, 0, start) : undefined, end < length ? rangeOf(element, end, length) : undefined].filter((one): one is StaticRange => one !== undefined);
+        CSS.highlights.set('pa-unfocused', new Highlight(...ranges));
+    }
+
+    sentenceAt(event: PointerEvent): Sentence | undefined {
         const margin = this.marginOf(event.target);
         const writing = margin?.writing;
         const element = writing instanceof $Paragraph ? document.getElementById(String(writing.id.value ?? '')) : null;
         const caret = element === null ? null : document.caretRangeFromPoint(event.clientX, event.clientY);
-        if (element === null || margin === undefined || caret === null || !this.within(event, margin)) {
-            if (this._focused !== undefined) CSS.highlights.delete('pa-unfocused');
-            this._focused = undefined;
-            return;
-        }
+        if (element === null || margin === undefined || caret === null || !this.within(event, margin)) return undefined;
         const at = offsetOf(element, caret.startContainer, caret.startOffset);
         const text = textsOf(element).map(one => one.data).join('');
         const bounds = [0, ...[...text.matchAll(/[.!?](?=\s+[A-Z\u201c"(])/gu)].map(one => (one.index ?? 0) + 1), text.length];
         const after = bounds.findIndex((end, index) => index > 0 && at < end);
         const end = bounds[after === -1 ? bounds.length - 1 : after];
         const start = bounds[(after === -1 ? bounds.length - 1 : after) - 1];
-        const focused = `${element.id} ${start}`;
-        if (focused === this._focused) return;
-        this._focused = focused;
-        const ranges = [start > 0 ? rangeOf(element, 0, start) : undefined, end < text.length ? rangeOf(element, end, text.length) : undefined].filter((one): one is StaticRange => one !== undefined);
-        CSS.highlights.set('pa-unfocused', new Highlight(...ranges));
+        return { place: `${element.id} ${start}`, element, start, end, length: text.length };
     }
 
     light(target: EventTarget | null): void {
@@ -387,7 +403,7 @@ export class $Book extends $PublicBook {
 
     select(): void {
         const selection = getSelection();
-        if (interactions.plain || selection === null || selection.isCollapsed || selection.rangeCount === 0) return;
+        if (this._touched || interactions.plain || selection === null || selection.isCollapsed || selection.rangeCount === 0) return;
         const range = selection.getRangeAt(0);
         const margin = this.marginOf(range.startContainer);
         const writing = margin?.writing;
@@ -455,8 +471,7 @@ export class $Book extends $PublicBook {
 
     bookmarkAt(margin: $Margin): void {
         const set = interactions.content(margin.$place, 'bookmark') !== undefined;
-        const others = Object.keys(interactions.all).filter(place => place !== margin.$place && place.startsWith(this.placed) && interactions.content(place, 'bookmark') !== undefined);
-        this.applyAt(interactions.change([...others.map((place): [string, string, undefined] => [place, 'bookmark', undefined]), [margin.$place, 'bookmark', set ? undefined : '']]));
+        this.applyAt(interactions.change([[margin.$place, 'bookmark', set ? undefined : '']]));
     }
 
     reset(margin: $Margin): void {
@@ -582,6 +597,8 @@ export class $Book extends $PublicBook {
         const select = (): void => this.select();
         const guard = (event: MouseEvent): void => this.guard(event);
         const place = (): void => this.place();
+        const restore = (): void => this.restore();
+        const phones = matchMedia(phone);
         let locating = 0;
         const scrolled = (): void => {
             cancelAnimationFrame(locating);
@@ -600,6 +617,7 @@ export class $Book extends $PublicBook {
         const pages = new ResizeObserver(place);
         for (const page of document.querySelectorAll('.pa-page')) pages.observe(page);
         document.fonts.addEventListener('loadingdone', place);
+        phones.addEventListener('change', restore);
         addEventListener('scroll', scrolled, { passive: true });
         addEventListener('scrollend', ended);
         addEventListener('pointerover', over);
@@ -615,6 +633,7 @@ export class $Book extends $PublicBook {
         void this[next]('unmount').then(() => {
             pages.disconnect();
             document.fonts.removeEventListener('loadingdone', place);
+            phones.removeEventListener('change', restore);
             removeEventListener('scroll', scrolled);
             removeEventListener('scrollend', ended);
             removeEventListener('pointerover', over);
@@ -641,6 +660,7 @@ export class $Book extends $PublicBook {
     protected override turn(): void {
         scrollTo(0, 0);
         if (this.spot !== undefined && this.bookmark?.mention?.identifier !== this.$bookmark) document.getElementById(this.spot)?.scrollIntoView();
+        this.relocate();
         if (this.$bookmark !== undefined) journey.arrive(this.$bookmark);
         const [place, ...kept] = journey.opening.split('\n');
         if (place !== '' && place === this.$bookmark) {
@@ -673,7 +693,7 @@ export class $Book extends $PublicBook {
 
     protected override $Bound(): void {
         const table = this.table;
-        if (table !== undefined && table.annotations.expressed($ContentCatalogue) === undefined && (this.is($EditorMode) || this.appendix.length > 0)) {
+        if (table !== undefined && this.catalogue === undefined && (this.is($EditorMode) || this.appendix.length > 0)) {
             const ContentCatalogue = $(contentCatalogue);
             table.annotations.add(this,
                 <ContentCatalogue />
@@ -687,7 +707,7 @@ export class $Book extends $PublicBook {
         for (const chapter of this.text.find($Chapter))
             if (!chapter.is($Cover) && !chapter.is($TableOfContents)) margins(chapter, this);
         super.$Bound();
-        const navigation = table?.annotations.expressed($ContentCatalogue)?.text.find($PartNavigation)[0];
+        const navigation = this.catalogue?.text.find($PartNavigation)[0];
         if (navigation === undefined) return;
         withMargin(navigation, `${this.title?.name ?? ''} / Navigator`, this, NavigatorInteractives);
     }

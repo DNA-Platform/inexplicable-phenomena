@@ -7,11 +7,12 @@ import { catalogue } from '../catalogue/catalogue';
 import { placeOf } from '../rendering/place';
 import { bound, pulled } from './galleys';
 
-// A BIND KEEPS WHAT DID NOT CHANGE. Sprint 109, D11, on Doug's "If the binder doesn't work on ones most
-// recently changed, how will it ever possibly work?": one galley bound four times — from nothing, with
-// nothing changed, with one chapter edited, and told `fresh` — and what the render line says each time. A kept page is
-// written again onto the new shell from the markup the last bind kept, so with nothing changed every page
-// comes out byte for byte the same; a chapter edited changes its book's digest, so its page alone is drawn.
+// A bind reuses what did not change. Sprint 109, D11, on Doug's "If the binder doesn't work on ones most
+// recently changed, how will it ever possibly work?": one galley is bound four times (from an empty state, with
+// no change, with one chapter edited, and with `fresh`), and the test reads the line that the render prints each
+// time. A reused page is written again onto the new shell from the markup that the previous bind stored, so with
+// no change every page is the same byte for byte. An edited chapter changes the digest of its book, so only the
+// page of that book is rendered.
 describe('a bind of the test library that keeps its pages', () => {
     const galley = pulled();
     afterAll(() => { galley.remove(); });
@@ -38,9 +39,10 @@ describe('a bind of the test library that keeps its pages', () => {
         expect(pageOf('A Paper')).toContain('One more sentence, said after the first bind.');
     });
 
-    // AND TOLD `fresh`, IT KEEPS NOTHING: every book read and every page drawn, the edited sentence still on
-    // its page. The pages are not compared byte for byte here, since a page drawn in a child with other books
-    // wears the names styled-components numbers per process, B42; children.regression.ts holds that promise.
+    // With `fresh`, the bind reuses nothing: every book is read and every page is rendered, and the edited sentence
+    // is still on its page. The pages are not compared byte for byte here, because a page rendered in a child with
+    // other books has the class names that styled-components numbers in each process (B42). children.regression.ts
+    // has that promise.
     it('reads every book and draws every page again when told fresh', () => {
         const fourth = bound(galley, ['fresh']);
         expect(fourth).toMatch(/^specify +\d+ books read in \d+ child(ren)? · 0 unchanged/mu);

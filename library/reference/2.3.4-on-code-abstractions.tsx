@@ -15,7 +15,7 @@ export const chapter = () => (
             type=".txt"
         />
         <Paragraph>
-            A Code Abstraction is an <Means>$[[ Abstraction ]]( ./On Abstractions )</Means> of code, in a design book beside the chapter that designs it. A box is a class, read from the glossary captured off the code beside this chapter, where each class carries a reference, checked by the binder, to the place that documents it: its chapter in this manual, its design, or On .Public for a class of the package. A press on the box opens that place in a tab of its own, and the box is a Quiet reference.
+            A Code Abstraction is an <Means>$[[ Abstraction ]]( ./On Abstractions )</Means> of code, in a design book beside the chapter that designs the code. Each box is a class. The class comes from the glossary beside this chapter, which a utility generates from the code. In the glossary each class has a reference, checked by the binder, to the place that documents the class: its chapter in this manual, its design, or On .Public for a class of the package. Clicking a box opens that place in a new tab, and the box is a Quiet reference.
         </Paragraph>
         <Listing identifier="code" />
         <Append

@@ -1,11 +1,12 @@
 import { CSSProperties, ReactNode } from 'react';
-import { $, $Chemical } from '@dna-platform/chemistry';
+import { $, $Chemical, next } from '@dna-platform/chemistry';
 import { $Figure } from '@dna-platform/public';
 
 export interface Region {
     name: string;
     kind: string;
     says: string;
+    captions?: Record<string, string>;
     lines: number;
     covered?: boolean;
     plates?: number[];
@@ -14,7 +15,7 @@ export interface Region {
 
 export interface Plan {
     title: string;
-    devices: Record<string, { caption: string; ratio: number }>;
+    devices: Record<string, { caption: string; ratio: number; media?: string }>;
     regions: Region[];
 }
 
@@ -35,6 +36,10 @@ export class $Wireframe extends $Figure {
     $Wireframe(...chemicals: $Chemical[]) {
         this.$Writing(...chemicals);
         this.containers.replace(this, 'span', 'div');
+        void this[next]('mount').then(() => {
+            const fits = Object.entries(this.plan.devices).find(([, device]) => device.media !== undefined && matchMedia(device.media).matches);
+            if (this.$device === '' && fits !== undefined) this.$device = fits[0];
+        });
     }
 
     override write(): ReactNode {
@@ -43,7 +48,7 @@ export class $Wireframe extends $Figure {
         const device = devices.includes(this.$device) ? this.$device : devices[0] ?? '';
         const chosen = plan.regions.find(region => region.name === this.$chosen);
         const style = { '--ratio': plan.devices[device]?.ratio ?? 1 } as CSSProperties;
-        const captions = [...devices.map(name => ({ says: plan.devices[name].caption, said: chosen === undefined && name === device })), ...plan.regions.map(region => ({ says: region.says, said: region === chosen }))];
+        const captions = [...devices.map(name => ({ says: plan.devices[name].caption, said: chosen === undefined && name === device })), ...plan.regions.flatMap(region => [{ says: region.says, said: region === chosen && region.captions?.[device] === undefined }, ...Object.entries(region.captions ?? {}).map(([name, says]) => ({ says, said: region === chosen && name === device }))])];
         return (
             <>
                 <span className="pd-wireframe-head">
@@ -84,7 +89,9 @@ export class $Wireframe extends $Figure {
     }
 
     region(region: Region, device: string, chosen: Region | undefined): ReactNode {
-        const [left, top, width, height] = (this.$slid ? region.boxes[`${device} slid`] : undefined) ?? region.boxes[device] ?? [0, 0, 0, 0];
+        const box = (this.$slid ? region.boxes[`${device} slid`] : undefined) ?? region.boxes[device];
+        if (box === undefined) return null;
+        const [left, top, width, height] = box;
         const covered = this.$slid && region.covered === true;
         return (
             <button

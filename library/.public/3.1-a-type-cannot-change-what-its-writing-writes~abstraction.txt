@@ -1,5 +1,5 @@
   ┌─────────────┐
   │ Chapter     │  ‹Cover›¹
   └─────────────┘
-    the Cover marks it, wraps it and notes on it;
+    the Cover adds a class, a layer and a note;
     the Book renders a Front in its place

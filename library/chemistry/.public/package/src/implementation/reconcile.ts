@@ -45,10 +45,10 @@ function reconcileVisitor(
     return pair;
 }
 
-// THE WALKED SHAPES. snapshot() copies one by content and equivalent() compares
-// one by content, from one list, so the two cannot disagree. Every other object
-// is a class instance and is held by reference: the class owns its equivalence.
-// (`walked` is a proxy name, flagged for Doug.)
+// The walked shapes. snapshot() copies a value of one of these shapes by content, and
+// equivalent() compares it by content. Both use this one list, so they cannot disagree.
+// Every other object is a class instance and is compared by reference: its class defines
+// its equivalence. (`walked` is a proxy name. Doug has not approved it.)
 type Walked = {
     is(value: object): boolean;
     copy(value: any, copy: (value: any) => any): any;
@@ -116,15 +116,15 @@ const walked: Walked[] = [
     },
 ];
 
-// A represented class is walked by its toString; its snapshot carries the
-// string under the mark.
+// An instance of a represented class is compared by its toString. Its snapshot stores
+// the string under the $represented$ key.
 function expression(value: any): string {
     const carried = value[$represented$];
     return typeof carried === 'string' ? carried : String(value);
 }
 
-// A member that is itself walked was copied into the snapshot, so `has` cannot
-// find it; it is found by content.
+// A member of a set that has a walked shape was copied into the snapshot, so `has`
+// cannot find it. This function finds it by content.
 function holds(set: Set<any>, value: any, same: (a: any, b: any) => boolean): boolean {
     if (value === null || typeof value !== 'object') return false;
     for (const held of set) if (same(held, value)) return true;
@@ -136,17 +136,18 @@ function shapeOf(value: object): Walked | undefined {
     return undefined;
 }
 
-// snapshot(value) — what a scope records at a read, compared at finalize.
+// snapshot(value) returns the copy that a scope records at a read and compares at finalize.
 export function snapshot(value: any): any {
     if (value === null || typeof value !== 'object') return value;
     const shape = shapeOf(value);
     return shape ? shape.copy(value, snapshot) : value;
 }
 
-// A FUNCTION PROP IS COMPARED BY IDENTITY — React's own rule, so an inline
-// handler is never a reason to skip a draw and a keyed child's closure is always
-// fresh; the setter and the settle diff keep comparing by source, where a
-// re-created arrow is not news. (`byIdentity` is a proxy name, flagged for Doug.)
+// A function in a prop is compared by identity, which is the rule of React. An inline
+// handler therefore never causes a skipped render, and the closure of a keyed child is
+// always current. The setter and the settle diff still compare by source text, so an
+// arrow function that is created again is not a change there. (`byIdentity` is a proxy
+// name. Doug has not approved it.)
 let $byIdentity = false;
 export function byIdentity<T>(compare: () => T): T {
     const was = $byIdentity;
@@ -154,10 +155,10 @@ export function byIdentity<T>(compare: () => T): T {
     try { return compare(); } finally { $byIdentity = was; }
 }
 
-// equivalent(a, b) — the one equality: at a setter, at a prop, at a snapshot.
-// === first, so a scalar costs what it always did; a function by its original
-// source; an element through reconcile; a walked shape by content; anything
-// else by reference.
+// equivalent(a, b) is the single equality test, used at a setter, at a prop and at a
+// snapshot. It tests === first, so a scalar has the same cost as before. It compares a
+// function by the source of its original, an element through reconcile, a walked shape
+// by content, and any other value by reference.
 export function equivalent(a: any, b: any): boolean {
     if (a === b) return true;
     if (a == null || b == null) return false;

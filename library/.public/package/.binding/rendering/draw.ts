@@ -23,15 +23,15 @@ const { renderToString } = ReactDOMServer;
 
 type Route = { name: string; address: string; chapters: { name: string; address: string }[]; load: () => Promise<{ book: () => ReactElement }> };
 
-// A BOUNDARY THAT ERRORED IS NOT A PAGE. `renderToString` takes no `onError`, so a book that throws
-// is caught by the Suspense boundary above it, written into the markup as this marker, and handed
-// back as an ordinary string the binder would save without complaint — a green build standing over
-// a page with nothing on it. The marker is the whole of React's report, so it is read.
+// A boundary that errored is not a page. `renderToString` takes no `onError`, so when a book throws,
+// the Suspense boundary above it catches the error and writes this marker into the markup. The result
+// is an ordinary string that the binder would save without an error: a build that succeeds with an
+// empty page. The marker is the only report from React, so this file checks for it.
 const erroredBoundary = '<!--$!-->';
 
-// AND WHAT THREW IS FETCHED BY DRAWING IT AGAIN WITH NOTHING ABOVE IT TO CATCH ANYTHING, which is
-// the only way to hear a cause React kept to itself. Only ever reached on the way to failing, so
-// the second render costs a build that was already over.
+// The cause is found by rendering the book again with no boundary above it, which is the only way to
+// get an error that React caught. This code runs only when the bind is already failing, so the cost
+// of the second render does not matter.
 const causeOfTheFailure = (unguarded: ReactNode): string => {
     try {
         renderToString(unguarded);
@@ -52,16 +52,17 @@ const sheetOf = (face: string, css: string): string => {
     return named;
 };
 
-// WHERE A PAGE'S MARKUP IS KEPT, beside the binding and named by the page's address, so the next bind
-// can write the page again without drawing the book. Sprint 109, D11.
+// The path at which the markup of a page is stored, beside the binding and named by the address of the
+// page, so that the next bind can write the page again without rendering the book. Sprint 109, D11.
 const markupOf = (binding: string, address: string): string =>
     join(binding, '.pages', `${address.replace(/^\/|\/$/gu, '').split('/').join('__') || 'root'}.html`);
 
 const stylesLink = (chosen: Configuration, sheet: string): string => `<link rel="stylesheet" href="${chosen.resolution.base}${sheet}" />`;
 
-// A KEPT PAGE IS WRITTEN AGAIN ONTO THE NEW SHELL from the markup the last bind kept, since the shell
-// carries the bundle's names and those change with every bundle; nothing of the book is drawn. Done
-// here, in the child, so the template is the same text the drawn pages got.
+// A reused page is written again onto the new shell from the markup that the previous bind stored,
+// because the shell contains the file names of the bundle, and those change with every bundle. No part
+// of the book is rendered. This happens here, in the child, so that the template is the same text that
+// the rendered pages received.
 const written = (binding: string, face: string, built: string, chosen: Configuration, one: Kept): string => {
     const markup = readFileSync(join(binding, one.kept.markup), 'utf8');
     const at = placeOf(face, { address: one.address });
@@ -71,9 +72,10 @@ const written = (binding: string, face: string, built: string, chosen: Configura
     return relative(face, at).split(sep).join('/');
 };
 
-// THE PAGE IS DRAWN THROUGH THE INDEX THE BINDER WROTE — the same routes, and the same loader, the
-// reader's browser runs. One page per book, drawn whole at the book's address with its cover open and
-// every chapter in its print, each a fragment of it that the book's own app opens — Sprint 95, D1.
+// The page is rendered through the index that the binder wrote, with the same routes and the same
+// loader that the browser of a reader runs. One page for each book, rendered whole at the address of
+// the book, with its cover open and every chapter in its print. Each chapter is a fragment of the page,
+// and the app of the book opens it. Sprint 95, D1.
 export const draw = async (server: ViteDevServer, order: Order): Promise<Done> => {
     const { binding, face } = around(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
     const chosen = configure(binding);
@@ -86,25 +88,26 @@ export const draw = async (server: ViteDevServer, order: Order): Promise<Done> =
         const route = routes.find(one => one.address === address);
         if (route === undefined) throw new Error(`no book stands at ${address}, so there is no page to draw there`);
         const loaded = await route.load();
-        // THE PAGE IS OPEN AT ITS ADDRESS, AND THE BOOK IS BUILT KNOWING IT: the book's function gives
-        // its element, the element its instance, and the instance is told its bookmark — the url the
-        // catalogue wrote into that chapter's title, so the two meet by equality and nothing is read —
-        // before it is drawn, as the app does, so the page's first paint has its routing intact.
+        // The page is open at its address, and the book is created with that address. The function of the
+        // book returns its element, the element gives its instance, and the bookmark of the instance is set
+        // to the URL that the catalogue wrote into the title of that chapter, so the two match by equality
+        // and no code parses the URL. This happens before the render, as in the app, so that the first paint
+        // of the page has its routing.
         const book = $(loaded.book(), Book);
         book.$bookmark = pageOf(chosen.resolution.base, address);
         const Drawn = $(book);
-        // Each page collects its own styles in a sheet of its own, so every page drawn in this one
-        // process carries what its book styles and nothing another book did.
+        // Each page collects its own styles in its own sheet, so every page rendered in this one process has
+        // the styles of its book and none from another book.
         const sheet = new ServerStyleSheet();
         try {
-            // The same boundary the entry hydrates inside, so the markers match.
+            // The same boundary inside which the entry hydrates, so that the markers match.
             const markup = renderToString(sheet.collectStyles(createElement(Suspense, { fallback: null }, createElement(Drawn))));
             if (markup.includes(erroredBoundary)) throw new Error(`${route.name} does not draw — ${causeOfTheFailure(createElement(Drawn))}`);
             const at = placeOf(face, { address });
             mkdirSync(dirname(at), { recursive: true });
-            // THE SHEET IS A FILE NAMED BY ITS CONTENT, written once and linked from every page that collected the
-            // same styles, so the pages of a book share one file the browser caches and a page carries no styles
-            // of its own. Sprint 95, U8 — the inlined tag was the server-side habit of styled-components and nothing more.
+            // The sheet is a file named by its content. It is written once and linked from every page that collected the
+            // same styles, so the pages of a book share one file that the browser caches, and a page has no inline
+            // styles. Sprint 95, U8. The inline tag was only the default of styled-components on the server.
             const sheetName = sheetOf(face, sheet.instance.toString());
             writeFileSync(at, page(built, markup, stylesLink(chosen, sheetName), chosen.rendering.title, arrivalOf(binding, chosen)), 'utf8');
             const markupAt = markupOf(binding, address);
@@ -116,7 +119,7 @@ export const draw = async (server: ViteDevServer, order: Order): Promise<Done> =
                 markup: relative(binding, markupAt).split(sep).join('/'),
                 sheet: sheetName,
             });
-            // WHAT THIS CHILD HOLDS AFTER THE PAGE, so the render can name the page it held the most after.
+            // The memory of this child after the page, so that the render can name the page after which it used the most.
             const rss = Math.round(process.memoryUsage().rss / 1048576);
             if (heaviest === undefined || rss > heaviest.rss) heaviest = { address, rss };
         } finally {

@@ -15,7 +15,7 @@ export class $Catalogue implements $Rep {
     readonly $subject: $Subject;
 
     constructor(name: string) {
-        // The elegant self-reference - this IS its own subject
+        // A catalogue is its own subject.
         this.#name = name;
         this.$subject = this;
         this.#subjects.add(this);
@@ -58,7 +58,7 @@ export class $Catalogue implements $Rep {
     $find<T = any>(ref: $Rep<T>, subject?: $Subject): T | undefined {
         if (this.#dereferenced) return undefined;
 
-        // The instanceof check - the internal handshake
+        // Validate the subject with instanceof.
         if (subject && subject instanceof $Catalogue && subject !== this) {
             if (this.#subjects.has(subject)) {
                 return subject.$find(ref);
@@ -66,7 +66,7 @@ export class $Catalogue implements $Rep {
             return undefined;
         }
 
-        // Check own literature
+        // Search the references of this catalogue.
         const canonical = this.#references.get(ref.$ref);
         if (canonical) {
             const value = this.#literature.get(canonical);
@@ -92,7 +92,7 @@ export class $Catalogue implements $Rep {
         if (literal === undefined)
             literal = ref as any;
 
-        // The instanceof check - validate the subject
+        // Validate the subject with instanceof.
         if (subject && subject instanceof $Catalogue && subject !== this) {
             if (this.#subjects.has(subject)) {
                 subject.$index(ref, literal);
@@ -146,7 +146,7 @@ export class $Catalogue implements $Rep {
                 return;
             }
 
-            // Remove from own literature
+            // Remove from the references of this catalogue.
             const canonical = this.#references.get(ref.$ref);
             if (canonical) {
                 this.#literature.delete(canonical);

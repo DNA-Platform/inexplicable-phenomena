@@ -7,17 +7,17 @@ export const chapter = () => (
         <Part>On Libraries</Part>
         <Title>
             [[ On Themes ]]
-            <Subtitle>Which Give Every Book Its Look</Subtitle>
+            <Subtitle>The Look of Every Book</Subtitle>
         </Title>
         <Code
             identifier="narrower"
             type=".tsx"
         />
         <Paragraph>
-            A Theme is how every <Means>$[[ Book ]]( ./On Books )</Means> in the <Means>$[[ Library ]]( ./On Libraries )</Means> looks: one typeface, pencil-grey ink on white paper, and dark code. A Book that needs a look of its own <Mention>[[[ has a Theme of its own ]]]</Mention>, which changes only what differs, as above, and it is registered for the Book as <Means>$[[ On $Chemistry ]]( ./On Chemistry )</Means> shows.
+            A Theme defines the look of every <Means>$[[ Book ]]( ./On Books )</Means> in the <Means>$[[ Library ]]( ./On Libraries )</Means>: one typeface, pencil-grey text on a white background, and code on a dark background. A Book that needs a different look <Mention>[[[ has a Theme of its own ]]]</Mention>, which changes only the values that differ, as shown above, and a registration applies it to the Book, as <Means>$[[ On $Chemistry ]]( ./On Chemistry )</Means> shows.
         </Paragraph>
         <Paragraph>
-            Every color in the Theme carries a line on where it came from.
+            Every color in the Theme has a line that states its source.
         </Paragraph>
         <Listing identifier="code" />
         <Append

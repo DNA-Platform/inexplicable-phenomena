@@ -1,7 +1,7 @@
 import type { $SymbolFeature } from './types';
 
 // ===========================================================================
-// $Represent — serialization
+// $Represent: serialization
 // ===========================================================================
 
 export class $Represent {
@@ -78,9 +78,9 @@ export class $Represent {
             if (Array.isArray(val)) {
                 refs[ref] = val.map(item => process(item, replacer));
             } else if (val instanceof Map) {
-                // Iteration order is insertion order in JS. For equivalence
-                // we need a deterministic order — sort by symbolized key so
-                // two Maps with the same entries in different insertion order
+                // Iteration order is insertion order in JS. Equivalence needs a
+                // deterministic order, so the entries are sorted by symbolized key.
+                // Two Maps with the same entries in a different insertion order then
                 // produce the same serialization.
                 const entries: [any, any][] = [];
                 for (const [k, v] of val) entries.push([k, v]);

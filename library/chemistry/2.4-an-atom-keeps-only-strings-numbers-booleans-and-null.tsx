@@ -10,10 +10,10 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            An atom keeps a field in the browser only while it holds a string, a number, a boolean or null, and a field holding anything else is let go without a word. A way to keep anything else is a design still owed.
+            An atom stores a field in the browser only while the value of the field is a string, a number, a boolean or null. It silently skips a field whose value has any other type. A way to store other types is not designed yet.
         </Paragraph>
         <Paragraph>
-            So the manual's notes are one JSON string read again in a getter, kept by <Means>$[[ the Notes atom ]]( Public Reference Manual / the Notes atom )</Means>, and a journey's path is its places, one to a line.
+            For that reason, <Means>$[[ the Notes atom ]]( Public Reference Manual / the Notes atom )</Means> stores the notes of the manual as one JSON string and parses the string in a getter, and a Journey stores its path as one string with one place on each line.
         </Paragraph>
         <Append
             identifier="abstraction"

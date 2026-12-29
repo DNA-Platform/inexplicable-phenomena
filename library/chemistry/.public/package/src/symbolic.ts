@@ -1,8 +1,8 @@
 // =============================================================================
 // @dna-platform/chemistry/symbolic
 //
-// Framework-developer entry point. Exports the symbol-keyed innards and the
-// engine classes that component developers don't normally touch:
+// The entry point for a framework developer. It exports the symbol-keyed internals and
+// the engine classes that a component developer does not normally use:
 //
 //   - Bond machinery: $Bond, $Reagent, $Reflection, $Molecule, $Reaction
 //   - Orchestration: $Synthesis, $SynthesisContext,
@@ -56,8 +56,8 @@ export type {
 } from './implementation/types';
 export type { $Bound } from './implementation/types';
 
-// Developer mode — warnings, diagnostics, future visual error rendering.
-// Tree-shaken in production builds via process.env.NODE_ENV guard.
+// Developer mode: warnings, diagnostics and, later, visual error rendering.
+// A process.env.NODE_ENV guard removes it from production builds by tree shaking.
 export { dev, warn, error } from './implementation/dev';
 
 // All framework-internal symbols. Framework devs use these to read/write the

@@ -6,34 +6,36 @@ import { annotating, type Reading, type Said } from './annotations';
 import { source, type Source } from './source';
 import { itself, key, last, separator, tidy, titled, type End, type Literal, type Name, type Relation } from './language';
 
-// THE LIBRARY COMPILED INTO SOMETHING THAT CAN BE CHECKED.
+// The library, compiled into a structure that the compiler can check.
 //
-// `catalogue/structure.ts` is a PROXY NAME, flagged for Doug.
+// `catalogue/structure.ts` is a proxy name. Doug has not approved it.
 //
-// EVERY ANNOTATION IS HALF OF AN EDGE, AND BOTH SPELLINGS NORMALISE TO THE SAME EDGE — two ends is
-// whole, one end is a claim nothing corroborates, two out of a tree relation is a contradiction. A
-// SPOT IS KEYED BY WHERE IT STANDS AND NEVER BY ITS NAME, so every check compares ids and strings
-// stop at the boundary of the parse. NAMES ARE A MULTIMAP ON PURPOSE, so a collision is reported
-// rather than absorbed. And every file is read once, cached, then six passes that cannot collapse.
+// Every annotation is one end of an edge, and both spellings normalise to the same edge. An edge
+// with two ends is complete, an edge with one end is a claim that no other file confirms, and two
+// edges of a tree relation from one spot are a contradiction. The id of a spot is its location and
+// never its name, so every check compares ids, and no code after the parse compares strings. The
+// names are a multimap on purpose, so that a collision is reported and not hidden. Every file is
+// read once and cached. Six passes follow, and they cannot be merged.
 
 export type SpotId = string;
 export type Where = { file: string; line: number };
 export type { Relation };
 
-// AN ANCHOR IS A SPOT TOO: `[[[ X ]]]` — "this is named X, here" — names the writing it stands in,
-// within its book, and a reference reaches it as it reaches a chapter. `anchor` is a PROXY NAME,
-// flagged for Doug; the language calls the form a mention.
+// An anchor is a spot too. `[[[ X ]]]` ("this is named X, here") names the writing that contains it,
+// within its book, and a reference resolves to it in the same way as to a chapter. `anchor` is a
+// proxy name that Doug has not approved. The notation calls the form a mention.
 export type Spot = { id: SpotId; at: string; file: string; kind: 'book' | 'chapter' | 'anchor'; book: SpotId };
 export type Half = { by: SpotId; end: End; at: Where };
 export type Edge = { relation: Relation; from: SpotId; to: SpotId; ends: Half[] };
-// AND THE WORDS IT IS SHOWN IN, for the one id a writing makes from them: a title whose address is its
-// book's — a cover's, a synopsis's — names no fragment, so it wears the slug of what it shows.
+// The words in which a name is displayed, from which a writing makes its id. A title whose address is
+// the address of its book (the title of a cover or of a synopsis) names no fragment, so its id is the
+// slug of the words that it shows.
 export type Naming = { spot: SpotId; at: Where; words: string };
 export type Listing = { of: SpotId; kind: 'chapter' | 'book'; canonical: boolean; at: Where };
 
-// EVERY PLACE THE LIBRARY NAMES SOMETHING AND MEANS IT: a reference, `$[[ X ]]`, wherever it is written,
-// or an edge whose other end the library does not hold. Since Sprint 82 nothing is read off an
-// element — Doug: "You don't need the compiler to check for anything. You can't! They might
+// Every place in which the library names an entity that must exist: a reference, `$[[ X ]]`, in any
+// file, or an edge whose other end is not in the library. Since Sprint 82 the compiler reads nothing
+// from an element. Doug: "You don't need the compiler to check for anything. You can't! They might
 // subclass them. That's why they are in special files."
 export type Mention = { by: SpotId; book: SpotId; name: Name; said: string; at: Where };
 
@@ -42,9 +44,9 @@ export type Structure = {
     names: Map<string, Naming[]>;
     named: Map<SpotId, string>;
     of(said: string): SpotId | undefined;
-    // WHAT A NAME REACHES FROM WHERE IT STANDS, and the only resolver anything should use. It
-    // carries the scoping rule and the one exception a library has — a cover is a chapter too,
-    // titled with the book's name, so a table naming its own cover reaches the BOOK.
+    // Resolves a name from the book that contains it. All code uses this resolver and no other. It
+    // implements the scoping rule and the one exception: a cover is a chapter too, and its title is
+    // the name of the book, so a table that names its own cover resolves to the book.
     reaches(held: Name, book: SpotId): SpotId | undefined;
     spells(held: Name, book: SpotId): string;
     edges: Map<string, Edge>;
@@ -52,69 +54,74 @@ export type Structure = {
     subjectOf: Map<SpotId, SpotId>;
     topicsOf: Map<SpotId, Set<SpotId>>;
     lists: Map<SpotId, Map<SpotId, Listing>>;
-    // THE COLOURING. Doug: "it referentially colors the tree in an interesting way, including the
-    // tree that contains the authors."
+    // The colouring: the origin and the set of books that may author. Doug: "it referentially colors
+    // the tree in an interesting way, including the tree that contains the authors."
     origin?: SpotId;
     authors: Set<SpotId>;
     mentions: Mention[];
     headings: { book: SpotId; by: SpotId; file: string; line: number; words: string }[];
     refused: { by: SpotId; said: string; at: Where; why?: string }[];
     untitled: { at: string; file: string }[];
-    // THE BOOKS ABOUT SOMETHING, AND WHAT EACH IS ABOUT — a cover carrying a second title form, its
-    // About, the name of the subject its book represents — and so the books another may be filed
-    // under, by that name. `about` is a PROXY NAME.
+    // The books that have an About, and the About of each. A cover may have a second title form, its
+    // About, which is the name of the subject that its book represents. Another book may be filed under
+    // the book by that name. `about` is a proxy name.
     about: Map<SpotId, string>;
-    // AND EVERY TITLE FORM THAT NAMES SOMETHING OTHER THAN THE WRITING ITS FILE TITLES. A PROXY NAME.
+    // Every title form that names an entity other than the writing of its file. `titledTwice` is a proxy name.
     titledTwice: { by: SpotId; said: string; at: Where }[];
-    // EVERY SPOT SOMETHING IN THE LIBRARY REFERS TO, so a name nobody spends can be refused.
+    // Every spot that a reference in the library resolves to, so that `wellformed` can refuse a name that no reference uses.
     referred: Set<SpotId>;
-    // AND EVERY LITERAL A CHAPTER WRITES, beside the files that stand beside that chapter, so
-    // `wellformed` can hold each to the other. Sprint 92.
+    // Every literal that a chapter contains, with the files beside that chapter, so that `wellformed`
+    // can check each against the other. Sprint 92.
     inserting: { by: SpotId; file: string; path: string; accompanying: Accompanying[]; imports: string[]; literals: { name: Literal; said: string; line: number }[] }[];
 };
 
 const edgeKey = (relation: Relation, from: SpotId, to: SpotId): string => `${relation}:${from}:${to}`;
 
-// WHICH SPOT A FILE'S `<Title>` NAMES. A cover's title is the BOOK's; every other file titles
-// itself. That is the convention the library already runs on, and it is why a table of contents can
-// be a chapter with a name of its own while still being where its book answers from.
+// The spot that the `<Title>` of a file names. The title of a cover names the book, and the title of
+// every other file names the file itself. The library already follows this convention. Because of
+// it, a table of contents can be a chapter with its own name and also the file that contains the
+// answering forms of its book.
 const titles = (book: Book, file: string): SpotId => (file === '.cover.tsx' ? book.folder : `${book.folder}/${file}`);
 
-// AND WHICH SPOT ITS ANNOTATIONS ARE ABOUT, which is a different question. The apparatus is the
-// book's own voice; a numbered chapter speaks for itself. Found by building the fixture: with only
-// the cover speaking for the book, a catalogue's answering half written in its table was attributed
-// to the table-as-a-writing and every edge in the library came out a claim nothing corroborated.
+// The spot that the annotations of a file describe, which is a separate rule. The annotations in a
+// dot-chapter or in `.book.tsx` describe the book, and the annotations in a numbered chapter
+// describe the chapter. Found while building the fixture: when only the cover described the book,
+// the answering half that a catalogue wrote in its table was attributed to the table as a writing,
+// and every edge in the library had only one end.
 const speaks = (book: Book, file: string): SpotId =>
     dotChapters.includes(file) || file === '.book.tsx' ? book.folder : `${book.folder}/${file}`;
 
-// WHAT A TITLE FORM NAMES, as the name it gives: its book in a cover, and a chapter of its book
-// anywhere else, by [the language](./language.ts)'s one rule. A name that says another book gives
-// nothing, since a file titles what it is.
+// The name that a title form gives: the name of its book in a cover, and the name of a chapter of its
+// book in any other file, by the one rule of [the notation](./language.ts). A name that states
+// another book returns nothing, because a file titles only its own writing.
 const titleOf = (name: Name, cover: boolean): string => {
     const named = titled(name, cover);
 
     return named.of === 'book' ? named.book : 'within' in named ? named.chapter : '';
 };
 
-// A FILE READ IS A CHAPTER, OR THE BOOK'S OWN FILE. A resource — a file beside a chapter, named
-// for it — is never read. Doug, 2026-10-14: "No resource file should be interpreted. Why would it
-// be? All we do is show the code." and "You read chapters for references. That's it." From
-// 2026-09-20 until then a resource was read for what it referred to, so a reference in code a book
-// imported would count (B33); and once the literal arrived every resource went through the TSX
-// parser whatever its type, so a stray quote in a knowledge file opened a string and `[[t₁]]` in a
-// logic document read as a title (Sprint 109).
+// The compiler reads a chapter or the file of the book itself. It never reads a resource, which is a
+// file beside a chapter that has the name of the chapter. Doug, 2026-10-14: "No resource file should
+// be interpreted. Why would it be? All we do is show the code." and "You read chapters for
+// references. That's it." From 2026-09-20 until that date the compiler read a resource for its
+// references, so that a reference in code that a book imported counted (B33). After the literal was
+// added, every resource went through the TSX parser whatever its type, so a stray quote in a
+// knowledge file opened a string and `[[t₁]]` in a logic document was read as a title (Sprint 109).
 type Held = { book: Book; file: string; path: string; reading: Reading; imports: string[]; headings: Heading[] };
 
-// A HEADING'S WORDS, as the draw will slug them for its id: the prose runs of one Heading element joined, a heading
-// that holds a form left to the passes that read forms, since a place is a spot already. Sprint 118, D5.
+// The words of a heading, as the render converts them to a slug for the id of the heading: the prose runs of
+// one Heading element, joined. A heading that contains a form is left to the passes that read forms,
+// because a place is already a spot. Sprint 118, D5.
 export type Heading = { words: string; line: number };
 
-// AND ONLY WHERE THE DRAW IS THE PACKAGE'S OWN: the heading, the section it stands in, every element above them
-// and every element beside it in its section a name imported from the package, whose Section holds its headings
-// and whose Heading wears its id. A library's word draws as it likes — the address book's Opaque strips the id
-// from every heading of its section but the first, and the conversation says it of each message, so those
-// headings never wear one — and a heading in or beside a library's word is left to the proof, which reads the
-// page as drawn. The first full bind of Sprint 118 refused 32 conversations that had bound green. Sprint 118, U4.
+// A heading is checked only when the package renders it: the heading, the section that contains it, every
+// element above them and every element beside the heading in its section must be a name imported from the
+// package. In the package, a Section contains its headings and a Heading has its id. A component of a
+// library renders as it chooses: the Opaque of the address book removes the id from every heading of its
+// section except the first, and the conversation applies it to each message, so those headings have no
+// id. A heading inside or beside a component of a library is left to the proof, which reads the rendered
+// page. The first full bind of Sprint 118 refused 32 conversations that had bound without errors.
+// Sprint 118, U4.
 const thePackage = '@dna-platform/public';
 const drawnByThePackage = (read: Source, heading: number): boolean => {
     const owned = (name: string): boolean => read.imported.get(name) === thePackage;
@@ -140,20 +147,21 @@ const headingsOf = (read: Source): Heading[] => {
         .filter(one => one.words !== '' && !one.words.includes('[['));
 };
 
-// WHAT A FILE SAID LAST TIME, KEPT UNTIL THE FILE CHANGES.
+// The reading of each file from the previous call, stored until the file changes.
 //
-// THE TYPESCRIPT PARSE IS THE WHOLE COST. Measured on Doug's library 2026-09-19: 51 files, 270 KB —
-// 10ms to read them off the disk, 2ms to scan for sigils, and 73ms to parse. At a thousand books it
-// is three and a half seconds, and the dev server asks for it again every time a cover is saved.
+// The TypeScript parse is almost the whole cost. Measured on Doug's library 2026-09-19: 51 files,
+// 270 KB, 10 ms to read them from the disk, 2 ms to scan for sigils and 73 ms to parse. At a
+// thousand books the parse takes three and a half seconds, and the dev server needs it again every
+// time a cover is saved.
 //
-// SO THE READING IS CACHED AND THE REST IS NOT. An edit re-parses ONE file and the other ten
-// thousand are handed back; the passes that put the library together still run in full, because a
-// name written in the last file walked can change what the first one meant, and that is the part
-// that must not be cached.
+// So the reading is cached and the later passes are not. An edit parses one file again, and the
+// cache returns the other ten thousand. The passes that assemble the library still run in full,
+// because a name written in the last file can change the meaning of the first file, and that part
+// must not be cached.
 //
-// KEYED ON WHAT THE FILE IS RATHER THAN WHEN WE LOOKED. Modified time and size together: a rewrite
-// that lands in the same millisecond almost always changes the length, and a `stat` of eleven
-// thousand files is milliseconds against seconds of parsing.
+// The cache key is the state of the file and not the time of the check: the modified time and the
+// size together. A rewrite within the same millisecond almost always changes the length, and a
+// `stat` of eleven thousand files takes milliseconds, against seconds of parsing.
 const kept = new Map<string, { at: number; size: number; code: string; source: Source; reading: Reading; headings: Heading[] }>();
 
 const looked = (path: string): { reading: Reading; imports: string[]; headings: Heading[] } => {
@@ -169,18 +177,19 @@ const looked = (path: string): { reading: Reading; imports: string[]; headings: 
     return { reading: held.reading, imports: read.imports, headings: held.headings };
 };
 
-// THE SOURCE OF A FILE THE TRANSFORM IS HANDED: the structure's own reading when it read this very
-// text, a fresh one otherwise — so a file is parsed once per version of itself across both passes,
-// and a reading of yesterday's text never edits today's. Sprint 90.
+// The parsed source of a file that the transform receives: the reading of the structure when the
+// structure read exactly this text, and a new reading otherwise. A file is therefore parsed once for
+// each version of its text across both passes, and a reading of an older text is never used to edit
+// the current text. Sprint 90.
 export const sourceOf = (path: string, code: string): Source => {
     const before = kept.get(resolve(path));
 
     return before !== undefined && before.code === code ? before.source : source(path, code);
 };
 
-// AND THE TEXT OF A FILE BESIDE A CHAPTER, as the structure holds it, for a literal to insert — read
-// from disk only when the structure has not read it, which is never on a bind and rarely on a dev
-// server. Sprint 92.
+// The text of a file beside a chapter, from the cache of the structure, for a literal to insert. It
+// is read from the disk only when the structure has not read it, which never happens in a bind and
+// rarely happens in a dev server. Sprint 92.
 export const textOf = (path: string): string => kept.get(resolve(path))?.code ?? readFileSync(path, 'utf8');
 
 export const structure = (found: Library): Structure => {
@@ -210,9 +219,10 @@ export const structure = (found: Library): Structure => {
 
     // ---- the books, named by their covers ----
     //
-    // FIRST, because a chapter's name is scoped by its book's and cannot be formed until the book
-    // has one. A book is named by the title form its cover holds, whatever element holds it; its
-    // second one is kept for the pass below, since what it may name depends on every book's title.
+    // This pass runs first, because the name of a chapter is scoped by the name of its book and cannot
+    // be formed before the book has a name. The name of a book is the title form in its cover, in
+    // whatever element contains the form. The second title form of the cover is stored for the pass
+    // below, because the names that it may use depend on the title of every book.
     const abouts: { book: SpotId; said: string; written: string; at: Where }[] = [];
     for (const one of read) {
         if (one.file !== '.cover.tsx') continue;
@@ -227,13 +237,14 @@ export const structure = (found: Library): Structure => {
 
     // ---- what each book is about ----
     //
-    // A COVER'S SECOND TITLE FORM IS ITS ABOUT: THE NAME OF THE SUBJECT ITS BOOK REPRESENTS, which
-    // is its own title or a name no book is called. Doug, 2026-09-27: "YES a book that represents a
-    // subject is not necessarily named a subject. The Encyclopedia of Math might represent the
-    // subject of Math!" So `**[[ Math ]]` files under that encyclopedia and `*[[ Math ]]` is it, by
-    // the name it is about; a second form naming another book is still a second title, and so is a
-    // name two covers say their books are about. A subject's name reaches the book and nothing in it
-    // — a chapter is keyed by its book's title alone, so one chapter has one key.
+    // The second title form of a cover is its About: the name of the subject that its book represents.
+    // The About is the title of the book itself or a name that no book has. Doug, 2026-09-27: "YES a
+    // book that represents a subject is not necessarily named a subject. The Encyclopedia of Math might
+    // represent the subject of Math!" So `**[[ Math ]]` files a book under that encyclopedia, and
+    // `*[[ Math ]]` refers to that encyclopedia by the name of its subject. A second form that names
+    // another book is reported as a second title, and so is a name that two covers give as their About.
+    // The name of a subject resolves to the book and to no part of it: the key of a chapter uses only
+    // the title of its book, so one chapter has one key.
     const subjects = new Map<string, SpotId>();
     for (const one of abouts) {
         const titled = names.get(one.said)?.some(naming => naming.spot !== one.book) ?? false;
@@ -252,9 +263,9 @@ export const structure = (found: Library): Structure => {
         const [title, ...others] = titling(one);
         const said = title === undefined ? '' : titleOf(title.name, false);
         if (said === '') { untitled.push({ at: one.book.folder, file: one.path }); continue; }
-        // A CHAPTER TITLED WITH ITS BOOK'S NAME IS A CHAPTER LIKE ANY OTHER, and its address is the
-        // cover's, which `wellformed` raises. It was skipped here in silence, and a silent skip is
-        // a chapter nobody lists, nobody reaches and nobody checks.
+        // A chapter whose title is the name of its book is an ordinary chapter, and its address is the
+        // address of the cover, which `wellformed` reports. This loop used to skip it without a report,
+        // and a skipped chapter is not listed, not resolved and not checked.
         const id = titles(one.book, one.file);
         spots.set(id, { id, at: one.book.folder, file: one.path, kind: 'chapter', book: one.book.folder });
         calls(`${within}${separator}${said}`, id, { file: one.path, line: title.line }, title.words);
@@ -265,9 +276,9 @@ export const structure = (found: Library): Structure => {
 
     // ---- the anchors, named within their books ----
     //
-    // `[[[ X ]]]` allocates an address where it stands, so it is a spot of its book with a name of
-    // its own — a reference `$[[ ./X ]]` reaches it exactly as it reaches a chapter, and a name that
-    // answers twice in one book is what `wellformed` refuses.
+    // `[[[ X ]]]` allocates an address at its position, so it is a spot of its book with its own name.
+    // A reference `$[[ ./X ]]` resolves to it in the same way as to a chapter, and `wellformed` refuses
+    // a name that two spots of one book have.
     for (const one of read) {
         const within = named.get(one.book.folder);
         if (within === undefined) continue;
@@ -290,15 +301,15 @@ export const structure = (found: Library): Structure => {
     const reaches = (held: Name, book: SpotId): SpotId | undefined =>
         (itself(held, named.get(book)) ? book : of(spells(held, book)));
 
-    // ---- the edges, each normalised from whichever end said it ----
+    // ---- the edges, each normalised from the end that declared it ----
     //
-    // An edge runs from the one who does the thing to the one it is done to — an author to what they
-    // wrote, a catalogue to what it catalogues — so the end a writing occupies decides which way
-    // round its own id goes.
-    // ---- the literals, kept beside the files that stand beside each chapter ----
+    // An edge runs from the agent to the object: from an author to the writing, and from a catalogue to
+    // the book that it catalogues. The end that a writing occupies therefore decides whether its id is
+    // the `from` or the `to` of the edge.
+    // ---- the literals, stored with the files beside each chapter ----
     //
-    // A LITERAL INSERTS A FILE OF THE CHAPTER IT STANDS IN; a resource is never read, so one it
-    // might hold inserts nothing.
+    // A literal inserts a file of the chapter that contains it. A resource is never read, so a literal
+    // inside a resource inserts nothing.
     const inserting: Structure['inserting'] = [];
     for (const one of read)
         inserting.push({ by: speaks(one.book, one.file), file: one.file, path: one.path, accompanying: one.book.resources.get(one.file) ?? [], imports: one.imports, literals: one.reading.literals.map(said => ({ name: said.name, said: said.said, line: said.line })) });
@@ -323,22 +334,22 @@ export const structure = (found: Library): Structure => {
         }
     }
 
-    // ---- what is referred to, from anywhere in the library ----
+    // ---- the spots that a reference in the library resolves to ----
     //
     // Doug, 2026-09-20: "it should also refuse when nothing references a mention in the whole
-    // library. It is unnecessary in that case and we want a compact library." So the structure says
-    // which spots a reference reaches, and `wellformed` raises a name nobody spends.
+    // library. It is unnecessary in that case and we want a compact library." The structure records
+    // the spots that a reference resolves to, and `wellformed` reports a name that no reference uses.
     const referred = new Set<SpotId>();
     for (const one of mentions) {
         const spot = reaches(one.name, one.book);
         if (spot !== undefined) referred.add(spot);
     }
 
-    // ---- the relations, each shaped by the check it answers ----
+    // ---- the relations, each with the type that its check needs ----
     //
-    // An author and a canonical catalogue are functions — one each — and a topic is a relation that
-    // may hold many ways and may loop. Giving them different TYPES is what stops a cycle check being
-    // run on the one where cycles are fine.
+    // An author and a canonical catalogue are functions: a spot has one of each. A topic is a relation
+    // that a spot may have many times and that may form a cycle. The different types prevent a cycle
+    // check from running on the relation in which cycles are valid.
     const authorOf = new Map<SpotId, SpotId>();
     const subjectOf = new Map<SpotId, SpotId>();
     const topicsOf = new Map<SpotId, Set<SpotId>>();
@@ -348,14 +359,15 @@ export const structure = (found: Library): Structure => {
         if (edge.relation === 'topic') topicsOf.set(edge.to, (topicsOf.get(edge.to) ?? new Set()).add(edge.from));
     }
 
-    // ---- the table of contents, which is where a book answers ----
+    // ---- the table of contents, which contains the answering forms of a book ----
     //
-    // A TABLE LISTS WHAT IT REFERS TO AND ANSWERS FOR, read off the notation in `.table.tsx` and off
-    // no element: a chapter of its own book is listed by a reference to it, `$[[ ./The Shelves ]]`, and a
-    // book it catalogues by its answer, `[[ The Log ]]**`, canonical when that answer is a subject's.
-    // Doug, 2026-09-19: "the table needs links to its chapters and the books that those chapters are
-    // synopses of." Read per table, since the row an element once drew is a runtime's business and
-    // the compiler reads no tag.
+    // A table lists the entities that it refers to and answers for. The list is read from the notation
+    // in `.table.tsx` and from no element. A reference lists a chapter of the same book,
+    // `$[[ ./The Shelves ]]`, and an answering form lists a book that the table catalogues,
+    // `[[ The Log ]]**`, which is canonical when the form is a subject form. Doug, 2026-09-19: "the
+    // table needs links to its chapters and the books that those chapters are synopses of." The list is
+    // read for each table, because the row that an element rendered belongs to the runtime and the
+    // compiler reads no tag.
     const lists = new Map<SpotId, Map<SpotId, Listing>>();
     for (const one of read) {
         if (one.file !== '.table.tsx') continue;
@@ -380,12 +392,13 @@ export const structure = (found: Library): Structure => {
         lists.set(one.book.folder, listings);
     }
 
-    // ---- who may author ----
+    // ---- the books that may author ----
     //
-    // Doug, 2026-09-25, and it is the whole rule: "1. A book that is by its subject — There can be
-    // only one of those. 2. Any book catalogued by one that is a subject." So the origin is the one
-    // book by its own subject, the autobiography, and the others are the books whose subject —
-    // their singular catalogue, never a topic — is the origin. One step, not a walk down the tree.
+    // Doug, 2026-09-25, states the whole rule: "1. A book that is by its subject — There can be
+    // only one of those. 2. Any book catalogued by one that is a subject." The origin is the one book
+    // whose author is its own subject, the autobiography. The other authors are the books whose subject
+    // is the origin, where the subject is their single canonical catalogue and never a topic. The rule
+    // is one step and not a traversal of the tree.
     const alone = [...spots.keys()].filter(id => authorOf.get(id) === id);
     const origin = alone.length === 1 ? alone[0] : undefined;
     const authors = new Set<SpotId>();
@@ -396,7 +409,7 @@ export const structure = (found: Library): Structure => {
                 authors.add(book);
     }
 
-    // ---- the headings, each with the id the draw will make of its words ----
+    // ---- the headings, each with the id that the render makes from its words ----
     const headings: Structure['headings'] = read.flatMap(one => one.headings.map(heading => ({ book: one.book.folder, by: speaks(one.book, one.file), file: one.path, line: heading.line, words: heading.words })));
 
     return { spots, names, named, of, reaches, spells, edges, authorOf, subjectOf, topicsOf, lists, origin, authors, mentions, headings, refused, untitled, about, titledTwice, referred, inserting };

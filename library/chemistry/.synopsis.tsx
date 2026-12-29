@@ -11,7 +11,7 @@ export const chapter = () => (
             [[ Synopsis ]]
         </Title>
         <Paragraph>
-            $Chemistry is the reactive framework .public is built on: a chemical is a class whose fields are its state, a dollar marks the fields a page may set, and a change to one renders again what read it. Its package is beside this book. The book is a reference manual of <Means>$[[ The Conventions ]]( ./The Conventions )</Means> it is used by and <Means>$[[ The Gaps ]]( ./The Gaps )</Means> it leaves, each illustrated in characters and each linked to the place in the <Means>$[[ manual ]]( Public Reference Manual )</Means> whose code shows it.
+            $Chemistry is the reactive framework that .public is built on. A chemical is a class whose fields are its state. A dollar sign marks the fields that a page can set, and a change to a field renders again every view that read it. The package is beside this book. The book has two parts: <Means>$[[ The Conventions ]]( ./The Conventions )</Means> for using $Chemistry, and <Means>$[[ The Gaps ]]( ./The Gaps )</Means> where it cannot yet do what the library needs. Each chapter has a text diagram and a link to the place in the <Means>$[[ manual ]]( Public Reference Manual )</Means> whose code is an example.
         </Paragraph>
     </Chapter>
 );

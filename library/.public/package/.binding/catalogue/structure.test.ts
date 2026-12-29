@@ -4,16 +4,16 @@ import { name } from './language';
 import { structure } from './structure';
 import { wellformed } from './wellformed';
 
-// WHAT THE STRUCTURE PROMISES ABOUT A LIBRARY IT HAS READ, asked of the test library where it
-// stands. The fault fixture in `wellformed.test.ts` proves what the compiler REFUSES; this proves
-// what it SEES when there is nothing to refuse — every book, every chapter, every edge with both its
-// ends, every reference — because a structure that quietly saw less than the library said would
-// pass every refusal test and still be wrong.
+// The promises of the structure about a library that it read, tested on the test library in its own
+// folder. The fault fixture in `wellformed.test.ts` proves what the compiler REFUSES. This suite
+// proves what the structure FINDS in a valid library: every book, every chapter, every edge with both
+// of its ends, and every reference. A structure that found less than the library contains would pass
+// every refusal test and still be wrong.
 const { found, card } = read();
 const made = structure(found);
 
 describe('the test library, read', () => {
-    // SEVEN SINCE SPRINT 109's U13: the seventh, `notes`, is titled in Cyrillic, so the library holds a book
+    // Seven since U13 of Sprint 109: the seventh, `notes`, has a Cyrillic title, so the library has a book
     // whose every address is in a script other than Latin.
     it('is seven books, and holds together', () => {
         expect(found.books.map(book => book.folder).sort()).toEqual(['libby', 'library', 'manual', 'notes', 'paper', 'persona', 'projects']);
@@ -28,19 +28,19 @@ describe('the test library, read', () => {
         expect(made.of('The Evidence')).toBeUndefined();
     });
 
-    // THE COMPILER READS WRITING AND NEVER THE MACHINERY AROUND IT. Until Sprint 90 the scanner ran
-    // over a file's raw source, and a form in a comment above a chapter's title would have named the
-    // chapter; the parser says where prose and strings stand, and only there is read.
+    // The compiler reads the text of a file and never the code around it. Until Sprint 90 the scanner ran
+    // over the raw source of a file, and a form in a comment above the title of a chapter would have named
+    // the chapter. The parser now locates the prose and the strings, and the scanner reads only those runs.
     it('never reads a form in a comment, so The Work is named by its title and nothing is refused', () => {
         expect(made.named.get('projects/1-the-work.tsx')).toBe('The Work');
         expect(made.of('Some Projects / A Ghost Title')).toBeUndefined();
         expect(made.refused).toEqual([]);
     });
 
-    // A COVER'S SECOND TITLE FORM IS ITS ABOUT, THE NAME OF THE SUBJECT ITS BOOK REPRESENTS — and a
-    // book is a subject another may be filed under only when it is about something. Doug, 2026-09-25:
+    // The second title form of a cover is its About, which is the name of the subject that its book represents.
+    // Another book can be filed under a book only when that book is about a subject. Doug, 2026-09-25:
     // "Any book can be About something, but that allows other books to then be able to use it as a
-    // subject catalogue." In the test library every About repeats its book's title.
+    // subject catalogue." In the test library every About repeats the title of its book.
     it('reads a cover\'s second title form as the name of what the book is about', () => {
         expect(made.about).toEqual(new Map([['library', 'The Library'], ['libby', 'Libby'], ['persona', 'A Persona']]));
         expect(made.titledTwice).toEqual([]);
@@ -51,10 +51,10 @@ describe('the test library, read', () => {
         expect(made.subjectOf.get('projects')).toBe('library');
     });
 
-    // A BOOK THAT IS ITS OWN SUBJECT IS THE ONE CATALOGUE EDGE ASSERTED FROM ONE END. It says so on
-    // its cover and lists itself nowhere, because the self-reference IS the type — there is no other
-    // end to corroborate it from. And an author edge is said by its By alone since 2026-09-25, when
-    // Subject collapsed the author syntax. Every other edge is whole, or it is a fault.
+    // A book that is its own subject is the one catalogue edge that is stated from one end. The cover of
+    // the book states it, and no table lists the book under itself, because the self-reference IS the type:
+    // there is no other end from which to confirm it. An author edge is stated only by its By since
+    // 2026-09-25, when Subject collapsed the author syntax. Every other edge has both ends, or it is a fault.
     it('sees every catalogue edge from both of its ends, and every author edge from its By alone', () => {
         const halves: string[] = [];
         for (const edge of made.edges.values()) {
@@ -82,9 +82,9 @@ describe('the test library, read', () => {
         expect(said).toEqual(['./The Evidence', 'The Library', './The Evidence', 'Some Projects / The Work', 'Libby']);
     });
 
-    // A TABLE IS READ OFF THE NOTATION AND OFF NO ELEMENT — Doug, 2026-09-25: "You don't need the
+    // A table is read from the notation and from no element. Doug, 2026-09-25: "You don't need the
     // compiler to check for anything. You can't! They might subclass them. That's why they are in
-    // special files." A chapter is listed by a reference to it, a book by the answer the table gives.
+    // special files." A table lists a chapter by a reference to it, and a book by an answering form.
     it('reads a table\'s listings: its chapters by reference, and a book it catalogues by its answer', () => {
         const listings = [...(made.lists.get('libby')?.values() ?? [])];
         expect(listings.filter(l => l.kind === 'chapter').map(l => l.of).sort())
@@ -92,8 +92,9 @@ describe('the test library, read', () => {
         expect(listings.filter(l => l.kind === 'book')).toMatchObject([{ of: 'persona', canonical: true }]);
     });
 
-    // EVERY TABLE OF THE TEST LIBRARY IS ITS BOOK'S LINK AGGREGATOR — Sprint 99: each refers to every
-    // chapter of its book, itself among them, the one that is drawn as well as the five that are shown.
+    // Every table of the test library aggregates the links of its book, Sprint 99: each table refers to every
+    // chapter of its book, including itself. This applies to the rendered table of Some Projects and to the
+    // written tables.
     it('finds every chapter of every book listed in that book\'s own table', () => {
         const chapters = [...made.spots.values()].filter(spot => spot.kind === 'chapter');
         expect(chapters.length).toBeGreaterThan(20);
@@ -102,7 +103,7 @@ describe('the test library, read', () => {
 });
 
 describe('the catalogue over it', () => {
-    // A CHAPTER IS A ROUTE OF ITS BOOK — Doug, 2026-09-26: "The book is a static page returned by
+    // A chapter is a route of its book. Doug, 2026-09-26: "The book is a static page returned by
     // github pages, the chapters are routes on a local spa."
     it('answers a book with its page and a chapter with a fragment of it, its address the address of its book and then the fragment, Sprint 95, D1', () => {
         expect(card.where('The Library')).toBe('/the-library/');
@@ -111,7 +112,7 @@ describe('the catalogue over it', () => {
             .toEqual(['/a-paper#synopsis', '/a-paper#table-of-contents', '/a-paper#the-argument', '/a-paper#the-evidence']);
     });
 
-    // EVERY CHAPTER HAS ITS ROUTE, and the compiler never reads whether its title prints — Doug,
+    // Every chapter has its route, and the compiler never checks whether its title is printed. Doug,
     // 2026-09-20: "if you are parsing like that, you have broken polymorphism… The compiler just
     // cares that things are in the right file."
     it('answers a chapter by its route whether or not its title prints', () => {

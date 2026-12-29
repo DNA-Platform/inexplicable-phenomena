@@ -5,11 +5,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { accountOfFiles } from './chapters';
 import { accompanying, isChapter } from './filenames';
 
-// WHAT ACCOMPANIES A CHAPTER — Sprint 89, Doug, 2026-09-28: "Any file that has the extension-free name of
+// The files that accompany a chapter. Sprint 89, Doug, 2026-09-28: "Any file that has the extension-free name of
 // the chapter as its prefix. The rest of the name is its filename, skipping one character as a separator,
 // so it might be .ts or version1.tsx… It is empty, identify it by its extension"; "just skip a character,
-// let them use what they want, and we make the dot a convention and recommendation." The account reads a
-// folder once and says what every file is; these promises hand it a folder and read the answer.
+// let them use what they want, and we make the dot a convention and recommendation." `accountOfFiles` reads a
+// folder once and classifies every file. These promises give it a folder and check the result.
 describe('the account of a book\'s files', () => {
     let folder: string;
     const files = [
@@ -33,9 +33,9 @@ describe('the account of a book\'s files', () => {
         expect(isChapter('5-the-plate-figures.tsx')).toBe(true);
     });
 
-    // A CHAPTER UNDER THE BIG DOT IS BOUND AT THE END — Doug, 2026-10-06: "We are going to prefix with o,
-    // like a big dot… o1, o2, o3... and even oo1 oo2 oo3... if needed." Bound after every numbered
-    // chapter, each `oo` after every `o`, and a file beside one accompanies it as beside any chapter.
+    // A chapter with the `o` prefix is bound at the end. Doug, 2026-10-06: "We are going to prefix with o,
+    // like a big dot… o1, o2, o3... and even oo1 oo2 oo3... if needed." It is bound after every numbered
+    // chapter, and each `oo` chapter after every `o` chapter. A file beside it accompanies it, as with any chapter.
     it('binds an o-numbered chapter after every numbered one, oo after o, and reads the file beside it', () => {
         const { chapters, resources } = accountOfFiles(folder);
         expect(chapters.indexOf('o1-the-sheet.tsx')).toBeGreaterThan(chapters.indexOf('10-the-last.tsx'));
@@ -57,8 +57,8 @@ describe('the account of a book\'s files', () => {
     });
 
     // Doug, 2026-10-15: "We absolutely need to support tsx as a resource type, and any other extension
-    // too." A file named after a writing is its resource whatever its extension; a stray one is refused
-    // later, by nothing in the chapter inserting it.
+    // too." A file named after a writing is its resource, whatever its extension. A stray file is refused
+    // later, because no literal in the chapter inserts it.
     it('refuses what accompanies nothing, takes any extension beside a writing, and excuses a declaration', () => {
         const { unaccounted } = accountOfFiles(folder);
         expect(unaccounted).toEqual(['plate.tsx']);

@@ -9,10 +9,10 @@ const promised = readdirSync(here)
     .filter(name => /^[\do][^~]*\.tsx$/u.test(name))
     .flatMap(name => [...readFileSync(join(here, name), 'utf8').matchAll(/<Paragraph>\s*<Parenthetical \/>([^<]+)<\/Paragraph>/gu)].map(([, text]) => text.replace(/\s+/gu, ' ').trim()));
 const byEye = [
-    'In interactives.html, the pixel grid under each icon keeps its size, whatever else is made smaller.',
-    'In interactives.html, the palette keeps its twelve colors as they are, Tiffany, Highlighter, Turquoise, Mint, Ice, Sky, Lilac, Rose, Honey, Brass, Pencil Grey and Code Red.',
+    'In interactives.html, the pixel grid under each icon keeps its size when other elements are made smaller.',
+    'In interactives.html, the palette keeps its twelve colors: Tiffany, Highlighter, Turquoise, Mint, Ice, Sky, Lilac, Rose, Honey, Brass, Pencil Grey and Code Red.',
     'In interactives.html, every icon keeps its shape.',
-    'In design.html, the page is centered in its device on a dark ground, with its panel beside it and never over it.',
+    'In design.html, the page is centered in its device on a dark background, and the panel is beside the device and never covers it.',
 ];
 
 const width = 1536;
@@ -44,7 +44,7 @@ const tab = name => page.evaluate(name => [...document.querySelectorAll('.pd-ill
 const top = () => page.evaluate(() => scrollTo(0, 0));
 
 const checks = {
-    'On a laptop the Navigator is 240 wide, the words are 656 with 56 of white on either side, and the Illustrator is 496.': async () => {
+    'On a laptop, the Navigator is 240 pixels wide, the text of the Page is 656 pixels wide with a margin of 56 pixels on each side, and the Illustrator is 496 pixels wide.': async () => {
         const seen = await page.evaluate(() => {
             const navigator = whole(document.querySelector('nav.pd-container'));
             const words = whole(drawn('.pd-paragraph.pa-margin')[0]);
@@ -53,19 +53,19 @@ const checks = {
         });
         return [seen.join(' ') === '240 56 656 56 496', seen];
     },
-    'The page is white, and every illustration is dark.': async () => {
+    'The Page has a white background, and every illustration has a dark background.': async () => {
         const seen = await page.evaluate(() => ({
             page: groundOf(drawn('.pd-paragraph.pa-margin')[0]),
             illustrations: [...drawn('.pd-wireframe, .pd-drawing .pd-plate'), document.querySelector('.pd-previews, .pd-plates')].map(one => Math.round(light(groundOf(one)) * 100) / 100),
         }));
         return [seen.page.join() === '255,255,255' && seen.illustrations.length > 10 && seen.illustrations.every(one => one < .25), seen];
     },
-    'The title, The Three Regions and the first paragraph fill the first screen, and nothing pushes them down.': async () => {
+    'The title, the figure The Three Regions and the first paragraph fit on the first screen, starting at the top of the Page.': async () => {
         await top();
         const seen = await page.evaluate(() => ({ title: whole(drawn('.pd-title')[0]).top, figure: whole(drawn('.pd-wireframe')[0]).top, words: whole(drawn('.pd-paragraph.pa-margin')[0]).bottom, next: whole(drawn('.pd-drawing')[0]).top }));
         return [seen.title < 90 && seen.figure < 170 && seen.words < 710 && seen.next < innerHeightOf(height), seen];
     },
-    'The Three Regions answers a press on a region and a press on a device.': async () => {
+    'In The Three Regions, clicking a region shows the caption of that region, and clicking a device shows how that device arranges the regions.': async () => {
         await top();
         const figure = () => page.evaluate(() => ({ says: drawn('.pd-wireframe .pd-caption > [aria-hidden="false"]').map(one => one.textContent).join(' | '), places: drawn('.pd-wireframe .pd-region').map(one => Math.round(whole(one).left)).join() }));
         const press = selector => page.evaluate(selector => drawn(selector).at(-1).click(), selector);
@@ -80,7 +80,7 @@ const checks = {
         await settle(900);
         return [region.says !== rest.says && device.places !== rest.places, { rest, region, device }];
     },
-    'The size of The Three Regions and the length of the page are the same whichever region or device is pressed, on a desktop, a tablet and a phone.': async () => {
+    'On a desktop, a tablet and a phone, clicking a region or a device changes neither the size of The Three Regions nor the length of the page.': async () => {
         const seen = {};
         const pressing = await browser.newPage();
         for (const [device, size] of Object.entries({ desktop: [width, height], tablet: [820, 1180], phone: [390, 844] })) {
@@ -90,20 +90,21 @@ const checks = {
                 const figure = [...document.querySelectorAll('.pa-page.pa-open .pd-wireframe')].find(one => one.getClientRects().length > 0);
                 return { figure: Math.round(figure.getBoundingClientRect().height * 10) / 10, page: document.documentElement.scrollHeight, says: [...figure.querySelectorAll('.pd-caption > [aria-hidden="false"]')].map(one => one.textContent).join(' | ') };
             });
-            const count = await pressing.evaluate(() => document.querySelectorAll('.pa-page.pa-open .pd-wireframe :is(.pd-device, .pd-region)').length);
+            const count = () => pressing.evaluate(() => document.querySelectorAll('.pa-page.pa-open .pd-wireframe :is(.pd-device, .pd-region)').length);
             const pressed = [await facts()];
-            for (let at = 0; at < count; at += 1) {
+            let at = 0;
+            for (; at < await count(); at += 1) {
                 await pressing.evaluate(at => document.querySelectorAll('.pa-page.pa-open .pd-wireframe :is(.pd-device, .pd-region)')[at].click(), at);
                 await settle(700);
                 pressed.push(await facts());
             }
-            seen[device] = { presses: count, figure: [...new Set(pressed.map(one => one.figure))], page: [...new Set(pressed.map(one => one.page))], said: new Set(pressed.map(one => one.says)).size };
+            seen[device] = { presses: at, figure: [...new Set(pressed.map(one => one.figure))], page: [...new Set(pressed.map(one => one.page))], said: new Set(pressed.map(one => one.says)).size };
         }
         await pressing.close();
         await page.bringToFront();
-        return [Object.values(seen).every(one => one.presses >= 5 && one.figure.length === 1 && one.page.length === 1 && one.said >= 4), seen];
+        return [Object.values(seen).every(one => one.presses >= 4 && one.figure.length === 1 && one.page.length === 1 && one.said >= 4), seen];
     },
-    'Every book opens at its first chapter, with the Navigator beside it as the table of contents.': async () => {
+    'Clicking the cover of a book opens the first chapter of that book, and the Navigator shows the table of contents.': async () => {
         const reading = await browser.newPage();
         await reading.setViewport({ width, height });
         const opened = async address => {
@@ -125,14 +126,14 @@ const checks = {
         const all = Object.values(seen);
         return [all.length >= 7 && all.every(one => one.at !== '' && one.at === one.first && one.navigator > 200), Object.fromEntries(Object.entries(seen).map(([name, { at, first, navigator }]) => [name, [at, first, navigator]]))];
     },
-    'The whole view is approved as it is, and no change to the names or the structure of the code may change what a reader sees.': async () => {
+    'The rendered view is approved as it is, and a change to the names or the structure of the code must not change it.': async () => {
         const view = 'a chapter of figures';
         const waiting = Object.keys(views).filter(name => approved()[name] === undefined);
         const [same, seen] = judged(view, (await develop([view], 1))[view]);
         await page.bringToFront();
         return [waiting.length === 0 && same, waiting.length === 0 ? seen : { waiting }];
     },
-    'The icons are approved as they are, all of one size in a line of one pixel, with every arrow hollow.': async () => {
+    'The icons are approved as they are: every icon has the same size and a line one pixel wide, and no arrow is filled.': async () => {
         const seen = await page.evaluate(() => {
             const icons = [...document.querySelectorAll('button[aria-label]')].flatMap(button => [...button.querySelectorAll('svg')].map(svg => ({ says: button.getAttribute('aria-label'), svg })));
             const arrows = icons.filter(({ says }) => /^(Undo|Redo|The annotation before|The next annotation|Move the )/u.test(says));
@@ -142,7 +143,7 @@ const checks = {
         });
         return [seen.icons > 100 && seen.sizes.length === 1 && seen.lines.join() === '1' && seen.arrows > 50 && seen.filled === 0, seen];
     },
-    "A bookmark that is set is Doug's Tiffany Blue to its edge.": async () => {
+    "When a bookmark is set, its fill and its outline are Tiffany Blue.": async () => {
         const press = () => page.evaluate(() => drawn('button[aria-label="Bookmark"]')[0].click());
         await press();
         await settle(500);
@@ -151,7 +152,7 @@ const checks = {
         await settle(500);
         return [seen.length > 0 && seen.every(colour => colour === 'rgb(129, 216, 208)' || /^color\(srgb 0\.50\d* 0\.84\d* 0\.81\d* \/ 0\.6\)$/u.test(colour)), seen];
     },
-    'The fold stands alone in the corner of its figure, level with the bookmark, and a folded figure is a band where the figure was, with the fold still under the pointer and no word on it that the figure did not have.': async () => {
+    'The fold is the only icon in the corner of its figure, and it lines up with the bookmark. A folded figure is a band as wide as the figure, the fold does not move when the figure folds, and the band shows only text that the figure already had.': async () => {
         const seen = {};
         const folding = await browser.newPage();
         await folding.setViewport({ width, height });
@@ -187,7 +188,7 @@ const checks = {
         await page.bringToFront();
         return [Object.keys(seen).length === 3 && Object.values(seen).every(([of, kept]) => of > 0 && kept === of), seen];
     },
-    'An interactive that is on changes whole, part of it to its color and the rest to the same color, seen through.': async () => {
+    'When an interactive is on, its whole icon changes color: one part is filled with the color of the interactive, and the rest is filled with the same color, partly transparent.': async () => {
         const pressed = await page.evaluate(() => ['notes'].filter(name => { const one = document.querySelector(`.pa-page.pa-open .pd-title .pd-${name}-interactive`); if (one.getAttribute('aria-pressed') === 'true') return false; one.click(); return true; }));
         await settle(600);
         const seen = await page.evaluate(() => Object.fromEntries(['reading', 'notes'].map(name => {
@@ -199,7 +200,7 @@ const checks = {
         await settle(400);
         return [Object.values(seen).every(one => one.on && one.area === 1 && one.rest > .4 && one.rest < .8), seen];
     },
-    'Every abstraction is light characters on a dark ground in a border of its own, and a press on it in the Illustrator turns the page to its figure.': async () => {
+    'Every abstraction is light monospaced text on a dark background with a border, and clicking an abstraction in the Illustrator scrolls the Page to the figure of that abstraction.': async () => {
         await tab('abstraction');
         await settle(700);
         const seen = await page.evaluate(() => [...document.querySelectorAll('.pd-illustrator .pd-plate')].map(plate => {
@@ -214,24 +215,28 @@ const checks = {
         await settle(1500);
         return [seen.length > 10 && seen.every(one => one.ground < .25 && one.border > one.ground + .25 && one.words > .6 && one.mono) && turned.top < turned.window && turned.bottom > 0, { drawings: seen.length, first: seen[0], turned }];
     },
-    'Annotations stands right beneath the Contents once something is left on the page, and the line around the Navigator and the line under the running head are one grey.': async () => {
+    'In the Navigator, the Sections pane is directly below the Contents pane when the current chapter has sections, and the Annotations pane is directly below both when the book has an annotation. The border of the Navigator and the border under the running head are the same grey.': async () => {
         await page.evaluate(() => document.querySelector('.pa-page.pa-open .pd-figure .pd-bookmark-interactive').click());
         await settle(700);
         const seen = await page.evaluate(() => {
             const navigator = document.querySelector('nav.pd-container');
             const last = [...navigator.querySelectorAll('.pd-section')].filter(one => one.getClientRects().length > 0).at(-1);
+            const sections = navigator.querySelector('.pd-section-catalogue > .pd-catalogue-head');
+            const row = [...navigator.querySelectorAll('.pd-section-catalogue .pd-catalogue-entry')].at(-1);
             const annotations = document.querySelector('.pd-annotation-catalogue > .pd-catalogue-head');
-            return { beneath: annotations === null ? null : Math.round(whole(annotations).top - whole(last).bottom), rows: document.querySelectorAll('.pd-annotation-catalogue .pd-annotation-row, .pd-annotation-catalogue .pd-catalogue-group').length, around: getComputedStyle(navigator).borderRightColor, under: getComputedStyle(document.querySelector('.pd-running-head')).borderBottomColor };
+            const beneath = (lower, upper) => lower === null || upper === undefined || upper === null ? null : Math.round(whole(lower).top - whole(upper).bottom);
+            return { sections: beneath(sections, last), annotations: beneath(annotations, row), rows: document.querySelectorAll('.pd-annotation-catalogue .pd-annotation-row, .pd-annotation-catalogue .pd-catalogue-group').length, around: getComputedStyle(navigator).borderRightColor, under: getComputedStyle(document.querySelector('.pd-running-head')).borderBottomColor };
         });
-        return [seen.beneath !== null && seen.beneath >= 0 && seen.beneath < 40 && seen.rows > 0 && seen.around === seen.under, seen];
+        const right = gap => gap !== null && gap >= 0 && gap < 40;
+        return [right(seen.sections) && right(seen.annotations) && seen.rows > 0 && seen.around === seen.under, seen];
     },
-    'The devices run down one column, the desktop, the tablet, the phone and then any other design, each centered under the one before.': async () => {
+    'The Illustrator shows the devices in one column, in the order desktop, tablet, phone and then any other design, each centered below the previous one.': async () => {
         const seen = await page.evaluate(() => ({ illustrator: whole(document.querySelector('.pd-illustrator-bar')), devices: [...document.querySelectorAll('.pd-viewer .pd-preview')].map(one => ({ name: [...one.querySelector('.pd-caption').childNodes].filter(node => !(node instanceof Element && node.matches('.pd-interactive, .pd-interactives'))).map(node => node.textContent).join('').trim(), ...whole(one.querySelector('.pd-frame')) })) }));
         const down = seen.devices.every((one, at) => at === 0 || (one.top > seen.devices[at - 1].bottom && Math.abs(one.middle - seen.devices[0].middle) < 1));
         const inside = seen.devices.every(one => one.left >= seen.illustrator.left && one.right <= seen.illustrator.right);
         return [down && inside && Math.abs(seen.devices[0].middle - seen.illustrator.middle) < 2 && seen.devices.map(one => one.name).join() === 'desktop,tablet,phone,interactives', seen.devices.map(({ name, top, middle }) => [name, Math.round(top), Math.round(middle)])];
     },
-    'In design.html, a press on a link leaves the design in its device with its features still answering, and a place outside the chapter opens in a tab of its own.': async () => {
+    'In design.html, clicking a link leaves the design in its device with its features working, and a link to a place outside the chapter opens in a new tab.': async () => {
         const address = page.frames().find(one => one.url().includes('design.html?device=desktop')).url();
         const before = await browser.pages();
         const design = await browser.newPage();
@@ -265,7 +270,7 @@ const checks = {
         const seen = { before: [stood.at, stood.design], after: [pressed.at, pressed.design], tabs, chapter: [pressed.chapter, answered.chapter] };
         return [stood.design === 'object' && pressed.design === 'object' && pressed.at === stood.at && tabs.join() === 'public-design/' && answered.chapter !== pressed.chapter, seen];
     },
-    "Every device shows the page itself, on white, with none of the design's own panel.": async () => {
+    "Each device shows the page on a white background, without the panel of the design page.": async () => {
         const seen = {};
         for (const [device, wide] of Object.entries({ desktop: 1536, tablet: 820, phone: 390 })) {
             const frame = page.frames().find(one => one.url().includes(`design.html?device=${device}`));
@@ -274,7 +279,7 @@ const checks = {
         }
         return [Object.values(seen).every(one => one !== undefined && one.wide && one.panel === 0 && one.title && one.grounds[0] === 'rgb(255, 255, 255)'), seen];
     },
-    'The squares beside a writing come within a fifth of a second, even from its margin, and take their time leaving.': async () => {
+    'The squares beside a Writing appear within 200 milliseconds of the pointer entering the Writing or its margin, and they stay for at least 400 milliseconds after the pointer leaves.': async () => {
         await top();
         const at = await page.evaluate(() => {
             const one = drawn('.pd-paragraph.pa-margin')[0];

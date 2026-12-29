@@ -11,7 +11,7 @@ export const chapter = () => (
             [[ Synopsis ]]
         </Title>
         <Paragraph>
-            The catalogue of this library. Its subject is the library itself, so it sits in its own catalogue, and everything else here is filed under it, either directly or by way of another book.
+            This book is the catalogue of the library. Its subject is the library, so the catalogue lists itself, and it catalogues every other book in the library, either directly or through another book.
         </Paragraph>
     </Chapter>
 );

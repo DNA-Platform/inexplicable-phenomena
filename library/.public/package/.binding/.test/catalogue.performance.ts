@@ -12,23 +12,24 @@ import { catalogue } from '../catalogue/catalogue';
 import { holds } from '../catalogue/holds';
 import { duplicated, pulled } from './galleys';
 
-// HOW THE CATALOGUE SCALES, MEASURED OVER REAL BOOKS AND REPORTED AS NUMBERS.
+// The scaling of the catalogue, measured with real books and reported as numbers.
 //
 // Doug, 2026-09-19: "If it is a performance test, that is different and good, but don't confuse
-// unit / regression / performance." So this asserts only what must be TRUE — a library of N copies
-// is still well-formed and every reference in it still resolves — and PRINTS what it costs, cold and
-// then warm, because a threshold written into a test is a number somebody chose once on one
-// machine. The numbers are the finding; a reader compares them with the last run.
+// unit / regression / performance." This test therefore asserts only what must be TRUE: a library of
+// N copies is still well-formed, and every reference in it still resolves. It PRINTS the cost, cold
+// and then warm, because a threshold written into a test is a number that a person chose once on one
+// machine. The numbers are the result, and a person compares them with the previous run.
 //
-// THE LEVEL IS THE CATALOGUE'S. It reads files and builds the structure; it never renders a page, so
-// a thousand books cost seconds here and the render's own cost is the render's own test.
+// The test is at the level of the catalogue. The catalogue reads files and builds the structure and
+// never renders a page, so a thousand books take seconds here, and the cost of the render has its own
+// test.
 const scale = Number(process.env.SCALE ?? 200);
 const galley = pulled();
 afterAll(() => { galley.remove(); });
 
-// THE PARSER IS COUNTED AS WELL AS TIMED. Sprint 90: a file is parsed once per version of itself —
-// every file on a cold structure, none on a warm one — and the count is read off the module's own
-// door rather than a counter kept inside it.
+// The parser is counted and timed. Sprint 90: a file is parsed once for each version of it, which is
+// every file for a cold structure and no file for a warm one. The count is taken at the export of
+// the module, with a mock, and not from a counter inside the module.
 vi.mock('../catalogue/source', async importOriginal => {
     const actual = await importOriginal<typeof import('../catalogue/source')>();
 
@@ -52,10 +53,10 @@ describe(`the catalogue over ${6 + scale} real books`, () => {
         for (const pass of ['cold', 'warm']) {
             console.log(`\n${pass}`);
             const found = timed('walk', () => walk(galley.library, chosen));
-            // THE PARSER AGAINST THE REGEX IT REPLACED, over the same files in the same run — Doug,
+            // The parser compared with the regex that it replaced, on the same files in the same run. Doug,
             // 2026-09-28: "We'll need to performance test the typescript parser." The numbers are the
-            // finding; Reading TSX with the Compiler API holds the first of them.
-            // EVERY FILE THE STRUCTURE READS: the chapters, and the text files accompanying them.
+            // result, and Reading TSX with the Compiler API has the first of them.
+            // The files are every file that the structure reads: the chapters, and the text files beside them.
             const files = found.books.flatMap(book => [
                 ...book.files,
                 ...[...book.resources.values()].flat().filter(one => !byAddress(one.type)).map(one => one.file),

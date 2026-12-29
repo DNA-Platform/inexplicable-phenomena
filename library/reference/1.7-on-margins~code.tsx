@@ -48,6 +48,8 @@ export class $Notes extends $Atom {
 
 export const notes = new $Notes();
 
+export const phone = '(max-width: 40rem) and (hover: none)';
+
 export class $Margin extends $Format {
     specification = new MarginSpecification();
     $place = '';
@@ -216,7 +218,7 @@ export class $Margin extends $Format {
         const writing = this.writing;
         if (writing === undefined) return;
         const SummaryInteraction = $(summaryInteraction);
-        const said = interactions.of(this.$place).map(([kind, content]) => interaction(kind, content)).filter((given): given is ReactElement => given !== undefined);
+        const said = matchMedia(phone).matches ? [] : interactions.of(this.$place).map(([kind, content]) => interaction(kind, content)).filter((given): given is ReactElement => given !== undefined);
         writing.$is = this.holding ? [...said, <SummaryInteraction />] : said;
         const element = document.getElementById(String(writing.id.value ?? ''));
         if (element !== null) this.measure(element);

@@ -5,10 +5,11 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { closure, graph, imports } from '../manifest/graph';
 import type { Book } from '../inventory/library';
 
-// A BOOK'S DIGEST IS WHAT IT IMPORTS. Sprint 117, D1, on Doug's "You can't edit anything on the pages
-// without a 40 minute run?": every book's digest had held one hash of every code file in the library, so
-// any code change staled all of them. Now a book's digest takes the files its own files reach by their
-// imports, followed as Vite follows them, so a change to a file reaches only the books that import it.
+// The digest of a book covers its imports. Sprint 117, D1, on Doug's "You can't edit anything on the pages
+// without a 40 minute run?": the digest of every book had included one hash of every code file in the library,
+// so any code change made every book stale. The digest of a book now includes the files that its own files
+// import, directly or indirectly, followed as Vite follows them, so a change to a file makes stale only the
+// books that import it.
 describe('a book whose digest is the closure of its imports', () => {
     const root = mkdtempSync(join(tmpdir(), 'imports-'));
     afterAll(() => { rmSync(root, { recursive: true, force: true }); });

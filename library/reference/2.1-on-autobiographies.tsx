@@ -7,11 +7,11 @@ export const chapter = () => (
         <Part>On Books</Part>
         <Title>
             [[ On Autobiographies ]]
-            <Subtitle>Which Their Subjects Write</Subtitle>
+            <Subtitle>Biographies Written by Their Subject</Subtitle>
         </Title>
         <Specification />
         <Paragraph>
-            An Autobiography is a <Means>$[[ Biography ]]( ./On Biographies )</Means> whose author is what it is About, said on its <Means>$[[ Cover ]]( ./On Covers )</Means>.
+            An Autobiography is a <Means>$[[ Biography ]]( ./On Biographies )</Means> whose Author is the person that the About on its <Means>$[[ Cover ]]( ./On Covers )</Means> names.
         </Paragraph>
         <Append
             identifier="specification"

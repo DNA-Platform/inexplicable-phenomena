@@ -3,17 +3,18 @@ import { join, resolve, sep } from 'node:path';
 import { configure, type Configuration } from '../configuration/configuration';
 import type { Accompanying, Clashing } from './filenames';
 
-// THE GEOMETRY: a library holds books; its host holds the binding; the binding compiles the library
-// into its face; what the binder generates for itself compiles inward, into the binding, never into
-// the library. Said once, in both directions, so nothing else counts folders upward by hand.
+// The layout of the folders: a library contains books; the host of the library contains the binding;
+// the binding compiles the library into its face; the files that the binder generates for itself are
+// written into the binding and never into the library. The layout is defined once here, in both
+// directions, so that no other file computes a parent folder by hand.
 //
-// THE HOST IS FOUND, NOT NAMED. A library calls it whatever puts it where its keeper wants it,
-// `.public`, or `...public` to sit above books that open with dots of their own, so the only thing
-// that identifies one is that it holds the binding. `.public` is what a library with no host yet
-// would be given, and it is the only place that name is written.
+// The host is found and not named. A library gives the host any name that sorts it where the owner of
+// the library wants it: `.public`, or `...public` to sort above books whose names start with dots. The
+// only property that identifies a host is that it contains the binding. `.public` is the name given to
+// the host of a library that has none yet, and this file is the only place that has the name.
 //
-// THE FACE IS THE HOST until `.pubconfig` names a compilation folder, on Doug's "so that .public can
-// also be a book", 2026-12-14; from then on the host is a folder of the library like any other.
+// The face is the host until `.pubconfig` names a compilation folder, on Doug's "so that .public can
+// also be a book", 2026-12-14. After that, the host is a folder of the library like any other.
 export const isHost = (folder: string): boolean => existsSync(join(folder, '.binding'));
 export const hostOf = (library: string): string =>
     join(library, readdirSync(library, { withFileTypes: true })
@@ -30,10 +31,11 @@ export const around = (binding: string): { binding: string; host: string; face: 
     return { binding, host, face, library };
 };
 
-// A PATH AS THE DISK READS IT. Windows and macOS fold case, and Windows answers to a short name too, so two
-// spellings can be one folder: a key is the path the disk would give back, folded where the disk folds, and
-// two paths are one folder when their keys are equal. Found by review on 2026-12-14, where a face spelled
-// in another case was taken for a moved one and the live site removed from the folder it was written to.
+// A path as the disk resolves it. Windows and macOS ignore case, and Windows also accepts a short name, so
+// two spellings can name one folder. A key is the path that the disk returns, in lower case where the disk
+// ignores case, and two paths are one folder when their keys are equal. Found in review on 2026-12-14: a
+// face spelled in another case was treated as a moved face, and the live site was removed from the folder
+// in which it had been written.
 const folds = process.platform === 'win32' || process.platform === 'darwin';
 export const fold = (path: string): string => (folds ? path.toLowerCase() : path);
 export const keyOf = (path: string): string => {
@@ -45,9 +47,9 @@ export type Book = {
     folder: string;
     path: string;
     files: string[];
-    // WHAT STANDS BESIDE EACH CHAPTER, and what stands beside nothing. Both come from the single
-    // reading of the folder that also ordered the chapters, so the binder never asks a book's
-    // directory a second question it already has the answer to.
+    // The files beside each chapter, and the files that are beside no chapter. Both come from the one
+    // read of the folder that also ordered the chapters, so the binder does not read the directory of
+    // a book a second time.
     resources: Map<string, Accompanying[]>;
     unaccounted: string[];
     clashing: Clashing[];
@@ -63,18 +65,18 @@ export type Diagnostic = {
     at: string;
     file: string;
     says: string;
-    // WHAT IS WRONG, NAMED IN THE LIBRARY'S OWN WORDS. Doug, 2026-09-18: "you have to map them to
+    // The fault, named in the terms of the library. Doug, 2026-09-18: "you have to map them to
     // errors in the semantics of the actual framework — duplicate title, missing this, no catalogue
-    // for this." A reader debugging a cover is holding a book, not a graph, and a fault called
-    // `half-claim` or `unwhole edge` tells them about the compiler's data structure instead of
-    // about their library.
+    // for this." A person who debugs a cover works with a book and not with a graph, and a fault named
+    // `half-claim` or `unwhole edge` describes the data structure of the compiler and not their
+    // library.
     //
-    // IT STANDS WHERE A COMPILER PUTS ITS ERROR CODE, so an editor's problem matcher reads it and a
-    // person scanning a list of failures sees the KIND before the sentence.
+    // The fault is in the position of the error code of a compiler, so the problem matcher of an editor
+    // reads it, and a person who scans a list of failures sees the kind of fault before the sentence.
     fault?: string;
 };
 
-// FAILURES IN THE COMPILER'S OWN SHAPE — `file(line,col): error TAG: message` — which is what an
-// editor's problem matcher reads, so a book that does not hold turns a line red under the file it
-// came from, the way a type error does.
+// A failure in the format of a compiler error, `file(line,col): error TAG: message`, which the problem
+// matcher of an editor reads. An invalid book is therefore marked in the editor under its file, as a
+// type error is.
 export const problem = (one: Diagnostic): string => `${one.file}(1,1): error ${one.fault ?? 'SPEC'}: ${one.at} — ${one.says}`;

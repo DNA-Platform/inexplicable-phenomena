@@ -172,6 +172,7 @@ export const glossary: Entry[] = [
     { name: '$Switch', where: 'manual', chapter: 'On Switches', typed: false, planned: false, says: '', reference: '$[[ On Switches ]]( Public Reference Manual / On Switches )' },
     { name: '$Tab', where: 'manual', chapter: 'On Switches', typed: false, planned: false, says: '', reference: '$[[ On Switches ]]( Public Reference Manual / On Switches )' },
     { name: '$AnnotationCatalogue', where: 'manual', chapter: 'On Annotation Catalogues', typed: false, planned: false, says: '', reference: '$[[ On Annotation Catalogues ]]( Public Reference Manual / On Annotation Catalogues )' },
+    { name: '$SectionCatalogue', where: 'manual', chapter: 'On Section Catalogues', typed: false, planned: false, says: '', reference: '$[[ On Section Catalogues ]]( Public Reference Manual / On Section Catalogues )' },
     { name: '$Journey', where: 'manual', chapter: 'On Journeys', typed: false, planned: false, says: '', reference: '$[[ On Journeys ]]( Public Reference Manual / On Journeys )' },
     { name: '$Theme', where: 'manual', chapter: 'On Themes', typed: true, planned: false, says: 'a theme is an annotation on a book', reference: '$[[ On Themes ]]( Public Reference Manual / On Themes )' },
     { name: '$Interactive', where: 'manual', chapter: 'On Interactives', typed: false, planned: false, says: '', reference: '$[[ On Interactives ]]( Public Reference Manual / On Interactives )' },

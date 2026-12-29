@@ -8,11 +8,11 @@ export const chapter = () => (
         <Part>On Chapters</Part>
         <Title>
             [[ On Parts ]]
-            <Subtitle>Which Are Types</Subtitle>
+            <Subtitle>Groups of Chapters</Subtitle>
         </Title>
         <Specification />
         <Paragraph>
-            A Part is a type, and its <Means>$[[ Chapters ]]( ./On Chapters )</Means> are the types of it. Its Cover is a Chapter titled as the Part is named, and it is not counted among the Chapters.
+            A Part groups the <Means>$[[ Chapters ]]( ./On Chapters )</Means> of a Reference Manual. Each Part documents one type, and each Chapter of the Part documents a specific type of it. The Cover of a Part is a Chapter whose title is the name of the Part, and it has no chapter number.
         </Paragraph>
         <Listing identifier="code" />
         <Append

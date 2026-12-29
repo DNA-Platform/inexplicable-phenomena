@@ -1,8 +1,8 @@
-  an abstraction K, on a writing W, asked in order; settled by the first yes
+  an abstraction K on a Writing W, in order; the first yes gives the result
 
-    1  any     could K be on writings of more than one class?       a type
+    1  any     could K be on Writings of more than one class?       a type
     2  many    can W be K and another of its rank at once?          a type
-    3  late    is K added or removed after W is made?               a type
+    3  late    is K added or removed after W is created?            a type
     4  of      is K a relation of W to something else?              a type
     5  is      does K need a member, a write() or a specification?  a class
     6  check   is "a K is a Chapter" false, or one annotation?      a type

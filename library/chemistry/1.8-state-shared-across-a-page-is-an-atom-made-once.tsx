@@ -10,17 +10,17 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            State a page shares is an atom: a subclass of $Atom constructed once in its module, as journey = new $Journey(). Every construction answers its class's one instance, kept in the browser under the class's name.
+            State that is shared across a page is an atom: a subclass of $Atom that its module constructs once, as in journey = new $Journey(). Every call to the constructor returns the single instance of the class, and $Chemistry stores that instance in the browser under the name of the class.
         </Paragraph>
         <Code
             identifier="lights"
             type=".tsx"
         />
         <Paragraph>
-            Any chemical reads it with no subscription written, and a chemical that read it while drawing is drawn again when it changes, through its methods or by a write to a field.
+            Any chemical can read an atom without an explicit subscription. A chemical that read the atom during a render renders again when the atom changes, whether a method of the atom or a direct write to a field makes the change.
         </Paragraph>
         <Paragraph>
-            The manual's Journey is <Means>$[[ kept in the browser ]]( Public Reference Manual / kept in the browser )</Means>, and every Book reads it.
+            The Journey of the manual is <Means>$[[ kept in the browser ]]( Public Reference Manual / kept in the browser )</Means>, and every Book reads it.
         </Paragraph>
         <Append
             identifier="abstraction"

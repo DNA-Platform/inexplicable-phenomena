@@ -3,5 +3,5 @@
   └──────┬──────┘
          │ ◆ has many
   ┌──────┴──────┐
-  │ Chapter     │  ‹Cover›¹  what it is
+  │ Chapter     │  ‹Cover›¹  its type
   └─────────────┘

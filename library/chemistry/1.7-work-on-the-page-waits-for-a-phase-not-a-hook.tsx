@@ -10,17 +10,17 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A chemical that needs the page chains its work on this[next]('mount') in its bond constructor, and takes it down when this[next]('unmount') resolves. Each phase is a promise its own component keeps, and one already passed answers at once, so the work needs no hook.
+            A chemical that must run code after it mounts chains that code on this[next]('mount') in its bond constructor, and cleans up when this[next]('unmount') resolves. Each phase is a promise that the component of the chemical resolves, and a phase that has already passed resolves immediately, so this code needs no hook.
         </Paragraph>
         <Code
             identifier="night-light"
             type=".tsx"
         />
         <Paragraph>
-            The bond constructor stays synchronous. An await would make it asynchronous: its chain would go unchecked, and the chemical would be drawn again when the promise settled.
+            The bond constructor must be synchronous. An await would make it asynchronous: $Chemistry could not check its chain of parent calls, and the chemical would render again when the promise settled.
         </Paragraph>
         <Paragraph>
-            The manual's Book hears its reader's keys and presses <Means>$[[ once it is on the page ]]( Public Reference Manual / once it is on the page )</Means>.
+            The Book of the manual listens for key presses and clicks <Means>$[[ once it is on the page ]]( Public Reference Manual / once it is on the page )</Means>.
         </Paragraph>
         <Append
             identifier="abstraction"

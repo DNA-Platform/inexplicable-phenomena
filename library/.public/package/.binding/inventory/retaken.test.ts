@@ -11,13 +11,13 @@ import { transforming } from '../reference/transform';
 import { configuration } from '../vite.config';
 import { handed } from './retaken';
 
-// A CHILD OF A BIND IS HANDED WHERE EVERYTHING STANDS, AND OPENS NO WATCHER — Sprint 112, U1 and U2.
-// Doug, 2026-10-17, of the bind that took 714.7 s: "Then we are in trouble for a LOT!" Measured the same
-// evening: every child watched every file of his library, about 15 s a child, since the null each child
-// passed for its watcher was skipped by Vite's merge; and every child walked and parsed the library again
-// for a catalogue its parent had built seconds before. These promise the two costs gone and nothing else
-// changed: a child's server keeps no watcher, and what it reads from the hand-off answers exactly what
-// the catalogue answers, so every chapter compiles to the same text.
+// A child of a bind receives the places from its parent and starts no watcher. Sprint 112, U1 and U2.
+// Doug, 2026-10-17, about the bind that took 714.7 s: "Then we are in trouble for a LOT!" Measured on the same
+// evening: every child watched every file of his library, about 15 s for each child, because the merge of Vite
+// skipped the null that each child passed for its watcher; and every child walked and parsed the library again
+// for a catalogue that its parent had built seconds before. These promises state that the two costs are removed
+// and that no other behavior changed: the server of a child has no watcher, and the places that it reads from
+// the file of its parent give exactly the results of the catalogue, so every chapter compiles to the same text.
 
 const binding = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { chosen, found, card } = read();
@@ -38,8 +38,8 @@ describe('a child of a bind', () => {
         try {
             expect(server.config.server.watch).toBeNull();
             expect(server.watcher.getWatched()).toEqual({});
-            // AND NO DEPENDENCY OPTIMIZER, though the React plugin adds React to its list: two children
-            // rebuilding one stale cache at once was an EPERM on Windows, 2026-10-18.
+            // The server has no dependency optimizer, although the React plugin adds React to its list: two children
+            // that rebuilt one stale cache at the same time caused an EPERM on Windows, 2026-10-18.
             expect(server.environments.client.depsOptimizer).toBeUndefined();
         } finally {
             delete process.env[handedPlaces];

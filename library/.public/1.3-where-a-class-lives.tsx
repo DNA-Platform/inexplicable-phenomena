@@ -10,10 +10,10 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            Each class has one place. What every library is made of is the package, which changes only on its author's word. What any subject may use is in the library's <Means>$[[ manual ]]( Public Reference Manual )</Means>, one chapter each with its code beside it. What only one subject has is in that subject's own manual. What one book alone needs is beside that book, or in its appendix.
+            Each class has one location. A class that every library uses is in the package, and the package changes only with the approval of its author. A class that any subject can use is in the <Means>$[[ manual ]]( Public Reference Manual )</Means> of the library, in its own chapter, with its code beside the chapter. A class that only one subject uses is in the manual of that subject. A class that only one book uses is beside that book, or in its appendix.
         </Paragraph>
         <Paragraph>
-            A class moves to the library's manual, with its theme, when a second subject would use it, and each book of that type changes one import. A new abstract type is built in the library's manual first, as the part cover and the appendix were, and lifted into the package when it is approved. Inside the hierarchy, a member is on the most general class it is true of.
+            A class moves to the manual of the library, together with its theme, when a second subject needs it, and each book of that type then changes one import. A new abstract type is first built in the manual of the library, as the part cover and the appendix were, and it moves into the package after it is approved. Within the hierarchy, a member belongs on the most general class for which it is valid.
         </Paragraph>
         <Append
             identifier="abstraction"

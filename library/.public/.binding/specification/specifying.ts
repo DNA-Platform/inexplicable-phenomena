@@ -10,11 +10,11 @@ import { atOnce, lastLine, opened } from '../children';
 
 export type Verdict = { held: Graph; loaded: string[]; unchanged: string[]; failures: Diagnostic[]; walked: number; children: number; atOnce: number; peak: number };
 
-// WHAT ONE CHILD ANSWERS: each book of its batch, and its peak resident set in megabytes.
+// The result of one child: an answer for each book of its batch, and its peak resident set in megabytes.
 type Heard = { answers: Answer[]; peak: number };
 
-// A BATCH READ IN A CHILD. A child that found failures exits with them and still answers; one that
-// closed before it could answer is the fault reported here.
+// Reads a batch in a child. A child that found failures exits with a failure status and still prints
+// its result. A child that exited before it printed a result is the fault that this function reports.
 const read = async (binding: string, entry: string, batch: Book[]): Promise<Heard> => {
     const { status, out } = await opened(binding, [entry, ...batch.map(book => book.folder)], { NODE_ENV: 'development' });
     const said = lastLine(out);
@@ -24,9 +24,9 @@ const read = async (binding: string, entry: string, batch: Book[]): Promise<Hear
     return JSON.parse(said) as Heard;
 };
 
-// WHAT THE BINDING ITSELF IS, AS BYTES: the two packages every book is written against, read where
-// this binding resolves them. A published bump — or an edit to a checkout a binding is linked to —
-// changes them, and every book is read again.
+// The fixed inputs of the binding as bytes: the two packages that every book depends on, read from the
+// paths to which this binding resolves them. A published version bump, or an edit in a checkout to
+// which a binding is linked, changes them, and every book is then read again.
 export const fixed = (binding: string): string[] => {
     const asked = createRequire(join(binding, 'package.json'));
 
@@ -46,14 +46,15 @@ const batched = (books: Book[], size: number): Book[][] => {
     return answer;
 };
 
-// WHAT IS STALE IS READ; WHAT IS UNCHANGED IS CARRIED. The decision is made here, before a process
-// is opened, so a library of any size costs a build only what changed in it.
+// A stale book is read, and the record of an unchanged book is reused. The decision is made here,
+// before any process starts, so the cost of a build depends only on the changes, whatever the size
+// of the library.
 export const specifying = async (binding: string, found: Library, folders: string[], previous: Graph, chosen: Configuration): Promise<Verdict> => {
-    // EVERY LOOKUP IS A MAP OR A SET. At a thousand books a list searched inside a loop is a million
+    // Every lookup uses a map or a set. With a thousand books, a list searched inside a loop is a million
     // comparisons, and a base read inside a loop is a million file reads.
     const entry = join(binding, 'specification', 'specify.mjs');
     const known = new Map(previous.books.map(one => [one.folder, one]));
-    // Since Sprint 117 a book's digest reaches its own imports, so nothing of the library's code is a fixed input.
+    // Since Sprint 117 the digest of a book includes its own imports, so no code of the library is a fixed input.
     const inputs = fixed(binding);
     const asked = new Set(folders);
     const wanted = found.books.filter(book => asked.has(book.folder));
@@ -66,8 +67,8 @@ export const specifying = async (binding: string, found: Library, folders: strin
     const heard = await atOnce(batches, chosen.specification.parallel, batch => read(binding, entry, batch));
     const answers = heard.flatMap(one => one.answers);
 
-    // A BOOK OUT OF SCOPE KEEPS WHAT IT LAST ANSWERED, and a book that failed keeps nothing, so the
-    // next build reads it again rather than resolving against a record that never held.
+    // A book out of scope keeps its previous record, and a book that failed keeps no record, so that the
+    // next build reads it again and does not resolve against a record that was never valid.
     const asking = new Set(wanted.map(book => book.folder));
     const standing = new Set(found.books.map(book => book.folder));
     const books: Entry[] = previous.books.filter(one => !asking.has(one.folder) && standing.has(one.folder));

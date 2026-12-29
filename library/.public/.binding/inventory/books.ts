@@ -5,10 +5,11 @@ import { bindingOf, type Book } from './library';
 
 export const isBook = (folder: string): boolean => existsSync(join(folder, '.book.tsx'));
 
-// A MODULE'S FILE NAME IS NOT ITS FOLDER. A book's folder may open with dots — `.encyclopedia`, or a
-// library catalogue `..dougs-library` — and a bundler reads a chunk name opening with `..` as a
-// relative path and refuses to emit it. The folder stays the book's key; only the file it is
-// assembled into is spelled without them, the way `local` already spells its class.
+// The file name of a module is not the folder of its book. The folder of a book can start with dots,
+// as in `.encyclopedia` or a library catalogue `..dougs-library`, and a bundler reads a chunk name
+// that starts with `..` as a relative path and does not emit it. The folder remains the key of the
+// book. Only the name of the file into which the book is assembled omits the dots, as `local`
+// already omits them from the name of its class.
 const spelled = (folder: string): string => folder.split('/').map(part => part.replace(/^\.+/u, '')).join('/');
 
 export const book = (library: string, folder: string): Book => {

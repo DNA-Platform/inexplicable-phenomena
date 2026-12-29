@@ -2,17 +2,17 @@ import type { $Chemical } from "../abstraction/chemical";
 import type { $Bound } from "../implementation/types";
 
 // ===========================================================================
-// $lookup / $load — discover $Chemical components across modules
+// $lookup / $load: discover $Chemical components across modules
 //
 // These are user-facing utilities that introspect module collections (single
 // modules, Webpack require.context, Vite import.meta.glob, records of
 // imported modules, or records of dynamic-import loaders) and extract
 // $Chemical components from them.
 //
-// $lookup is synchronous — the caller hands in already-resolved modules.
-// $load is asynchronous — the caller may hand in loader functions that the
-// framework will await. The loaders themselves are caller-supplied; the
-// framework does not resolve modules by name.
+// $lookup is synchronous: the caller passes modules that are already resolved.
+// $load is asynchronous: the caller can pass loader functions, and the
+// framework awaits them. The caller supplies the loaders, and the framework
+// does not resolve modules by name.
 // ===========================================================================
 
 /**
@@ -66,14 +66,14 @@ export function $lookup<T extends $Chemical>(modules: any, type: string, parent?
             const chemical = extract(value, parent);
             if (chemical) collected.push(chemical as T);
         }
-        // If nothing matched as a record, treat the object itself as a single
-        // module — this handles `{ default: Component }` and `{ Name: Component }`.
+        // If no value matched as a record, treat the object as a single module.
+        // This handles `{ default: Component }` and `{ Name: Component }`.
         if (collected.length === 0) {
             const single = extract(modules, parent);
             if (single) collected.push(single as T);
         }
     } else {
-        // Bare Component (e.g. default-imported module that IS the component).
+        // A bare Component (for example a default-imported module that is the component).
         const single = extract(modules, parent);
         if (single) collected.push(single as T);
     }
@@ -88,10 +88,10 @@ export function $lookup<T extends $Chemical>(modules: any, type: string, parent?
 }
 
 /**
- * Asynchronously loads Chemistry classes from modules with lazy-loading
- * support. Handles loader functions and promises automatically. The loaders
- * themselves are caller-supplied — $load just awaits whatever you give it
- * and then hands the resolved modules to $lookup.
+ * Asynchronously loads Chemistry classes from modules, with support for lazy
+ * loading. It handles loader functions and promises automatically. The caller
+ * supplies the loaders: $load awaits each value that it receives and then
+ * passes the resolved modules to $lookup.
  *
  * @example
  * // Vite lazy loading

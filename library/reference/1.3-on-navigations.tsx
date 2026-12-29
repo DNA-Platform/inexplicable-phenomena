@@ -7,14 +7,14 @@ export const chapter = () => (
         <Part>On Chapters</Part>
         <Title>
             [[ On Navigations ]]
-            <Subtitle>Which Point Both Ways</Subtitle>
+            <Subtitle>Links to the Previous and Next Chapters</Subtitle>
         </Title>
         <Code
             identifier="words"
             type=".tsx"
         />
         <Paragraph>
-            Every <Means>$[[ Chapter ]]( ./On Chapters )</Means> has a place in the order of its Book. Above it and below it, three marks go to the Chapter before it, the <Means>$[[ Table of Contents ]]( ./On Contents )</Means> and the Chapter after it, and every Chapter but the <Means>$[[ Cover ]]( ./On Covers )</Means> carries them. On the Table of Contents itself, the first goes back to the Cover.
+            Every <Means>$[[ Chapter ]]( ./On Chapters )</Means> has a position in the order of its Book. At the top and at the bottom of a Chapter, three links go to the previous Chapter, the <Means>$[[ Table of Contents ]]( ./On Contents )</Means> and the next Chapter. Every Chapter except the <Means>$[[ Cover ]]( ./On Covers )</Means> has these links. On the Table of Contents, the first link goes to the Cover.
         </Paragraph>
         <Listing identifier="code" />
         <Append

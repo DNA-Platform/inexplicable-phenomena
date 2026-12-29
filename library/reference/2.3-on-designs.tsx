@@ -9,43 +9,43 @@ export const chapter = () => (
         <Part>On Designs</Part>
         <Title>
             [[ On Designs ]]
-            <Subtitle>Where the Look of a Book Is Tried</Subtitle>
+            <Subtitle>Books That Contain Designs</Subtitle>
         </Title>
         <Code
             identifier="book"
             type=".tsx"
         />
         <Paragraph>
-            A Design is a <Means>$[[ Book ]]( ./On Books )</Means> of the designs of Books, its own first. A chapter of it is one design, and beside the chapter stand its versions. It reads and looks as a <Means>$[[ Reference Manual ]]( ./On Manuals )</Means> does, with its chapters in a <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means>, and stands beside the manual rather than beneath it, since a design needs no <Means>$[[ Parts ]]( ./On Parts )</Means>.
+            A Design is a <Means>$[[ Book ]]( ./On Books )</Means> that contains the designs of Books, including its own design. Each chapter of a Design is one design, and the versions of that design are files beside the chapter. A Design has the layout of a <Means>$[[ Reference Manual ]]( ./On Manuals )</Means>, with its chapters in a <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means>. Design extends Book and does not extend Reference Manual, because a Design needs no <Means>$[[ Parts ]]( ./On Parts )</Means>.
         </Paragraph>
         <Paragraph>
-            A Book is a Design by the one line above, which names its class.
+            The line of code above declares a Design by naming its class.
         </Paragraph>
         <Paragraph>
-            A chapter of a Design is written as any <Means>$[[ Chapter ]]( ./On Chapters )</Means> is. It has a Viewer where a Reference Manual has a <Means>$[[ Listing ]]( ./On Listings )</Means>, and its versions are the files appended beside it. The first Design is <Means>$[[ .Public Design ]]( Public Design )</Means>, and its first designs are of this manual, in <Means>$[[ Manuals ]]( Public Design / Manuals )</Means>.
+            A chapter of a Design is written like any other <Means>$[[ Chapter ]]( ./On Chapters )</Means>. Where a chapter of a Reference Manual has a <Means>$[[ Listing ]]( ./On Listings )</Means>, a chapter of a Design has a Viewer, and its versions are the files appended to the chapter. The first Design is <Means>$[[ .Public Design ]]( Public Design )</Means>, and its first designs are of this manual, in <Means>$[[ Manuals ]]( Public Design / Manuals )</Means>.
         </Paragraph>
         <Code
             identifier="chapter"
             type=".tsx"
         />
         <Paragraph>
-            A design starts from the Book as it is. Its first version is a snapshot of the Book, each version after it changes one thing, and the Book is updated from the version that is chosen.
+            A design starts from the Book as it is. The first version is a snapshot of the Book, each later version changes one feature, and the Book is updated from the selected version.
         </Paragraph>
         <Paragraph>
-            The Viewer shows a design on a desktop, and beneath it on a tablet and a phone, each shown on its device from the design's own address, the device named in it. Any other design of the chapter stands on a screen of its own beneath the phone. A press on one opens that address in a browser tab of its own, and each device has a square for a note on the version.
+            The Viewer shows a design on a desktop, and below it on a tablet and a phone. Each device loads the design from its own address, and the address contains the name of the device. Any other design of the chapter is on a separate screen below the phone. Clicking a device opens its address in a new browser tab, and each device has a square for a note about the version.
         </Paragraph>
         <Paragraph>
-            A Device is what a design is shown on, <Mention>[[[ one at a time ]]]</Mention>. It is an annotation on the Book, set when a reader chooses it, and it puts a class on the Book that the theme reads. Whatever a reader presses is a <Means>$[[ Switch ]]( ./On Switches )</Means>, and a Switch sets an annotation. So a Design that needs another device declares one and lists it.
+            A Device is the screen on which a design is shown, <Mention>[[[ one at a time ]]]</Mention>. A Device is an Annotation on the Book. Selecting a Device sets it, and it adds a class to the Book that the theme reads. Every option of a Book is selected with a <Means>$[[ Switch ]]( ./On Switches )</Means>, and a Switch sets an Annotation. A Design that needs another device declares a Device and lists it.
         </Paragraph>
         <Code
             identifier="device"
             type=".tsx"
         />
         <Paragraph>
-            In the code, Design is the Book. Design Alone is what a reader has pressed, an annotation as a Device is. The Viewer is a Listing that shows a design where a Listing shows code: its previews when it stands in the Illustrator, and one device when the Illustrator stands alone. The Design Theme is the manual's <Means>$[[ Theme ]]( ./On Themes )</Means> with the Viewer's rules added, and it is the Theme of a Design by a registration, as <Means>$[[ On $Chemistry ]]( ./On Chemistry )</Means> shows.
+            In the code, Design is the Book. Design Alone is an Annotation that a Switch sets, as a Device is. The Viewer is a Listing that shows a design instead of code. It shows the previews when it is in the Illustrator, and one device when the Illustrator is shown without the Page. The Design Theme is the <Means>$[[ Theme ]]( ./On Themes )</Means> of the manual with the rules of the Viewer added, and a registration makes it the Theme of a Design, as <Means>$[[ On $Chemistry ]]( ./On Chemistry )</Means> shows.
         </Paragraph>
         <Paragraph>
-            A design begins as a snapshot. A utility beside this chapter opens a Book in a browser and writes what is shown there, with its rules, into one file that the Viewer can show and a hand can change. A second captures a chapter again into its own design, replacing the page and the styles the page uses, and leaves every feature as it was. Each is given the place it captures and names no Book of its own.
+            A design starts as a snapshot. A utility beside this chapter opens a Book in a browser and saves the rendered page and its styles to one HTML file. The Viewer displays that file, and a developer can edit it. A second utility captures a chapter again into its existing design: it replaces the page and the styles that the page uses, and it leaves every feature unchanged. Each utility takes the place to capture as an argument and contains the name of no Book.
         </Paragraph>
         <Listing />
         <Append

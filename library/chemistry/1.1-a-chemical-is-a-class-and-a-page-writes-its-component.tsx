@@ -10,10 +10,10 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A chemical is a class whose fields are its state and whose view draws them, and a page writes the component made from it. $Lamp is the class, Lamp = $($Lamp) is the component, and each Lamp a page writes is a lamp of its own, made from the class by $Chemistry; no author constructs the instance that draws.
+            A chemical is a class whose fields are its state and whose view renders that state. A page uses the component that $Chemistry creates from the class. $Lamp is the class, and Lamp = $($Lamp) is the component. Each Lamp element in a page is a separate instance, which $Chemistry constructs from the class. Application code never constructs the instance that renders.
         </Paragraph>
         <Paragraph>
-            In the manual, $Lamp is the class and <Means>$[[ Lamp is what a page writes ]]( Public Reference Manual / Lamp is what a page writes )</Means>.
+            In the manual, $Lamp is the class and <Means>$[[ Lamp is the component that a page uses ]]( Public Reference Manual / Lamp is the component that a page uses )</Means>.
         </Paragraph>
         <Append
             identifier="abstraction"

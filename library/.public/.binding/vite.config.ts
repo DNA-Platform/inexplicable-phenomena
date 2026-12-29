@@ -17,16 +17,19 @@ const binding = dirname(fileURLToPath(import.meta.url));
 const chosen = configure(binding);
 const { face, library } = around(binding);
 
-// THE LIBRARY AND ITS CATALOGUE, ASKED FOR RATHER THAN CAPTURED. It costs a directory walk and a
-// parse of every book's covers — measured on Doug's library at well under a tenth of a second, with
-// no book loaded — so a plugin that needs an address has one rather than a lookup that has to wait.
+// The library and its catalogue are requested when needed and are not captured once. A request
+// costs a directory walk and a parse of the covers of every book. Measured on Doug's library, that
+// takes well under a tenth of a second with no book loaded, so a plugin that needs an address gets
+// it at once.
 //
-// AND IT IS RETAKEN WHEN THE SHELF MOVES. These two were built HERE, at config load, and handed to
-// every plugin as objects; a dev server left open then answered all afternoon for the library as it
-// had been at boot. One inventory, invalidated by the watcher, is what every plugin below asks.
+// The inventory is taken again when the library changes. The library and the catalogue were built
+// here, at config load, and passed to every plugin as objects, so a dev server that stayed open
+// served the library as it was at startup. Every plugin below now reads one inventory, which the
+// watcher invalidates.
 //
-// AND A CHILD OF A BIND IS HANDED IT — Sprint 112, D1. Its parent wrote where everything stands and
-// named the file in the child's environment, so the child reads that rather than the library again.
+// A child process of a bind receives the places. Sprint 112, D1. Its parent wrote the places of
+// the catalogue to a file and named the file in the environment of the child, so the child reads
+// that file and does not read the library again.
 const places = process.env[handedPlaces];
 const held = places === undefined ? retaking(binding, chosen) : handed(binding, chosen, places);
 const dependencies = (JSON.parse(readFileSync(join(binding, 'package.json'), 'utf8')) as { dependencies?: Record<string, string> }).dependencies ?? {};
@@ -39,30 +42,33 @@ export const configuration = (env: Pick<ConfigEnv, 'isPreview'>): UserConfig => 
     publicDir: existsSync(resolve(binding, 'public')) ? resolve(binding, 'public') : false,
     appType: env.isPreview ? 'mpa' : 'spa',
     plugins: [
-        // FAST REFRESH IS KEPT OFF THE MODULES WE GENERATE. The plugin self-accepts every file it
-        // touches and calls `import.meta.hot.invalidate()` from inside its callback when it cannot
-        // keep the module — a book module exports a value, so it never can — which undid the
-        // book's own accept. These modules hold no state and are not components; nothing is lost.
+        // Fast refresh is disabled for the modules that the binder generates. The React plugin
+        // self-accepts every file that it transforms, and calls `import.meta.hot.invalidate()` from
+        // inside its callback when it cannot preserve the module. A book module exports a value, so the
+        // plugin can never preserve it, and that call cancelled the accept of the book itself. These
+        // modules have no state and are not components, so disabling fast refresh loses nothing.
         react({ exclude: [/[\\/]application[\\/](books[\\/].*|books|routes|stylesheets|opened)\.?[jt]sx?$/u], babel: { parserOpts: { plugins: ['decorators-legacy'] } } }),
         { name: 'binding:template', transformIndexHtml: html => template(html, chosen) },
-        // THE INVENTORY KEPT TRUE, FIRST, so everything after it is asking about the library as it
-        // stands rather than as it stood when the server booted.
+        // This plugin runs first and updates the inventory, so every plugin after it reads the library
+        // in its current state and not in its state at startup.
         retakes(binding, chosen, held),
-        // THE LIBRARY HELD TO ITS OWN SPECIFICATION, AS A COMPILE ERROR. Every book has its three
-        // dot chapters, exactly one book is its own subject and one its own author, every book
-        // reaches both, every table names what it holds, and every reference resolves. A library
-        // that fails any of it does not compile — here or in the batch. Not in a child of a bind, whose
-        // parent held the library in its catalogue phase before the child opened.
+        // This plugin validates the library against its specification and reports a failure as a compile
+        // error. Every book has its three dot-chapters, exactly one book is its own subject and one is
+        // its own author, every book reaches both, every table names its contents, and every reference
+        // resolves. A library that fails one of these rules does not compile, here or in the batch. The
+        // plugin does not run in a child process of a bind, because the parent validated the library in
+        // its catalogue phase before the child started.
         ...(places === undefined ? [holding(held)] : []),
-        // THE NOTATION RESOLVED BEFORE ANYTHING COMPILES IT. What comes out is the ordinary
-        // [copy](url) the runtime has always read, so nothing downstream knows a sigil existed.
+        // This plugin resolves the notation before any other plugin compiles the file. Its output is the
+        // ordinary [copy](url) that the runtime reads, so no later step receives a sigil.
         references(held),
-        // THE GENERATED MODULES, SERVED RATHER THAN READ FROM DISK. Nothing a previous bind wrote
-        // is consulted, so a library with nothing generated still runs and a library whose source
-        // has moved on cannot be answered for by yesterday.
+        // This plugin serves the generated modules and does not read them from the disk. It uses no file
+        // that a previous bind wrote, so a library with no generated files still runs, and files generated
+        // from an older source are never served.
         serving(binding, chosen, held),
-        // A BOOK'S ADDRESS IS ITS PAGE. GitHub Pages answers /turing with a redirect to /turing/, where
-        // the page stands; the preview does the same, so a link that works there works here.
+        // The address of a book is the address of its page. GitHub Pages redirects /turing to /turing/,
+        // which is the address of the page. The preview does the same, so a link that works on GitHub
+        // Pages works here.
         {
             name: 'binding:addresses',
             configurePreviewServer: server => {
@@ -75,12 +81,13 @@ export const configuration = (env: Pick<ConfigEnv, 'isPreview'>): UserConfig => 
                 });
             },
         },
-        // A PICTURE OR A DOCUMENT BESIDE A CHAPTER, ANSWERED LIVE AT THE ADDRESS THE BIND COPIES IT TO.
-        // A literal naming one is written as `/<folder>/<file>`, and only the batch's render puts a
-        // file there; the dev server answered that address with the page, so an Image was empty until
-        // a bind — measured 2026-10-05 on Doug's design book, fifty photographs. Doug: "Yes, apply and
-        // test it." The library is asked at each request, so a file added while the server is open is
-        // answered for, with the content type its extension says. Documents since Sprint 125.
+        // This plugin serves a picture or a document beside a chapter at the address to which the bind
+        // copies it. A literal that names such a file is written as `/<folder>/<file>`, and only the render
+        // of the batch copies a file to that address. The dev server returned the page for that address,
+        // so an Image was empty until a bind. Measured 2026-10-05 on Doug's design book, with fifty
+        // photographs. Doug: "Yes, apply and test it." The plugin reads the library at each request, so it
+        // serves a file that is added while the server runs, with the content type of its extension.
+        // Documents since Sprint 125.
         {
             name: 'binding:resources',
             configureServer: server => {
@@ -100,61 +107,66 @@ export const configuration = (env: Pick<ConfigEnv, 'isPreview'>): UserConfig => 
     build: {
         outDir: face,
         emptyOutDir: false,
-        // THE BUNDLE IS ONE CHUNK AND THAT IS THE RIGHT SHAPE FOR A BOOK. Measured 2026-09-15: the
-        // entry is 911.5 kB by vite's own metric, 282 kB over the wire, and katex is roughly 269 kB
-        // of it. A split IS available — manualChunks on katex and react-dom would do it — and for a
-        // page a reader navigates within it would be worth taking. These pages are PRERENDERED and
-        // a reader moves between them by loading another page, so a second request buys nothing and
-        // the warning is measuring an application it is not looking at. The limit is set above what
-        // we ship rather than at it, so it stays quiet until something genuinely grows.
+        // The bundle is one chunk, which is the correct shape for a book. Measured 2026-09-15: the
+        // entry is 911.5 kB by vite's own metric and 282 kB over the wire, and katex is about 269 kB
+        // of it. A split is possible: manualChunks on katex and react-dom would do it, and it would be
+        // worth doing for a page within which a reader navigates. These pages are prerendered, and a
+        // reader moves between them by loading another page, so a second request gains nothing, and the
+        // warning assumes an application of another kind. The limit is set above the size that the
+        // binder ships, so the warning appears only when the bundle grows.
         chunkSizeWarningLimit: 1000,
     },
     server: {
         fs: { allow: [searchForWorkspaceRoot(binding), library] },
-        // NO WATCHER IN A CHILD OF A BIND, said HERE because here is where Vite keeps it. A child that
-        // passed `watch: null` to `createServer` was never heard: Vite merges the call over this file
-        // and its merge skips a null, so chokidar opened in every child and the inventory's plugin
-        // added the whole library to it, 12 of a one-book child's 24 s at 195 books and more with every
-        // file. Measured 2026-10-17, Sprint 112, U1; the workbench, told nothing, still watches.
+        // A child process of a bind has no watcher. The option is set here because Vite reads it from this
+        // file. A child that passed `watch: null` to `createServer` had no effect: Vite merges the call over
+        // this file and its merge skips a null, so chokidar started in every child, and the plugin of the
+        // inventory added the whole library to it. That cost 12 of the 24 s of a one-book child at 195 books,
+        // and more with every file. Measured 2026-10-17, Sprint 112, U1. The workbench sets nothing and
+        // still watches.
         ...(places === undefined ? {} : { watch: null }),
     },
-    // AND NO DEPENDENCY OPTIMIZER IN A CHILD, which serves no browser. `noDiscovery` with an empty `include`
-    // is how Vite says it, and was passed by both children — but the React plugin adds React to `include`,
-    // and Vite's merge joins lists, so the optimizer ran in every child. It did no harm while its cache was
-    // current; the first bind after this file changed made it stale, two children rebuilt it at once, and
-    // Windows refused the second rename, EPERM, 2026-10-18. `disabled` is Vite's own way to clear the list
-    // after the plugins have spoken: deprecated, and still honoured by 7.3.1, and a promise says so.
+    // A child process, which serves no browser, has no dependency optimizer. `noDiscovery` with an empty
+    // `include` is the Vite setting for that, and both children passed it. The React plugin adds React to
+    // `include`, and the merge of Vite joins lists, so the optimizer ran in every child. That did no harm
+    // while its cache was current. The first bind after this file changed made the cache stale, two children
+    // rebuilt it at the same time, and Windows refused the second rename with EPERM, 2026-10-18. `disabled`
+    // is the Vite option that clears the list after the plugins have added to it. It is deprecated, Vite
+    // 7.3.1 still honours it, and a promise checks that.
     ...(places === undefined ? {} : { optimizeDeps: { noDiscovery: true, include: [], disabled: true } }),
-    // ONE COPY OF EACH, THE BINDING'S. A book outside .binding resolves a package by walking up its own
-    // folders, which in a repository holding the workspace reaches a checkout before the binding's
-    // node_modules; dedupe pins these to the binding, so a library runs off what it installed.
+    // One copy of each package, the copy of the binding. A book outside .binding resolves a package by
+    // walking up its own folders. In a repository that contains the workspace, that walk reaches a
+    // checkout before the node_modules of the binding. dedupe pins these packages to the binding, so a
+    // library runs with the packages that it installed.
     //
-    // AND IT IS EVERYTHING THE BINDING INSTALLED, NOT A LIST WRITTEN OUT BY HAND. A book is a source
-    // file OUTSIDE node_modules, so it resolves nothing at all unless the binding says where — and a
-    // hand-written list only ever names what the master anticipated. Measured 2026-09-15: a book
-    // reaching for `chroma-js` to mix a palette failed the bundle with "Rollup failed to resolve
-    // import", because the binding had installed it and this list had never heard of it. What a
-    // library installs is exactly what its books may reach for, and package.json already says so.
+    // The list is every package that the binding installed and not a list written by hand. A book is
+    // a source file outside node_modules, so it resolves no package unless the binding gives the
+    // location, and a list written by hand names only the packages that its writer anticipated.
+    // Measured 2026-09-15: a book that imported `chroma-js` to mix a palette failed the bundle with
+    // "Rollup failed to resolve import", because the binding had installed the package and this list
+    // did not name it. The books of a library may import exactly the packages that the library
+    // installs, and package.json already lists them.
     resolve: {
         dedupe: installed,
-        // A CHAPTER IS THE MODULE; A RESOURCE IS NOT. A book folder may hold a chapter and its own
-        // code under one name — `4-the-movements.tsx` documenting `4-the-movements.ts` — and the
-        // assembly imports a chapter WITHOUT an extension. Vite resolves .ts before .tsx by default,
-        // so the code was loaded in the chapter's place and RAN: measured 2026-09-16, the build died
-        // on "Unexpected token o, nothing wri... is not valid JSON", which was an importer printing
-        // its usage where the binder expected a book. In a library the .tsx wins.
+        // A chapter is the module, and a resource is not. A book folder may contain a chapter and its own
+        // code under one name, `4-the-movements.tsx` documenting `4-the-movements.ts`, and the assembly
+        // imports a chapter without an extension. Vite resolves .ts before .tsx by default, so it loaded
+        // the code in place of the chapter and ran it. Measured 2026-09-16: the build failed on
+        // "Unexpected token o, nothing wri... is not valid JSON", which was an importer printing its
+        // usage where the binder expected a book. In a library, .tsx has priority.
         extensions: ['.tsx', '.jsx', '.mjs', '.js', '.mts', '.ts', '.json'],
     },
-    // AND DEDUPE ONLY REACHES WHAT VITE RESOLVES, WHICH ON THE SERVER IS NOT OUR OWN PACKAGES. Vite
-    // externalises a dependency for SSR, so Node loads `chemistry.js` out of its own folder and walks
-    // UP from there for react — reaching the checkout above rather than the binding, exactly as the
-    // dedupe above is written to prevent. Two copies of react means a null hook dispatcher, and
-    // measured 2026-09-16 that is the whole of the defect: every page bound under .me was an 854-byte
-    // shell carrying React's errored-boundary marker while the build reported success.
+    // dedupe affects only the modules that Vite resolves, and on the server Vite does not resolve our
+    // own packages. Vite externalises a dependency for SSR, so Node loads `chemistry.js` from its own
+    // folder and walks up from there for react. That walk reaches the checkout above and not the
+    // binding, which is the case that the dedupe above prevents. Two copies of react produce a null
+    // hook dispatcher. Measured 2026-09-16, that was the whole defect: every page bound under .me was
+    // an 854-byte shell with the errored-boundary marker of React, and the build reported success.
     //
-    // SO THE PACKAGES THIS LIBRARY POINTS AT BY PATH ARE BUNDLED RATHER THAN EXTERNALISED, and they
-    // are read off package.json like the dedupe list, because a `file:` dependency is by definition
-    // one whose folder is not under the binding and whose resolution therefore escapes it.
+    // The packages that this library refers to by path are therefore bundled and not externalised.
+    // They are read from package.json, like the dedupe list, because a `file:` dependency is by
+    // definition a package whose folder is outside the binding, so its resolution does not use the
+    // binding.
     ssr: { noExternal: packagesPointedAtByPath },
     esbuild: {
         keepNames: true,

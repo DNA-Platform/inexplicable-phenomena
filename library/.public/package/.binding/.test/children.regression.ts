@@ -7,20 +7,22 @@ import { catalogue } from '../catalogue/catalogue';
 import { placeOf } from '../rendering/place';
 import { bound, pulled } from './galleys';
 
-// CHILDREN AT ONCE DRAW THE SAME PAGES AS CHILDREN IN TURN. Each stage says in .pubconfig how many of
-// its children run at once, one unless the library says more — 2026-10-16, on a machine with fourteen
-// cores whose bind ran its nine render children one after another. One galley is bound twice: in turn,
-// with nothing said, and then at once, every book read in a process of its own and every page drawn in
-// a child of its own, three at a time, its records struck first so everything is read and drawn again;
-// each stage says how many children ran and how many at once, each says the most a child held, and
-// every page comes out the same but for the names styled-components numbers per process.
+// Children that run at the same time render the same pages as children that run one after another. The
+// .pubconfig has, for each stage, the number of its children that run at the same time, which is one unless
+// the library sets more. 2026-10-16, on a machine with fourteen cores whose bind ran its nine render children
+// one after another. One galley is bound twice: first with the defaults, one child after another, and then
+// with three children at the same time, with every book read in its own process and every page rendered in
+// its own child, after its records are deleted so that every book is read and rendered again. Each stage
+// reports the number of children and the number at the same time, each reports the peak memory of a child,
+// and every page is the same except for the class names that styled-components numbers in each process.
 //
-// THOSE NAMES ARE THE BATCHING'S. Every styled id on a bound page is an `sc-` one, which styled-components
-// hashes from a count of the component's display name in the process that made it, though chemistry's
-// styled wrapper fixes a `chem-` id hashed from what a class declares against exactly this; so a book drawn
-// after others in one child wears other names than the same book drawn alone, the sheet those names are
-// written to is named by its content, and the rules are the same under other names. Seen 2026-10-16, with
-// no warning at hydration; B42 of the binder's condition, the substrate's. The promise masks them.
+// Those class names depend on the batching. Every styled id on a bound page is an `sc-` id, which
+// styled-components hashes from a count of the display name of the component in the process that created it,
+// although the styled wrapper of chemistry sets a `chem-` id, hashed from the declarations of a class, to
+// prevent exactly this. A book rendered after other books in one child therefore has other class names than
+// the same book rendered alone. The sheet that has those names is named by its content, and the rules are the
+// same under the other names. Observed 2026-10-16, with no warning at hydration. It is B42 in the condition
+// of the binder, a defect of the substrate. The promise masks these names.
 const unnumbered = (page: string): string => page.replace(/\bsc-[A-Za-z]+ [A-Za-z]+\b/gu, 'sc-… …').replace(/sheets\/[0-9a-f]{12}\.css/gu, 'sheets/….css');
 
 describe('a bind whose children run at once', () => {

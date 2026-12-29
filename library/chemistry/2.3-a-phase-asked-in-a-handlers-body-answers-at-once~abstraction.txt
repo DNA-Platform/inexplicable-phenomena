@@ -4,5 +4,5 @@
                      requestAnimationFrame(() =>
                          requestAnimationFrame(() => this.follow()))
 
-    this[next]('layout') asked in the press answers at once, before
-    the draw; asked after one yield, it answers after it
+    this[next]('layout') called in press() resolves immediately,
+    before the render; called after one yield, it resolves after it

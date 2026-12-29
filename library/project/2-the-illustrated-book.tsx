@@ -5,25 +5,25 @@ export const chapter = () => (
     <Chapter>
         <Title>[[ The Illustrated Book ]]( Sprint 1 )</Title>
         <Paragraph>
-            The manual was the best-read book in the library, and the reason was its form: a tree that shows where you are, the words in the middle, and the real code beside them. This sprint gave that form to every book, and took away the idea that it was ever a mode. A book has a Navigator, words and an Illustrator, and a type of book sets what fills each.
+            The manual was the most readable book in the library because of its layout: a tree that shows the current chapter, the text in the middle, and the code beside the text. This sprint gave that layout to every book and stopped treating it as a mode of one type of book. Every book now has a Navigator, a Page and an Illustrator, and each type of book defines the content of each region.
         </Paragraph>
         <Paragraph>
-            Before any of it was written, the classes were designed as a hierarchy, with what each one is, what it has and what it does, in <Means>$[[ the design book ]]( Public Design )</Means>. Names came first. A viewer became an Illustrator the moment it was clear that what it shows is not files but the act of illustrating a point, and the Content Catalogue took its place inside a Navigator for the same reason. The hierarchy was a puzzle, and solving it well was most of the work. Its solution is the chapter called <Means>$[[ Books ]]( Public Design / Books )</Means>, where every class and every type is set in characters and checked against the code by a utility that reads the classes off the source.
+            Before I wrote any code, I designed the classes as a hierarchy in <Means>$[[ the design book ]]( Public Design )</Means>, with the superclass, the members and the behavior of each class. I chose the names first. The Viewer became the Illustrator when it was clear that its purpose is to illustrate the chapter and not to list files, and for the same reason the Content Catalogue became one part of a Navigator. Designing the hierarchy well was most of the work. The result is the chapter <Means>$[[ Books ]]( Public Design / Books )</Means>, which shows every class and every type in text diagrams. A utility parses the source code and checks the diagrams against the classes.
         </Paragraph>
         <Paragraph>
-            Reading became interactive. Every title, heading, paragraph and figure has a margin, and in the margin stands a short column of <Means>$[[ interactives ]]( Public Reference Manual / On Interactives )</Means>, each one a square, a triangle or a line a single pixel wide: a note, a highlight, a summary that shows for as long as it is held, a fold, a bookmark. A person is not kept in the library, only what the person leaves behind, and books had words for all of it centuries ago: a bookmark, a journey, an option and a note. What a reader leaves in a chapter is listed in the Navigator, right beneath the contents.
+            Reading became interactive. Every title, heading, paragraph and figure has a margin, and the margin has a short column of <Means>$[[ interactives ]]( Public Reference Manual / On Interactives )</Means>. Each interactive is a shape made of a square, a triangle or a line one pixel wide: a note, a highlight, a summary that is visible while a person holds the pointer down, a fold and a bookmark. The library stores no information about a person. It stores only the state that a person adds, and each kind of state has a name that comes from books: a bookmark, a journey, an option and a note. The Navigator lists the annotations of a book in the Annotations pane, below the contents.
         </Paragraph>
         <Paragraph>
-            I wanted a way to think in the margin, and it turned out to have a name already. A note can be written on any title, paragraph or figure. It survives a refresh, and it reaches the people I write with, who answer inside it the way a reply is written into an email. Most of the review of this design happened there.
+            I wanted to write my thoughts in the margin of a chapter, and books already have a name for that: a note. I can write a note on any title, heading, paragraph or figure. A note persists after a refresh. The people I work with read each note and write their answers inside it, as in a reply to an email. Most of the review of this design took place in notes.
         </Paragraph>
         <Paragraph>
-            What I approved is written down. A promise is one sentence about what a reader sees, written in the chapter beside what it protects, and <Means>$[[ the tests ]]( Public Design / Tests )</Means> in the design book's appendix hold the library to them. Twenty-seven views of the library are photographed and kept as well, so a change to the code that changes what a reader sees is either approved or taken back.
+            Each decision that I approved is recorded as a promise. A promise is one sentence about the rendered page, written in the chapter next to the design that it protects, and <Means>$[[ the tests ]]( Public Design / Tests )</Means> in the appendix of the design book check every promise. A test also photographs twenty-six views of the library and compares each with an approved photograph, so a code change that alters the rendered page must be either approved or reverted.
         </Paragraph>
         <Paragraph>
-            On 20 December 2026, with the sprint still open, this version of the library took the first one's place.
+            On 20 December 2026, while the sprint was still open, this version of the library replaced the first version.
         </Paragraph>
         <Paragraph>
-            The sprint closes with every book reading this way, the manual reading as it always did by the new classes, and a note that survives a refresh. What it leaves is the writing. The design is in the code and in front of the reader, and the chapter that documents it is still a draft, which is the work of <Means>$[[ the next sprint ]]( ./Sprint 2 )</Means>.
+            At the end of the sprint, every book has this layout, the manual looks the same as before with the new classes, and a note persists after a refresh. The documentation is not finished. The design is implemented and visible in the library, but the chapter that documents it is still a draft, and finishing that chapter is the work of <Means>$[[ the next sprint ]]( ./Sprint 2 )</Means>.
         </Paragraph>
     </Chapter>
 );

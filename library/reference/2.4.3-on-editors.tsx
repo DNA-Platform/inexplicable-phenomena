@@ -7,20 +7,20 @@ export const chapter = () => (
         <Part>On Manuals</Part>
         <Title>
             [[ On Editors ]]
-            <Subtitle>Which Put the Code Beside the Words</Subtitle>
+            <Subtitle>A Layout with the Code Beside the Text</Subtitle>
         </Title>
         <Code
             identifier="book"
             type=".tsx"
         />
         <Paragraph>
-            A <Means>$[[ Reference Manual ]]( ./On Manuals )</Means> is read in an Editor, with the <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means> on the left, the words in the middle and the files on the right. A Book is read in the Editor when it carries Editor Mode, as above, which a Reference Manual does.
+            A <Means>$[[ Reference Manual ]]( ./On Manuals )</Means> has the Editor layout: the <Means>$[[ Content Catalogue ]]( ./On Content Catalogues )</Means> on the left, the text in the middle and the files on the right. A Book has the Editor layout when it has Editor Mode, as shown above. A Reference Manual has Editor Mode.
         </Paragraph>
         <Paragraph>
-            A Chapter of any Book's <Means>$[[ Appendix ]]( ./On Appendices )</Means> is read in the Editor as well. In a narrower window the Illustrator is beneath the chapter, under the words, and on a phone the Navigator is put away and room is left at the right of the words for the margin's Interactives.
+            A Chapter of any Book's <Means>$[[ Appendix ]]( ./On Appendices )</Means> also has the Editor layout. In a narrower window the Illustrator is below the text of the chapter. On a phone the Navigator is hidden, and space remains to the right of the text for the Interactives of the margin.
         </Paragraph>
         <Paragraph>
-            A Book opens from its <Means>$[[ Cover ]]( ./On Covers )</Means> in one transition. The Cover fades where it stands, and only when it has gone do the Running Head, the Navigator, the words and the Illustrator arrive, together and in one fade. The two are never on the screen at once.
+            A Book opens from its <Means>$[[ Cover ]]( ./On Covers )</Means> in one transition. The Cover fades out in place. After it has gone, the Running Head, the Navigator, the text and the Illustrator fade in together. The Cover and the Chapter are never on the screen at the same time.
         </Paragraph>
         <Listing identifier="code" />
         <Listing identifier="browser-tests" />

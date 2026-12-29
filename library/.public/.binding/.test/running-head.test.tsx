@@ -4,9 +4,9 @@ import { $ } from '@dna-platform/chemistry';
 import { $Book, Book, Chapter, Cover, TableOfContents, Title } from '@dna-platform/public';
 import { $RunningHead, RunningHead } from './manual/3-the-masthead-and-the-byline.code.tsx';
 
-// THE TEST LIBRARY'S RUNNING HEAD, loading nothing but the package and the class — R4 of Sprint 83.
-// Doug: "Most things should be tested loading the least amount." A book is built in memory in the
-// form the compiler writes, and the same chapter stands in two books under two names.
+// The running head of the test library, with only the package and the class loaded. R4 of Sprint 83.
+// Doug: "Most things should be tested loading the least amount." A book is created in memory in the
+// form that the compiler writes, and the same chapter is in two books with two names.
 const TheArgument = () => (
     <Chapter>
         <Title>[The Argument](/a-paper/the-argument/)</Title>

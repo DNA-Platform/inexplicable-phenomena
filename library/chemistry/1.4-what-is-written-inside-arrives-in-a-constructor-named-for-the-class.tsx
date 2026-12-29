@@ -10,17 +10,17 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            What is written inside a chemical arrives in its bond constructor, a method named for its class, as the instances they are.
+            The children of a chemical are passed to its bond constructor, which is a method with the same name as the class. The bond constructor receives them as instances.
         </Paragraph>
         <Code
             identifier="chandelier"
             type=".tsx"
         />
         <Paragraph>
-            In a subclass the bond constructor calls its parent's by name first, and $Chemistry raises if one on the chain was not called. Then it sets what the instance must own, since a value written beside a field is made once, and an object made there would be shared by every instance.
+            In a subclass, the bond constructor first calls the bond constructor of its parent by name, and $Chemistry throws an error if any bond constructor in the chain was not called. The bond constructor then assigns the objects that each instance must own. A field initializer runs only once, so an object created in a field initializer would be shared by every instance.
         </Paragraph>
         <Paragraph>
-            In the manual, the lamps written inside a chandelier <Means>$[[ arrive in a constructor named for its class ]]( Public Reference Manual / arrive in a constructor named for its class )</Means>.
+            In the manual, the lamps inside a chandelier <Means>$[[ arrive in a constructor named for its class ]]( Public Reference Manual / arrive in a constructor named for its class )</Means>.
         </Paragraph>
         <Append
             identifier="abstraction"

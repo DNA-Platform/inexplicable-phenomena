@@ -7,21 +7,21 @@ A library of subjectivity, written by Doug Rubino and published as it is bound a
 
 ## The library
 
-This is the second version of the library. It took the first one's place on 20 December 2026.
+This is the second version of the library. It replaced the first version on 20 December 2026.
 
-- **[The .Public Library](https://dna-platform.github.io/inexplicable-phenomena/public-library/)**, the catalogue, whose subject is the library itself.
-- **[The .Public Reference Manual](https://dna-platform.github.io/inexplicable-phenomena/public-reference-manual/)**, which holds every piece of code the library runs on, each in the chapter for its type.
-- **[The .Public Designs](https://dna-platform.github.io/inexplicable-phenomena/public-designs/)**, where a look is tried before the library wears it.
-- **[The .Public Project](https://dna-platform.github.io/inexplicable-phenomena/public-project/)**, the sprints, one chapter each.
-- **[Inexplicable .Publication](https://dna-platform.github.io/inexplicable-phenomena/public/)** and **[Inexplicably $Reactive](https://dna-platform.github.io/inexplicable-phenomena/chemistry/)**, the two frameworks the library is written in.
-- **[.Doug](https://dna-platform.github.io/inexplicable-phenomena/public-identity/)**, the author's own book.
+- **[The .Public Library](https://dna-platform.github.io/inexplicable-phenomena/public-library/)**, the catalogue of the library.
+- **[The .Public Reference Manual](https://dna-platform.github.io/inexplicable-phenomena/public-reference-manual/)**, which contains all the code that the library runs on, with each piece of code in the chapter for its type.
+- **[.Public Design](https://dna-platform.github.io/inexplicable-phenomena/public-design/)**, which contains the designs of the library, one in each chapter.
+- **[The .Public Project](https://dna-platform.github.io/inexplicable-phenomena/public-project/)**, which has one chapter for each sprint.
+- **[Inexplicable .Publication](https://dna-platform.github.io/inexplicable-phenomena/public/)** and **[Inexplicably $Reactive](https://dna-platform.github.io/inexplicable-phenomena/chemistry/)**, the two frameworks that the library is written in.
+- **[.Doug](https://dna-platform.github.io/inexplicable-phenomena/public-identity/)**, the book about the author.
 
 ## The first version
 
-The first version held *The Subject of Arithmetic*, a paper, as part of a larger project to introduce
+The first version contained *The Subject of Arithmetic*, a paper, as part of a larger project to introduce
 the notion of subjectivity in a mathematical context as an alternative perspective to incompleteness:
-its notebook, its project and its textbook, with the books of mathematics, neuroscience, philosophy and
-physics beside them. It is kept whole [as it was released on 25 November 2026](https://github.com/DNA-Platform/inexplicable-phenomena/tree/v2026.11.21-1024711/library), and on Zenodo
+its notebook, its project and its textbook, and the books of mathematics, neuroscience, philosophy and
+physics. The complete first version is available [as it was released on 25 November 2026](https://github.com/DNA-Platform/inexplicable-phenomena/tree/v2026.11.21-1024711/library), and on Zenodo
 at [10.5281/zenodo.24544269](https://doi.org/10.5281/zenodo.24544269).
 
 ## How it is made

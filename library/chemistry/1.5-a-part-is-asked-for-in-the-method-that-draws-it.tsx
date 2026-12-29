@@ -10,17 +10,17 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A view asks $ for each part in the method that draws it. $ answers from what is registered for the asking chemical and then for each chemical holding it, so an ask made at the top of a module, where nothing is asking, gets the bare component.
+            A view calls $ for each part inside the method that renders the part. $ resolves the part from the registrations for the calling chemical, and then from the registrations for each chemical that contains it. A call to $ at the top level of a module has no calling chemical, so it returns the component with no registration applied.
         </Paragraph>
         <Code
             identifier="pendant"
             type=".tsx"
         />
         <Paragraph>
-            A chemical already held is drawn as $(chemical), the same instance, its bond constructor not run again.
+            A chemical instance that already exists is rendered with $(chemical). The call renders the same instance and does not run its bond constructor again.
         </Paragraph>
         <Paragraph>
-            The manual's <Means>$[[ Book renders its Running Head itself ]]( Public Reference Manual / A Book renders its Running Head itself )</Means>, asking for it as it renders.
+            In the manual, a <Means>$[[ Book renders its Running Head itself ]]( Public Reference Manual / A Book renders its Running Head itself )</Means>, and it calls $ for the Running Head during the render.
         </Paragraph>
         <Append
             identifier="abstraction"

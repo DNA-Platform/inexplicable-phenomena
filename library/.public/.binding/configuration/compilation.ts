@@ -1,8 +1,9 @@
-// WHERE THE LIBRARY IS COMPILED TO, as a folder of the library written from its root, `.public/.public`.
-// Unset, it is the folder holding the binding, which is where every library compiled to before Doug's
-// "could .public be configured to serve from library/.public/.public as part of the config (choose
-// compilation folder) so that .public can also be a book?", 2026-12-14. Set, the folder holding the
-// binding is an ordinary folder of the library, walked like any other, and may be a book.
+// The folder to which the library is compiled, as a folder of the library written from its root, such as
+// `.public/.public`. When it is not set, it is the folder that contains the binding, to which every library
+// was compiled before Doug's "could .public be configured to serve from library/.public/.public as part of
+// the config (choose compilation folder) so that .public can also be a book?", 2026-12-14. When it is set,
+// the folder that contains the binding is an ordinary folder of the library: the walk enters it like any
+// other, and it can be a book.
 export type Compilation = {
     folder?: string;
 };

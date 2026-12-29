@@ -1,6 +1,6 @@
   ┌─────────────┐
-  │ Chapter     │  the package's: no registration reaches it
-  └──────┬──────┘  when a chapter writes it
+  │ Chapter     │  the package's: no registration applies
+  └──────┬──────┘  when a chapter file uses it
          △ is a
   ┌──────┴──────┐
   │ Chapter     │  the library's: export const Chapter = $($Chapter)

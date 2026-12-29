@@ -6,10 +6,11 @@ import { configure } from '../configuration/configuration';
 import { around } from './library';
 import { reads, walk } from './walk';
 
-// A LIBRARY THAT COMPILES ELSEWHERE MAY KEEP A BOOK WHERE ITS BINDER STANDS. Doug, 2026-12-14: "could
+// A library that compiles to another folder can have a book in the folder of its binder. Doug, 2026-12-14: "could
 // .public be configured to serve from library/.public/.public as part of the config (choose compilation
-// folder) so that .public can also be a book?" These promise the host walked as a book once a compilation
-// folder is named, the folder compiled to never walked, and nothing changed for a library naming none.
+// folder) so that .public can also be a book?" These promises state that the host is walked as a book when a
+// compilation folder is named, that the compilation folder is never walked, and that a library that names no
+// compilation folder is unchanged.
 
 const made: string[] = [];
 afterAll(() => { for (const one of made) rmSync(one, { recursive: true, force: true }); });

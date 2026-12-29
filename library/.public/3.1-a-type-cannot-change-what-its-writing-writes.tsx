@@ -10,7 +10,7 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            A type can wrap its writing, mark it and note on it, and never replace what it renders. The manual's Book renders a front <Means>$[[ in place of what the cover renders ]]( Public Reference Manual / in place of what the cover renders )</Means>; whether that is the pattern or an adapter is open.
+            A type can wrap its Writing in a layer, add a class to it and render a note on it, but it cannot replace the content that the Writing renders. The Book of the manual renders a front <Means>$[[ in place of what the cover renders ]]( Public Reference Manual / in place of what the cover renders )</Means>. Whether that is the intended pattern or an adapter is undecided.
         </Paragraph>
         <Append
             identifier="abstraction"

@@ -1,11 +1,11 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// WHAT A DRAWN PAGE LEAVES BEHIND, so the next bind can keep it: the book it is the page of, the
-// digest of that book when it was drawn, the digest of the addresses it refers to, the sheet it
-// links, and the markup it was drawn with, kept beside the binding under `.pages/`. A page whose
-// book and references still hold is not drawn again; it is written again onto the new shell from
-// its kept markup. Sprint 109, D11.
+// The record of a rendered page, so that the next bind can reuse the page: the book of the page, the
+// digest of that book when the page was rendered, the digest of the addresses that the page refers
+// to, the sheet that it links, and its markup, stored beside the binding under `.pages/`. A page
+// whose book and references are unchanged is not rendered again. It is written again onto the new
+// shell from its stored markup. Sprint 109, D11.
 export type Page = {
     folder: string;
     digest: string;
@@ -15,10 +15,11 @@ export type Page = {
     markup: string;
 };
 
-// WHAT THE BUNDLE LEAVES BEHIND, kept by book since 2026-10-19: a book's chunk, the entry its page loads,
-// every file that chunk needs and the packages it imports bare; the shared entries one per bare name,
-// which the shell's import map resolves; and the app, with the page Vite wrote for it, onto which the
-// import map is put. A chunk whose book's digest holds is not built again.
+// The record of the bundle, stored for each book since 2026-10-19: for the chunk of a book, the entry that
+// its page loads, every file that the chunk needs, and the packages that it imports by a bare name; the
+// shared entries, one for each bare name, which the import map of the shell resolves; and the app, with
+// the page that Vite wrote for it, into which the import map is inserted. A chunk whose book has an
+// unchanged digest is not built again.
 export type Chunk = {
     digest: string;
     entry: string;
@@ -44,11 +45,13 @@ export type Manifest = {
     written: string[];
     rendered: string[];
     bundled: string[];
-    // WHAT A BIND PLACES IN THE FACE BESIDES ITS PAGES AND ITS BUNDLE: the sheets its pages link and the
-    // files copied beside a book's pages. Unrecorded until 2026-12-14, so neither was ever removed.
+    // The files that a bind writes to the face in addition to its pages and its bundle: the sheets that
+    // its pages link and the files copied beside the pages of a book. They were not recorded until
+    // 2026-12-14, so they were never removed.
     placed: string[];
-    // THE FACE THESE RECORDS WERE WRITTEN TO, from the library's root, so a bind whose face has moved
-    // knows where the last site stands. A record without one was written when the face was the host.
+    // The face to which these records were written, relative to the root of the library, so that a bind
+    // whose face has moved can find the previous site. A record with no face was written when the face
+    // was the host.
     face?: string;
     pages: Record<string, Page>;
     chunks: Record<string, Chunk>;
@@ -60,7 +63,7 @@ const empty = (): Manifest => ({ assembled: [], written: [], rendered: [], bundl
 
 export const manifest = {
     at: (binding: string): string => join(binding, '.manifest.json'),
-    // NOTHING KEPT, which is what a bind told `fresh` starts from. Sprint 110.
+    // The empty manifest, from which a bind that runs with `fresh` starts. Sprint 110.
     empty,
 
     read(binding: string): Manifest {

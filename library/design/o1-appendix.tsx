@@ -10,7 +10,7 @@ export const chapter = () => (
             [[ Appendix ]]
         </Title>
         <Paragraph>
-            What this book needs and no other book does: the <Means>$[[ Tests ]]( ./Tests )</Means> of what its chapters promise, and its <Means>$[[ Templates ]]( ./Templates )</Means>. The Appendix comes after the Chapters and is never one of them.
+            The Appendix contains what only this book uses: the <Means>$[[ Tests ]]( ./Tests )</Means> of the promises in its chapters, and its <Means>$[[ Templates ]]( ./Templates )</Means>. The Appendix comes after the Chapters and is not one of them.
         </Paragraph>
     </Chapter>
 );

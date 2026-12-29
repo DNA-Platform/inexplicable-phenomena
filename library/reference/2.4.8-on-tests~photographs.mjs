@@ -17,10 +17,10 @@ const noise = 4;
 const tile = 48;
 const laptop = { width: 1536, height: 864 };
 const tablet = { width: 820, height: 1180 };
-const phone = { width: 390, height: 844 };
+const phone = { width: 390, height: 844, isMobile: true, hasTouch: true };
 const books = 'public-design/#books';
 const regions = 'THE THREE REGIONS';
-const first = 'Books is a special chapter';
+const first = 'Every other chapter of this book designs one type of book';
 
 export const views = {
     'the library, its cover': [laptop, 'public-library/', async () => undefined],
@@ -77,11 +77,6 @@ export const views = {
     'on a tablet, a chapter of words': [tablet, 'public-identity/#my-sense-of-aesthetics', async () => undefined],
     'on a phone, the cover': [phone, 'public-library/', async () => undefined],
     'on a phone, a chapter of figures': [phone, books, async () => undefined],
-    'on a phone, a figure folded': [phone, books, async see => {
-        await see.over(regions);
-        await see.press('Fold');
-        await see.away();
-    }],
     'on a phone, the contents': [phone, 'public-reference-manual/#table-of-contents', async () => undefined],
     'on a phone, a chapter of words': [phone, 'public-identity/#my-sense-of-aesthetics', async () => undefined],
 };

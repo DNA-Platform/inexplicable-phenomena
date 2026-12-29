@@ -3,18 +3,18 @@
   ⧉    the notes      two squares, on while the notes show
   ◩    the switch     cut corner to corner, on while reading is interactive
   ▭    Summarize      a paragraph with a short last line, on while held
-  ▯    the bookmark   a square with a notch, Doug's Tiffany Blue to its edge
+  ▯    the bookmark   a square with a notch, Tiffany Blue when set
   ⊟    the fold       a minus, and a plus once folded
-  ▢    the figures    a line near its foot, on once they are all folded
-  ◁▷   the arrows     always hollow, since moving never stays on
-  ◁    Reset          against a line, filling across its three presses
-     on, a shape changes whole: part to its color,
-     and the rest to the same color, seen through
-     a tooltip names what each does, after a moment's pause
+  ▢    the figures    a line near its bottom edge, on when all are folded
+  ◁▷   the arrows     never filled, since navigation has no on state
+  ◁    Reset          against a line, with three fill states
+     when on, the whole shape changes color: one part to its
+     color, and the rest to the same color, partly transparent
+     a tooltip names the action of each, after a short delay
 
 [ Interactives ]
   ┌──────────────┐
-  │ Interactives │  a writing's list of Interactives
+  │ Interactives │  the list of Interactives of a Writing
   └──────┬───────┘
          △ is a
          ├── Paragraph Interactives     in the margin, at the paragraph's corner

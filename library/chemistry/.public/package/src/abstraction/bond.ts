@@ -7,7 +7,7 @@ import { $reinit$, $original$, $represented$ } from "../implementation/symbols";
 import { equivalent, snapshot } from '../implementation/reconcile';
 
 // ===========================================================================
-// $Reflection — property annotation system
+// $Reflection: property annotation system
 // ===========================================================================
 
 // Module-private decorator registries. Hidden from the public class surface
@@ -16,9 +16,9 @@ const inertDecorators = new Map<any, Set<string>>();
 const reactiveDecorators = new Map<any, Set<string>>();
 const lookDecorators = new Map<any, Map<string, string>>();
 
-// A DECORATION IS FILED BY PROTOTYPE AND READ BACK UP THE CHAIN, stopping at
-// the base — the one prototype that OWNS the marker, since every chemical
-// inherits it.
+// A decoration is registered by prototype and looked up along the prototype
+// chain. The lookup stops at the base, which is the only prototype that has the
+// marker as an own property, because every chemical inherits the marker.
 function decorated(registry: Map<any, Set<string>>, chemical: any, property: string): boolean {
     for (let proto = chemical; proto && !Object.hasOwn(proto, $isChemicalBase$); proto = Object.getPrototypeOf(proto))
         if (registry.get(proto)?.has(property)) return true;
@@ -44,9 +44,9 @@ export class $Reflection {
         return this.isSpecial(property);
     }
     static isSpecial(property: string): boolean {
-        // Minimum is two chars: `$` plus one identifier char. `>= 2` lets
-        // single-letter user props like `$v`, `$x` be reactive — `> 2`
-        // silently demoted them to inert.
+        // The minimum is two characters: `$` and one identifier character. `>= 2`
+        // makes single-letter user props such as `$v` and `$x` reactive. `> 2`
+        // made them inert without an error.
         return property.length >= 2 &&
             property[0] === '$' &&
             property[1] !== "$" &&
@@ -71,18 +71,19 @@ export function reactive() {
     };
 }
 
-// @represented() — a class with VALUE SEMANTICS, expressed by its toString.
-// Snapshotted and compared by that expression rather than held by reference,
-// so a scope that reads one and changes what it says redraws.
+// @represented() marks a class with value semantics, which its toString expresses.
+// An instance is snapshotted and compared by that string and not by reference,
+// so a scope that reads an instance and changes its string renders again.
 export function represented() {
     return function (constructor: Function) {
         (constructor.prototype as any)[$represented$] = true;
     };
 }
 
-// @look('github') — names a look, so `look="github"` reaches the same drawing
-// `look={1}` does. Registered by prototype and read back up the chain, which
-// is how a subclass names the look it adds without disturbing the base's.
+// @look('github') gives a name to a look, so `look="github"` selects the same
+// view as `look={1}`. The name is registered by prototype and looked up along the
+// chain, so a subclass can name the look that it adds without changing the names
+// of the base class.
 export function look(name: string) {
     return function (prototype: any, member: string) {
         if (!looks.test(member))
@@ -99,8 +100,8 @@ export function look(name: string) {
     };
 }
 
-// The name @look gave a member, found from an instance by walking what it
-// inherits from — the same walk a decoration is read back by.
+// Returns the name that @look gave a member. The lookup starts from an instance
+// and follows its prototype chain, as the lookup of a decoration does.
 export function lookName(chemical: any, member: string): string | undefined {
     let held = chemical;
 
@@ -114,7 +115,7 @@ export function lookName(chemical: any, member: string): string | undefined {
 }
 
 // ===========================================================================
-// $Bond — structural metadata for a property
+// $Bond: structural metadata for a property
 // ===========================================================================
 
 export class $Bond<T = any, P = any> {
@@ -162,9 +163,9 @@ export class $Bond<T = any, P = any> {
             activate(this._chemical, this._property, this._descriptor.value);
     }
 
-    // An instance that is not the template takes the template's bonds by
-    // doubling; a field is its own property already, an accessor's wrapper is
-    // installed here so it reaches the instance as a field's does.
+    // An instance that is not the template gets the bonds of the template through
+    // double(). A field is already an own property of the instance. The wrapper of an
+    // accessor is installed here, so that the instance has it as it has a field.
     double(chemical: any): $Bond {
         const bond = Object.create(this) as $Bond;
         bond._chemical = chemical;
@@ -173,14 +174,14 @@ export class $Bond<T = any, P = any> {
         return bond;
     }
 
-    // A CHEMICAL COMPONENT HELD IN A MEMBER IS A VALUE, NOT A METHOD. Binding it
-    // as a reagent would hand back a callable wrapper in place of the component,
-    // which is meaningless — nobody calls a component like a method.
+    // A chemical component stored in a member is a value, not a method. If it were
+    // bound as a reagent, a read would return a callable wrapper and not the
+    // component, which has no use: no code calls a component as a method.
     static isMethod(descriptor: PropertyDescriptor) {
         return typeof descriptor.value === 'function' && !(descriptor.value as any).$chemical;
     }
 
-    // A FIELD IS NEVER A REAGENT: a function it holds is its value, settable and reactive.
+    // A field is never a reagent: a function stored in a field is its value, which can be set and is reactive.
     static create(chemical: any, property: string, descriptor: PropertyDescriptor, field = false): $Bond {
         return !field && $Bond.isMethod(descriptor) ?
             new $Reagent(chemical, property, descriptor) :
@@ -201,15 +202,16 @@ function backing(chemical: any): any {
     return chemical[$backing$];
 }
 
-// A DERIVATIVE IS ASSIGNED ITS TEMPLATE'S FIELDS. Its store is its own from the
-// start, holding what the template held at derive — a value type copied, a
-// reference shared — so no read ever answers from the template, and a template
-// written afterwards is never consulted. A field initializer is the class
-// constructor, run once on the template; a value type belongs there, and a
-// reference an instance must own is assigned in the bond constructor. The
-// mistake of a reference in an initializer is then one instance every mount
-// holds, reactive, never a property gone quiet. (`assign` is a proxy name,
-// flagged for Doug.)
+// A derivative gets a copy of the fields of its template. The derivative has its
+// own store from the start, with the values that the template had at derive: a
+// value type is copied and a reference is shared. No read therefore returns a
+// value from the template, and a later write to the template does not affect the
+// derivative. A field initializer is part of the class constructor and runs once,
+// on the template. A value type belongs in an initializer, and a reference that
+// each instance must own is assigned in the bond constructor. A reference in an
+// initializer is a mistake with a visible result: every mount shares one instance,
+// and the property remains reactive. (`assign` is a proxy name. Doug has not
+// approved it.)
 export function assign(derived: any): void {
     if (Object.prototype.hasOwnProperty.call(derived, $backing$)) return;
     const from = Object.getPrototypeOf(derived)?.[$backing$];
@@ -231,8 +233,8 @@ function activate(chemical: any, property: string, initial: any) {
             if ((this as any)._persist && (this as any)[$reinit$]) (this as any)[$reinit$] = false;
             const value = this[$backing$]?.[property];
             const scope = currentScope();
-            // A CHEMICAL IS NOT DIRTY WHILE IT DRAWS: its dirtiness starts after
-            // render, so another chemical's scope does not record a read of it.
+            // A chemical is not dirty while it renders: it can become dirty only after
+            // the render, so the scope of another chemical does not record a read of it.
             if (scope && !this[$rendering$]) scope.recordRead(this, property, value);
             noteRead(this);
             return value;
@@ -240,13 +242,13 @@ function activate(chemical: any, property: string, initial: any) {
         set(value) {
             if ((this as any)._persist && (this as any)[$reinit$]) return;
             const store = backing(this);
-            // BY VALUE, NOT BY REFERENCE. equivalent() opens with ===, so a
-            // scalar costs what it always did; a fresh array or plain object
-            // holding what the old one held is not news.
+            // The comparison is by value, not by reference. equivalent() starts with
+            // ===, so a scalar has the same cost as before. A new array or plain object
+            // with the same content as the old one is not a change.
             if (equivalent(store[property], value)) return;
             store[property] = value;
-            // A WRITE DURING THE CHEMICAL'S OWN DRAW IS CONSTRUCTION, and still news
-            // to whoever read it: a facade follows what it dresses.
+            // A write during the render of the chemical itself is construction, and it is still a
+            // change for the chemicals that read it: a facade follows the chemical that it represents.
             if (this[$rendering$]) { wakeReaders(this); return; }
             if ((this as any)._persist) hydration.changed(this);
             const scope = currentScope();
@@ -262,12 +264,13 @@ function activate(chemical: any, property: string, initial: any) {
     });
 }
 
-// A DECLARED ACCESSOR IS WRAPPED AS A FIELD IS ACTIVATED: a read records the
-// getter's answer in the scope, a set is news unless the answer is unchanged,
-// and neither is news while the chemical draws. What the accessor
-// proxies to is its own business. (`wrap` is a proxy name, flagged for Doug.)
+// A declared accessor is wrapped in the same way as a field is activated: a read
+// records the value of the getter in the scope, a set is a change unless the
+// value of the getter is unchanged, and neither is recorded as a change while the
+// chemical renders. The wrapper does not depend on the object that the accessor
+// reads or writes. (`wrap` is a proxy name. Doug has not approved it.)
 function wrap(chemical: any, property: string, getter?: () => any, setter?: (value: any) => void) {
-    // Non-enumerable, as a class accessor is: an own-key walk must not meet it as a field.
+    // The property is non-enumerable, as a class accessor is, so that a loop over own keys does not treat it as a field.
     const get = function (this: any) {
         const value = getter?.call(this);
         const scope = currentScope();
@@ -275,8 +278,8 @@ function wrap(chemical: any, property: string, getter?: () => any, setter?: (val
         noteRead(this);
         return value;
     };
-    // The wrapper carries the declared accessor, as an augmented handler carries
-    // its own function, so a scan of own names can tell it from a field.
+    // The wrapper stores the declared accessor under $original$, as an augmented handler
+    // stores its function, so a scan of own names can distinguish it from a field.
     (get as any)[$original$] = getter ?? setter;
     Object.defineProperty(chemical, property, {
         get,
@@ -298,9 +301,9 @@ function wrap(chemical: any, property: string, getter?: () => any, setter?: (val
     });
 }
 
-// $Reagent — a reactive method. A reagent participates in / drives a reaction;
-// calling it runs user code in a scope, and any state changes it makes cause
-// bonds to be reformed (which is what a reaction does to a chemical).
+// $Reagent is a reactive method. A reagent takes part in a reaction or starts one:
+// a call runs user code in a scope, and any state change that the code makes
+// causes bonds to be formed again, which is the effect of a reaction on a chemical.
 export class $Reagent extends $Bond {
     get action() { return this._action; }
     protected _action?: Function;
@@ -348,9 +351,9 @@ export class $Reagent extends $Bond {
                         return result;
                     }
                     let result: any;
-                    // A method resolves as the chemical it belongs to, so a
-                    // reading answers the same whether or not a paint is in
-                    // flight. Not DRAWING — a method may still configure.
+                    // A method resolves as the chemical that it belongs to, so a
+                    // lookup returns the same result during a paint and outside one.
+                    // The method does not run as a render, so it can still configure.
                     withScope(() => { result = withAsker(self, () => action.apply(self, args)); });
                     if (isPure) {
                         hasRun = true;

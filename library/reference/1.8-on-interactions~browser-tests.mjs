@@ -75,9 +75,12 @@ const reading = async () => {
             return { x: left + 2, y: top + height / 2 };
         }, ids.sentences);
         await page.mouse.move(spot.x, spot.y, { steps: 4 });
-        await settle(400);
+        await settle(40);
+        const early = await page.evaluate(() => CSS.highlights.get('pa-unfocused')?.size ?? 0);
+        await settle(360);
         const dimmed = await page.evaluate(() => CSS.highlights.get('pa-unfocused')?.size ?? 0);
         check('pointing at a sentence dims the paragraph\'s other sentences, with nothing pressed first', dimmed > 0, { dimmed });
+        check('the dimming waits until the pointer has rested on the sentence, so a pointer passing over it changes nothing', early === 0, { early });
         await page.mouse.move(4, spot.y, { steps: 4 });
         await settle(300);
         check('and pointing away from the paragraph takes the dimming away', !(await page.evaluate(() => CSS.highlights.has('pa-unfocused'))), {});
@@ -247,6 +250,7 @@ const highlighting = async scale => {
         await page.mouse.move(...spot.from);
         await page.mouse.down();
         await page.mouse.move(...spot.to, { steps: 8 });
+        await settle(300);
         const selecting = await page.screenshot({ clip: spot.clip, captureBeyondViewport: false, encoding: 'base64' });
         await page.mouse.up();
         await settle(600);

@@ -2,9 +2,9 @@
   ┌───────────┐  ┌──────────────────────┐  ┌─────────────────┐
   │ Navigator │  │ Page                 │  │ Illustrator     │
   │           │  │                      │  │  ┌───────────┐  │
-  │ contents  │  │ the chapter, read    │  │  │ a listing │  │
-  │ and where │  │ as a document        │  │  └───────────┘  │
-  │ you are   │  │                      │  │  ┌───────────┐  │
+  │ contents  │  │ the open chapter     │  │  │ a listing │  │
+  │ of the    │  │                      │  │  └───────────┘  │
+  │ book      │  │                      │  │  ┌───────────┐  │
   │           │  │                      │  │  │ a listing │  │
   └───────────┘  └──────────────────────┘  │  └───────────┘  │
                                            └─────────────────┘

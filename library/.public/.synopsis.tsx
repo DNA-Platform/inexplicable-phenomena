@@ -11,7 +11,7 @@ export const chapter = () => (
             [[ Synopsis ]]
         </Title>
         <Paragraph>
-            .public is the framework the library is written in: a book is writing, made as one class and carrying any number of types. Its package is beside this book. The book is a reference manual of <Means>$[[ The Strategy ]]( ./The Strategy )</Means> it is designed by, <Means>$[[ The Conventions ]]( ./The Conventions )</Means> it is used by and <Means>$[[ The Gaps ]]( ./The Gaps )</Means> where a type cannot yet do what a subclass would, each illustrated in characters and each linked to the place in the <Means>$[[ manual ]]( Public Reference Manual )</Means> whose code shows it.
+            .public is the framework that the library is written in. In .public, a Book is an instance of one class and can have any number of types. The package is beside this book. The book has three parts: <Means>$[[ The Strategy ]]( ./The Strategy )</Means> behind the design of .public, <Means>$[[ The Conventions ]]( ./The Conventions )</Means> for using it, and <Means>$[[ The Gaps ]]( ./The Gaps )</Means> where a type cannot yet do what a subclass does. Each chapter has a text diagram and a link to the place in the <Means>$[[ manual ]]( Public Reference Manual )</Means> whose code is an example.
         </Paragraph>
     </Chapter>
 );

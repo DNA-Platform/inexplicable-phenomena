@@ -2,11 +2,11 @@ export type Resolution = {
     base: string;
 };
 
-// WHERE THIS LIBRARY LIVES, WRITTEN FROM THE DOMAIN FORWARD. Doug, 2026-09-18: "can you express
-// urls from domain forward". So `/` is the whole of a library published at the top of its domain,
-// and `/inexplicable-phenomena/` is one published beneath a path.
+// The base address of this library, written from the domain. Doug, 2026-09-18: "can you express
+// urls from domain forward". `/` is the base of a library published at the top of its domain, and
+// `/inexplicable-phenomena/` is the base of a library published under a path.
 //
-// It ends with a slash because a book stands beneath it.
+// The base ends with a slash because the address of a book follows it.
 export const resolution = {
     fields: ['base'] as (keyof Resolution & string)[],
     defaults: { base: '/' } as Resolution,

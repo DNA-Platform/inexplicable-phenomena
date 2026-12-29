@@ -22,27 +22,28 @@ export const $$isSymbol$$ = Symbol("$Particle.static.isSymbol");
 export const $$parseCid$$ = Symbol("$Particle.static.parseCid");
 
 // $Chemical
-// Members a USER writes, carried as symbols so they cost no name in the user's
-// own vocabulary. A plain name is spent only on what every chemical has.
+// Members that a user writes. Their keys are symbols, so they use no member name
+// of the user's classes. Only a member that every chemical has gets a plain name.
 export const cache = Symbol("$Chemical.cache");
 
-// The component a styled particle renders through, compiled once per class from
-// the CSS fields it declares. Read it to reach the compiled component; declare
-// [selector] to say what it is built from.
+// The component that a styled particle renders through, compiled once for each
+// class from the CSS fields that the class declares. Read it to get the compiled
+// component, and declare [selector] to set the element that it is built from.
 export const style = Symbol("$Particle.style");
 
-// The children a chemical was given. A SYMBOL rather than a property, so that a view
-// reaches for its BLOCK and never for the raw children it happens to have been handed.
+// The children that a chemical received. The key is a symbol and not a plain name, so that
+// a view uses its block and does not use the raw children by accident.
 export const children = $children$;
 
-// Whether a formula stood for something else. Set on what the walk substituted
-// IN, so anything asking a written tag learns what happened rather than
-// inferring it from `resolve`, which says what to do and not what was done.
+// Whether a formula was replaced by another component. The walk sets it on the
+// component that it substituted, so code that inspects a written tag can read the
+// result directly. `resolve` cannot show the result, because it states the
+// intended behavior and not the outcome.
 export const resolved = Symbol("$Formula.resolved");
 
-// THE BASIC WORDS A CHEMICAL ANSWERS TO, carried as symbols so they cost no word in
-// the vocabulary of whatever is built on it: `this[next]('mount')`, `[selector] =
-// selection.main`. `view`, `frame` and `parent` stay public.
+// The basic members of every chemical. Their keys are symbols, so they use no member
+// name of a class built on $Chemistry: `this[next]('mount')`, `[selector] =
+// selection.main`. `view`, `frame` and `parent` remain plain names.
 export const formula = Symbol("$Chemical.formula");
 export const resolve = Symbol("$Chemical.resolve");
 export const persist = Symbol("$Chemical.persist");
@@ -50,10 +51,10 @@ export const inline = Symbol("$Particle.inline");
 export const selector = Symbol("$Particle.selector");
 export const styled = Symbol("$Particle.styled");
 export const next = Symbol("$Particle.next");
-// THE OFF-SWITCH FOR THE MEMO: `[memoize] = false` and the chemical draws whenever
-// its parent does, so a plain component beneath it reading by closure is fresh;
-// its chemical children still memoize. Read off the template, so a base class
-// switches every subclass of an app off.
+// The switch that turns the memo off. With `[memoize] = false` the chemical renders
+// whenever its parent renders, so a plain component below it that reads through a
+// closure gets current values. Its chemical children still memoize. The value is read
+// from the template, so a base class can turn the memo off for every subclass of an application.
 export const memoize = Symbol("$Particle.memoize");
 
 export const $remove$ = Symbol("$Chemical.remove");
@@ -72,27 +73,27 @@ export const $destroyed$ = Symbol("$Chemical.destroyed");
 export const $backing$ = Symbol("$Chemical.backing");
 export const $watched$ = Symbol("$Chemical.watched");
 
-// THE FACADE A CHEMICAL IS WEARING, held on the instance rather than remade per
-// render — because a facade that exists only inside an element cannot be handed
-// to anybody, and the whole point of one is that callers hold IT rather than
-// what it stands for.
+// The facade of a chemical. It is stored on the instance and not created again at
+// each render, because a facade that exists only inside an element cannot be passed
+// to other code, and a facade exists so that callers refer to the facade and not to
+// the chemical that it represents.
 export const $facade$ = Symbol("$Chemical.facade");
 
-// WHAT A CLASS DECLARES, asked of the class rather than imported — so the render
-// walk can read a chemical's facades without naming the abstraction layer.
+// The facades that a class declares. The walk reads them through this member and not
+// through an import, so the render walk does not depend on the abstraction layer.
 export const $facades$ = Symbol("$Chemical.facades");
 
 export const $catalyst$ = Symbol("$Chemical.catalyst");
 export const $isCatalyst$ = Symbol("$Chemical.isCatalyst");
 export const $isChemicalBase$ = Symbol("$Chemical.isChemicalBase");
 
-// $renderView$ — internal render entry: $lift calls this instead of view(),
-// so the drawing goes through frame() without disturbing user view() overrides.
+// $renderView$ is the internal render entry. $lift calls it and not view(), so the
+// output goes through frame() and user overrides of view() are unaffected.
 export const $renderView$ = Symbol("$Particle.renderView");
 
-// THE LAST DRAW, AND WHETHER IT STILL STANDS. A chemical draws when its own state,
-// its props, its theme, or a chemical it read while drawing changed; otherwise its
-// component answers what it drew last and React bails out of the subtree.
+// The last render, and whether its output is still valid. A chemical renders when its own
+// state, its props, its theme, or a chemical that it read during its last render changed.
+// Otherwise its component returns its last output and React bails out of the subtree.
 export const $dirty$ = Symbol("$Particle.dirty");
 export const $drawn$ = Symbol("$Particle.drawn");
 export const $skipped$ = Symbol("$Particle.skipped");
@@ -100,39 +101,40 @@ export const $settled$ = Symbol("$Particle.settled");
 export const $readers$ = Symbol("$Particle.readers");
 export const $reads$ = Symbol("$Particle.reads");
 
-// A TEMPLATE LIFTED DIRECTLY: an atom mounts itself, the singleton and never a
-// derivative of it.
+// A template that is lifted directly: an atom mounts itself, which is the singleton,
+// and never a derivative of itself.
 export const $direct$ = Symbol("$Particle.direct");
 
-// A VIEW THAT RUNS REACT HOOKS draws only in a render: the settle pass, an
-// effect, leaves it to React alone. A plain function lifted with $ is one.
-// (`$hooks$` is a proxy name, flagged for Doug.)
+// A view that calls React hooks runs only in a render: the settle pass, which is an
+// effect, skips it. A plain function lifted with $ is such a view.
+// (`$hooks$` is a proxy name. Doug has not approved it.)
 export const $hooks$ = Symbol("$Particle.hooks");
 export const $draw$ = Symbol("$Particle.draw");
 
-// $views$ — the instance's view dictionary, keyed by position AND by name.
+// $views$ is the view dictionary of an instance, keyed by position and by name.
 export const $views$ = Symbol("$Particle.views");
 
-// A look is `view` with a run of `$` in front of it: `view` is 0, `$view` is 1,
-// `$$view` is 2. The molecule reads this too, so no member of the series is
-// ever bonded over.
+// A look is `view` with zero or more `$` before it: `view` is 0, `$view` is 1 and
+// `$$view` is 2. The molecule also uses this pattern, so it never bonds a member
+// of the series.
 export const looks = /^\$*view$/;
 
-// The framework's own $-props. They configure a particle and are never the
-// author's, so no seat that strips a $ into a prop may hand one on. Stated once
-// here because two seats strip — the styled component's, and the chemical's own
-// props — and a closed set stated twice is a set checkable in neither.
+// The $ props of the framework. They configure a particle and never belong to the
+// author, so code that converts a $ member into a prop must not forward one. The
+// set is declared once here because two places do that conversion (the props of a
+// styled component and the props of a chemical), and a closed set declared in two
+// places cannot be checked in either.
 export const framework = new Set(['$look', '$show', '$hide', '$on', '$pid', '$facade']);
 
-// $Formula — a formula stands for something else, and the framework replaces it
-// with what it symbolizes.
-// $cache$   — the catalogue of specimens a formula branch stands for. Held per
-//             class, reached from any instance, so nothing is allocated per
-//             instance and every instance of a class consults the same cache.
-// $formula$ — the marker AND the resolver in one member. The render walk reads
-//             it off a component's chemical: a property lookup for anything that
-//             is not a formula, and the substitution itself for anything that is.
-//             It is a member rather than an import so the walk needs no module.
+// $Formula: a formula represents another component, and the framework replaces it
+// with that component.
+// $cache$   is the catalogue of the chemicals that a formula branch represents. It
+//             is stored for each class and read from any instance, so no instance
+//             allocates one and every instance of a class uses the same cache.
+// $formula$ is both the marker and the resolver. The render walk reads it from the
+//             chemical of a component: for a chemical that is not a formula the read
+//             is one property lookup, and for a formula it is the substitution.
+//             It is a member and not an import, so the walk imports no module for it.
 export const $cache$ = Symbol("$Formula.cache");
 export const $formula$ = Symbol("$Formula.formula");
 export const $keyOf$ = Symbol("$Formula.keyOf");
@@ -147,10 +149,10 @@ export const $particleMarker$ = Symbol("$Particle.marker");
 export const $devError$ = Symbol("$Particle.devError");
 export const $devException$ = Symbol("$Particle.devException");
 
-// The representative — `$` as an argument, and the scoping it selects.
-// $registry$  — the catalogue a chemical holds as a scope. Read through the
-//               prototype chain, so a per-mount derivative sees its template's.
-// $reference$ — a component's own key, unique per component, so two components
+// The representative: `$` as an argument, and the scoping that it selects.
+// $registry$  is the catalogue that a chemical has as a scope. It is read through the
+//               prototype chain, so the derivative of one mount reads the catalogue of its template.
+// $reference$ is the key of a component, unique for each component, so two components
 //               of one class are distinct entries in a catalogue.
 export const $registry$ = Symbol("$Chemical.registry");
 export const $reference$ = Symbol("$Component.reference");
@@ -164,20 +166,20 @@ export const $reinit$ = Symbol("$Atom.reinit");
 // $promise symbols
 export const $cancelled$ = Symbol("$promise.cancelled");
 
-// The user's own function behind a wrapper augment.ts installed — an event
-// handler, or an assignment. reconcile.ts reads it so two wrappers standing for
-// one original compare equal across renders, which they never would by identity
-// because a view builds its closures fresh every time.
+// The function of the user behind a wrapper that augment.ts installed: an event
+// handler or an assignment. reconcile.ts reads it, so that two wrappers of one
+// original function compare equal across renders. They would never compare equal
+// by identity, because a view creates new closures at every render.
 export const $original$ = Symbol("$augment.original");
 
-// A class that declares @represented() carries this on its prototype: it has
-// value semantics, and its toString is its expression. A snapshot of one
-// carries the expression under the same key.
+// A class that declares @represented() has this key on its prototype: the class has
+// value semantics, and its toString is its expression. A snapshot of an instance
+// stores the expression under the same key.
 export const $represented$ = Symbol("$Bond.represented");
 
-// What an assignment was resolved against: the chemical whose view wrote it, and
-// the member path read out of the arrow's own source. Carried on the wrapper so
-// the child can tell a resolved assignment from an arrow nobody rewrote.
+// The resolution of an assignment: the chemical whose view wrote it, and the member
+// path read from the source of the arrow function. It is stored on the wrapper, so the
+// child can distinguish a resolved assignment from an arrow function that was not resolved.
 export const $assigned$ = Symbol("$augment.assigned");
 
 // $Reference
@@ -207,12 +209,12 @@ export const $literal$ = Symbol("$ObjectiveRep.literal")
 export const $typeof$ = Symbol("$ObjectiveRep.typeof");
 export const $functionInfo$ = Symbol("$ObjectiveRep.functionInfo");
 
-// The theme a render was handed, what a provider last handed on, and the member.
+// The theme that a render received, the value that a provider last provided, and the key of the theme member.
 export const $handed$ = Symbol("$Particle.handed");
 export const $provided$ = Symbol("$Particle.provided");
 export const theme = Symbol("$Particle.theme");
 
-// A persistent chemical hydrating a prerendered page: recall waits for mount, and the
-// defaults it drew before its first recall are what the server drew.
+// For a persistent chemical that hydrates a prerendered page: the recall waits for the mount, and
+// the defaults that it rendered before its first recall are the values that the server rendered.
 export const $recall$ = Symbol("$Particle.recall");
 export const $defaults$ = Symbol("$Particle.defaults");

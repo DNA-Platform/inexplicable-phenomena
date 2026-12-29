@@ -7,17 +7,17 @@ export const chapter = () => (
         <Part>On Libraries</Part>
         <Title>
             [[ On Journeys ]]
-            <Subtitle>Which Remember the Way Back</Subtitle>
+            <Subtitle>Navigation History</Subtitle>
         </Title>
         <Code
             identifier="walk"
             type=".tsx"
         />
         <Paragraph>
-            A Journey is the path a reader takes through the <Means>$[[ Library ]]( ./On Libraries )</Means> in a day. It is <Mention>[[[ kept in the browser ]]]</Mention>, so it survives a refresh, and it starts again each morning.
+            A Journey is the sequence of places that a person visits in the <Means>$[[ Library ]]( ./On Libraries )</Means> in one day. It is <Mention>[[[ kept in the browser ]]]</Mention>, so it survives a refresh, and a new Journey starts each day.
         </Paragraph>
         <Paragraph>
-            The left and right arrow keys walk it back and forward wherever no Illustrator is open, and a press anywhere outside the words always does, to the left of the middle to go back and to the right to go forward. At either end it comes around again.
+            When no Illustrator is open, the left and right arrow keys step backward and forward through the Journey. Clicking outside the text always does the same: a click to the left of the middle steps backward, and a click to the right steps forward. Stepping past either end wraps around to the other end.
         </Paragraph>
         <Listing identifier="code" />
         <Append

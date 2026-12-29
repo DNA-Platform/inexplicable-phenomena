@@ -1,7 +1,8 @@
-// WHAT THE BINDER DOES NOT BIND. One word, because it is one idea: a NAME is a folder the walk never
-// enters, wherever it stands, and a PATH — anything carrying a slash — is one file the accounting
-// passes over. Two lists were written here first, `excludes` and `outside`, and Doug named the fault:
-// "Can you please make a tiny config have the most basic concepts have the most basic names."
+// The files that the binder does not bind. There is one field, because it is one idea: a NAME is a
+// folder that the walk never enters, at any depth, and a PATH, which is any entry with a slash, is one
+// file that the accounting skips. This file first had two lists, `excludes` and `outside`, and Doug
+// named the fault: "Can you please make a tiny config have the most basic concepts have the most
+// basic names."
 export type Inventory = {
     exclude: string[];
     root?: string;

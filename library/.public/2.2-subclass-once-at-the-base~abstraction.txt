@@ -4,4 +4,4 @@
   ┌─────────────┐  is a △   ┌─────────────┐
   │ Chapter     │ ────────▶ │ Chapter     │  the package's
   └─────────────┘           └─────────────┘
-     ‹Cover›¹  ‹Synopsis›¹  ‹Contents›¹  follow it
+     ‹Cover›¹  ‹Synopsis›¹  ‹Contents›¹  still apply

@@ -98,10 +98,19 @@ export class $Editor extends $Format {
             & > .pd-book.pa-editing .pd-drawing { container-type: inline-size; }
             & > .pd-book.pa-editing .pd-drawing :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); }
             & > .pd-book.pa-editing > .pd-running-head { min-block-size: calc(${({ theme }) => theme.space} + ${({ theme }) => theme.band}); padding-block-start: ${({ theme }) => theme.space}; }
+            & .pd-running-head .pd-book-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            & .pd-running-head .pd-turns { flex: none; padding-inline-start: 1em; white-space: nowrap; }
             & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { display: none; }
             & > .pd-book.pa-editing.pa-words-away > :not(.pd-illustrator):not(.pd-container:has(.pa-table-of-contents)) { display: revert; }
             & > .pd-book.pa-editing > .pd-illustrator { position: static; height: auto; padding: 0 0 ${({ theme }) => theme.space}; }
             & > .pd-book.pa-editing > .pd-illustrator .pd-pane { max-height: 70vh; }
+            & > .pd-book.pa-editing > .pd-illustrator .pd-slide { display: none; }
+        }
+        @media (max-width: ${({ theme }) => theme.narrowWidth}) and (hover: none) {
+            & > .pd-book.pa-editing > * { padding-inline: 20px; }
+            & > .pd-book.pa-editing .pa-page .pd-interactives, & > .pd-book.pa-editing > .pd-illustrator .pd-illustrator-interactives { display: none; }
+            & > .pd-book.pa-editing .pa-page .pa-margin::before, & > .pd-book.pa-editing .pa-page .pa-margin::after { content: none; }
+            & > .pd-book.pa-editing .pd-drawing { margin-inline: 0; }
         }
     `;
     get editing(): boolean {

@@ -1,22 +1,24 @@
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 
-// WHERE EVERYTHING STANDS, HANDED TO EVERY CHILD — Sprint 112, D1. The parent writes the catalogue's
-// places to this file in its catalogue phase, and every child it opens is told the file in its
-// environment, so the configuration knows the server is a child of a bind: no watcher, no catalogue
-// built, no library held again. The workbench and the bundle are opened by nobody's parent and are
-// never told. `.places.json` and `BINDING_PLACES` are PROXY names.
+// The places of the catalogue, passed to every child. Sprint 112, D1. The parent writes the places of
+// the catalogue to this file in its catalogue phase, and every child that it starts receives the path
+// of the file in its environment. The configuration therefore detects that the server is a child of a
+// bind: it starts no watcher, builds no catalogue, and does not load the library again. The workbench
+// and the bundle are not started by a bind and do not receive the path. `.places.json` and
+// `BINDING_PLACES` are proxy names.
 export const placesOf = (binding: string): string => join(binding, '.places.json');
 export const handedPlaces = 'BINDING_PLACES';
 
-// THE BINDER'S CHILDREN, and how many run at once. Two stages open a process per batch — the
-// specification reads a batch of books in one, the render draws a batch of pages in one — and each ran
-// its children one after another until 2026-10-16, on a machine with fourteen cores. Each stage now
-// says in its own configuration how many run at once, one unless a library says more, and this is the
-// one loop that honours it: the next child opens when one closes, every answer lands at its order's
-// index so a list that came back in another order is no diff on the next bind, and after a child fails
-// no further order is started and the failure is raised once the children still open have closed, so
-// nothing is left running behind a thrown error.
+// The child processes of the binder, and the number that run at the same time. Two stages start one
+// process for each batch: the specification reads a batch of books in one process, and the render
+// renders a batch of pages in one process. Each stage ran its children one after another until
+// 2026-10-16, on a machine with fourteen cores. The configuration of each stage now has the number
+// that run at the same time, which is one unless a library sets more, and this loop is the only
+// code that applies it. The next child starts when one exits. Every result is stored at the index of
+// its order, so that results that arrive in another order produce no diff in the next bind. After a
+// child fails, no further order is started, and the failure is thrown after the running children
+// exit, so that no process is still running after the error.
 export const atOnce = async <Order, Answer>(orders: Order[], parallel: number, run: (order: Order) => Promise<Answer>): Promise<Answer[]> => {
     const answers = new Array<Answer>(orders.length);
     const failures: unknown[] = [];
@@ -38,11 +40,12 @@ export const atOnce = async <Order, Answer>(orders: Order[], parallel: number, r
     return answers;
 };
 
-// ONE CHILD, OPENED AND HEARD OUT: Node run on an entry with its arguments, in the binding, its stdout
-// collected and its stderr passed through, and what it exited with handed back with everything it
-// printed. The caller reads the last line, which is the child's answer as JSON, and a child says its
-// peak resident set there, so a stage's report says what a child of its batch or budget holds and a
-// library sets `batch`, `budget` and `parallel` on a number rather than a guess.
+// Runs one child to its exit: Node on an entry with its arguments, in the binding, with its stdout
+// collected and its stderr passed through. It returns the exit status with everything that the child
+// printed. The caller reads the last line, which is the result of the child as JSON. The result
+// includes the peak resident set of the child, so the report of a stage has the memory that a child
+// of its batch or budget uses, and a library sets `batch`, `budget` and `parallel` from a measured
+// number and not from a guess.
 export type Closed = { status: number | null; out: string };
 
 export const opened = (binding: string, args: string[], env: NodeJS.ProcessEnv): Promise<Closed> =>

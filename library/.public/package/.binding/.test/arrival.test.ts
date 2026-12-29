@@ -8,18 +8,19 @@ import type { Configuration } from '../configuration/configuration';
 import { arrivalOf } from '../rendering/arrival';
 import { rendering } from '../rendering/configuration';
 
-// A LIBRARY'S ARRIVAL IS A FILE OF THE LIBRARY, named in its configuration: `arrival.js` beside this suite
-// is one, written in the classes of the library it was written for, and the binder only calls it.
+// The arrival of a library is a file of the library, named in its configuration. `arrival.js` beside this suite
+// is one: it uses the classes of the library for which it was written, and the binder only calls it.
 const binding = dirname(dirname(fileURLToPath(import.meta.url)));
 const named = '.test/arrival.js';
 const arrive = new Function(`return (${readFileSync(join(binding, named), 'utf8')})`)() as (document: Document, hash: string) => string | undefined;
 const chosen = (arrival?: string): Configuration => ({ rendering: { ...rendering.defaults, arrival } }) as Configuration;
 
-// THE RIGHT CHAPTER AT FIRST PAINT — Doug, 2026-10-11: "when you go to a # chapter you see the latitude
-// first. It is a bit jarring. Hard to feel like the links work." A page as printed, in the form the binder
-// writes: the contents' rows in the holds, each an entry paragraph inside the anchor its reference draws
-// around it, and the pages, the first open as the print left it, the second inside a layer drawn around it
-// with a column between the two, as a spread puts its words.
+// The correct chapter at the first paint. Doug, 2026-10-11: "when you go to a # chapter you see the latitude
+// first. It is a bit jarring. Hard to feel like the links work." The fixture is a page as printed, in the form
+// that the binder writes: the rows of the contents in `pd-holds`, each an entry paragraph inside the anchor
+// that its reference renders around it, and the pages. The first page is open, as in the print. The second
+// page is inside a layer (`pd-room`), with a column (`pd-words`) between the layer and the page, as a
+// spread arranges its words.
 const printed = `
 <div class="pd-book">
   <div class="pd-holds">
@@ -44,8 +45,8 @@ const printed = `
 const open = (): string[] => Array.from(document.querySelectorAll('.pa-open')).map(one => `${one.tagName.toLowerCase()}.${Array.from(one.classList).filter(c => c !== 'pa-open' && c !== 'pa-reference').join('.')}`);
 const openRow = (): string | null | undefined => document.querySelector('.pa-entry.pa-open')?.closest('a')?.getAttribute('href');
 
-// A FRAGMENT IN CYRILLIC REACHES THE PAGE PERCENT-ENCODED, since that is how a browser hands `location.hash`
-// over, and the id the page wears is the slug's own letters — Sprint 109, U13.
+// A Cyrillic fragment arrives at the page percent-encoded, because a browser returns `location.hash` in that
+// form, and the id on the page has the letters of the slug. Sprint 109, U13.
 const printedInCyrillic = `
 <div class="pd-book">
   <div class="pd-holds">

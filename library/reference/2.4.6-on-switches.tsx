@@ -7,17 +7,17 @@ export const chapter = () => (
         <Part>On Manuals</Part>
         <Title>
             [[ On Switches ]]
-            <Subtitle>Which a Reader Presses</Subtitle>
+            <Subtitle>Buttons That Set an Annotation on a Book</Subtitle>
         </Title>
         <Code
             identifier="switch"
             type=".tsx"
         />
         <Paragraph>
-            A Switch is <Mention>[[[ a word a reader presses ]]]</Mention>. It sets an <Means>$[[ Annotation ]]( ./On Public )</Means> on its Book, and a second press removes it. The one above, from the bar of a <Means>$[[ Listing ]]( ./On Listings )</Means>, wraps long lines of code.
+            A Switch is <Mention>[[[ a word shown as a button ]]]</Mention>. It is on while its <Means>$[[ Annotation ]]( ./On Public )</Means> is on its Book. Clicking a Switch sets the Annotation on the Book, and clicking it again removes the Annotation. The Switch shown above, from the bar of a <Means>$[[ Listing ]]( ./On Listings )</Means>, sets the Annotation that wraps long lines of code.
         </Paragraph>
         <Paragraph>
-            A Tab is <Mention>[[[ a Switch in a family ]]]</Mention>, so pressing one takes back the others.
+            A Tab is <Mention>[[[ a Switch in a family ]]]</Mention>: clicking it sets its own Annotation and removes the others of its family.
         </Paragraph>
         <Listing identifier="code" />
         <Append

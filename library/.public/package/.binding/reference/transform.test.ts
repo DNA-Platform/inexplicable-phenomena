@@ -5,15 +5,16 @@ import { fixture, read } from '../.test/galleys';
 import { catalogue } from '../catalogue/catalogue';
 import { missing, rawModule, references, transforming } from './transform';
 
-// WHAT THE TRANSFORM WRITES INTO A READER'S PROSE, which is the one thing in the compiler that edits
-// what a person sees. Every promise here is about the text that comes out: the address a reference
-// is given, the words it keeps, the url a mention is given for the place it makes, and what it raises
-// when a name is not the library's. And what never comes out: a component, since the compiler knows none — Doug,
-// 2026-09-24: "The compiler ALWAYS should give: `[text](identifier)`."
+// The text that the transform writes into the prose of a chapter. The transform is the only part of the
+// compiler that edits the text that a reader sees. Every promise here is about the output text: the address of
+// a reference, the words that it keeps, the URL of the place that a mention allocates, and the fault for a
+// name that is not in the library. The output never contains a component, because the compiler has no
+// knowledge of components. Doug, 2026-09-24: "The compiler ALWAYS should give: `[text](identifier)`."
 const { chosen, found, card } = read();
 
-// UNDER A BASE, A PICTURE'S ADDRESS IS WRITTEN FROM IT AS A PAGE'S IS. Sprint 119, B51: the public library bound
-// under /inexplicable-phenomena/ had every link under the base and every picture at the root, a 404 on each.
+// Under a base, the address of a picture starts with the base, as the address of a page does. Sprint 119, B51: the
+// public library bound under /inexplicable-phenomena/ had every link under the base and every picture at the root,
+// and every picture returned 404.
 describe('a library under a base', () => {
     const under = catalogue(found, { ...chosen, resolution: { ...chosen.resolution, base: '/under/' } });
     const manual = found.books.find(book => book.folder === 'manual')!;
@@ -29,8 +30,8 @@ describe('a library under a base', () => {
 const chapter = join(fixture, 'paper', '1-the-argument.tsx');
 const cover = join(fixture, 'library', '.cover.tsx');
 
-// A LITERAL INSERTS A FILE WHERE IT STANDS, as one string expression — the chapter's own source as
-// written, the text of a file beside it, or a picture's address. Sprint 92, on Doug's rulings.
+// A literal inserts a file at its position, as one string expression: the source of the chapter as written,
+// the text of a file beside the chapter, or the address of a picture. Sprint 92, on Doug's decisions.
 describe('a literal, inserted', () => {
     const manual = found.books.find(book => book.folder === 'manual')!;
     const at = (chapter: string) => join(fixture, 'manual', chapter);
@@ -79,7 +80,7 @@ describe('a literal, inserted', () => {
     });
 });
 
-// THE TRANSFORM READS WHAT THE PARSER LOCATED AND NOTHING ELSE, and a raw module is a literal. Sprint 90.
+// The transform reads only the runs that the parser located, and a raw module is a literal. Sprint 90.
 describe('what the transform never touches', () => {
     it('a form in a comment, which the compiler does not read', () => {
         const work = join(fixture, 'projects', '1-the-work.tsx');
@@ -124,8 +125,9 @@ describe('a reference in prose', () => {
         expect(made.text.match(/<\/?[A-Z]\w*/gu)).toEqual(written.match(/<\/?[A-Z]\w*/gu));
     });
 
-    // FOUND 2026-10-17 in eight conversation titles of his, "Claude > Miscellaneous": prose is read with its
-    // entities spelled, and words written back bare put a `>` where JSX refuses one. Sprint 111, U18.
+    // Found 2026-10-17 in eight of his conversation titles, "Claude > Miscellaneous": prose is read with each
+    // entity replaced by its character, and words written back without entities put a `>` in a position in
+    // which JSX refuses it. Sprint 111, U18.
     it('writes the words back into prose spelled as they were read, so a sign JSX refuses stays an entity', () => {
         const code = 'export default () => (<Paragraph><Means>$[[ Claude &gt; Notes &amp; &#123;more&#125; ]]( The Library )</Means></Paragraph>);';
         const spelled = transforming(code, chapter, card);
@@ -139,18 +141,18 @@ describe('a reference in prose', () => {
     });
 });
 
-// A TITLE FORM NAMES THE WRITING ITS FILE IS — Doug, 2026-09-25: "It uses the compiler syntax!!
+// A title form names the writing that its file defines. Doug, 2026-09-25: "It uses the compiler syntax!!
 // Please know this. All titles in chapters use it." In a chapter file it names that chapter of its
-// book, so the url it compiles to is that chapter's own page under its book's.
+// book, so it compiles to the URL of that chapter under the URL of its book.
 describe('a title form', () => {
     it('in a chapter names that chapter, and compiles to its own page under its book\'s', () => {
         const made = transforming(readFileSync(chapter, 'utf8'), chapter, card);
         expect(made.text).toContain('<Title>[The Argument](/a-paper/#the-argument)</Title>');
     });
 
-    // A SYNOPSIS'S TITLE GOES TO ITS BOOK — Doug, 2026-09-26: "we want the title of a synopsis chapter to
-    // go to the book it is a synopsis of! Most titles are self-links." A reference to the synopsis is
-    // given the chapter's own page, where the table of contents reaches it.
+    // The title of a synopsis links to its book. Doug, 2026-09-26: "we want the title of a synopsis chapter to
+    // go to the book it is a synopsis of! Most titles are self-links." A reference to the synopsis compiles to
+    // the URL of the chapter itself, which the table of contents uses.
     it('in the synopsis names that chapter, and compiles to its book\'s url, while a reference to it compiles to its page', () => {
         const synopsis = join(fixture, 'library', '.synopsis.tsx');
         const made = transforming(readFileSync(synopsis, 'utf8'), synopsis, card);
@@ -181,7 +183,7 @@ describe('the annotations of a cover', () => {
     });
 });
 
-// THE COMPILER KNOWS NO COMPONENT, so a table is read and written by its notation alone. Doug,
+// The compiler has no knowledge of components, so it reads and writes a table by its notation only. Doug,
 // 2026-09-24: "It doesn't know about specific components. To generate any is to break polymorphism."
 describe('a table of contents', () => {
     const table = join(fixture, 'libby', '.table.tsx');
@@ -199,7 +201,7 @@ describe('a table of contents', () => {
     });
 });
 
-// A RESOURCE IS DRAWN ON EVERY PAGE THAT WEARS IT, and what it refers to carries its url like everything else.
+// A resource is rendered on every page that uses it, and each of its references gets its URL like every other reference.
 describe('a resource shared by every page', () => {
     const resource = join(fixture, 'manual', '3-the-masthead-and-the-byline.code.tsx');
     const made = transforming(readFileSync(resource, 'utf8'), resource, card);
@@ -210,10 +212,10 @@ describe('a resource shared by every page', () => {
     });
 });
 
-// `[[[ X ]]]` ALLOCATES AN ADDRESS WHERE IT STANDS: its words and the url of the place it makes — the
-// page of the file it stands in, and its name's fragment — and a reference reaches it as it reaches a
-// chapter. The id the element wears is its name's, made by the same slug; the compiler hands it no
-// id since 2026-09-26 — Doug: "The url should be completely arbitrary."
+// `[[[ X ]]]` allocates an address at its position. It compiles to its words and the URL of the place that it
+// allocates, which is the page of its file with the fragment of its name, and a reference resolves to it as
+// to a chapter. The id of the element comes from its name, by the same slug function. The compiler passes
+// it no id since 2026-09-26. Doug: "The url should be completely arbitrary."
 describe('a mention that allocates', () => {
     const shelves = join(fixture, 'library', '1-the-shelves.tsx');
     const made = transforming(readFileSync(shelves, 'utf8'), shelves, card);

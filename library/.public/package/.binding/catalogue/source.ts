@@ -1,27 +1,31 @@
 import ts from 'typescript';
 
-// THE READING OF A FILE'S SOURCE THROUGH THE TYPESCRIPT PARSER, once, for every pass that reads the
-// notation. The parser says where writing stands — JSX text, a string literal, a template with
-// nothing substituted — and nothing else in a file is read: not a comment, not an import's path, not a
-// tag's name. The scanner and the transform both take these runs, so the two cannot read different
-// text. Why the parser locates and a regex reads within a run, and why an edit is a splice by
-// position, is measured in Reading TSX with the Compiler API (.lib/the-catalogue-and-the-specification/10).
+// Parses the source of a file with the TypeScript parser, once, for every pass that reads the
+// notation. The parser locates the text of the file: JSX text, a string literal, and a template
+// with no substitution. No other part of a file is read: not a comment, not the path of an import,
+// not the name of a tag. The scanner and the transform both use these runs, so the two cannot read
+// different text. Reading TSX with the Compiler API (.lib/the-catalogue-and-the-specification/10)
+// has the measurements that explain why the parser locates the runs and a regex reads within a run,
+// and why an edit is a splice by position.
 //
-// `catalogue/source.ts` is a PROXY NAME, flagged for Doug.
+// `catalogue/source.ts` is a proxy name. Doug has not approved it.
 
-// A RUN IS THE RAW SLICE, so every offset within it is an offset into the file; whether it is read by
-// JSX's rule or as written is the reader's business, decided by its kind.
-// AND, FOR PROSE, THE ELEMENT IT STANDS IN, by its tag's name and the element's start, so a pass may ask which runs
-// are one heading's words; the structure claims a heading's id as it claims a title's. Sprint 118, D5.
+// A run is the raw slice, so every offset in it is an offset into the file. The kind of the run decides
+// whether its reader applies the rule of JSX or reads it as written.
+// A run of prose also has the element that contains it, by the name of the tag and the start of the element,
+// so that a pass can find the runs that are the text of one heading. The structure claims the id of a
+// heading as it claims the id of a title. Sprint 118, D5.
 export type Run = { kind: 'prose' | 'string'; from: number; to: number; text: string; element?: string; within?: number };
 
-// AND EVERY ELEMENT BY ITS START: its tag's name, the start of the element it stands in and the names of the
-// elements it holds, a self-closing one among them, so a pass may ask what stands around a heading. Sprint 118, U4.
+// Every element, by its start: the name of its tag, the start of its parent element, and the names of its
+// child elements, including a self-closing element, so that a pass can find the elements around a heading.
+// Sprint 118, U4.
 export type Element = { name: string; parent?: number; children: string[] };
 
-// AND WHAT A FILE IMPORTS, by the specifiers as written — never read for the notation, but read for
-// use: a file beside a chapter that the chapter imports is a tool the chapter runs, and is used. And each name
-// imported, to the module it comes from, so a pass may ask whose word an element is.
+// The imports of a file, by their specifiers as written. A specifier is never read for the notation, but
+// it is read for use: a file beside a chapter that the chapter imports is a tool that the chapter runs, so
+// the file is used. Each imported name is also mapped to its module, so that a pass can find the module
+// that defines an element.
 export type Source = { runs: Run[]; imports: string[]; imported: Map<string, string>; elements: Map<number, Element>; line: (at: number) => number };
 
 export const source = (file: string, code: string): Source => {
@@ -44,7 +48,7 @@ export const source = (file: string, code: string): Source => {
             standing.pop();
             return;
         }
-        // AN IMPORT OR AN EXPORT IS MACHINERY: its path is a string, and it is never writing.
+        // An import or an export is code. Its path is a string literal, but the path is never a run.
         if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) {
             if (node.moduleSpecifier !== undefined && ts.isStringLiteral(node.moduleSpecifier)) {
                 imports.push(node.moduleSpecifier.text);
@@ -54,8 +58,8 @@ export const source = (file: string, code: string): Source => {
             }
             return;
         }
-        // JSX TEXT THAT IS ONLY WHITESPACE IS THE INDENTATION BETWEEN TAGS, not writing — a third of
-        // the test library's text nodes, measured 2026-09-28.
+        // JSX text that is only whitespace is the indentation between tags and is not a run. It was a
+        // third of the text nodes of the test library, measured 2026-09-28.
         if (ts.isJsxText(node)) {
             if (node.containsOnlyTriviaWhiteSpaces) return;
             const from = node.getStart(parsed);
@@ -64,7 +68,7 @@ export const source = (file: string, code: string): Source => {
 
             return;
         }
-        // A STRING WHEREVER IT STANDS — a prop, a literal in a helper — with its quotes stripped.
+        // A string at any position (a prop, a literal in a helper), without its quotes.
         if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
             const from = node.getStart(parsed) + 1;
             runs.push({ kind: 'string', from, to: node.end - 1, text: code.slice(from, node.end - 1) });

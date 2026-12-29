@@ -1,15 +1,15 @@
   ┌───────────────────────┐
-  │ the package           │  what every library is made of
-  └───────────┬───────────┘  changes on its author's word
+  │ the package           │  classes every library uses
+  └───────────┬───────────┘  changes with its author's approval
               │
   ┌───────────┴───────────┐
-  │ the library's manual  │  what any subject may use,
+  │ the library's manual  │  classes any subject can use,
   └───────────┬───────────┘  one chapter each, its code beside it
               │  a class moves up when a second subject uses it
   ┌───────────┴───────────┐
-  │ a subject's manual    │  what only that subject has
+  │ a subject's manual    │  classes only that subject uses
   └───────────┬───────────┘
               │
   ┌───────────┴───────────┐
-  │ a book or an appendix │  what one book alone needs
+  │ a book or an appendix │  classes only one book uses
   └───────────────────────┘

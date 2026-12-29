@@ -42,10 +42,10 @@ export interface $BondParameter {
     isSpread: boolean;
 }
 
-// $Reactants — the information-hiding wrapper a bond ctor receives. Exposes
-// only `.values` (the array of arguments). Narrower than $SynthesisContext on
-// purpose: ctors should not be able to reach parent contexts, parameter
-// parsing state, or sibling child contexts.
+// $Reactants is the wrapper that a bond constructor receives. It exposes only
+// `.values` (the array of arguments). It is narrower than $SynthesisContext on
+// purpose: a bond constructor must not reach parent contexts, the state of
+// parameter parsing, or the contexts of sibling children.
 export class $Reactants {
     values: any[] = [];
 }
@@ -166,12 +166,12 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
         this.parseBondConstructor();
     }
 
-    // A class names its bond constructor after itself, and the RUNTIME class
-    // name cannot be trusted to find it. A decorator on any member makes the
-    // emit wrap the class and rename its binding — `$Writing` becomes
-    // `_$Writing` — while the method keeps the name it was written with. The
-    // lookup then missed, no bond constructor was found, and a chemical
-    // silently stopped grouping its own prose into a block.
+    // The bond constructor of a class has the name of the class, but the class
+    // name at runtime is not a reliable key for finding it. A decorator on any
+    // member makes the compiler wrap the class and rename its binding (`$Writing`
+    // becomes `_$Writing`), while the method keeps the name in the source. The
+    // lookup by the runtime name then found no bond constructor, and a chemical
+    // stopped grouping its own prose into a block without reporting an error.
     private static bondName(cls: any): string | undefined {
         const proto = cls.prototype;
         if (!proto) return undefined;
@@ -185,13 +185,13 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
         return undefined;
     }
 
-    // What a name was written as, with a build's decoration taken off: esbuild
-    // prefixes an underscore and suffixes a digit when it has to rename.
+    // Returns the name as written in the source, without the characters that a
+    // build adds: esbuild prefixes an underscore and appends a digit when it renames.
     private static authored(name: string): string {
         return name.replace(/^_+/, '').replace(/\d+$/, '');
     }
 
-    // The wrapper sits on the prototype: `super.$Ancestor()` resolves there and never sees an instance property.
+    // The wrapper is on the prototype, because `super.$Ancestor()` resolves on the prototype and never reads an instance property.
     private watchChain(): { reached: Set<string>; restore: () => void } | undefined {
         if (this._declared.length < 2) return undefined;
         const chemical = this._chemical as any;
@@ -215,11 +215,11 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
             $chainReached.get(this)?.add(name);
             return inner.apply(this, args);
         };
-        // The wrapper HOLDS what it wraps rather than a flag. Its own signature
-        // is `(...args)`, and parseBondConstructor reads a signature to learn
-        // how many arguments a bond takes — so a synthesis built after a class
-        // was watched would have read the wrapper's shape instead of the one
-        // that was written.
+        // The wrapper stores the function that it wraps, not a flag. The signature
+        // of the wrapper is `(...args)`, and parseBondConstructor reads a signature
+        // to count the arguments of a bond. With a flag, a synthesis created after a
+        // class was watched would read the signature of the wrapper and not the
+        // signature in the source.
         (wrapper as any)[$watched$] = inner;
         Object.defineProperty(cls.prototype, name, { ...existing, value: wrapper });
     }
@@ -236,13 +236,13 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
         const context = new $SynthesisContext(chemical, this._parameters);
         parentContext?.childContexts.push(context);
 
-        // Props are construction, not mutation. A chemical written inside
-        // another chemical's writing is BUILT during that chemical's render and
-        // handed its props here; recording those writes as changes marks the
-        // running scope dirty, so the render runs again, the child is built
-        // again, and nothing settles — the host loops and the child never
-        // renders once. The rendering flag is the framework's own way of saying
-        // "this write is not news", raised for exactly the assignment.
+        // The assignment of props is construction, not mutation. A chemical in the
+        // JSX of another chemical is constructed during the render of that other
+        // chemical, and it receives its props here. If these writes were recorded as
+        // changes, they would mark the running scope dirty: the render would run
+        // again, the child would be constructed again, and the cycle would not end.
+        // The host would loop and the child would never render. The rendering flag
+        // marks a write that is not a change, and it is set only for this assignment.
         const lastProps = chemical[$lastProps$] || {};
         const rendering = chemical[$rendering$];
         chemical[$rendering$] = true;
@@ -257,10 +257,10 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
             chemical[$rendering$] = rendering;
         }
 
-        // WRITTEN ARGUMENTS REPLACE CHILDREN. A bond constructor can be handed
-        // what it composes directly — prose, numbers and chemicals already
-        // built — without any of it having to survive React's own child
-        // handling, which refuses an instance outright.
+        // Written arguments replace children. A caller can pass a bond constructor
+        // its arguments directly: prose, numbers and chemicals that already exist.
+        // The arguments then do not go through React's handling of children, which
+        // rejects a class instance.
         const written = (props as any)?.[$written$] as any[] | undefined;
         this.process(written ?? children, context, !!written);
         if (context.isModified) {
@@ -275,7 +275,7 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
         if (this._bondConstructor && context.argsValid) {
             const newArgs = context.arguments.values;
             if (this._lastBondArgs && $Synthesis.sameArgs(newArgs, this._lastBondArgs)) {
-                // Children unchanged — skip bond constructor
+                // The children are unchanged, so the bond constructor does not run.
             } else {
                 this._lastBondArgs = $Synthesis.snapshotArgs(newArgs);
                 $paramValidation.reset();
@@ -283,18 +283,18 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
                 $paramValidation.count = this._parameters.length;
                 let bondResult: any;
                 const watch = this.watchChain();
-                // A CHEMICAL'S OWN CONSTRUCTION IS NOT NEWS. Applying props is
-                // already wrapped this way; the bond constructor was not, so a
-                // field written here woke the composition tree and re-ran the
-                // very bond that wrote it. Writes to OTHER chemicals still react.
+                // The construction of a chemical is not a change. The assignment of props
+                // already sets the rendering flag. The bond constructor did not, so a field
+                // that it wrote updated the composition tree and ran the same bond
+                // constructor again. Writes to other chemicals still react.
                 const bonding = c[$rendering$];
                 c[$rendering$] = true;
                 try {
                 if ($exceptions.mode === 'throw') {
                     try {
-                        // The asker is raised HERE, at the invocation, not only in
-                        // $lift's wrapper — the eval path reaches this without $lift,
-                        // and a bond constructor is user code of this chemical.
+                        // The asker is set here, at the invocation, and not only in the wrapper of
+                        // $lift: the eval path reaches this line without $lift, and a bond
+                        // constructor is user code of this chemical.
                         bondResult = withAsker(c, () => this._bondConstructor!.apply(this._chemical, newArgs), true);
                         if (!(bondResult instanceof Promise)) this.assertChainReached(watch);
                         assertValid(c);
@@ -364,12 +364,13 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
         return args.map(a => Array.isArray(a) ? $Synthesis.snapshotArgs(a) : a);
     }
 
-    // AUDIT: brittle — regex-parses the bond constructor's source string to
-    // discover parameter shape (spread vs. positional). Breaks under arrow-
-    // function ctors, default values, destructured params, multiline params,
-    // and TypeScript-emitted `__decorate` wrappers. A more robust approach:
-    // Function.prototype.length for arity + an explicit `@spread` decorator
-    // for spread params. See caveat: bond-ctor-source-parsing (TBD).
+    // AUDIT: this method is brittle. It parses the source string of the bond
+    // constructor with a regex to find each parameter and whether it is a spread.
+    // The parse fails for an arrow function, a default value, a destructured
+    // parameter, parameters on several lines, and a `__decorate` wrapper that
+    // TypeScript emits. A more robust approach is Function.prototype.length for
+    // the number of parameters and an explicit `@spread` decorator for a spread
+    // parameter. See the caveat bond-ctor-source-parsing (TBD).
     private parseBondConstructor() {
         if (!this._bondConstructor) return;
 
@@ -388,13 +389,14 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
             }));
     }
 
-    // Is this child inline (flows within a text block)? Read from the type: a tag in
-    // the inline set, or a chemical whose template declares itself inline. Raw text
-    // and numbers are inline. This is the only signal grouping has at runtime.
+    // Returns whether the child is inline, which means that it flows within a block
+    // of text. The type decides: a tag in the inline set is inline, and so is a
+    // chemical whose template declares itself inline. Raw text and numbers are
+    // inline. Grouping has no other information at runtime.
     private isInline(child: any): boolean {
         if (child == null || typeof child === 'boolean') return false;
         if (typeof child === 'string' || typeof child === 'number') return true;
-        // An already-built chemical answers for itself.
+        // A chemical instance has its own `inline` value.
         if (child instanceof $Chemical) return child[inline];
         if (!React.isValidElement(child)) return false;
         const type = (child as any).type;
@@ -403,23 +405,24 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
         return false;
     }
 
-    // Each maximal run of consecutive inline children becomes one <block>; block
-    // children pass through. A lone inline still gets its block. No-op if nothing
-    // is inline, so block-only bond constructors are untouched.
+    // Each longest run of consecutive inline children becomes one <block>, and block
+    // children are unchanged. A single inline child also becomes a block. The method
+    // returns its input when no child is inline, so a bond constructor with only
+    // block children is not affected.
     private groupInline(childArray: any[]): any[] {
         if (!childArray.some(c => this.isInline(c))) return childArray;
         const out: any[] = [];
         let run: any[] = [];
         const flush = () => {
             if (!run.length) return;
-            // Lift each inline node to an instance, once — parented to the chemical whose
-            // bond is interpreting it: an element in a block reaches outside the block.
-            // $BLOCK TAKES THEM AS THEY ARE: a raw string, a raw number, and a
-            // chemical — in written order. Wrapping the raw ones is what made
-            // prose indistinguishable from a written element.
-            // $Block takes them as they are: a raw string, a raw number, and a
-            // chemical — a built one whole, because rebuilding it would re-run
-            // its bond constructor with nothing and empty it.
+            // Each inline node is lifted to an instance once. Its parent is the chemical
+            // whose bond constructor is interpreting it, not the block, so an element in a
+            // block can reach the chemicals outside the block.
+            // $Block receives each node unchanged and in source order: a raw string, a raw
+            // number or a chemical. When the raw nodes were wrapped, prose could not be
+            // distinguished from a written element. An existing chemical is passed whole,
+            // because constructing it again would run its bond constructor with no
+            // arguments and empty it.
             const els = run.map(c =>
                 (typeof c === 'string' || typeof c === 'number' || c instanceof $Chemical)
                     ? c
@@ -435,10 +438,10 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
         return out;
     }
 
-    // React refuses a chemical as a child — `Children.toArray` throws on any
-    // object that is not an element. Written arguments are flattened here
-    // instead, keeping an already-built chemical whole. The JSX path is
-    // untouched and still goes through React exactly as it did.
+    // React rejects a chemical as a child: `Children.toArray` throws on any
+    // object that is not an element. This method flattens written arguments
+    // instead and leaves an existing chemical whole. The JSX path is unchanged
+    // and still goes through React.
     private flatten(written: any): any[] {
         const out: any[] = [];
         const walk = (child: any): void => {
@@ -451,19 +454,19 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
     }
 
     private process(children: ReactNode, context: $SynthesisContext, written = false) {
-        // Grouping runs only inside a bond constructor's own child interpretation —
-        // which also keeps a block's run and a tag's text from being re-grouped.
+        // Grouping runs only when a bond constructor interprets its own children. This
+        // condition also prevents a second grouping of the run of a block or the text of a tag.
         const raw = written ? this.flatten(children) : React.Children.toArray(children);
         const grouping = this._bondConstructor && !(this._chemical instanceof $Eval);
         const childArray = grouping ? this.groupInline(raw) : raw;
         context.singleton = !Array.isArray(children) && childArray.length === 1;
         const parent = (this._chemical instanceof $Eval && this._chemical.parentFor) || this._chemical;
         let ctx = context;
-        // Same-type siblings need keys only where the AUTHOR is building the
-        // list — a `.map()` inside view(). Children the bond constructor
-        // interprets are keyed by chemistry itself, from the chemical's own
-        // identity, and their order is preserved by the bond; asking an author
-        // to key those is asking for what the framework already supplies.
+        // Siblings of the same type need keys only where the author builds the
+        // list, with a `.map()` inside view(). $Chemistry gives a key to each child
+        // that a bond constructor interprets, from the identity of the chemical, and
+        // the bond preserves their order. A warning there would require the author
+        // to write a key that the framework already supplies.
         const typeCounts: Map<any, number> | undefined = (dev && !this._bondConstructor) ? new Map() : undefined;
         for (const child of childArray) {
             ctx = ctx.next(child);
@@ -570,7 +573,7 @@ export class $Synthesis<T extends $Chemical = $Chemical> {
 }
 
 // ===========================================================================
-// $ParamValidation — runtime parameter type checking
+// $ParamValidation: runtime parameter type checking
 // ===========================================================================
 
 export class $ParamValidation {
@@ -578,10 +581,10 @@ export class $ParamValidation {
     count = -1;
     types: string[] = [];
     errors: string[] = [];
-    // Why the INSTANCE is not valid, stated by the classes themselves as the
+    // The reasons why the instance is not valid. The classes add them while the
     // bond constructor runs. A parameter mismatch and a validity failure are
-    // collected in one place and raised once, so a reader can see whether they
-    // are related rather than learning one and then the other.
+    // collected in one place and thrown once, so one error message contains both
+    // and a developer can see whether they are related.
     reasons: string[] = [];
     chemical: $Chemical | null = null;
     validated = false;
@@ -590,17 +593,18 @@ export class $ParamValidation {
         this.reasons.push(text);
     }
 
-    // IS A BOND IN FLIGHT. Set when one starts, cleared when it ends, so a reason
-    // knows whether anybody is listening for it.
+    // Whether a bond constructor is running. `chemical` is set when one starts and
+    // cleared when it ends, so `raise` can determine whether a reason will be collected.
     get bonding(): boolean {
         return this.chemical !== null;
     }
 
-    // A REASON STATED OUTSIDE A BOND IS RAISED WHERE IT IS STATED. Inside one it is
-    // collected, because a bond that raised on the first reason could never build an
-    // INVALID PART — and an invalid part is still a part, carrying its failure where
-    // it stands, rather than absent. Outside a bond nobody is collecting: the reason
-    // used to sit in this object until the next reset() discarded it, unheard.
+    // A reason given outside a bond constructor is thrown immediately. Inside a bond
+    // constructor it is collected, because a bond that threw on the first reason
+    // could never construct an invalid part. An invalid part is still a part: it
+    // exists and shows its failure in its place. Outside a bond constructor no code
+    // collects reasons: a reason used to remain in this object until the next
+    // reset() discarded it, and no code reported it.
     raise(text: string) {
         this.reason(text);
         if (!this.bonding) throw new Error(text);
@@ -608,9 +612,9 @@ export class $ParamValidation {
 
     check<T>(arg: T, ...types: $ParameterType[]): T {
         const paramNumber = this.index++;
-        // An empty inline run produces no block. A 'block' parameter materializes an
-        // empty $Html<'block'> so callers can write $check(x, 'block') without a null
-        // guard — the block is simply empty, and renders nothing.
+        // An empty inline run produces no block. For a 'block' parameter this method
+        // creates an empty $Block, so a caller can write $check(x, 'block') without a
+        // null guard. The empty block renders nothing.
         if (arg === undefined && types.some(t => t === 'block' || t === ($Block as any))) {
             arg = new $Block() as any;
         }
@@ -644,8 +648,8 @@ export class $ParamValidation {
 
     evaluate() {
         if (this.validated) return;
-        // Nothing to say yet — and NOT marked done, because a class states its
-        // validity reasons after the parameters have already been checked.
+        // There is nothing to report yet. `validated` is not set, because a class
+        // adds its validity reasons after the parameters are checked.
         if (this.errors.length === 0 && this.reasons.length === 0) return;
 
         const className = this.chemical ? this.chemical.constructor.name : 'Unknown';
@@ -659,7 +663,7 @@ export class $ParamValidation {
             message += `  )\n\n`;
         }
         if (this.errors.length) message += this.errors.join('\n');
-        // Both kinds, in one raise, so a reader can see whether they are related.
+        // One error contains both types of failure, so a developer can see whether they are related.
         if (this.reasons.length) {
             if (this.errors.length) message += `\n`;
             message += `\nNot valid because:\n  ${this.reasons.join('\n  ')}`;
@@ -821,9 +825,9 @@ export class $ParamValidation {
             }
         } else if (type?.prototype && typeof type.prototype.view === 'function') {
             return arg instanceof type;
-        // A COMPONENT NAMES ITS KIND. $check(held, Kind, '!') takes the kind as a
-        // component as readily as a class — the overload says so — and what was
-        // handed in fits when it is an instance of the class behind it.
+        // A component identifies its class. $check(arg, Kind, '!') accepts the kind
+        // as a component or as a class, as the overloads declare. The argument is
+        // valid when it is an instance of the class of the component.
         } else if (typeof type === 'function' && (type as any).$chemical) {
             const kind = (type as any).$chemical[$type$] ?? (type as any).$chemical.constructor;
             return typeof kind === 'function' && arg instanceof kind;
@@ -845,13 +849,13 @@ export class $ParamValidation {
 
 export const $paramValidation = new $ParamValidation();
 
-// MAKING ONE IS ASKING FOR ONE THAT IS NOT THERE. '!' as the last argument says
-// the caller wants an instance rather than a refusal: $check(Kind, '!') makes one,
-// and $check(held, Kind, '!') keeps what was handed in when it fits and makes one
-// when it does not. It is built through $, so the scope answers with whatever it
-// has registered for that kind — the same door $(<Kind />) goes through, with the
-// fetch and the evaluation in one call so neither can be forgotten. This
-// generalizes what a 'block' already does: materialize when asked, rather than raise.
+// With '!' as the last argument, $check returns an instance and records no
+// error. $check(Kind, '!') creates an instance. $check(arg, Kind, '!') returns the
+// argument when it is valid and creates an instance when it is not. The instance
+// is created through $, so the scope supplies the component that is registered
+// for that kind, as it does for $(<Kind />). One call does both the lookup and
+// the evaluation, so a caller cannot omit either. This generalizes the behavior
+// of a 'block' parameter, which creates an empty block for a missing argument.
 export function $check<T>(kind: Component<T> | (new () => T), made: '!'): T;
 export function $check<T>(arg: unknown, kind: Component<T> | (new () => T), made: '!'): T;
 export function $check<T>(arg: T, ...types: $ParameterType[]): T;
@@ -877,9 +881,9 @@ export function $is<T>(ctor: abstract new (...args: any[]) => T): T {
     return ctor as any;
 }
 
-// Ask the instance whether it is valid, and let it STATE why while it answers.
-// A class that states its reason through $check raises THERE; one that simply
-// answers false is given a reason here and raised by evaluate().
+// Calls `valid()` on the instance. The instance can give its reason during the
+// call: a class that gives its reason through $check adds it at that point. For a
+// class that only returns false, this function adds a reason, and evaluate() throws it.
 function assertValid(chemical: any) {
     if (chemical[$isTemplate$]) return;
     if (typeof chemical.valid === 'function' && !chemical.valid()) {
@@ -909,10 +913,11 @@ function isFormula(cls: any): boolean {
     return !!templateOf(cls)?.[formula];
 }
 
-// `formula = 'new'` starts a catalogue of its own, so a name filed here never
-// reaches the formulas this one inherits from. The declaring class is the one
-// whose PARENT does not say it: a class field is initialized on every subclass's
-// template too, so the value alone cannot say which class wrote it.
+// `formula = 'new'` starts a separate catalogue, so a name registered for this
+// class is not registered in the catalogues of the formulas that the class
+// inherits from. The declaring class is the class whose parent does not have the
+// value: a class field is also initialized on the template of every subclass, so
+// the value alone does not identify the class that declared it.
 function fresh(cls: any): boolean {
     return templateOf(cls)?.[formula] === 'new'
         && templateOf(Object.getPrototypeOf(cls))?.[formula] !== 'new';
@@ -931,30 +936,30 @@ function branch(cls: any): any[] {
 
 const noFacades: any[] = [];
 
-// KEPT OFF THE CLASS OBJECT. A lazy stamp on the constructor would pile a symbol
-// onto it at first render, which is exactly what the constructor-static
-// invariant forbids.
+// This map is not stored on the class object. A lazy assignment to the
+// constructor would add a symbol to it at the first render, and the
+// constructor-static invariant forbids that.
 const worn = new WeakMap<any, any[]>();
 
 
-// A FACADE IS A MEMBER HOLDING A COMPONENT. `facade = Card` says this chemical is
-// DRAWN AS a Card; nothing is asked of Card in return. The declaration is read off
-// the class, because the walk decides before any instance of it exists.
+// A facade is a member whose value is a component. `facade = Card` declares that
+// this chemical renders as a Card, and Card needs no code for it. The declaration
+// is read from the class, because the walk decides before any instance of the class exists.
 function facadesOf(chemical: any): any[] {
     const cls = chemical?.[$type$];
     if (!cls) return noFacades;
     const known = worn.get(cls);
     if (known) return known;
-    // READ THE TEMPLATE, NEVER THE DERIVATIVE. A per-mount derivative is
-    // Object.create(template) and owns almost nothing; the declaration lives on
-    // the template, which is the one instance of a class that has its fields.
+    // Read the template, never the derivative. The derivative of one mount is
+    // Object.create(template) and has almost no own properties. The declaration is
+    // on the template, which is the only instance of a class that has the fields.
     const declared = templateOf(cls) ?? chemical;
     const found: any[] = [];
     for (const name of Object.getOwnPropertyNames(declared)) {
-        // A $-PREFIXED MEMBER IS A PROP — extrinsic context handed in from
-        // outside. An assignment says what this thing IS, so it is never one.
+        // A member with a $ prefix is a prop: context that code outside the chemical
+        // passes in. A facade declares what the chemical is, so a prop is never a facade.
         if (name.charCodeAt(0) === 36) continue;
-        // A WRAPPED ACCESSOR IS NOT A FIELD: it answers at a draw, and the template never draws.
+        // A wrapped accessor is not a field: it returns a value during a render, and the template never renders.
         if ((Object.getOwnPropertyDescriptor(declared, name)?.get as any)?.[$original$]) continue;
         const value = (declared as any)[name];
         const held = typeof value === 'function' ? (value as any).$chemical : undefined;
@@ -964,9 +969,10 @@ function facadesOf(chemical: any): any[] {
     return found;
 }
 
-// ONE FACADE PER CHEMICAL PER DECLARATION, kept rather than remade. It is bound
-// to the chemical it stands for, so it is a real part of the graph, and it holds
-// that chemical as `of` — which is what makes it addressable in its place.
+// One facade exists for each chemical and each declaration, and it is reused, not
+// created again. It is bound to the chemical that it represents, so it is a part
+// of the graph. It receives that chemical as `of`, which makes the facade
+// addressable in the place of the chemical.
 const dressed = new WeakMap<any, Map<any, { component: any; chemical: any }>>();
 
 function dress(chemical: any, declared: any): { component: any; chemical: any } {
@@ -1026,9 +1032,9 @@ export class $Chemical extends $Particle {
                 (this as any)[$formed$] = true;
                 const was = (this as any)[$rendering$];
                 (this as any)[$rendering$] = true;
-                // A recall is setup and not news of the FIELDS, and never of the page: a hydrated
-                // page keeps the markup the server wrote, so a chemical that recalled while
-                // hydrating asks to be drawn at mount — and only if it recalled something.
+                // A recall is setup. It is not a change of the fields, and it does not render the page: a
+                // hydrated page has the markup that the server wrote. A chemical that recalled values while
+                // hydrating therefore requests a render at mount, and only if it recalled a value.
                 try { if (hydration.overwrite(this)) (this as any)[$recall$] = true; } finally { (this as any)[$rendering$] = was; }
             }
             hydration.changed(this);
@@ -1065,9 +1071,9 @@ export class $Chemical extends $Particle {
         const held = catalogueOf((this as any)[$type$]);
         const found = held.$find({ $ref: key }) ?? held.$find(standing);
         if (found) {
-            // MARKED ON THE TEMPLATE, which every derivative reads through. A
-            // symbol is never bonded, so this is not a write into somebody
-            // else's render.
+            // The mark is set on the template, and every derivative reads it through
+            // the prototype chain. A symbol property is never bonded, so this write
+            // does not trigger the render of another chemical.
             found[resolved] = true;
             const component = found[$resolveComponent$]();
             return asker ? withAsker(asker, () => $(component)) : component;
@@ -1078,9 +1084,10 @@ export class $Chemical extends $Particle {
     }
     [$remove$] = false;
 
-    // WHAT THIS SCOPE ANSWERED. `facade` is what the class declares; `$facade` is
-    // what the walk resolved it to where the element was written, and it is a
-    // prop for exactly the reason every `$` member is one — it is extrinsic.
+    // The facade that the scope resolved. `facade` is the declaration of the class.
+    // `$facade` is the component that the walk resolved for the declaration at the
+    // place of the element. It is a prop for the same reason as every `$` member:
+    // its value comes from outside the chemical.
     $facade?: any;
     [$facade$]?: $Chemical;
     [$facades$]() { return facadesOf(this); }
@@ -1094,11 +1101,12 @@ export class $Chemical extends $Particle {
 
     [$$parent$$]?: $Chemical;
     get [$parent$](): $Chemical | undefined { return this?.[$$parent$$]; }
-    // Joining a catalyst graph: replace this chemical's default $Particle
-    // reaction with one that shares the catalyst's reaction system, so writes
-    // here propagate through the parent's tree. The default reaction created
-    // in $Particle.constructor is correct for stand-alone chemicals; this
-    // setter rewires when the chemical becomes part of a composition.
+    // Joining a catalyst graph: this setter replaces the default $Particle
+    // reaction of this chemical with one that shares the reaction system of the
+    // catalyst, so writes to this chemical propagate through the tree of the
+    // parent. The default reaction created in $Particle.constructor is correct
+    // for a chemical with no parent. This setter changes the reaction when the
+    // chemical becomes part of a composition.
     set [$parent$](parent: $Chemical) {
         parent = parent || this;
         const wasCatalyst = this[$isCatalyst$];
@@ -1146,25 +1154,26 @@ export class $Chemical extends $Particle {
         return this[$children$];
     }
 
-    // WRAPPING HAPPENS BY INSTANCE, AND frame() IS WHERE A PARTICLE WRAPS WHAT
-    // IT DRAWS. A chemical that declares a facade is drawn inside it — here, on
-    // the per-mount derivative, so every mount site decides for itself and
-    // nothing has to be stamped onto an element.
+    // Wrapping is done for each instance, and frame() is the method in which a
+    // particle wraps its rendered output. A chemical that declares a facade
+    // renders inside the facade. The wrapping is done here, on the derivative of
+    // one mount, so each mount site decides separately and no element needs a
+    // mark.
     //
-    // THE FACADE IS HANDED THIS INSTANCE as `of`, and this instance's own
-    // drawing as its children — so there is one object, and what the interface
-    // reads and writes is what the screen shows. It arrives as an ordinary prop
-    // because React's createElement copies its config with for...in, which does
-    // not see symbol keys, so the written-arguments channel cannot be reached
-    // from here.
+    // The facade receives this instance as `of` and the rendered output of this
+    // instance as its children. There is one object, so the values that the
+    // interface reads and writes are the values on the screen. `of` is an
+    // ordinary prop because React's createElement copies its config with
+    // for...in, which skips symbol keys, so this method cannot use the channel
+    // for written arguments.
     //
-    // Nothing re-enters the view, so a stack of facades terminates on its own and
-    // every one of them is handed the chemical rather than the one beneath.
+    // No facade calls the view again, so a stack of facades ends, and each
+    // facade receives the chemical and not the facade inside it.
     override frame(drawn: ReactNode): ReactNode {
         if (this[$isTemplate$]) return super.frame(drawn);
-        // What the scope answered stands in for what the class declared.
-        // null is the walk saying it is ALREADY inside one; undefined is the walk
-        // having nothing to say, so the declaration stands.
+        // The facade that the scope resolved replaces the declaration of the class.
+        // null means that the walk found the chemical already inside a facade.
+        // undefined means that the walk resolved nothing, so the declaration applies.
         const wearing = this.$facade === null ? noFacades
             : this.$facade ? [this.$facade] : facadesOf(this);
         if (wearing.length === 0) return super.frame(drawn);
@@ -1172,10 +1181,10 @@ export class $Chemical extends $Particle {
         const outermost = dress(this, wearing[0]);
         for (let at = wearing.length - 1; at >= 0; at--) {
             const held = at === 0 ? outermost : dress(this, wearing[at]);
-            // AND THE ASSIGNMENT MOVES WITH IT. A facade exists so callers hold IT
-            // rather than what it stands for, so the outermost one carries the
-            // `on` and assigns itself — which is why nothing downstream needs a
-            // case for "unless it wears a facade".
+            // The assignment also moves to the facade. A facade exists so that callers
+            // refer to the facade and not to the chemical that it represents. The
+            // outermost facade therefore receives the `on` prop and assigns itself, so
+            // no later code needs a case for a chemical that has a facade.
             const carries = at === 0 ? { of: this, on: this.$on, children: out } : { of: this, children: out };
             out = React.createElement(held.component, carries as any);
         }
@@ -1224,9 +1233,9 @@ export class $Chemical extends $Particle {
         this[$$parent$$] = undefined as any;
         this[$molecule$]?.destroy();
         this[$reaction$]?.destroy();
-        // A scope lets go with the chemical that held it. `$deref` is the only
-        // release this design has, and a published component holding its
-        // children forever is the leak it exists to prevent.
+        // A scope is released together with the chemical that owns it. `$deref` is
+        // the only release in this design, and it exists to prevent one leak: a
+        // published component that retains its children forever.
         if (Object.prototype.hasOwnProperty.call(this, $registry$)) (this as any)[$registry$]?.$deref?.();
         this[$destroyed$] = true;
     }
@@ -1242,12 +1251,12 @@ export class $Chemical extends $Particle {
     }
 }
 
-// Sentinel: marks $Chemical.prototype so $Molecule can stop its prototype
-// walk at the framework boundary without importing $Chemical.
-// $isChemicalBase$ now lives on $Particle.prototype (the framework root for
-// reactive entities). Inherited transitively here.
+// Sentinel: $isChemicalBase$ marked $Chemical.prototype so that $Molecule can
+// stop its prototype walk at the framework boundary without importing
+// $Chemical. It is now on $Particle.prototype (the framework root for
+// reactive entities), and $Chemical inherits it.
 
-// bind(chemical, parent?) — create a bound child instance of a chemical
+// bind(chemical, parent?) creates a bound child instance of a chemical.
 export function bind<T extends $Chemical>(chemical: T, parent?: $Chemical): Component<T> {
     const template = chemical[$template$];
     const child = Object.create(template) as T;
@@ -1267,7 +1276,7 @@ export function bind<T extends $Chemical>(chemical: T, parent?: $Chemical): Comp
 }
 
 // ===========================================================================
-// Wrapped chemicals — $Function$, $Html$, $Include
+// Wrapped chemicals: $Function$, $Html$, $Include
 // ===========================================================================
 
 export class $Function$<P = any> extends $Chemical {
@@ -1280,10 +1289,12 @@ export class $Function$<P = any> extends $Chemical {
         this._component = component;
     }
 
-    // CALLED INSIDE THE DRAW, never rendered as an element of its own, so what
-    // the function reads is the draw's and it follows what it reads. Its hooks
-    // then belong to this component, so it is always called — the memo would
-    // skip its hooks — and never settled in an effect.
+    // The function component is called inside the render of this chemical and is
+    // never rendered as its own element. Its reads are therefore reads of this
+    // render, and this chemical renders again when a value that it read changes.
+    // The hooks of the function belong to this component, so the component is
+    // always called, because the memo would skip the hooks, and its view never
+    // runs in the settle pass of an effect.
     [memoize] = false;
     [$hooks$] = true;
 
@@ -1292,15 +1303,15 @@ export class $Function$<P = any> extends $Chemical {
     }
 }
 
-// The tags that flow inline within a text block. Anything not here is a block.
-// Raw strings and numbers flow inline too and are answered directly by isInline —
-// $Block takes them as they are, so they are not types.
+// The tags that flow inline within a block of text. A tag that is not in this set
+// is a block. Raw strings and numbers are also inline, and isInline handles them
+// directly: $Block receives them unchanged, so they have no type.
 const $inlineTypes = new Set<string>([
     'a', 'abbr', 'b', 'bdi', 'bdo', 'cite', 'code', 'data', 'dfn', 'em', 'i',
     'kbd', 'mark', 'q', 's', 'samp', 'small', 'span', 'strong', 'sub', 'sup',
     'time', 'u', 'var', 'wbr']);
 
-// A tag, wrapping its content in the element it names.
+// The chemical of a tag. It renders its content inside the element of that tag.
 export class $Html$<T extends $HtmlTag = any> extends $Chemical {
     get type() { return this._type; }
     protected _type: T;
@@ -1316,20 +1327,20 @@ export class $Html$<T extends $HtmlTag = any> extends $Chemical {
     }
 }
 
-// $Block — the one content kind, and the only thing a bond constructor is ever
-// handed for prose: a maximal run of inline writing gathered into one argument.
+// $Block is the only type of content, and the only argument that a bond
+// constructor receives for prose: a longest run of inline content collected into
+// one argument.
 //
-// A block IS its contents rather than a wrapper around them, which is why it
-// draws them directly. It carries what was written AS IT WAS WRITTEN — a raw
-// string, a raw number, a chemical whole — because wrapping the raw ones is what
-// made prose and a written element indistinguishable downstream.
+// A block is its contents and not a wrapper around them, so it renders them
+// directly. It stores each element as it is in the source (a raw string, a raw
+// number or a whole chemical), because wrapping the raw elements made prose and
+// a written element indistinguishable to later code.
 //
-// EVERY READING OF A BLOCK IS A BLOCK, WITHOUT EXCEPTION, and that is the point
-// of the operator set below: a reading can be read again, so a caller composes
-// readings instead of falling out into an array on the first one and
-// hand-building a block to get back in. The comprehension is over BLOCKS rather
-// than over elements — a caller who genuinely wants one piece searches
-// `elements`, which is right there and needs no member of its own.
+// Every operation below returns a block, without exception. The result of one
+// operation can therefore be the input of another, so a caller composes
+// operations and never receives an array from which it must construct a block
+// by hand. The operations are over blocks and not over elements. A caller that
+// needs one element searches `elements`, which needs no other member.
 export class $Block extends $Html$<'block'> {
     $elements?: $Inline[];
     get elements(): $Inline[] { return this.$elements ?? []; }
@@ -1355,21 +1366,20 @@ export class $Block extends $Html$<'block'> {
         return block(this.elements.flatMap(pick));
     }
 
-    // A fold answers a BLOCK like everything else here, so what it accumulates
-    // into is a block and it is seeded with an empty one. That is what keeps the
-    // rule whole — there is no reading of a block that falls out into an array.
+    // A fold returns a block like every other operation here, so its accumulator is
+    // a block and its default seed is an empty block. No operation on a block
+    // returns an array.
     reduce(fold: (held: $Block, piece: $Inline, at: number) => $Block, seed = new $Block()): $Block {
         return this.elements.reduce(fold, seed);
     }
 
-    // Concatenation folds what it is handed into ONE NEW BLOCK, and the blocks it
-    // was built from are never touched. A block handed in contributes its pieces
-    // rather than standing as one, so `held.concat(made)` and `held.concat(other)`
-    // mean the same thing at the seat that matters.
+    // Concatenation combines its arguments into one new block and never modifies the
+    // blocks that it reads. A block argument contributes its elements and is not
+    // added as one element.
     //
-    // This is the member a bond constructor reaches for. Assigning `$elements`
-    // instead is a write to a live chemical while its own tree is being built,
-    // and that is the shape of a defect this codebase has already met twice.
+    // A bond constructor uses this member. An assignment to `$elements` is a write
+    // to a live chemical while its own tree is under construction, and that type of
+    // write has caused a defect in this codebase twice.
     concat(...elements: $Inline[]): $Block {
         return block(elements.reduce<$Inline[]>(
             (held, piece) => held.concat(piece instanceof $Block ? piece.elements : piece),
@@ -1382,7 +1392,7 @@ export class $Block extends $Html$<'block'> {
     }
 }
 
-// What a block holds, named once so the union is stated in one place.
+// The type of an element of a block. It is declared once, so the union is in one place.
 export type $Inline = string | number | $Chemical;
 
 function block(elements: $Inline[]): $Block {
@@ -1391,8 +1401,8 @@ function block(elements: $Inline[]): $Block {
     return made;
 }
 
-// The chemical for a tag. `block` is the one kind with behaviour of its own, so
-// it is a class rather than a branch inside one.
+// Returns the chemical for a tag. `block` is the only tag with its own behavior,
+// so it has a class and not a condition inside $Html$.
 function htmlFor(type: string): $Html$ {
     return type === 'block' ? new $Block() : new $Html$(type as any);
 }
@@ -1410,13 +1420,14 @@ export function $wrap<P>(Component: React.FC<P>): any {
     return new $Function$(Component);
 }
 
-// $Eval — a throwaway host whose bond constructor captures the single child handed
-// to it. `$(<Word/>)` runs the real synthesis over the element and takes the
-// materialized instance back — reusing process()'s exact dispatch (chemical, HTML,
-// function component, text), never a parallel binding path.
-// WHAT WAS WRITTEN, handed straight to a bond constructor. It travels as a
-// symbol prop so it cannot collide with an author's, and `for...in` does not
-// enumerate it, so it is never assigned onto the chemical as one.
+// $Eval is a temporary host whose bond constructor captures the one child that it
+// receives. `$(<Word/>)` runs the real synthesis over the element and returns the
+// resulting instance. It reuses the dispatch of process() (chemical, HTML,
+// function component, text) and has no second binding path.
+// $written$ is the key of the written arguments, which go directly to a bond
+// constructor. The key is a symbol, so it cannot collide with a prop of an
+// author, and `for...in` does not enumerate it, so it is never assigned to the
+// chemical as a prop.
 const $written$ = Symbol('$Chemistry.written');
 
 class $Eval extends $Chemical {
@@ -1429,9 +1440,9 @@ class $Eval extends $Chemical {
 function evalElement(element: React.ReactElement, parent?: $Chemical, written?: any[]): any {
     const host = new $Eval();
     host.parentFor = parent;
-    // The element keeps its own props; the written arguments ride beside them.
-    // NOT cloneElement — it copies props with `for...in`, which does not
-    // enumerate a symbol, so the mark was silently dropped.
+    // The element keeps its own props, and the written arguments are added beside
+    // them. This code does not use cloneElement: cloneElement copies props with
+    // `for...in`, which does not enumerate a symbol, so it dropped the key without an error.
     const described = written?.length
         ? { ...element, props: { ...(element.props as object), [$written$]: written } } as React.ReactElement
         : element;
@@ -1440,7 +1451,7 @@ function evalElement(element: React.ReactElement, parent?: $Chemical, written?: 
 }
 
 // ===========================================================================
-// $Chemistry — the multi-shape callable type, exported as `$`.
+// $Chemistry: the callable type with several call forms, exported as `$`.
 //
 // Overloads:
 //   $(props)              JSX:    <$>...</$> renders a fragment.
@@ -1451,14 +1462,15 @@ function evalElement(element: React.ReactElement, parent?: $Chemical, written?: 
 //   $($ParticleClass)     class:  Element<T> if empty ctor; else
 //                                 (...args) => Element<T>.
 //
-// Empty-vs-args is the JS constructor's arity, not the bond constructor.
-// `$` has no `.foo` members yet — namespace reserved.
+// Empty or with arguments refers to the arity of the JS constructor, not of the
+// bond constructor. `$` has no `.foo` members yet. The namespace is reserved.
 // ===========================================================================
 
-// What narrows a registration: how far it reaches, whose asks it answers, and
-// how many instances answer — one, when single. The plain form projects
-// downward and derives an instance per mount; `'single'` is the word for the
-// last, and this is how it composes with the other two.
+// The options that narrow a registration: its reach, the class of asker that it
+// applies to, and whether one instance serves every mount (`single`). A
+// registration without options applies to the scope and its progeny and derives
+// an instance for each mount. The string `'single'` is the short form of the last
+// option, and this interface combines it with the other two.
 export interface $Narrowing {
     reach?: 'self' | 'progeny';
     asker?: abstract new (...args: any[]) => any;
@@ -1466,25 +1478,25 @@ export interface $Narrowing {
 }
 
 interface $Chemistry {
-    // Eval, NAMING THE KIND: $(<Cover>…</Cover>, Cover) → a $Cover, checked.
-    // $<$Cover>(…) only ASSERTS — $<$Cover>(<Section/>) compiles clean, because
-    // JSX erases the chemical and the element's own `type` is `any`. A component
-    // does not erase: Cover is Component<$Cover>, so naming it second is what
-    // binds T, and the markup still checks its own children. Precedes the eval
-    // overload below, which a component never matches as written content.
+    // Eval with a kind: $(<Cover>…</Cover>, Cover) returns a $Cover, and the
+    // compiler checks it. $<$Cover>(…) is only an assertion: $<$Cover>(<Section/>)
+    // compiles without an error, because JSX erases the chemical and the `type` of
+    // the element is `any`. A component is not erased: Cover is Component<$Cover>,
+    // so the second argument binds T, and the markup still checks its own children.
+    // This overload precedes the eval overload below, which a component as the
+    // second argument never matches.
     <T extends $Chemical>(element: React.ReactElement, kind: Component<T>): T;
-    // Eval: $(<Word/>) → the live instance. Defaults to `any` — the honest type,
-    // since JSX erased the real one and the result lands in an already-typed slot;
-    // $<$Word>(<Word/>) narrows it. Must precede the props overload, which an
-    // element structurally matches. The optional second argument assigns the
-    // evaluated instance's parent — $(<Toc/>, book) adopts it into book's graph.
-    // $(<Word/>) evaluates a description into a live instance. The rest of the
-    // arguments are handed to its BOND CONSTRUCTOR — `$(<Sentence prop="x"/>,
-    // ...written)` keeps its props and composes what it was given, which is how
-    // a composition is built from the literal things that were written rather
-    // than from their text. The position used to mean a PARENT; it had two
-    // callers, both of which say it another way now, and a composition needing
-    // its contents is the commoner thing by far.
+    // Eval: $(<Word/>) evaluates a description and returns the live instance. The
+    // default type is `any`, which is accurate: JSX erased the real type, and the
+    // result is assigned to a slot that already has a type. $<$Word>(<Word/>)
+    // narrows it. This overload must precede the props overload, which an element
+    // matches structurally.
+    // The other arguments go to the bond constructor of the instance:
+    // `$(<Sentence prop="x"/>, ...written)` keeps the props of the element and
+    // composes the arguments. A composition is therefore built from the written
+    // values themselves and not from their text. The second position used to be a
+    // parent. It had two callers, which now set the parent in another way, and a
+    // composition that needs its contents is much more common.
     <T = any>(element: React.ReactElement, ...written: (string | number | $Chemical)[]): T;
     (props: { children?: ReactNode; key?: any }): ReactNode;
     <T extends $Chemical>(chemical: T): $Component<T>;
@@ -1493,62 +1505,65 @@ interface $Chemistry {
     <T extends $Particle>(klass: new () => T): Element<T>;
     <T extends $Chemical, A extends any[]>(klass: new (...args: A) => T): (...args: A) => Component<T>;
     <T extends $Particle, A extends any[]>(klass: new (...args: A) => T): (...args: A) => Element<T>;
-    // The representative FIRST — a new component derived from the one given,
-    // whose scope falls back to it. `$` cannot be an element, a chemical or a
-    // constructor, so this cannot shadow anything above it.
+    // The representative as the first argument: returns a new component derived
+    // from the given component. The scope of the new component falls back to the
+    // scope of the given one. `$` cannot be an element, a chemical or a
+    // constructor, so this overload cannot shadow an overload above it.
     <T extends $Particle>(representative: $Chemistry, component: Component<T>): Component<T>;
     <T extends $Particle>(representative: $Chemistry, element: Element<T>): Element<T>;
-    // Resolve — the component to render HERE. Type-preserving, which is what
-    // makes a substitution invisible to the caller and impossible to make with
-    // anything that is not a subclass.
+    // Resolve: returns the component to render at this place. The overload
+    // preserves the type, so the caller does not see a substitution, and a
+    // replacement must be a subclass.
     <T extends $Particle>(component: Component<T>): Component<T>;
     <T extends $Particle>(element: Element<T>): Element<T>;
-    // A plain function component is wrapped on the way in, memoised, so it can
-    // be asked for and stood in for like any other. It carries no chemical of
-    // its own, so what comes back is typed loosely — honestly.
+    // A plain function component is wrapped once and the wrapper is cached, so it
+    // can be resolved and replaced like any other component. It has no chemical
+    // class of its own, so the return type is `Component<any>`, which is accurate.
     <P>(fc: React.FC<P>): Component<any>;
-    // The representative LAST — what stands behind a component. Rare: this is
-    // the debugging and test-harness form, and it has no callers in consumer code.
+    // The representative as the last argument: returns the chemical of a component.
+    // This form is rare. It is for debugging and test harnesses, and consumer code does not call it.
     <T extends $Particle>(component: Component<T> | Element<T>, representative: $Chemistry): T;
-    // Register — `$(A,B)(C)` reads "for A, a B is a C". There is no form that
-    // registers without naming a scope.
+    // Register: `$(A,B)(C)` means "for A, a B is a C". Every form of
+    // registration names a scope.
     <A extends $Particle, B extends $Particle>(
         scope: Component<A> | Element<A>,
         requested: Component<B> | Element<B>
     ): <C extends B>(replacement: Component<C> | Element<C>, options?: $Narrowing | 'single') => Component<C> | Element<C>;
-    // …and the same, for scopes or parts that are plain function components.
+    // The same overload, for scopes or parts that are plain function components.
     (scope: Component<any> | Element<any> | React.FC<any>, requested: React.FC<any>):
         (replacement: React.FC<any> | Component<any> | Element<any>, options?: $Narrowing | 'single') => any;
-    // HTML element catalogue — `$('div')` lazily creates a reactive $Html$
-    // chemical for the tag, caches its Component, returns it. `$('div', X)`
-    // registers `X` as the override for that tag — subsequent lookups
-    // return the override.
+    // HTML element catalogue: `$('div')` creates a reactive $Html$ chemical for
+    // the tag on first use, caches its Component and returns it. `$('div', X)`
+    // registers `X` as the override for that tag, and later lookups return the
+    // override.
     <K extends keyof JSX.IntrinsicElements>(tag: K): Component<$Html$<K>>;
     <K extends keyof JSX.IntrinsicElements>(tag: K, override: any): any;
-    // Hydration — `$(pid)` answers the LIVE chemical enrolled under that
-    // persistence id, or undefined if none is alive. Checked before the HTML
-    // catalogue, so a pid that shadows a real tag name wins: name pids like
-    // names, not like tags.
+    // Hydration: `$(pid)` returns the live chemical that is enrolled under that
+    // persistence id, or undefined if none is alive. The pid is checked before the
+    // HTML catalogue, so a pid that is also a tag name takes precedence. Give a pid
+    // a name that is not a tag name.
     (pid: string): any;
 }
 
-// HTML catalogue — lazy registry of Components per tag name. Populated on
-// first `$('div')`; overridable via `$('div', CoolDiv)`.
+// HTML catalogue: a lazy registry of one Component for each tag name. An entry is
+// created on the first `$('div')`, and `$('div', CoolDiv)` overrides it.
 const $catalogue = new Map<string, any>();
 
 // ===========================================================================
-// The representative — `$` as an argument, and the scoping it selects.
+// The representative: `$` as an argument, and the scoping that it selects.
 //
-// A component is a scope. What it registers lives on the chemical it wraps,
-// in a catalogue, so a per-mount derivative reads its template's through the
-// prototype chain and a derived scope's catalogue is the parent's `$new()` —
-// which makes falling back the catalogue's own recursive `$find` rather than
-// a walk we write. The only walk here is the composition lineage, because
-// that one is dynamic.
+// A component is a scope. Its registrations are in a catalogue on the chemical
+// that it wraps. The derivative of one mount reads the catalogue of its
+// template through the prototype chain, and the catalogue of a derived scope
+// is the `$new()` of the catalogue of its parent. The fallback is therefore
+// the recursive `$find` of the catalogue and not a walk in this file. The only
+// walk in this file is over the composition lineage, because that lineage is
+// dynamic.
 // ===========================================================================
 
-// The chemical a chemical derived from, or undefined for a template. A class's
-// `.prototype` owns `constructor`; a chemical never does.
+// Returns the chemical that a chemical is derived from, or undefined for a
+// template. The `.prototype` of a class has an own `constructor` property, and
+// a chemical never has one.
 function derivedFrom(chemical: any): any {
     const proto = Object.getPrototypeOf(chemical);
     if (!proto || Object.prototype.hasOwnProperty.call(proto, 'constructor')) return undefined;
@@ -1583,10 +1598,11 @@ function registry(chemical: any): any {
     return held;
 }
 
-// A scope's entries are stamped with the catalogue that owns them. `$find`
-// walks the topics chain, so without the stamp a registration would append to
-// what a PARENT answered and copy it down — turning shadowing into merging,
-// which is the opposite of what a derived scope promises.
+// Each record of entries has the catalogue that owns it as `owner`. `$find`
+// searches the chain of topics, so without the owner a registration would
+// append to the record of a parent and copy that record into the derived
+// scope. Shadowing would become merging, which is the opposite of the
+// behavior of a derived scope.
 function entriesOf(held: any, key: any, own: boolean): any[] {
     const record = held?.$find(key);
     if (!record) return [];
@@ -1594,9 +1610,10 @@ function entriesOf(held: any, key: any, own: boolean): any[] {
     return record.entries;
 }
 
-// More specific wins, and specificity is stated rather than emergent: naming
-// who asks beats not naming them, and a narrowed reach beats a projected one.
-// Among equals the later registration wins.
+// The more specific entry is chosen, and specificity is an explicit score: an
+// entry with an asker outranks an entry without one, and the reach `self`
+// outranks the reach `progeny`. Among entries with the same score, the later
+// registration is chosen.
 function chosen(entries: any[], asker: any, depth: number): any {
     let best: any;
     let rank = -1;
@@ -1609,9 +1626,10 @@ function chosen(entries: any[], asker: any, depth: number): any {
     return best?.replacement;
 }
 
-// One chemical's answer: its own catalogue (which falls through its derivation
-// chain by itself), then the class chain — a superclass's template scope, so a
-// subclass inherits what was registered for what it extends.
+// Returns the registration for one chemical. It searches the catalogue of the
+// chemical, which already includes its derivation chain, and then the class
+// chain: the scope of the template of each superclass. A subclass therefore
+// inherits the registrations of the classes that it extends.
 function registered(chemical: any, key: any, asker: any, depth: number): any {
     const own = chosen(entriesOf(chemical[$registry$], key, false), asker, depth);
     if (own !== undefined) return own;
@@ -1625,8 +1643,9 @@ function registered(chemical: any, key: any, asker: any, depth: number): any {
     return undefined;
 }
 
-// The asker first, then outward through the composition lineage, then the
-// argument itself — because the default was never in the catalogue.
+// Searches the asker first, then each parent in the composition lineage. If no
+// registration is found, it returns the argument, because the default
+// component is never in a catalogue.
 function askedFor(component: any): any {
     const asker = currentAsker();
     if (!asker) return component;
@@ -1646,10 +1665,10 @@ function askedFor(component: any): any {
     return component;
 }
 
-// Configuration is refused while DRAWING — inside a bond constructor or a
-// view. A handler carries an asker so it can resolve, and runs after the
-// paint, so it may configure: a scope that changed mid-paint would mean one
-// component resolving two ways in a single frame.
+// Configuration is rejected during a render, which means inside a bond
+// constructor or a view. A handler has an asker so that it can resolve, and it
+// runs after the paint, so a handler can configure. A scope that changed
+// during a paint would resolve one component in two ways in one frame.
 function configuring(act: string) {
     if (!drawing()) return;
     const asker = currentAsker();
@@ -1662,10 +1681,11 @@ function configuring(act: string) {
     );
 }
 
-// `$(A,B)(C)` — for A, a B is a C. `(C, {reach: 'self'})` narrows it to A's
-// own asks rather than its progeny; `(C, {asker: $Class})` answers only that
-// class's asks. The plain form is the one that projects downward, because the
-// alternative would mean naming every class between a book and a sentence.
+// `$(A,B)(C)` means: for A, a B is a C. `(C, {reach: 'self'})` limits the
+// registration to lookups by A itself and excludes its progeny.
+// `(C, {asker: $Class})` limits it to lookups by an instance of that class.
+// The form without options also applies to the progeny, because otherwise a
+// registration would have to name every class between the scope and the part.
 function registrar(scope: any, requested: any) {
     return (replacement: any, options?: $Narrowing | 'single') => {
         configuring('a registration arrived');
@@ -1681,14 +1701,16 @@ function registrar(scope: any, requested: any) {
     };
 }
 
-// A REGISTRATION REDRAWS WHAT IT REACHES, and nothing that is not drawn. A
-// scope reacts the derivatives it has mounted, and React carries that to their
-// progeny, whose elements a parent's view remakes. A class's root scope is a
-// TYPE registration and reacts every mounted instance of the type, subclasses
-// included, since a subclass inherits its base's registrations. react() is a
-// no-op on anything without an update handle — so before a render context
-// exists this does nothing, which is the rule, and a registration is refused
-// inside a draw, so the update never lands mid-render.
+// A registration renders again the chemicals that it applies to, and only
+// mounted chemicals. A scope reacts its mounted derivatives, and React
+// propagates the update to their progeny, because the view of a parent creates
+// the elements of its children again. The root scope of a class is a
+// registration for the type: it reacts every mounted instance of the type,
+// including instances of subclasses, because a subclass inherits the
+// registrations of its base class. react() does nothing for a chemical
+// without an update handle, so this function does nothing before a render
+// context exists, as intended. A registration is rejected during a render,
+// so the update never happens in the middle of a render.
 function redrawn(chemical: any): void {
     if (!chemical) return;
     if (chemical[$isTemplate$]) {
@@ -1699,15 +1721,17 @@ function redrawn(chemical: any): void {
     $Reaction.redraw((one: any) => one === chemical || Object.getPrototypeOf(one) === chemical);
 }
 
-// FOR A, A B IS THIS ONE C. A class component derives an instance per mount; a
-// component made from a held instance IS that instance at every mount — the
-// form `$` already has. So a single registration makes one instance, bonds it
-// once through its own component, and answers that component: every ask is
-// answered by the same one, its bond constructor never runs again, and what is
-// written to it is what every mount reads. Made here, at configuration, which
-// is the one time a registration is allowed to arrive — never in a draw. A
-// component that already stands for one instance — a held one, or a plain
-// function's wrapper — is answered as it is.
+// A `single` registration: for A, a B is one shared instance of C. A class
+// component derives an instance for each mount. A component created from an
+// existing instance is that instance at every mount, which is the instance
+// form of `$`. A single registration therefore creates one instance, bonds it
+// once through its own component, and returns that component. Every lookup
+// returns the same component, the bond constructor never runs again, and
+// every mount reads the values written to the one instance. The instance is
+// created here, at configuration, which is the only time when a registration
+// is accepted, and never during a render. A component that already
+// represents one instance (an existing instance, or the wrapper of a plain
+// function) is returned unchanged.
 function single(component: any): any {
     const template = component?.$chemical;
     if (!template?.[$isTemplate$]) return component;
@@ -1717,9 +1741,10 @@ function single(component: any): any {
     return One;
 }
 
-// $($,Component) — a new component derived from the one given, whose scope
-// falls back to it. The chemical is derived so it inherits state the same way,
-// and made its own template so it still derives per mount.
+// $($,Component) returns a new component derived from the given component.
+// The scope of the new component falls back to the scope of the given one. The
+// chemical is derived, so it inherits state in the same way, and it is its own
+// template, so it still derives an instance for each mount.
 function derive(component: any): any {
     configuring('a scope was created');
     const from = component.$chemical;
@@ -1741,16 +1766,17 @@ function derive(component: any): any {
     return derived;
 }
 
-// $Chemistry$ — one class. Its view IS the dispatch. Typed `any` so the runtime
-// can be dynamic; call-site types come from `$Chemistry` wrapping `$`.
+// $Chemistry$ is one class, and its view is the dispatch. The view is typed `any`
+// so that the runtime can be dynamic. The types at a call site come from the
+// `$Chemistry` interface, which is the declared type of `$`.
 class $Chemistry$ extends $Chemical {
     view(arg?: any): any {
-        // The representative in the FIRST position — `$($,Component)`. `$` is
-        // one unmistakable object carrying no `$chemical`, so identity is a
-        // discriminator nothing else can satisfy.
+        // The representative in the first position: `$($,Component)`. `$` is
+        // one object with no `$chemical`, so a comparison by identity cannot
+        // match any other argument.
         if (arg === ($ as any)) return derive(arguments[1]);
 
-        // Fast path — JSX usage. null/undefined, or a plain object that is
+        // Fast path for JSX usage: null or undefined, or a plain object that is
         // empty (<$ />) or has children (<$>...</$>).
         if (arg == null ||
             (Object.getPrototypeOf(arg) === Object.prototype &&
@@ -1760,8 +1786,8 @@ class $Chemistry$ extends $Chemical {
             return React.createElement(React.Fragment, null,
                 ...children.map((child, i) => {
                     if (React.isValidElement(child)) {
-                        // Auto-key by (chemical-symbol, position) so siblings
-                        // sharing the same template chemical don't collide.
+                        // The key is the symbol of the chemical and the position, so
+                        // siblings that share one template chemical do not collide.
                         const chemical = (child.type as any)?.$chemical;
                         const key = chemical
                             ? `${chemical[$symbol$]}.${i}`
@@ -1773,16 +1799,17 @@ class $Chemistry$ extends $Chemical {
             );
         }
 
-        // Eval form — $(<Word>hello</Word>) evaluates a description (an element)
-        // into a live instance, through the same synthesis that binds a bond
-        // constructor's children. Erased type is $Chemical; $<$Word>(...) narrows.
-        // Created in an <X>, a child of X: the asker — raised around the bond
-        // constructor, the view, and an augmented handler — is the element `$`
-        // is operating in now, and what is evaluated here is parented to it.
-        // Outside those windows there is no asker and the instance is a root.
-        // A COMPONENT HANDED IN BESIDE THE MARKUP NAMES THE KIND AND IS NOT
-        // WRITTEN CONTENT — $(<Cover>…</Cover>, Cover) is checked rather than
-        // asserted, and Cover is a witness to the type, not a part of the book.
+        // Eval form: $(<Word>hello</Word>) evaluates a description (an element)
+        // into a live instance, through the same synthesis that binds the
+        // children of a bond constructor. The erased type is $Chemical, and
+        // $<$Word>(...) narrows it. An instance created inside an <X> is a
+        // child of X. The asker is set around the bond constructor, the view
+        // and an augmented handler. It is the chemical in which `$` is running,
+        // and the evaluated instance has the asker as its parent. Outside those
+        // three, there is no asker and the instance is a root.
+        // A component passed after the markup identifies the kind and is not
+        // written content. $(<Cover>…</Cover>, Cover) is checked by the compiler
+        // and is not an assertion. Cover only supplies the type.
         if (React.isValidElement(arg)) {
             const rest = Array.prototype.slice.call(arguments, 1);
             const written = rest.filter((one: any) => !(typeof one === 'function' && one.$chemical));
@@ -1790,29 +1817,30 @@ class $Chemistry$ extends $Chemical {
             return evalElement(arg as React.ReactElement, asker instanceof $Chemical ? asker : undefined, written);
         }
 
-        // Instance form — the particle/chemical was already constructed when
-        // handed to us. Reusing it means rendering its view with optionally
-        // overridden props; the bond constructor does NOT re-run. We route
-        // through $lift, which skips $bond() entirely. Result is cached per
-        // instance so React component identity is stable across $(x) calls.
+        // Instance form: the particle or chemical already exists. Reusing it
+        // means rendering its view, optionally with overridden props. The bond
+        // constructor does not run again: this path goes through $lift, which
+        // skips $bond(). The result is cached for each instance, so the identity
+        // of the React component is stable across calls of $(x).
         if (isParticle(arg)) {
             const inst = arg as any;
             if (Object.prototype.hasOwnProperty.call(inst, $lifted$)) return inst[$lifted$];
             return inst[$lifted$] = $lift(arg);
         }
 
-        // A plain function component is still a component: it is a function
-        // whose props are its parameters, and it may be side-effecting rather
-        // than visual. Wrap it once, memoised, so it can be asked for,
-        // registered, and stood in for exactly as any other component is.
+        // A plain function component is also a component: it is a function whose
+        // props are its parameters, and it can have side effects and no visual
+        // output. It is wrapped once and the wrapper is cached, so it can be
+        // resolved, registered and replaced like any other component.
         if (typeof arg === 'function' && !(arg as any).$chemical && typeof (arg as any).prototype?.view !== 'function') {
             arg = wrapped(arg);
         }
 
-        // A component was handed in. What comes back depends on the second
-        // argument: nothing resolves it in the scope being rendered, the
-        // representative answers what stands behind it, and another component
-        // opens a registration — `$(A,B)(C)`.
+        // The argument is a component. The result depends on the second
+        // argument. With no second argument, the component is resolved in the
+        // scope that is rendering. With the representative, the result is the
+        // chemical of the component. With another component, the result is a
+        // registrar: `$(A,B)(C)`.
         if (typeof arg === 'function' && (arg as any).$chemical) {
             const second = arguments[1];
             if (second === undefined) return askedFor(arg);
@@ -1820,16 +1848,16 @@ class $Chemistry$ extends $Chemical {
             return registrar(arg, second);
         }
 
-        // String tag — a pid first, then the HTML catalogue. `$(pid)`
-        // answers the live chemical enrolled under that persistence id.
-        // `$('div')` looks up (or lazily creates) the cached Component for
-        // that tag. `$('div', X)` registers X as the override for that tag.
+        // String argument: a pid first, then the HTML catalogue. `$(pid)`
+        // returns the live chemical enrolled under that persistence id.
+        // `$('div')` returns the cached Component for that tag and creates it
+        // on first use. `$('div', X)` registers X as the override for that tag.
         if (typeof arg === 'string') {
             const override = arguments[1];
             if (override !== undefined) {
                 $catalogue.set(arg, override);
-                // A GLOBAL REGISTRATION IS A GLOBAL REDRAW — everything mounted
-                // may have asked for this tag.
+                // A global registration renders every mounted chemical again,
+                // because any of them may have resolved this tag.
                 $Reaction.redraw(() => true);
                 return override;
             }
@@ -1844,12 +1872,12 @@ class $Chemistry$ extends $Chemical {
             return cached;
         }
 
-        // Class form — JS constructor arity picks the shape.
+        // Class form: the arity of the JS constructor selects the return type.
         if (typeof arg === 'function') {
             const cls = arg as any;
             if (cls.length === 0) {
-                // Walk static prototype chain might find an ancestor's
-                // template — verify it's actually OF this class.
+                // The lookup on the static prototype chain can find the template of
+                // an ancestor, so this code verifies that the template is an instance of this class.
                 let template = cls[$$template$$];
                 if (!template || !(template instanceof cls)) {
                     templating(cls, () => new cls());
@@ -1860,14 +1888,14 @@ class $Chemistry$ extends $Chemical {
             return (...args: any[]) => new cls(...args)[$resolveComponent$]();
         }
 
-        // Unrecognized arg — null is safer than re-entering JSX.
+        // The argument is not recognized. Returning null is safer than entering the JSX path again.
         return null;
     }
 }
 
 export const $ = new $Chemistry$().view as any as $Chemistry;
 
-// The walk resolves a facade in the scope of whoever wrote the element, and it
-// does that through `$` like everything else — handed over here so the walk
-// names nothing from this layer.
+// The walk resolves a facade in the scope of the chemical that wrote the
+// element, and it resolves through `$` like all other code. `$` is passed to
+// the walk here, so the walk imports nothing from this layer.
 asking((component: any) => ($ as any)(component));

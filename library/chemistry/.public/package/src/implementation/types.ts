@@ -3,10 +3,10 @@ import type { $Particle } from "../abstraction/particle";
 import type { $Function$, $Html$, $Block, $Inline, $Chemical } from "../abstraction/chemical";
 import type { $draw$ } from "./symbols";
 
-// I<T> — the interface of T: every member declared on T and its prototype
-// chain. TypeScript already collapses the chain into the instance type, so
-// I<T> is just T. Named separately so intersections like `I<$Error> & I<Error>`
-// read as "the union of these two surfaces."
+// I<T> is the interface of T: every member declared on T and its prototype
+// chain. TypeScript already includes the chain in the instance type, so I<T>
+// is T. It has its own name so that an intersection such as
+// `I<$Error> & I<Error>` reads as the combination of the two interfaces.
 export type I<T> = T;
 
 export type Constructor<Result = any, Parameters extends any[] = any[]> = new (...args: Parameters) => Result;
@@ -37,10 +37,10 @@ export type $Props = {
     children?: ReactNode;
 }
 
-// The attributes EVERY particle answers whatever it declares. They are fields
-// on $Particle, above the ceiling the mapped types below stop at, so they are
-// named here rather than discovered. `look` chooses which of a chemical's
-// views draws it — a position, or a name `@look` gave one.
+// The attributes that every particle accepts, whatever its class declares. They are
+// fields of $Particle, which the mapped types below exclude, so they are listed
+// here and not derived. `look` selects the view of a chemical that renders: a
+// position, or a name declared with `@look`.
 export type $Attributes = {
     look?: number | string;
 };
@@ -62,14 +62,15 @@ export type $Properties<T> = {
                 (T[K] extends Function ? `${First}${Rest}` : never))) : never) : never]?:
     T[K]
 } & $Attributes & {
-    // WHERE THIS BELONGS, written as a reading of the member that will hold it.
-    // The arrow is checked here — a member that cannot hold a T will not compile —
-    // and read for its own source at runtime, which is how one expression both
-    // proves the assignment and names its target. A member holding a list
-    // collects, in written order; a member holding one is assigned.
-    // ONE THING CAN BELONG IN MORE THAN ONE PLACE, so this is one arrow or a
-    // list of them — every member named holds the SAME instance, which is what
-    // makes two owners two views of one thing rather than two copies.
+    // The member that this chemical is assigned to, written as an arrow function that
+    // reads the member. The compiler checks the arrow function here: a member that
+    // cannot store a T does not compile. The runtime reads the source of the arrow
+    // function to identify the member, so one expression both checks the assignment
+    // and identifies its target. A member with a list collects the chemicals in
+    // source order, and a member with a single value is assigned.
+    // One chemical can be assigned to more than one member, so this is one arrow
+    // function or a list of them. Every member then refers to the same instance and
+    // not to a copy.
     on?: (() => T | T[] | undefined) | (() => T | T[] | undefined)[];
     children?: React.ReactNode;
 };
@@ -81,14 +82,14 @@ export type $MethodComponent<T, M extends (...args: any[]) => any> =
 // `../abstraction/element.ts`. (Re-exported for convenience.)
 export type { Element, $Element, Component, $Component } from "../abstraction/element";
 
-// $Bound<T> — the framework-attached surface a generated Component carries.
-// (Placeholder name; final name TBD.)
+// $Bound<T> declares the members that the framework attaches to a generated
+// Component. (Placeholder name; final name TBD.)
 export interface $Bound<T> {
     get $bound(): boolean;
     get $chemical(): T;
-    // The model behind the facade. `$(Theme).$` reads left to right: resolve in
-    // this scope, then the chemical the answer wears. Declared here and
-    // attached by $lift, so every component carries it.
+    // The chemical of the component. `$(Theme).$` is read from left to right:
+    // resolve in this scope, then get the chemical of the resolved component. It is
+    // declared here and attached by $lift, so every component has it.
     get $(): T;
     $new(parent: $Chemical): import("../abstraction/element").$Component<T>;
     $bind(parent: $Chemical): import("../abstraction/element").Component<T>;
@@ -100,18 +101,18 @@ export type $Function<T> = T extends React.FC<infer P>
     }
     : never;
 
-// The content-node kinds — $Chemistry's own additions to the intrinsic tag set: a text run,
-// a number, and a grouped inline block. They live HERE, in the computed type, so the html enum
-// travels to every consumer. A `declare module 'react'` augmentation (below) does NOT survive a
-// consumer's build, which is why $Html<'block'> and $check(x, 'block') used to fail off-package.
-// This is the enum $Html<T>, $Parameter, and $check all read from.
-// $BLOCK IS THE ONE CONTENT KIND, and it works with what an author actually
-// writes inline: raw strings, raw numbers, and chemicals — in written order.
+// The content tags: the additions of $Chemistry to the set of intrinsic tags. They are
+// declared here, in the computed type, so that every consumer gets them. A
+// `declare module 'react'` augmentation (below) is not included in the build of a consumer,
+// which is why $Html<'block'> and $check(x, 'block') used to fail outside this package.
+// $Html<T>, $Parameter and $check all read this interface.
+// `block` is the only content tag. It contains the inline content that an author
+// writes: raw strings, raw numbers and chemicals, in source order.
 //
-// It used to have two siblings, a 'string' kind and a 'number' kind, that wrapped
-// raw text so it would lift through the same path. The wrapping is what made
-// prose and written elements indistinguishable downstream. The block carries them
-// as they are instead.
+// There used to be two more, a 'string' tag and a 'number' tag, which wrapped raw
+// text so that it was lifted through the same path. The wrapping made prose and
+// written elements indistinguishable to later code. The block stores them
+// unchanged.
 export interface $Content {
     block: { elements?: $Inline[] };
 }
@@ -121,18 +122,18 @@ type $HtmlProps<T extends $HtmlTag> =
     : T extends keyof JSX.IntrinsicElements ? JSX.IntrinsicElements[T]
     : {};
 
-// THE TAG POINTS AT THE CLASS. `block` is the one content kind with behaviour of
-// its own, so $Html<'block'> resolves to $Block itself rather than to a computed
-// shape — which retires the computed form without a single call site moving, and
-// hands every existing `$Html<'block'>` the operator set for free.
+// The tag resolves to the class. `block` is the only content tag with its own
+// behavior, so $Html<'block'> resolves to $Block and not to a computed type. The
+// computed form is therefore removed without a change at any call site, and every
+// existing `$Html<'block'>` has the operations of $Block.
 export type $Html<T extends $HtmlTag = any> =
     T extends 'block' ? $Block :
     $Html$<T> & {
         [K in keyof $HtmlProps<T>as K extends 'children' ? never : `$${string & K}`]?: $HtmlProps<T>[K];
     }
 
-// Also declared as react intrinsics so `<string value>` / `<block>` type-check as JSX inside
-// this package's own authoring and tests. Consumers rely on the computed type above, not this.
+// `block` is also declared as a React intrinsic element, so that `<block>` type-checks as JSX in
+// the source and tests of this package. Consumers use the computed type above, not this declaration.
 declare module 'react' {
     namespace JSX {
         interface IntrinsicElements {
@@ -141,12 +142,12 @@ declare module 'react' {
     }
 }
 
-// A particle draws through a series of views wrapped by frame(), and `look`
-// chooses which one. THE SERIES IS OPEN: `view` is 0 and every further `$`
-// prefixed to it is the next, for as many as a class cares to declare. Nothing
-// enumerates them — the dictionary is built from what is actually on the
-// prototype chain — so this interface names the surface that is fixed and
-// deliberately does not list the members that are not.
+// A particle renders through one of a series of views, wrapped by frame(), and
+// `look` selects the view. The series is open: `view` is 0 and each additional `$`
+// prefix is the next position, for as many views as a class declares. No type
+// lists them, because the dictionary is built from the members on the prototype
+// chain. This interface therefore declares the fixed members and deliberately
+// omits the others.
 export interface $Particular {
     view(): ReactNode;
     [$draw$](): ReactNode;

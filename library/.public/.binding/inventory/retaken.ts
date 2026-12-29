@@ -5,17 +5,18 @@ import { around, type Library } from './library';
 import { reads, walk } from './walk';
 import { catalogue, directory, type Catalogue, type Directory, type Places } from '../catalogue/catalogue';
 
-// WHAT THE LIBRARY IS RIGHT NOW, for a compiler that stays open while somebody is writing. ONE
-// INVENTORY, AND EVERY PLUGIN ASKS IT: taken when first asked for, kept while nothing moves, and
-// retaken the moment the watcher says a file appeared, vanished or changed — as a NEW object, so
-// anything holding a map built from it can compare identity.
+// The current state of the library, for a compiler that keeps running while a person writes. There is
+// one inventory, and every plugin reads it. The inventory is taken at the first request, reused while
+// no file changes, and taken again when the watcher reports that a file was added, removed or changed.
+// The new inventory is a NEW object, so code that has a map built from the inventory can compare
+// identity.
 //
-// `inventory/retaken.ts` is a PROXY NAME, flagged for Doug.
+// `inventory/retaken.ts` is a proxy name. Doug has not approved it.
 export type Inventory = {
     library(): Library;
     catalogue(): Catalogue;
-    // WHERE EVERYTHING STANDS, which is all a reference and a route ask: the catalogue's own answers
-    // here, the parent's handed below.
+    // The directory of places, which is all that a reference and a route need. The catalogue computes
+    // it in this inventory, and the inventory below receives it from the parent.
     directory(): Directory;
     again(): void;
 };
@@ -36,11 +37,12 @@ export const retaking = (binding: string, chosen: Configuration): Inventory => {
     };
 };
 
-// THE INVENTORY OF A CHILD OF A BIND, which reads where everything stands from the file its parent
-// wrote and never reads the library through again — Sprint 112, D1. It holds no catalogue: holding
-// the library is the parent's, done in its catalogue phase before any child opened, so a child is
-// configured without the holding plugin, and asking it for one is a mistake said by name. Nothing
-// moves while a child runs, so there is nothing to retake. `handed` is a PROXY name.
+// The inventory of a child of a bind. It reads the places from the file that its parent wrote and
+// never reads the whole library again. Sprint 112, D1. It has no catalogue: the parent validates the
+// library in its catalogue phase before any child starts, so a child is configured without the
+// plugin that validates the library, and a request for a catalogue from this inventory throws an
+// error that names the mistake. No file changes while a child runs, so the inventory is never
+// taken again. `handed` is a proxy name.
 export const handed = (binding: string, chosen: Configuration, file: string): Inventory => {
     const root = around(binding).library;
     let found: Library | undefined;
@@ -54,11 +56,11 @@ export const handed = (binding: string, chosen: Configuration, file: string): In
     };
 };
 
-// AND THE WATCHER THAT KEEPS IT TRUE. Vite watches its root and the root is the binding; the
-// library stands above it, and a new chapter is invisible to an unextended watcher, so the library
-// is added. It answers only for what the walk reads: the face and the binding are where pages and
-// modules are written, and a watcher that retook the inventory on every file written would retake it
-// forever.
+// The watcher that keeps the inventory current. Vite watches its root, and the root is the binding.
+// The library is above the binding, and a watcher that is not extended does not see a new chapter,
+// so the library is added to the watcher. The watcher reacts only to the paths that the walk reads:
+// pages and modules are written to the face and the binding, and a watcher that took the inventory
+// again for every written file would never stop.
 export const retakes = (binding: string, chosen: Configuration, held: Inventory): Plugin => {
     const { library } = around(binding);
     const read = reads(library, chosen);

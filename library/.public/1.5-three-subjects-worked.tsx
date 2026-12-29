@@ -10,19 +10,19 @@ export const chapter = () => (
         </Title>
         <CodeAbstraction />
         <Paragraph>
-            The test, worked through three subjects before any of them is built, every name a proxy until it is ruled.
+            This chapter applies the test to three subjects before any of them is built. Every name in it is provisional.
         </Paragraph>
         <Paragraph>
-            Mathematics has one type of book and one type of chapter, in its own manual: a textbook, and an entry that specifies one mathematical object. A result is the package's Result and a definition its Formalism, types on writings, since a notebook and a paper state results too, and an equation is the package's Equation. Its cover, synopsis, table and parts are the library's, as they are.
+            Mathematics has one type of book and one type of chapter, both in its own manual: a textbook, and an entry that specifies one mathematical object. A result uses Result from the package, and a definition uses Formalism from the package. Both are types on Writings, because a notebook and a paper also state results. An equation uses Equation from the package. Mathematics uses the cover, the synopsis, the table of contents and the parts of the library unchanged.
         </Paragraph>
         <Paragraph>
-            The project has a project and a sprint, in the library's manual, since every subject may have one. A sprint's number and days become its own, placed by its write() and read by the running head as Sprint 1, and a month is a part whose cover is a plain chapter titled as the month.
+            The project has a Project and a Sprint, both in the manual of the library, because every subject can have a project. The number and the days of a sprint become members of Sprint. The write() method of Sprint places them, and the running head reads the number as Sprint 1. A month is a part, and its cover is a plain chapter whose title is the name of the month.
         </Paragraph>
         <Paragraph>
-            A subject's identity is a blog of posts, written once for every subject. A post is a class, so it renders its dateline where it belongs and is not counted, and Biography stays a type declared on the cover, so the same book is a blog by its class and a biography by its cover. Mathematics and physics differ by accents, given as data.
+            The identity of a subject is a Blog of Posts, and both classes are written once for all subjects. Post is a class, so it renders its dateline in the correct position and is not counted. Biography remains a type that the cover declares, so the same book is a Blog through its class and a Biography through its cover. Mathematics and physics differ in their accents, which are data.
         </Paragraph>
         <Paragraph>
-            None of them needs a cover, a table or an appendix of its own, and each of their books names its class on the one line of its .book.tsx.
+            None of the three subjects needs its own cover, table of contents or appendix, and each of their books declares its class in the one line of its .book.tsx file.
         </Paragraph>
         <Append
             identifier="abstraction"

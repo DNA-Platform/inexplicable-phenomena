@@ -3,8 +3,8 @@
   └─────────────┘    get all()     JSON.parse(this.notes || '{}')
 
   ┌─────────────┐
-  │ Journey     │  path = ''       its places, one to a line
+  │ Journey     │  path = ''       its places, one on each line
   └─────────────┘    get places()  this.path.split('\n')
 
-    a string, a number, a boolean or null is kept;
-    anything else is let go without a word
+    an atom stores a string, a number, a boolean or null;
+    it silently skips any other value

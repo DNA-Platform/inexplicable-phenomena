@@ -3,8 +3,8 @@
   └──────┬──────┘    this.lamps = lamps
          │ ◆ has many
   ┌──────┴──────┐
-  │ $Lamp       │  written inside it, arriving as lamps
+  │ $Lamp       │  children of the chandelier, received as lamps
   └─────────────┘
 
     in a subclass, the parent's first: super.$Book(...chemicals)
-    a value written beside a field is made once, and shared by all
+    a field initializer runs once, and its value is shared by all

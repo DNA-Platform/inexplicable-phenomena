@@ -7,4 +7,4 @@
          └── Blog       the library's manual    └── Post
 
   ‹Cover›¹  ‹Part›  ‹Appendix›  ‹Biography›  ‹Result›  ‹Formalism›
-  the types they carry, as they are: none of them needs its own
+  the types they have, unchanged: no subject needs its own

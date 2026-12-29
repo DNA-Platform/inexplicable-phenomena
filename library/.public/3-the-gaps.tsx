@@ -8,7 +8,7 @@ export const chapter = () => (
         <Part>The Gaps</Part>
         <Title>[[ The Gaps ]]</Title>
         <Paragraph>
-            Where a type cannot yet do what a subclass would, and the adapter used in its place, each to be designed in .public or pitched.
+            This part lists the cases where a type cannot yet do what a subclass does, and the adapter that the library uses in each case. Each gap is to be designed in .public or proposed as a feature.
         </Paragraph>
     </Chapter>
 );
