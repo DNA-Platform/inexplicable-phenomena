@@ -19,8 +19,8 @@ const laptop = { width: 1536, height: 864 };
 const tablet = { width: 820, height: 1180 };
 const phone = { width: 390, height: 844, isMobile: true, hasTouch: true };
 const books = 'public-design/#books';
-const regions = 'THE THREE REGIONS';
-const first = 'Every other chapter of this book designs one type of book';
+const regions = { the: 'the caption of the first figure of the open chapter', at: '.pa-page.pa-open .pd-wireframe .pd-caption > [aria-hidden="false"]', words: null };
+const first = { the: 'the first paragraph of the open chapter', at: '.pa-page.pa-open .pd-paragraph:not(.pa-parenthetical)', words: 6 };
 
 export const views = {
     'the library, its cover': [laptop, 'public-library/', async () => undefined],
@@ -103,6 +103,13 @@ const looking = () => {
         return found;
     };
     const middle = ({ left, top, width, height }) => [left + width / 2, top + height / 2];
+    const stretch = (node, start, end) => {
+        const range = new Range();
+        range.setStart(node, start);
+        range.setEnd(node, end);
+        const lines = [...range.getClientRects()];
+        return { from: [lines[0].left + 1, middle(lines[0])[1]], to: [lines.at(-1).right - 1, middle(lines.at(-1))[1]], middle: [Math.min(lines[0].left + 40, middle(lines[0])[0]), middle(lines[0])[1]] };
+    };
     window.sight = {
         words(text, size) {
             const all = texts().filter(({ node }) => node.data.includes(text) || node.data.toUpperCase().includes(text) && getComputedStyle(node.parentElement).textTransform === 'uppercase');
@@ -110,10 +117,15 @@ const looking = () => {
             const [one] = size === 'title' ? all.sort((a, b) => large(b) - large(a)) : all;
             if (one === undefined) return null;
             const at = Math.max(0, one.node.data.toUpperCase().indexOf(text.toUpperCase()));
-            one.range.setStart(one.node, at);
-            one.range.setEnd(one.node, at + text.length);
-            const lines = [...one.range.getClientRects()];
-            return { from: [lines[0].left + 1, middle(lines[0])[1]], to: [lines.at(-1).right - 1, middle(lines.at(-1))[1]], middle: [Math.min(lines[0].left + 40, middle(lines[0])[0]), middle(lines[0])[1]] };
+            return stretch(one.node, at, at + text.length);
+        },
+        writing(selector, count) {
+            const element = [...document.querySelectorAll(selector)].find(one => shown(one) && inside(one.getBoundingClientRect()));
+            const one = element === undefined ? undefined : texts().find(({ node }) => element.contains(node));
+            if (one === undefined) return null;
+            const start = one.node.data.search(/\S/u);
+            const words = one.node.data.slice(start).trimEnd().split(/(?<=\S)(?=\s)/u);
+            return stretch(one.node, start, start + words.slice(0, count ?? words.length).join('').length);
         },
         control(name, near) {
             const said = element => [element.getAttribute('aria-label'), ...[...element.childNodes].filter(one => one.nodeType === 3 || one.getAttribute?.('aria-hidden') === 'true').map(one => one.textContent)].map(one => one?.trim());
@@ -158,7 +170,9 @@ const reading = page => {
         }
         throw new Error(`a reader would look for ${what} and not find it`);
     };
-    const words = (text, size) => until({ of: (text, size) => window.sight.words(text, size), with: [text, size] }, `the words "${text}"`);
+    const words = (text, size) => typeof text === 'string'
+        ? until({ of: (text, size) => window.sight.words(text, size), with: [text, size] }, `the words "${text}"`)
+        : until({ of: (at, count) => window.sight.writing(at, count), with: [text.at, text.words] }, text.the);
     let pointed = null;
     const control = name => until({ of: (name, near) => window.sight.control(name, near), with: [name, pointed] }, `the control "${name}"`);
     const point = async at => {

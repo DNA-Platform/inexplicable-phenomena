@@ -9,7 +9,7 @@
    "where": "package",
    "file": ".public/package/src/figures/Figure.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a figure names an append its chapter holds"
    ],
@@ -28,7 +28,7 @@
    "where": "manual",
    "file": "reference/2.3.1-on-object-models~code.tsx",
    "chapter": "On Object Models",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     { "kind": "field", "name": "$root", "signature": "$root = ''", "scope": "public" },

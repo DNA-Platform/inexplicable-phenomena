@@ -1,31 +1,31 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { Glossary, platesOf, type Entry } from './2.3.3-on-abstractions~code.tsx';
+import { Glossary, parsePlates, type Entry } from './2.3.3-on-abstractions~code.tsx';
 
 const entry = (name: string, where: string, more: Partial<Entry> = {}): Entry =>
     ({ name, where, chapter: '', typed: false, planned: false, says: '', reference: '', ...more });
 
-describe('a file of drawings is read as plates', () => {
+describe('a file of diagrams is read as plates', () => {
     it('starts a plate at each name in brackets', () => {
-        const plates = platesOf('[ Book ]\n  Book\n[ Chapter ]\n  Chapter\n');
+        const plates = parsePlates('[ Book ]\n  Book\n[ Chapter ]\n  Chapter\n');
         assert.deepEqual(plates.map(plate => plate.name), ['Book', 'Chapter']);
-        assert.equal(plates[0].art, '  Book\n');
+        assert.equal(plates[0].characters, '  Book\n');
     });
 
     it('reads what is before the first name as an abstraction with no name', () => {
-        assert.deepEqual(platesOf('  loose\n[ Named ]\n  art\n').map(plate => plate.name), ['', 'Named']);
+        assert.deepEqual(parsePlates('  loose\n[ Named ]\n  art\n').map(plate => plate.name), ['', 'Named']);
     });
 
     it('leaves out an abstraction with nothing in it', () => {
-        assert.deepEqual(platesOf('[ Empty ]\n\n[ Full ]\n  art\n').map(plate => plate.name), ['Full']);
+        assert.deepEqual(parsePlates('[ Empty ]\n\n[ Full ]\n  art\n').map(plate => plate.name), ['Full']);
     });
 
     it('reads Windows line endings as plain ones', () => {
-        assert.deepEqual(platesOf('[ One ]\r\n  art\r\n'), platesOf('[ One ]\n  art\n'));
+        assert.deepEqual(parsePlates('[ One ]\r\n  art\r\n'), parsePlates('[ One ]\n  art\n'));
     });
 
     it('reads a name in brackets only when it stands alone on its line', () => {
-        assert.deepEqual(platesOf('[ One ]\n  see [ Two ] here\n').map(plate => plate.name), ['One']);
+        assert.deepEqual(parsePlates('[ One ]\n  see [ Two ] here\n').map(plate => plate.name), ['One']);
     });
 });
 

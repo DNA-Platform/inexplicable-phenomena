@@ -44,7 +44,7 @@ describe('a bind of the test library', () => {
     const table = catalogue(found, chosen).table;
     const page = (name: string): string => readFileSync(placeOf(galley.face, table.routes.find(route => route.name === name)!), 'utf8');
     // The sheet is a file since U8 of Sprint 95, named by its content and linked from the head of the page.
-    const linked = (html: string): string => html.match(/<link rel="stylesheet" href="[^"]*?(sheets\/[0-9a-f]+\.css)" \/>/u)?.[1] ?? '';
+    const linked = (html: string): string => html.match(/<link rel="stylesheet" href="[^"]*?(sheets\/[0-9a-f]+\.css)" data-prerendered \/>/u)?.[1] ?? '';
     const sheetOf = (html: string): string => readFileSync(join(galley.face, linked(html)), 'utf8');
     // The page of a chapter is the page of its book since U9 of Sprint 95: one page for each book, with every chapter in its print.
     const chapterPage = (book: string, chapter: string): string => {
@@ -486,6 +486,35 @@ describe('the bound test library, seen in a real browser', () => {
 
     it('hydrated the page without drawing it again', () => {
         expect(heard.filter(said => said.includes('hydration'))).toEqual([]);
+    });
+
+    // The sheet that the binder links is for the page before its script has drawn the book. The app inserts the same
+    // rules into its own sheet while it draws, so a page that kept the linked sheet had every rule twice. Measured
+    // 2026-12-29 on the published library: 533 rules twice on one page, and each restyle of the whole page about a
+    // fifth more costly. The app removes the linked sheet after the book has drawn. The other tests of this group
+    // check the look of the page after that.
+    it('has each rule of the page\'s sheet once, after the app has drawn the book', async () => {
+        const seen = await paper.evaluate(() => {
+            const rules = (sheet: CSSStyleSheet): string[] => {
+                try {
+                    return [...sheet.cssRules].map(rule => rule.cssText);
+                } catch {
+                    return [];
+                }
+            };
+            const sheets = [...document.styleSheets];
+            const inserted = sheets.filter(sheet => sheet.ownerNode instanceof HTMLStyleElement).flatMap(rules);
+            const linked = new Set(sheets.filter(sheet => sheet.ownerNode instanceof HTMLLinkElement).flatMap(rules));
+
+            return {
+                inserted: inserted.length,
+                twice: inserted.filter(rule => linked.has(rule)).length,
+                files: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.getAttribute('href') ?? ''),
+            };
+        });
+        expect(seen.inserted).toBeGreaterThan(0);
+        expect(seen.twice).toBe(0);
+        expect(seen.files.filter(href => /sheets\/[0-9a-f]+\.css$/u.test(href))).toEqual([]);
     });
 
     // The page of a chapter opens at that chapter: the book receives the address as its bookmark and, after it

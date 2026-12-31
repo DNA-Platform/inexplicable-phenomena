@@ -6,6 +6,21 @@ const { browser, page } = await read('public-design/#books', { width, height });
 const { check, report } = promises('the devices');
 
 try {
+    await page.waitForFunction(() => (document.querySelector('.pa-presentation.pa-shown > .pd-presentation-bar .pd-mark > a')?.getBoundingClientRect().width ?? 0) > 0, { timeout: 20000 });
+    const marks = await page.evaluate(() => [...document.querySelectorAll('.pa-presentation.pa-shown > .pd-presentation-bar .pd-mark')].map(mark => {
+        const link = mark.querySelector('a');
+        const drawn = getComputedStyle(link, '::before');
+        const room = link.getBoundingClientRect();
+        return { name: link.textContent.trim(), device: [...mark.classList].find(name => name.startsWith('pd-mark-'))?.slice(8) ?? '', width: Math.round(parseFloat(drawn.width)), height: Math.round(parseFloat(drawn.height)), room: `${Math.round(room.width)} by ${Math.round(room.height)}` };
+    }));
+    const shaped = Object.fromEntries(marks.filter(mark => mark.device !== '').map(mark => [mark.device, mark]));
+    const squares = marks.filter(mark => mark.device === '');
+    check('the mark of a slide that bears the mark of a device has the shape of that device, every other mark is a square, and every mark takes the same room',
+        Object.keys(shaped).sort().join() === 'desktop,phone,tablet' && squares.length > 0 && squares.every(mark => mark.width === mark.height)
+        && shaped.desktop.width > shaped.desktop.height && shaped.tablet.height > shaped.tablet.width && shaped.phone.height > shaped.phone.width && shaped.phone.width < shaped.tablet.width
+        && new Set(marks.map(mark => mark.room)).size === 1,
+        marks.map(mark => `${mark.name}: ${mark.device || 'a square'}, ${mark.width} by ${mark.height}`));
+
     await page.evaluate(() => [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].find(one => one.textContent.includes('design.html'))?.click());
     await settle(2500);
     const previews = await page.evaluate(() => {
@@ -18,11 +33,12 @@ try {
     });
     const { desktop, tablet, phone, screen } = previews.frames;
     check('the desktop and the tablet stand whole on the first screen', [desktop, tablet].every(one => one.bottom <= height), previews);
-    check('another design of the chapter stands on a screen of its own, as wide as the phone, and not in a tab', Math.abs(screen.left - phone.left) < 2 && Math.abs(screen.right - phone.right) < 2 && !(await page.evaluate(() => [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].some(one => one.textContent.includes('interactives')))), { screen, phone });
+    const other = await page.evaluate(() => [...document.querySelector('.pd-screen-preview .pd-caption').childNodes].filter(node => !(node instanceof Element && node.matches('.pd-interactive, .pd-interactives'))).map(node => node.textContent).join('').trim());
+    check('another design of the chapter stands on a screen of its own, as wide as the phone, and not in a tab', other !== '' && Math.abs(screen.left - phone.left) < 2 && Math.abs(screen.right - phone.right) < 2 && !(await page.evaluate(name => [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].some(one => one.textContent.includes(`${name}.html`)), other)), { other, screen, phone });
     const pressed = new Promise(done => browser.once('targetcreated', done));
     await page.evaluate(() => document.querySelector('.pd-screen-preview .pd-open').click());
     const opened = await pressed;
-    check('and a press on it opens that design', opened.url().includes('interactives.html'), opened.url());
+    check('and a press on it opens that design', other !== '' && opened.url().includes(`${other}.html`), [other, opened.url()]);
     await (await opened.page())?.close();
     await photograph(page, 'devices-viewer', { x: previews.illustrator.left, width: previews.illustrator.right - previews.illustrator.left });
 
@@ -30,9 +46,11 @@ try {
     await page.evaluate(() => document.querySelector('.pd-illustrator-bar .pd-pop-out').click());
     const popped = await (await opening).page();
     await popped.setViewport({ width, height });
-    await settle(5000);
+    await popped.waitForSelector('.pd-book.pa-popped-out .pd-viewer .pd-stage', { timeout: 60000 });
+    await settle(1000);
     for (const [index, device] of ['phone', 'tablet', 'desktop'].entries()) {
         await popped.keyboard.press(String(index + 1));
+        await popped.waitForSelector(`.pd-book.pa-${device}-device .pd-viewer .pd-stage .pd-device`, { timeout: 20000 });
         await settle(2000);
         const seen = await popped.evaluate(() => {
             const stage = document.querySelector('.pd-viewer .pd-stage').getBoundingClientRect();

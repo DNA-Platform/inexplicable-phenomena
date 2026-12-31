@@ -1,11 +1,12 @@
 import { ElementType, KeyboardEvent, ReactNode } from 'react';
 import { $, $Chemical } from '@dna-platform/chemistry';
 import { $Append, $Chapter, $Figure, $Paragraph, $Section, $Word, $Writing, Code as code, ContainerProps } from '@dna-platform/public';
+import { chapterPlace } from './1-on-chapters~code.tsx';
 import { specifying } from './2.4.5-on-specifications~code.tsx';
 import { $Option, $Switch } from './2.4.6-on-switches~code.tsx';
-import { $Editor, Slide as slide } from './2.4.3-on-editors~code.tsx';
-import { IllustratorInteractives, Margin as margin, notes } from './1.7-on-margins~code.tsx';
-import { CanonicalInteractive as canonicalInteractive } from './3.4-on-interactives~code.tsx';
+import { $Editor, WordsAwaySwitch as wordsAwaySwitch } from './2.4.3-on-editors~code.tsx';
+import { IllustratorInteractives, Margin as margin, fileName, notes } from './1.7-on-margins~code.tsx';
+import { CanonicalInteractive as canonicalInteractive } from './3.3-on-interactives~code.tsx';
 
 export class $LightCode extends $Option {
     override defines(writing: $Writing): void {
@@ -93,8 +94,10 @@ export class $Listing extends $Paragraph {
     $type = '';
     $illustrator: $Illustrator | undefined = undefined;
     protected _drafts?: Record<string, string>;
+    protected _editor?: $Editor;
+    protected _chapterPlace?: string;
     protected languages: Record<string, string> = { tsx: 'typescript', ts: 'typescript', mjs: 'javascript', js: 'javascript', css: 'css', html: 'xml', svg: 'xml', json: 'json', md: 'markdown' };
-    get editor(): $Editor | undefined { return this.book?.annotations.expressed($Editor); }
+    get editor(): $Editor | undefined { return this._editor ??= this.book?.annotations.expressed($Editor); }
     get files(): $Append[] {
         const appends = [...(this.chapter?.annotations.find($Append) ?? [])].reverse();
         if (this.$identifier !== '')
@@ -157,8 +160,8 @@ export class $Listing extends $Paragraph {
 
     place(...names: string[]): string {
         const file = this.openFile;
-        const chapter = this.chapter;
-        return [chapter?.book?.title?.name ?? '', chapter?.title?.name ?? '', file === undefined ? '' : `${file.$identifier}${file.$type}`, ...names].join(' / ');
+        this._chapterPlace ??= chapterPlace(this.chapter);
+        return [this._chapterPlace, file === undefined ? '' : fileName(file), ...names].join(' / ');
     }
 
     square(place: string, what: string): ReactNode {
@@ -287,7 +290,7 @@ export class $FileTab extends $Word {
     }
 }
 
-export const tabsOf = (chapter: $Chapter | undefined): $Append[] =>
+export const chapterTabs = (chapter: $Chapter | undefined): $Append[] =>
     [...new Set((chapter?.text.find($Listing) ?? []).flatMap(illustration => illustration.files))];
 
 export class $Illustrator extends $Paragraph {
@@ -300,7 +303,7 @@ export class $Illustrator extends $Paragraph {
         return book?.bookmark ?? book?.cover;
     }
     get illustrations(): $Listing[] { return this.open?.text.find($Listing) ?? []; }
-    get tabs(): $Append[] { return tabsOf(this.open); }
+    get tabs(): $Append[] { return chapterTabs(this.open); }
     get openFile(): $Append | undefined {
         const tabs = this.tabs;
         const wanted = this.editor?.$openFile;
@@ -376,7 +379,7 @@ export class $IllustratorBar extends $Paragraph {
         const TabCount = $(tabCount);
         const LightSwitch = $(lightSwitch);
         const PopOut = $(popOut);
-        const Slide = $(slide);
+        const WordsAwaySwitch = $(wordsAwaySwitch);
         const rest = illustrator.rest;
         return (
             <>
@@ -391,7 +394,7 @@ export class $IllustratorBar extends $Paragraph {
                 <span className="pd-modes">
                     <LightSwitch />
                     <PopOut illustrator={illustrator} />
-                    <Slide />
+                    <WordsAwaySwitch />
                 </span>
                 {rest.length === 0 || !illustrator.$expanded ? null : (
                     <span className="pd-tab-list">

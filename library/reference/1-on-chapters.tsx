@@ -23,6 +23,7 @@ export const chapter = () => (
             Each is <Mention>[[[ a type on one Chapter ]]]</Mention>, and none is a subclass of Chapter.
         </Paragraph>
         <Listing identifier="code" />
+        <Listing identifier="unit-tests" />
         <Append
             identifier="specification"
             type=".md"
@@ -34,6 +35,12 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ code.tsx ]]
+        </Append>
+        <Append
+            identifier="unit-tests"
+            type=".ts"
+        >
+            ![[ unit-tests.ts ]]
         </Append>
     </Chapter>
 );

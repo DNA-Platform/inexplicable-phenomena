@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { platesOf } from './2.3.3-on-abstractions~code.tsx';
+import { parsePlates } from './2.3.3-on-abstractions~code.tsx';
 
 const library = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const compiled = join(library, '.public', '.public');
@@ -33,7 +33,7 @@ const drawingsIn = (chapter: string): string[] => {
     const source = ts.createSourceFile(chapter, readFileSync(chapter, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     const names: string[] = [];
     const visit = (node: ts.Node): void => {
-        if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && node.tagName.getText() === 'Drawing' && (said(node, 'identifier') ?? 'abstraction') === 'abstraction') {
+        if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && node.tagName.getText() === 'Diagram' && (said(node, 'identifier') ?? 'abstraction') === 'abstraction') {
             names.push(said(node, 'name') ?? '');
         }
         ts.forEachChild(node, visit);
@@ -54,7 +54,7 @@ describe('every abstraction in the library is drawn in its chapter', () => {
     it('draws every named abstraction as a figure in its chapter', () => {
         const undrawn = files.filter(file => existsSync(chapterOf(file))).flatMap(file => {
             const drawn = drawingsIn(chapterOf(file));
-            return platesOf(readFileSync(file, 'utf8'))
+            return parsePlates(readFileSync(file, 'utf8'))
                 .filter(plate => plate.name !== '' && !drawn.includes(plate.name))
                 .map(plate => `${named(file)} [ ${plate.name} ]`);
         });

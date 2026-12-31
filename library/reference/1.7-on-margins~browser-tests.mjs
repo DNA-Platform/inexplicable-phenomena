@@ -1,4 +1,4 @@
-import { photograph, promises, read, settle } from './2.4.8-on-tests~reader.mjs';
+import { photograph, promises, read, settle, show } from './2.4.8-on-tests~reader.mjs';
 
 const { browser, page } = await read('public-design/#books', { width: 1536, height: 864, scale: 1.5 });
 const { check, report } = promises('the Interactives');
@@ -10,6 +10,7 @@ const boxOf = id => page.evaluate(id => {
     return { left, top, right, bottom, width, height };
 }, id);
 const centre = async id => {
+    await show(page, id);
     await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: 'center' }), id);
     await settle(400);
 };
@@ -46,12 +47,12 @@ const over = async (id, x, y) => {
 try {
     const ids = await page.evaluate(() => {
         const open = document.querySelector('.pa-page.pa-open');
-        const pick = selector => [...open.querySelectorAll(selector)].filter(one => one.getClientRects().length > 0);
+        const pick = selector => [...open.querySelectorAll(selector)].filter(one => !one.matches('.pd-looks, .pa-parenthetical'));
         return {
             title: pick('.pd-title.pa-margin')[0].id,
             heading: pick('.pd-heading.pa-margin')[1].id,
             paragraph: pick('.pd-paragraph.pa-margin.pa-summary')[2]?.id ?? pick('.pd-paragraph.pa-margin')[3].id,
-            tall: pick('.pd-paragraph.pa-margin').sort((one, other) => other.getBoundingClientRect().height - one.getBoundingClientRect().height)[0].id,
+            tall: pick('.pd-paragraph.pa-margin').filter(one => one.getClientRects().length > 0).sort((one, other) => other.getBoundingClientRect().height - one.getBoundingClientRect().height)[0].id,
             figure: pick('.pd-figure.pa-margin')[2].id,
         };
     });
@@ -144,14 +145,45 @@ try {
     const left = await over(ids.tall, tall.left - 30, tall.top + tall.height / 2);
     check('the left margin beside a paragraph shows its tools, fully by about 150ms', left[2][1] === 1, left);
     await page.mouse.move(tall.left - 30, tall.bottom + 400);
-    await settle(300);
-    const lingering = await shown(ids.tall);
-    await settle(500);
-    const gone = await shown(ids.tall);
-    check('leaving, they still turn off slowly: there at 300ms, gone by 800ms', lingering === 1 && gone === 0, { lingering, gone });
+    const leaving = await page.evaluate(async id => {
+        const cell = document.getElementById(id).querySelector(':scope > .pd-interactives > :not(.pd-canonical-interactive)');
+        const fading = () => cell.getAnimations().find(animation => animation.transitionProperty === 'opacity');
+        for (let frame = 0; frame < 60 && fading() === undefined; frame += 1) await new Promise(requestAnimationFrame);
+        const fade = fading();
+        if (fade === undefined) return null;
+        const { delay, duration } = fade.effect.getTiming();
+        const [from] = fade.effect.getKeyframes();
+        await fade.finished;
+        return { from: Number(from.opacity), stays: delay, gone: delay + duration, left: Number(getComputedStyle(cell).opacity) };
+    }, ids.tall);
+    check('leaving, they still turn off slowly: there at 300ms, gone by 800ms', leaving !== null && leaving.from === 1 && leaving.stays >= 300 && leaving.gone <= 800 && leaving.left === 0, leaving);
     await away();
     const right = await over(ids.tall, tall.right + 12, tall.top + tall.height * .7);
     check('the right margin beside a paragraph shows its tools', right[2][1] === 1, right);
+    const run = await page.evaluate(() => {
+        const near = (upper, lower) => lower !== undefined && lower.getBoundingClientRect().top - upper.getBoundingClientRect().bottom < 60;
+        const paragraphs = [...document.querySelectorAll('.pa-page.pa-open .pd-paragraph.pa-margin')].filter(paragraph => !paragraph.matches('.pa-parenthetical') && paragraph.checkVisibility({ visibilityProperty: true }));
+        const start = paragraphs.findIndex((paragraph, index) => near(paragraph, paragraphs[index + 1]) && near(paragraphs[index + 1], paragraphs[index + 2]));
+        return paragraphs.slice(start, start + 3).map(paragraph => paragraph.id);
+    });
+    await centre(run[1]);
+    await away();
+    const middles = [];
+    for (const id of run) {
+        const { left, top, height } = await boxOf(id);
+        middles.push([left + 40, top + height / 2]);
+    }
+    await page.mouse.move(...middles[0]);
+    await settle(400);
+    const first = await shown(run[0]);
+    await page.mouse.move(...middles[1]);
+    await settle(90);
+    await page.mouse.move(...middles[2]);
+    await settle(200);
+    const passed = [];
+    for (const id of run) passed.push(await shown(id));
+    check('when the pointer moves down from one paragraph to the next, only the paragraph under the pointer shows its tools', run.length === 3 && first === 1 && passed.join(' ') === '0 0 1', { run, first, passed });
+    await away();
     await centre(ids.figure);
     const pictured = await boxOf(ids.figure);
     await away();
@@ -206,6 +238,16 @@ try {
     check('the Illustrator\'s bar has Illustrator Interactives', illustrator.includes('pd-illustrator-interactives'), illustrator);
     const hollow = await page.evaluate(() => [...document.querySelectorAll('.pd-arrow-interactive .pd-shape')].filter(one => one.classList.contains('pa-on')).length);
     check('every arrow is hollow', hollow === 0, { filled: hollow });
+
+    const placed = await page.evaluate(() => {
+        const labels = scope => [...document.querySelectorAll(`${scope} [aria-label^="a note on "]`)].map(square => square.getAttribute('aria-label').slice('a note on '.length));
+        return { page: labels('.pa-page.pa-open'), illustrator: labels('.pa-page.pa-open .pd-illustrator, .pd-illustrator') };
+    });
+    const [book, chapter] = (placed.page[0] ?? '').split(' / ');
+    const own = placed.page.filter(place => /^\d+ /u.test(place.split(' / ')[2] ?? ''));
+    const numbers = own.map(place => Number(place.split(' / ')[2].split(' ')[0]));
+    check('the place of every Writing is its book, its chapter, its number and its first words, and the numbers go up', book !== '' && chapter === 'Books' && own.length > 50 && own.every(place => place.startsWith(`${book} / ${chapter} / `)) && numbers.every((number, index) => index === 0 || number > numbers[index - 1]), { first: own.slice(0, 3), count: own.length });
+    check('and no two Writings of a chapter have one place, so a note belongs to one Writing', new Set(own).size === own.length, own.filter((place, index) => own.indexOf(place) !== index));
     check('no script errors', errors.length === 0, errors);
 } finally {
     report();

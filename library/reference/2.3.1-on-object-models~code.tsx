@@ -4,7 +4,7 @@ import { $Figure, $Writing } from '@dna-platform/public';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
 import { $Option, Switch as switchOf } from './2.4.6-on-switches~code.tsx';
 import { notes } from './1.7-on-margins~code.tsx';
-import { CanonicalInteractive as canonicalInteractive } from './3.4-on-interactives~code.tsx';
+import { CanonicalInteractive as canonicalInteractive } from './3.3-on-interactives~code.tsx';
 
 export interface Member {
     kind: string;
@@ -29,6 +29,113 @@ export interface Class {
     was?: string;
     says: string[];
     members: Member[];
+}
+
+export type Term = 'is a' | 'on' | 'type' | 'has many' | 'has one' | 'subclass';
+
+export interface Relation {
+    term: Term;
+    object: Class;
+    members: string[];
+}
+
+const levels = ['$Book', '$Chapter', '$Section', '$Paragraph', '$Sentence', '$Word', '$Letter'];
+
+export class Model {
+    classes: Class[];
+    protected identified: Map<string, Class>;
+    protected named = new Map<string, Class[]>();
+
+    constructor(classes: Class[], places: string[] = []) {
+        this.classes = classes;
+        this.identified = new Map([...classes].reverse().map(declaration => [declaration.id, declaration] as const));
+        for (const declaration of classes) {
+            const key = this.key(declaration.name);
+            this.named.set(key, [...(this.named.get(key) ?? []), declaration]);
+        }
+        for (const declarations of this.named.values()) declarations.sort((a, b) => places.indexOf(a.where) - places.indexOf(b.where));
+    }
+
+    find(name: string, chapter?: string): Class | undefined {
+        const declarations = this.named.get(this.key(name)) ?? [];
+        return declarations.find(declaration => chapter !== undefined && declaration.chapter === chapter) ?? declarations[0];
+    }
+
+    name(of: Class): string {
+        return of.name.slice(1).replace(/([a-z])([A-Z])/gu, '$1 $2').replace(/ Of /gu, ' of ');
+    }
+
+    declarations(of: Class): Class[] {
+        const base = this.identified.get(of.baseId);
+        return base === undefined || base.name !== of.name ? [of] : [of, ...this.declarations(base)];
+    }
+
+    base(of: Class): Class | undefined {
+        const declarations = this.declarations(of);
+        return this.identified.get(declarations[declarations.length - 1].baseId);
+    }
+
+    relations(of: Class): Relation[] {
+        const declarations = this.declarations(of);
+        const bases = new Set<Class | undefined>(declarations);
+        const base = this.base(of);
+        const on = declarations.map(declaration => this.on(declaration)).find(Boolean);
+        const annotated = on === undefined ? undefined : this.find(on);
+        const name = this.name(of).toLowerCase();
+        const others = this.classes.filter(declaration => declaration.name !== of.name && declaration.standing !== 'struck');
+        const types = others.filter(declaration => this.on(declaration) === name);
+        const subclasses = others.filter(declaration => bases.has(this.base(declaration)) || declaration.plannedBase === of.name);
+        return [
+            ...this.relate('is a', base === undefined ? [] : [base]),
+            ...this.relate('on', annotated === undefined ? [] : [annotated]),
+            ...this.relate('type', this.distinct(types)),
+            ...this.composition(of, declarations),
+            ...this.relate('subclass', this.distinct(subclasses)),
+        ];
+    }
+
+    protected key(name: string): string {
+        return name.replace(/[^A-Za-z]/gu, '').toLowerCase();
+    }
+
+    protected relate(term: Term, objects: Class[]): Relation[] {
+        return objects.map(object => ({ term, object, members: [] }));
+    }
+
+    protected distinct(declarations: Class[]): Class[] {
+        return [...new Set(declarations.map(declaration => declaration.name))].flatMap(name => this.find(name) ?? []);
+    }
+
+    protected on(of: Class): string | undefined {
+        return of.says.map(sentence => /is an annotation on (?:a|an|the) (.+)$/u.exec(sentence)?.[1]).find(Boolean);
+    }
+
+    protected composition(of: Class, declarations: Class[]): Relation[] {
+        const relations = new Map<string, Relation>();
+        for (const member of declarations.flatMap(declaration => declaration.members)) {
+            const type = this.type(member);
+            const object = type === undefined || type.name === of.name ? undefined : this.find(type.name);
+            if (type === undefined || object === undefined) continue;
+            const term: Term = type.many ? 'has many' : 'has one';
+            const relation = relations.get(`${term} ${object.name}`) ?? { term, object, members: [] };
+            const name = member.name.replace(/^[$_]+/u, '');
+            if (!relation.members.includes(name)) relation.members.push(name);
+            relations.set(`${term} ${object.name}`, relation);
+        }
+        const level = levels.indexOf(of.name);
+        const next = level === -1 ? undefined : this.find(levels[level + 1] ?? '');
+        if (next !== undefined && !relations.has(`has many ${next.name}`)) relations.set(`has many ${next.name}`, { term: 'has many', object: next, members: [] });
+        return [...relations.values()].sort((a, b) => Number(a.members.length > 0) - Number(b.members.length > 0) || Number(b.term === 'has many') - Number(a.term === 'has many'));
+    }
+
+    protected type(member: Member): { name: string; many: boolean } | undefined {
+        if (member.kind !== 'getter' && member.kind !== 'field') return undefined;
+        const colon = member.kind === 'getter' ? member.signature.lastIndexOf('):') : member.signature.indexOf(':');
+        if (colon === -1) return undefined;
+        const type = member.signature.slice(colon + 1);
+        const [, name] = /\$([A-Za-z]+)/u.exec(type) ?? [];
+        return name === undefined ? undefined : { name: `$${name}`, many: type.includes('[]') };
+    }
 }
 
 export class $Detailed extends $Option {
@@ -69,20 +176,20 @@ export class $Hierarchy extends $Figure {
     roots(model: Class[]): Class[] {
         if (this.$root !== '')
             return this.$root.split(/\s+/u).filter(Boolean).flatMap(root => {
-                const named = model.find(one => one.id === root);
-                return named === undefined ? model.filter(one => one.name === root).slice(0, 1) : [named];
+                const named = model.find(declaration => declaration.id === root);
+                return named === undefined ? model.filter(declaration => declaration.name === root).slice(0, 1) : [named];
             });
-        const ids = new Set(model.map(one => one.id));
-        return model.filter(one => !ids.has(this.under(one)));
+        const ids = new Set(model.map(declaration => declaration.id));
+        return model.filter(declaration => !ids.has(this.under(declaration)));
     }
 
     children(of: Class, model: Class[]): Class[] {
-        return model.filter(one => this.under(one) === of.id).sort((one, other) => one.name.localeCompare(other.name));
+        return model.filter(declaration => this.under(declaration) === of.id).sort((a, b) => a.name.localeCompare(b.name));
     }
 
     override write(): ReactNode {
         const model = this.model;
-        return this.roots(model).map(one => this.card(one, 0, model));
+        return this.roots(model).map(root => this.card(root, 0, model));
     }
 
     card(of: Class, level: number, model: Class[]): ReactNode {
@@ -205,12 +312,12 @@ export class $Hierarchy extends $Figure {
 
     fold(id: string): void {
         const folded = this.folded;
-        this.$folded = (folded.includes(id) ? folded.filter(one => one !== id) : [...folded, id]).join('\n');
+        this.$folded = (folded.includes(id) ? folded.filter(other => other !== id) : [...folded, id]).join('\n');
     }
 
     show(id: string): void {
         const shown = this.shown;
-        this.$shown = (shown.includes(id) ? shown.filter(one => one !== id) : [...shown, id]).join('\n');
+        this.$shown = (shown.includes(id) ? shown.filter(other => other !== id) : [...shown, id]).join('\n');
     }
 
     note(id: string): void {

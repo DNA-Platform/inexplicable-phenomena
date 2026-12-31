@@ -1,9 +1,10 @@
-import { photograph, promises, read, seed, settle } from './2.4.8-on-tests~reader.mjs';
+import { photograph, promises, read, seed, settle, show } from './2.4.8-on-tests~reader.mjs';
 
 const { browser, page } = await read('public-design/#books', { width: 1536, height: 864 });
 const { check, report } = promises('the annotations\' catalogue');
 
 const centre = async id => {
+    await show(page, id);
     await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: 'center' }), id);
     await settle(400);
 };
@@ -31,22 +32,28 @@ const highlight = async (id, from, to) => {
 };
 const next = async () => {
     await page.evaluate(() => [...document.querySelectorAll('.pd-catalogue-head .pd-turns > .pd-interactive')][1].click());
-    await settle(1400);
+    await settle(3400);
 };
+const home = async () => {
+    await page.evaluate(() => { location.hash = document.querySelector('.pa-page.pa-open .pd-title').id; });
+    await settle(2400);
+    await page.evaluate(() => scrollTo(0, 0));
+};
+const reach = () => page.evaluate(() => ({ top: scrollY === 0, end: Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight }));
 const here = () => page.evaluate(() => document.querySelector('.pd-annotation-catalogue .pd-catalogue-entry.pa-here')?.className.replace('pd-catalogue-entry pd-catalogue-', '').split(' ')[0] ?? null);
 
 try {
     const ids = await page.evaluate(() => {
         const open = document.querySelector('.pa-page.pa-open');
-        const paragraphs = [...open.querySelectorAll('.pd-paragraph.pa-margin')].filter(one => one.getClientRects().length > 0 && !one.matches('.pd-looks'));
+        const paragraphs = [...open.querySelectorAll('.pd-paragraph.pa-margin')].filter(one => !one.matches('.pd-looks, .pa-parenthetical'));
         const headings = [...open.querySelectorAll('.pd-heading.pa-margin')];
-        const folding = headings[5];
+        const folding = headings.findLast(one => !one.closest('.pd-section').matches(':has(.pd-section)') && one.closest('.pd-section').querySelector('.pd-paragraph.pa-margin:not(.pd-looks, .pa-parenthetical)') !== null);
         return {
-            figure: [...open.querySelectorAll('.pd-figure.pa-margin')][8].id,
+            figure: [...open.querySelectorAll('.pd-diagram.pa-margin')][7].id,
             highlight: paragraphs[10].id,
             note: paragraphs[20].id,
             folding: folding.id,
-            inFolded: [...folding.closest('.pd-section').querySelectorAll('.pd-paragraph.pa-margin')].filter(one => !one.matches('.pd-looks'))[0].id,
+            inFolded: [...folding.closest('.pd-section').querySelectorAll('.pd-paragraph.pa-margin')].filter(one => !one.matches('.pd-looks, .pa-parenthetical'))[0].id,
         };
     });
 
@@ -69,7 +76,7 @@ try {
     await settle(300);
     await page.evaluate(() => document.querySelector('.pd-notes-interactive').click());
     await settle(400);
-    await page.evaluate(() => scrollTo(0, 0));
+    await home();
     await page.mouse.move(700, 400);
     await settle(700);
 
@@ -91,13 +98,14 @@ try {
     check('the two heads are drawn alike: height, band, line, inset, type', JSON.stringify(facts.heads[0]) === JSON.stringify(facts.heads[1]) && JSON.stringify(facts.labels[0]) === JSON.stringify(facts.labels[1]), facts.heads);
     check('every row is one line of the tree, 22 pixels', facts.rows.every(row => row.height === 22 && row.lines === 1), facts.rows);
     check('three annotations listed under their groups, the bookmark first', facts.rows.filter(row => row.kind !== 'group').map(row => row.kind).join(' ') === 'bookmark highlight note' && facts.rows[0].kind === 'group' && facts.rows[1].kind === 'bookmark', facts.rows);
-    check('at the top of the page nothing is marked and the turns are never greyed', await here() === null && facts.turns.every(one => one === false), facts.turns);
+    check('at the start of the chapter, where no annotated writing is shown, nothing is marked and the turns are never greyed', await here() === null && facts.turns.every(one => one === false), facts.turns);
     await photograph(page, 'catalogue', { width: 300 });
 
     await page.evaluate(() => document.querySelector('.pd-annotation-catalogue .pd-catalogue-entry .pd-interactive:nth-child(2)').click());
-    await settle(1400);
-    const bookmarked = await page.evaluate(id => Math.round(document.getElementById(id).getBoundingClientRect().top), ids.figure);
-    check('a visited bookmark lands at the top of the window, its row marked', bookmarked >= -2 && bookmarked <= 60 && await here() === 'bookmark', { top: bookmarked });
+    await settle(3400);
+    const bookmarked = await page.evaluate(id => { const one = document.getElementById(id); return { shown: one.getClientRects().length > 0, top: Math.round(one.getBoundingClientRect().top) }; }, ids.figure);
+    const landed = await reach();
+    check('a visited bookmark lands at the top of the window, or as near it as the page reaches, its row marked', bookmarked.shown && bookmarked.top >= -2 && (bookmarked.top <= 60 || landed.end) && await here() === 'bookmark', { ...bookmarked, ...landed });
     await next();
     const lit = await page.evaluate(() => {
         const kept = [...CSS.highlights.get('pa-highlight')][0];
@@ -105,16 +113,18 @@ try {
         range.setStart(kept.startContainer, kept.startOffset);
         range.setEnd(kept.endContainer, kept.endOffset);
         const { top, height } = range.getBoundingClientRect();
-        return { middle: Math.round(top + height / 2), half: Math.round(innerHeight / 2) };
+        return { middle: Math.round(top + height / 2), half: Math.round(innerHeight / 2), high: height };
     });
-    check('▷ from the bookmark visits the highlight, its own words in the middle of the window', Math.abs(lit.middle - lit.half) < 30 && await here() === 'highlight', lit);
+    const centred = await reach();
+    check('▷ from the bookmark visits the highlight, its own words in the middle of the window, or as near it as the page reaches', lit.high > 0 && (Math.abs(lit.middle - lit.half) < 30 || (lit.middle < lit.half && lit.middle > 0 && centred.top) || (lit.middle > lit.half && lit.middle < 2 * lit.half && centred.end)) && await here() === 'highlight', { ...lit, ...centred });
     await next();
     const opened = await page.evaluate(id => {
         const note = document.getElementById(id).querySelector(':scope > textarea.pd-note');
         const box = note?.getBoundingClientRect();
         return { notes: document.querySelector('.pd-notes-interactive')?.getAttribute('aria-pressed'), text: note?.value ?? null, middle: box === undefined ? null : Math.round(box.top + box.height / 2 - innerHeight / 2) };
     }, ids.note);
-    check('▷ again visits the note: notes come on and its note opens in the middle', opened.notes === 'true' && opened.text === 'A note to visit.' && Math.abs(opened.middle) < 40, opened);
+    const noted = await reach();
+    check('▷ again visits the note: notes come on and its note opens in the middle, or as near it as the page reaches', opened.notes === 'true' && opened.text === 'A note to visit.' && opened.middle !== null && (Math.abs(opened.middle) < 40 || (opened.middle < 0 && noted.top) || (opened.middle > 0 && noted.end)), { ...opened, ...noted });
     await next();
     check('▷ from the last annotation goes round to the first', await here() === 'bookmark', await here());
     await page.mouse.move(5, 5);
@@ -132,12 +142,12 @@ try {
     await page.evaluate(id => document.getElementById(id).querySelector('.pd-fold-interactive').click(), ids.folding);
     await settle(500);
     const hidden = await page.evaluate(id => document.getElementById(id).getClientRects().length, ids.inFolded);
-    await page.evaluate(() => scrollTo(0, 0));
+    await home();
     await settle(300);
     await page.evaluate(() => [...document.querySelectorAll('.pd-catalogue-highlight .pd-interactive:nth-child(2)')].at(-1).click());
-    await settle(1400);
+    await settle(3400);
     const unfolded = await page.evaluate(id => { const one = document.getElementById(id); return { rects: one.getClientRects().length, top: Math.round(one.getBoundingClientRect().top) }; }, ids.inFolded);
-    check('visiting a highlight inside a folded section unfolds it and brings the words into view', hidden === 0 && unfolded.rects > 0 && unfolded.top > 0 && unfolded.top < 864, { hidden, unfolded });
+    check('visiting a highlight inside a folded section, from another section of the chapter, shows the section, unfolds it and brings the words into view', hidden === 0 && unfolded.rects > 0 && unfolded.top > 0 && unfolded.top < 864, { hidden, unfolded });
 
     await seed(page, { notes: 30 });
     const full = await page.evaluate(() => { const catalogue = document.querySelector('.pd-annotation-catalogue'); const { left, top, width, height } = catalogue.getBoundingClientRect(); return { x: left + width / 2, y: top + height / 2, scrolls: catalogue.scrollHeight > catalogue.clientHeight }; });

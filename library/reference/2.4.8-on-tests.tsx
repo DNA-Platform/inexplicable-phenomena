@@ -16,7 +16,7 @@ export const chapter = () => (
             Unit tests run the code directly: they create a class or call a function in memory, without a browser. They are used wherever the logic can be tested that way, they are named unit tests, and they run first, in well under a second. Browser tests open the library in a browser and check only behavior that needs a browser. Each test checks one behavior, and its name is a sentence that states that behavior. A test arranges what it needs, acts once and asserts the result. A test is proved once by breaking the behavior that it checks and confirming that the test fails.
         </Paragraph>
         <Paragraph>
-            The reader utility opens the library in a browser, at the workbench or at the address where the binder serves it, and records the result of each browser test: the sentence of the test and the measured value. The runner utility runs every test in the library, or only the tests whose names are passed to it, with the unit tests first. The photographs are saved in the temporary folder of the computer.
+            The reader utility opens the library in a browser and records the result of each browser test: the sentence of the test and the measured value. The photographs are saved in the temporary folder of the computer. The workbench draws each page in the browser and prints none, so a test that looks for a fault of a printed page opens the pages that the last bind wrote.
         </Paragraph>
         <Paragraph>
             The View test does not depend on the structure of the code. It navigates by the text on the page and the accessible names of the interactives, and it refers to no class, element or file. It photographs twenty six views of the library, at rest and in use, on a laptop, a tablet and a phone, and compares each photograph with the approved photograph of that view. Where the text is the same, the photographs must match, so a refactor can change any name or structure in the code without changing the rendered page. The comparison detects text that moves by one pixel and ignores differences in how a browser renders the same content from one run to the next. Where the text has changed, the test compares the look instead: the typefaces, the colors, the lines and the columns. To approve a view, run the test with the word approve and the name of the view, after looking at the new photograph. The approved views are below, each at a quarter of its size.
@@ -31,12 +31,6 @@ export const chapter = () => (
             type=".mjs"
         >
             ![[ reader.mjs ]]
-        </Append>
-        <Append
-            identifier="runner"
-            type=".mjs"
-        >
-            ![[ runner.mjs ]]
         </Append>
         <Append
             identifier="view-tests"

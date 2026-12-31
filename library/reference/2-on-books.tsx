@@ -25,6 +25,9 @@ export const chapter = () => (
             A Book listens for key presses and clicks <Mention>[[[ once it is on the page ]]]</Mention>, and stops listening when it is removed from the page.
         </Paragraph>
         <Paragraph>
+            The library prints a Book as one page that holds the words of every Chapter, whatever a reader has open. When a person opens the Book at its Cover, the browser draws the Cover and the contents first and each closed Chapter after them. When the address names a Chapter, the browser draws that Chapter and the contents and no other. No closed Chapter delays what a reader is looking at.
+        </Paragraph>
+        <Paragraph>
             The arrow keys work the same way in every book. Left and right cycle through the tabs of the Illustrator. Up and down scroll the Page from figure to figure and stop at the first and the last figure, and the Illustrator does not scroll. When no Illustrator is open, left and right step backward and forward through the <Means>$[[ Journey ]]( ./On Journeys )</Means>.
         </Paragraph>
         <Paragraph>
@@ -34,6 +37,7 @@ export const chapter = () => (
             Each Book has an aesthetic of its own, to complement its meaning. A Book has a purpose in the library, and the way it presents knowledge, in all its forms, should reflect that purpose.
         </Paragraph>
         <Listing identifier="code" />
+        <Listing identifier="unit-tests" />
         <Listing identifier="browser-tests" />
         <Append
             identifier="book"
@@ -46,6 +50,12 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ code.tsx ]]
+        </Append>
+        <Append
+            identifier="unit-tests"
+            type=".ts"
+        >
+            ![[ unit-tests.ts ]]
         </Append>
         <Append
             identifier="browser-tests"

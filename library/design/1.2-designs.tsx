@@ -2,7 +2,7 @@ import { Append, Heading, Means, Paragraph, Reminder, Section, Title } from '@dn
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Hierarchy, ObjectModel } from '../reference/2.3.1-on-object-models~code.tsx';
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
-import { Drawing } from '../reference/2.3.3-on-abstractions~code.tsx';
+import { Diagram } from '../reference/2.3.3-on-abstractions~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -51,21 +51,21 @@ export const chapter = () => (
         </Paragraph>
         <Section>
             <Heading>How a Design Is Ordered</Heading>
-            <Drawing name="Order">
+            <Diagram name="Order">
                 The parts of a design file, in order
-            </Drawing>
+            </Diagram>
             <Paragraph>
                 A design is one HTML file beside the chapter that it designs. The file is ordered so that one feature can be finished, merged into the design or removed without a change to any other feature. The page is first: it is captured from the library and is never edited. The core and the notes follow, then one block for each feature in the order in which the features were added, and finally the stage with its devices, its panel and its preview. The <Means>$[[ design of Books ]]( ./Books )</Means> has this structure and is the model for other designs. A design for a part of the library that does not exist yet has no page to capture, so it starts from <Means>$[[ the template ]]( ./Templates )</Means> in the appendix, which includes a page.
             </Paragraph>
-            <Drawing name="Feature">
+            <Diagram name="Feature">
                 A feature, one block that can be withheld or deleted as a unit
-            </Drawing>
+            </Diagram>
             <Paragraph>
                 A feature is applied to the page in the way that <Means>$[[ an Annotation is applied to its Writing ]]( Public / A Type Draws Through a Layer or Its Note )</Means>, and its code is never written into the page. A feature adds every attribute, class, element and listener through the core, and the core records each addition. When a feature is <Means>$[[ withheld ]]( Public / A Family Regulates by Expression )</Means>, the core removes everything that the feature added, and a deleted feature leaves no trace in the page. The style rules of a feature depend on a value that the feature sets on the page, and never on an off state, because a rule that hides content only in an off state shows the content again once the element that sets the off state is removed. A feature listens for events at the document or below it, and the stage listens at the window, so a feature always receives a key press before the stage does.
             </Paragraph>
-            <Drawing name="Life">
+            <Diagram name="Life">
                 The states of a feature, from trial to deletion
-            </Drawing>
+            </Diagram>
             <Paragraph>
                 A feature has a state. In the trial state, the panel beside the page lists the feature with its choices below it. The first choice is always the page as it is today, and clicking a choice scrolls to the relevant place and shows the choice working. Discussion of the feature goes in a note below its choices, and both the author and the reviewer can write there. When a choice is agreed, the state of the feature becomes in: the panel removes the choices and the page always shows the agreed choice. No other part of the design changes. After the feature is built in the library, the next capture of the page includes it, and the block of the feature is deleted from the design. A design is never retired. Its features are removed one at a time as they are built, and a small amount of dormant code is acceptable where a feature cannot be removed cleanly.
             </Paragraph>

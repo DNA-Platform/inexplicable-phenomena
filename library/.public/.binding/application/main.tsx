@@ -1,4 +1,4 @@
-import { createElement, lazy, Suspense, useEffect, type ComponentType, type ElementType, type ReactElement } from 'react';
+import { createElement, lazy, Suspense, useEffect, useLayoutEffect, type ComponentType, type ElementType, type ReactElement } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { $ } from '@dna-platform/chemistry';
 import { Book, type $Book } from '@dna-platform/public';
@@ -69,7 +69,17 @@ if (!mount) throw new Error('no #root element');
 // Mounted beside the book, after it: its effect runs once the book's handlers are attached, moves
 // the book to the fragment the print could not know, and hands the page's kept clicks back to them.
 // Draws nothing, so the server markup is the same.
-const Landed = (): null => { useEffect(() => { visit(); (window as unknown as { __replayKept?: () => void }).__replayKept?.(); }, []); return null; };
+//
+// THE PRERENDERED SHEET GOES WHEN THE APP HAS DRAWN THE BOOK. The binder links the styles that the
+// prerender collected, for the page before this script runs. The app inserts the same rules into its own
+// sheet while it draws, so with the link left in the page every rule was there twice. The link is removed
+// in the commit that hydrates the book, before the browser paints again: the app has drawn every element
+// under the root by then, and the browser computes the styles once for both changes.
+const Landed = (): null => {
+    useLayoutEffect(() => { document.querySelector('link[data-prerendered]')?.remove(); }, []);
+    useEffect(() => { visit(); (window as unknown as { __replayKept?: () => void }).__replayKept?.(); }, []);
+    return null;
+};
 const drawn = (Component: ElementType) => createElement(Suspense, { fallback: null }, createElement(Component), createElement(Landed));
 const served = mount.hasChildNodes();
 const drawing = served ? hydrateRoot(mount, drawn(Opened), {

@@ -35,6 +35,7 @@ const measure = () => page.evaluate(() => {
         swapped: layer.hasAttribute('data-swapped'),
         contentsSwap: swap(layer.querySelector(':scope > .pd-parts > .pd-swap-interactive')),
         annotationsSwap: swap(catalogue?.querySelector('.pd-catalogue-head > .pd-swap-interactive')),
+        names: [...document.querySelectorAll('.pa-page.pa-open :is(.pd-title, .pd-heading)')].map(one => one.textContent.trim()),
         groups: [...(catalogue?.querySelectorAll('.pd-catalogue-group > .pd-interactive') ?? [])].map(one => ({ text: one.textContent.replace(tip(one), '').trim(), state: one.dataset.state, color: getComputedStyle(one).color })),
         entries: catalogue?.querySelectorAll('.pd-catalogue-entry').length ?? 0,
         parentColor: getComputedStyle(named('Chapters')).color,
@@ -57,7 +58,8 @@ try {
     let seen = await measure();
     check('with a few, the annotations stand right beneath the tree, never at the foot', Math.abs(seen.divider.top - seen.tree.bottom) < 1 && seen.tree.bottom - seen.treeEnds < 20, { treeEnds: seen.treeEnds, divider: seen.divider.top });
     check('the Navigator stands inside the window', seen.nav.bottom <= seen.viewport && seen.catalogue.bottom <= seen.nav.bottom + 0.5, { nav: seen.nav.bottom, viewport: seen.viewport });
-    check('every row stands under a group drawn like the tree\'s parents, the chapter first', seen.groups.length >= 2 && seen.groups.every(one => one.color === seen.parentColor) && seen.groups[0].text === 'Books', seen.groups);
+    const order = seen.groups.map(group => seen.names.findIndex(name => name.startsWith(group.text)));
+    check('every row stands under a group drawn like the tree\'s parents, and the groups stand in the order of the chapter', seen.groups.length >= 2 && seen.groups.every(one => one.color === seen.parentColor) && order.every((one, at) => one >= 0 && (at === 0 || one > order[at - 1])), { groups: seen.groups, order });
     check('an annotation\'s words start where a chapter\'s do in the tree', Math.abs(seen.entryWords - seen.leafWords) <= 1, { entry: seen.entryWords, leaf: seen.leafWords });
     check('a down triangle on the contents and an up triangle on the annotations', seen.contentsSwap?.state === 'down' && seen.annotationsSwap?.state === 'up' && seen.contentsSwap.shown, { contents: seen.contentsSwap, annotations: seen.annotationsSwap });
     await photograph(page, 'navigator', { width: 300 });

@@ -264,6 +264,20 @@ export class $Trace extends $Annotation {
     get phrases(): string[] { return this.$phrases.split(';').map(one => one.trim()).filter(one => one !== ''); }
 }
 
+export class $Trail extends $Atom {
+    following = '';
+    get followed(): { phrase: string; places: string[]; at: number } | undefined {
+        try {
+            return this.following === '' ? undefined : JSON.parse(this.following);
+        } catch {
+            return undefined;
+        }
+    }
+    get places(): string[] | undefined { return this.followed?.places; }
+}
+
+export const trail = new $Trail();
+
 export const Trace = $($Trace);
 export const HighlightInteraction = $($HighlightInteraction);
 export const FoldInteraction = $($FoldInteraction);

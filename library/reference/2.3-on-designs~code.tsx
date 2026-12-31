@@ -2,6 +2,7 @@ import { ElementType, ReactNode, SyntheticEvent } from 'react';
 import { $ } from '@dna-platform/chemistry';
 import { $Annotation, $Append, $Writing, Given, Theme as PublicTheme, html } from '@dna-platform/public';
 import { DesignTheme } from './2.3-on-designs~theme.tsx';
+import { $SlideMark } from './1.10-on-presentations~code.tsx';
 import { $Book } from './2-on-books~code.tsx';
 import { EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 import { Whisper as whisper } from './2.4.2-on-content-catalogues~code.tsx';
@@ -106,6 +107,18 @@ export class $DesktopDevice extends $Device {
         super.defines(writing);
         writing.classes.add(this, 'pa-desktop-device');
     }
+}
+
+export class $PhoneMark extends $SlideMark {
+    override mark = 'phone';
+}
+
+export class $TabletMark extends $SlideMark {
+    override mark = 'tablet';
+}
+
+export class $DesktopMark extends $SlideMark {
+    override mark = 'desktop';
 }
 
 export class $DesignAlone extends $Option {
@@ -266,6 +279,7 @@ export class $Viewer extends $Listing {
             <iframe
                 src={device === '' ? this.address(file) : `${this.address(file)}?device=${device}`}
                 title={`${file.$identifier}${file.$type}`}
+                loading="lazy"
                 onLoad={this.loaded}
             />
         );
@@ -288,6 +302,9 @@ export const Design = $($Design);
 export const PhoneDevice = $($PhoneDevice);
 export const TabletDevice = $($TabletDevice);
 export const DesktopDevice = $($DesktopDevice);
+export const PhoneMark = $($PhoneMark);
+export const TabletMark = $($TabletMark);
+export const DesktopMark = $($DesktopMark);
 export const DesignAlone = $($DesignAlone);
 export const Viewer = $($Viewer);
 $(Design, PublicTheme)(DesignTheme);

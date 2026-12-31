@@ -14,6 +14,7 @@ import { chapter as OnSynopses } from '../../../../reference/1.6-on-synopses';
 import { chapter as OnMargins } from '../../../../reference/1.7-on-margins';
 import { chapter as OnInteractions } from '../../../../reference/1.8-on-interactions';
 import { chapter as OnSummaries } from '../../../../reference/1.9-on-summaries';
+import { chapter as OnPresentations } from '../../../../reference/1.10-on-presentations';
 import { chapter as OnBooks2 } from '../../../../reference/2-on-books';
 import { chapter as OnAutobiographies } from '../../../../reference/2.1-on-autobiographies';
 import { chapter as OnBiographies } from '../../../../reference/2.2-on-biographies';
@@ -37,9 +38,8 @@ import { chapter as OnSubjects } from '../../../../reference/2.6-on-subjects';
 import { chapter as OnLibraries3 } from '../../../../reference/3-on-libraries';
 import { chapter as OnJourneys } from '../../../../reference/3.1-on-journeys';
 import { chapter as OnThemes } from '../../../../reference/3.2-on-themes';
-import { chapter as OnWorkbenches } from '../../../../reference/3.3-on-workbenches';
-import { chapter as OnInteractives } from '../../../../reference/3.4-on-interactives';
-import { chapter as OnReferences } from '../../../../reference/3.5-on-references';
+import { chapter as OnInteractives } from '../../../../reference/3.3-on-interactives';
+import { chapter as OnReferences } from '../../../../reference/3.4-on-references';
 import { chapter as OnLanguages4 } from '../../../../reference/4-on-languages';
 import { chapter as OnChemistry } from '../../../../reference/4.1-on-chemistry';
 import { chapter as OnPublic } from '../../../../reference/4.2-on-public';
@@ -61,6 +61,7 @@ export const book = () => (
         {OnMargins()}
         {OnInteractions()}
         {OnSummaries()}
+        {OnPresentations()}
         {OnBooks2()}
         {OnAutobiographies()}
         {OnBiographies()}
@@ -84,7 +85,6 @@ export const book = () => (
         {OnLibraries3()}
         {OnJourneys()}
         {OnThemes()}
-        {OnWorkbenches()}
         {OnInteractives()}
         {OnReferences()}
         {OnLanguages4()}

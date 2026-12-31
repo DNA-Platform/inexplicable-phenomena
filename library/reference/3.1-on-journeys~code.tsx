@@ -34,3 +34,19 @@ export class $Journey extends $Atom {
 }
 
 export const journey = new $Journey();
+
+export class $Whereabouts extends $Atom {
+    address = '';
+    get spot(): string | undefined {
+        const [, spot] = this.address.split('#');
+        return spot || undefined;
+    }
+
+    move(address: string): boolean {
+        if (address === this.address) return false;
+        this.address = address;
+        return true;
+    }
+}
+
+export const whereabouts = new $Whereabouts();

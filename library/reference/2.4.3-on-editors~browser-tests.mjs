@@ -11,9 +11,9 @@ const measure = page => page.evaluate(() => {
     const open = document.querySelector('.pa-page.pa-open');
     const paragraph = [...open.querySelectorAll('.pd-paragraph.pa-margin')].find(one => one.getClientRects().length > 0);
     const column = [...open.querySelectorAll('.pd-paragraph-interactives, .pd-figure-interactives')].map(one => one.getBoundingClientRect().right);
-    const drawings = [...open.querySelectorAll('.pd-drawing')].map(drawing => {
-        const band = drawing.getBoundingClientRect().right;
-        return Math.max(...[...drawing.querySelectorAll('.pd-art')].map(art => {
+    const diagrams = [...open.querySelectorAll('.pd-diagram')].map(diagram => {
+        const band = diagram.getBoundingClientRect().right;
+        return Math.max(...[...diagram.querySelectorAll('.pd-art')].map(art => {
             const range = document.createRange();
             range.selectNodeContents(art);
             return Math.max(...[...range.getClientRects()].map(rect => rect.right));
@@ -31,9 +31,9 @@ const measure = page => page.evaluate(() => {
         chapterEnds: Math.max(...[...open.children].map(one => one.getBoundingClientRect().bottom)),
         column: Math.max(...column),
         dark: box(document.querySelector('.pd-illustrator-bar')),
-        drawn: [...new Set([...open.querySelectorAll('.pd-drawing .pd-art')].map(art => getComputedStyle(art).fontSize))],
-        drawingsOver: drawings.filter(over => over > 0.5).length,
-        drawings: drawings.length,
+        drawn: [...new Set([...open.querySelectorAll('.pd-diagram .pd-art')].map(art => getComputedStyle(art).fontSize))],
+        diagramsOver: diagrams.filter(over => over > 0.5).length,
+        diagrams: diagrams.length,
     };
 });
 
@@ -42,8 +42,8 @@ for (const [width, height] of [[1536, 864], [1280, 800], [1024, 768], [820, 1180
     try {
         const seen = await measure(page);
         check(`at ${width} nothing scrolls sideways`, seen.scrolls === width, { scrolls: seen.scrolls });
-        if (width > 1200) check(`at ${width}, a laptop, the drawings keep their 12 pixels`, seen.drawn.join() === '12px', seen.drawn);
-        if (width <= 1200 || width === 1536) check(`at ${width} every drawing stands whole in its band`, seen.drawings > 0 && seen.drawingsOver === 0, { drawings: seen.drawings, over: seen.drawingsOver });
+        if (width > 1200) check(`at ${width}, a laptop, the diagrams keep their 12 pixels`, seen.drawn.join() === '12px', seen.drawn);
+        if (width <= 1200 || width === 1536) check(`at ${width} every diagram stands whole in its band`, seen.diagrams > 0 && seen.diagramsOver === 0, { diagrams: seen.diagrams, over: seen.diagramsOver });
         check(`at ${width} the page is never wider than the book`, seen.paragraph.width <= 656, { words: seen.paragraph.width });
         if (width === 1536) {
             const laptop = [seen.navigator.right, seen.paragraph.left - seen.navigator.right, seen.paragraph.width, seen.dark.left - seen.paragraph.right, seen.dark.width].map(Math.round);
@@ -88,8 +88,12 @@ const watch = page => page.evaluate(() => {
             regions: ['.pd-book > .pd-running-head', '.pd-book > .pd-container:has(.pa-table-of-contents)', '.pd-book > .pd-container:has(> .pa-page.pa-open:not(.pa-cover))', '.pd-book > .pd-illustrator'].map(selector => strength(document.querySelector(selector))),
             fades,
         });
-        if (performance.now() - started < 2600) requestAnimationFrame(frame);
+        const last = frames[frames.length - 1];
+        if (last.open && last.cover === 0 && last.regions.filter(one => one === 100).length >= 3 && last.regions.every(one => one === 0 || one === 100)) window.opened = true;
+        else if (performance.now() - started < 9000) requestAnimationFrame(frame);
+        else window.opened = true;
     };
+    window.opened = false;
     window.opening = frames;
     requestAnimationFrame(frame);
 });
@@ -104,7 +108,7 @@ for (const [width, height] of [[1536, 770], [1024, 768], [390, 844]]) {
         await watch(page);
         await settle(100);
         await page.mouse.click(stood.x, stood.y);
-        await settle(3200);
+        await page.waitForFunction(() => window.opened === true, { timeout: 12000 }).catch(() => undefined);
         const frames = await page.evaluate(() => window.opening);
         const fades = frames.find(one => one.fades.length > 0)?.fades ?? [];
         const cover = fades.find(one => one.cover);

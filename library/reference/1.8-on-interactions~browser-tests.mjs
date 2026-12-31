@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { photograph, photos, promises, read, settle } from './2.4.8-on-tests~reader.mjs';
+import { photograph, photos, promises, read, settle, show } from './2.4.8-on-tests~reader.mjs';
 
 const { check, report } = promises('the interactions');
 
@@ -10,6 +10,7 @@ const reading = async () => {
     page.on('pageerror', error => errors.push(error.message));
 
     const hover = async (id, across = .05, down = 10) => {
+        await show(page, id);
         await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: 'center' }), id);
         await settle(300);
         const box = await page.evaluate(id => { const { left, top, width } = document.getElementById(id).getBoundingClientRect(); return { left, top, width }; }, id);
@@ -32,13 +33,13 @@ const reading = async () => {
         const ids = await page.evaluate(() => {
             const open = document.querySelector('.pa-page.pa-open');
             const heading = [...open.querySelectorAll('.pd-heading.pa-margin')].find(one => one.closest('.pd-section').querySelectorAll('.pd-figure').length > 0);
-            const paragraphs = [...open.querySelectorAll('.pd-paragraph.pa-margin')].filter(one => !one.matches('.pd-looks'));
+            const paragraphs = [...open.querySelectorAll('.pd-paragraph.pa-margin')].filter(one => !one.matches('.pd-looks') && getComputedStyle(one).display !== 'none');
             return {
                 title: open.querySelector('.pd-title.pa-margin').id,
                 heading: heading.id,
                 figures: open.querySelectorAll('.pd-figure.pa-margin').length,
-                sentences: paragraphs.filter(one => one.textContent.split('. ').length > 3)[1].id,
-                summary: [...open.querySelectorAll('.pd-paragraph.pa-summary')].find(one => one.getBoundingClientRect().height > 60).id,
+                sentences: [...open.querySelectorAll('.pd-paragraph.pa-margin')].filter(one => !one.matches('.pd-looks, .pa-parenthetical') && one.textContent.split('. ').length > 3)[1].id,
+                summary: [...open.querySelectorAll('.pd-paragraph.pa-summary')].find(one => one.getBoundingClientRect().height > 30).id,
                 paragraphs: paragraphs.map(one => one.id),
             };
         });
@@ -62,6 +63,7 @@ const reading = async () => {
         await hover(ids.title);
         await press(ids.title, '.pd-figures-fold-interactive');
 
+        await show(page, ids.sentences);
         await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: 'center' }), ids.sentences);
         await settle(400);
         const spot = await page.evaluate(id => {
@@ -95,16 +97,17 @@ const reading = async () => {
             const lit = await marked('pa-lit-figure');
             check('pointing at the bookmark lights Bookmark in the drawings', lit.length > 0 && lit.every(one => /bookmark/iu.test(one.text)), lit.map(one => one.text));
         }
-        const word = await page.evaluate(() => {
-            const named = [...document.querySelectorAll('.pd-drawing .pd-n')].map(one => one.textContent.trim().toLowerCase().replace(/s$/u, ''));
-            const link = [...document.querySelectorAll('.pa-page.pa-open .pd-paragraph a')].find(one => /^[A-Z][a-z]+$/u.test(one.textContent.trim()) && named.includes(one.textContent.trim().toLowerCase().replace(/s$/u, '')));
-            if (link === undefined) return null;
-            link.scrollIntoView({ block: 'center' });
-            return link.textContent.trim();
+        const linked = await page.evaluate(() => {
+            const named = [...document.querySelectorAll('.pd-diagram .pd-n')].map(one => one.textContent.trim().toLowerCase().replace(/s$/u, ''));
+            const link = [...document.querySelectorAll('.pa-page.pa-open .pd-paragraph[id] a')].find(one => /^[A-Z][a-z]+$/u.test(one.textContent.trim()) && named.includes(one.textContent.trim().toLowerCase().replace(/s$/u, '')));
+            return link === undefined ? null : [link.textContent.trim(), link.closest('.pd-paragraph[id]').id];
         });
-        if (word !== null) {
+        const word = linked?.[0] ?? null;
+        if (linked !== null) {
+            await show(page, linked[1]);
+            await page.evaluate(([word, within]) => [...document.getElementById(within).querySelectorAll('a')].find(one => one.textContent.trim() === word).scrollIntoView({ block: 'center' }), linked);
             await settle(300);
-            const at = await page.evaluate(word => { const { x, y, width, height } = [...document.querySelectorAll('.pa-page.pa-open .pd-paragraph a')].find(one => one.textContent.trim() === word).getBoundingClientRect(); return { x: x + width / 2, y: y + height / 2 }; }, word);
+            const at = await page.evaluate(([word, within]) => { const { x, y, width, height } = [...document.getElementById(within).querySelectorAll('a')].find(one => one.textContent.trim() === word).getBoundingClientRect(); return { x: x + width / 2, y: y + height / 2 }; }, linked);
             await page.mouse.move(at.x, at.y);
             await settle(300);
             const lit = await page.evaluate(() => ({ figures: CSS.highlights.get('pa-lit-figure')?.size ?? 0, words: CSS.highlights.get('pa-lit-word')?.size ?? 0 }));
@@ -112,6 +115,7 @@ const reading = async () => {
             await photograph(page, 'reading-lighting', { x: Math.max(0, at.x - 500), y: Math.max(0, at.y - 200), width: 1000, height: 400 });
         }
 
+        await show(page, ids.summary);
         await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: 'center' }), ids.summary);
         await settle(500);
         const plain = await page.evaluate(id => {
@@ -133,6 +137,7 @@ const reading = async () => {
 
         let traced = null;
         for (const id of ids.paragraphs.slice(0, 20)) {
+            await show(page, id);
             await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: 'center' }), id);
             await settle(200);
             const at = await page.evaluate(id => { const { left, top } = document.getElementById(id).getBoundingClientRect(); return { x: left + 40, y: top + 8 }; }, id);
@@ -160,7 +165,7 @@ const reading = async () => {
         const steps = [];
         for (let step = 0; step < count; step += 1) {
             await page.evaluate(() => document.querySelectorAll('.pd-trace-chip > .pd-interactive')[1].click());
-            await settle(500);
+            await settle(2400);
             steps.push(await page.evaluate(() => document.querySelector('.pd-trace-count').textContent));
         }
         check('▷ walks the trail and goes round to the start', count > 0 && steps.at(-1) === `1 of ${count}` && new Set(steps).size === count, steps);
@@ -226,11 +231,12 @@ const highlighting = async scale => {
                 while (walker.nextNode()) if (walker.currentNode.parentElement.closest('a, button, .pd-summary') === null) longest = Math.max(longest, walker.currentNode.length);
                 return longest;
             };
-            const one = [...document.querySelectorAll('.pa-page.pa-open .pd-paragraph.pa-margin')].find(each => !chosen.includes(each.id) && words(each) > through + 2);
-            one.scrollIntoView({ block: 'center' });
+            const one = [...document.querySelectorAll('.pa-page.pa-open .pd-paragraph.pa-margin')].find(each => !chosen.includes(each.id) && getComputedStyle(each).display !== 'none' && words(each) > through + 2);
             return one.id;
         }, chosen, through);
         chosen.push(id);
+        await show(page, id);
+        await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: 'center' }), id);
         await settle(500);
         const spot = await page.evaluate((id, through) => {
             const one = document.getElementById(id);

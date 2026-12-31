@@ -30,6 +30,9 @@ export const chapter = () => (
                 <Content>$[[ ./On Parts ]]</Content>
             </Paragraph>
             <Paragraph>
+                <Content>$[[ ./On Presentations ]]</Content>
+            </Paragraph>
+            <Paragraph>
                 <Content>$[[ ./On Running Heads ]]</Content>
             </Paragraph>
             <Paragraph>
@@ -124,9 +127,6 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <Content>$[[ ./On Themes ]]</Content>
-            </Paragraph>
-            <Paragraph>
-                <Content>$[[ ./On Workbenches ]]</Content>
             </Paragraph>
         </Section>
         <Section>

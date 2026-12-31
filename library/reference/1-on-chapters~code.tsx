@@ -3,6 +3,9 @@ import { $, $check, selection } from '@dna-platform/chemistry';
 import { $Annotation, $Chapter as $PublicChapter, $Cover, $Title, $Writing, AnnotationSpecification, ContainerProps, html, specify } from '@dna-platform/public';
 import { Navigated as navigated } from './1.3-on-navigations~code.tsx';
 
+export const chapterPlace = (chapter: $PublicChapter | undefined): string =>
+    `${chapter?.book?.title?.name ?? ''} / ${chapter?.title?.name ?? ''}`;
+
 export class $Chapter extends $PublicChapter {
     get numbered(): boolean { return [...this.classes].includes('pd-canonical'); }
     get index(): number {

@@ -19,7 +19,7 @@ import { placeOf } from './place';
 import { shellOf, type Done, type Drawn, type Kept, type Order } from './rendering';
 
 const { createElement } = React;
-const { renderToString } = ReactDOMServer;
+const { renderToPipeableStream, renderToString } = ReactDOMServer;
 
 type Route = { name: string; address: string; chapters: { name: string; address: string }[]; load: () => Promise<{ book: () => ReactElement }> };
 
@@ -29,18 +29,15 @@ type Route = { name: string; address: string; chapters: { name: string; address:
 // empty page. The marker is the only report from React, so this file checks for it.
 const erroredBoundary = '<!--$!-->';
 
-// The cause is found by rendering the book again with no boundary above it, which is the only way to
-// get an error that React caught. This code runs only when the bind is already failing, so the cost
-// of the second render does not matter.
-const causeOfTheFailure = (unguarded: ReactNode): string => {
-    try {
-        renderToString(unguarded);
-    } catch (thrown) {
-        return thrown instanceof Error ? thrown.stack ?? thrown.message : String(thrown);
-    }
-
-    return 'the boundary errored and the same book drawn again raised nothing';
-};
+// The cause is found by rendering the book again through the renderer that reports its errors. A chapter
+// can be in a boundary of its own, and an error caught by that boundary reaches `onError` too. This code
+// runs only when the bind is already failing, so the cost of the second render does not matter.
+export const causeOfTheFailure = (failing: ReactNode): Promise<string> => new Promise(resolve => {
+    renderToPipeableStream(failing, {
+        onError: thrown => resolve(thrown instanceof Error ? thrown.stack ?? thrown.message : String(thrown)),
+        onAllReady: () => resolve('the boundary errored and the same book drawn again raised nothing'),
+    });
+});
 
 const sheetOf = (face: string, css: string): string => {
     const named = `sheets/${createHash('sha256').update(css).digest('hex').slice(0, 12)}.css`;
@@ -57,7 +54,9 @@ const sheetOf = (face: string, css: string): string => {
 const markupOf = (binding: string, address: string): string =>
     join(binding, '.pages', `${address.replace(/^\/|\/$/gu, '').split('/').join('__') || 'root'}.html`);
 
-const stylesLink = (chosen: Configuration, sheet: string): string => `<link rel="stylesheet" href="${chosen.resolution.base}${sheet}" />`;
+// The sheet is for the page before its script has drawn the book. The entry finds the link by this attribute and
+// removes it when the app has drawn the book, because the app inserts the same rules into its own sheet.
+const stylesLink = (chosen: Configuration, sheet: string): string => `<link rel="stylesheet" href="${chosen.resolution.base}${sheet}" data-prerendered />`;
 
 // A reused page is written again onto the new shell from the markup that the previous bind stored,
 // because the shell contains the file names of the bundle, and those change with every bundle. No part
@@ -102,7 +101,7 @@ export const draw = async (server: ViteDevServer, order: Order): Promise<Done> =
         try {
             // The same boundary inside which the entry hydrates, so that the markers match.
             const markup = renderToString(sheet.collectStyles(createElement(Suspense, { fallback: null }, createElement(Drawn))));
-            if (markup.includes(erroredBoundary)) throw new Error(`${route.name} does not draw — ${causeOfTheFailure(createElement(Drawn))}`);
+            if (markup.includes(erroredBoundary)) throw new Error(`${route.name} does not draw — ${await causeOfTheFailure(createElement(Drawn))}`);
             const at = placeOf(face, { address });
             mkdirSync(dirname(at), { recursive: true });
             // The sheet is a file named by its content. It is written once and linked from every page that collected the

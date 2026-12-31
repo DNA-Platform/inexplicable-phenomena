@@ -44,9 +44,6 @@ export const chapter = () => (
         <Paragraph>
             In the code, Design is the Book. Design Alone is an Annotation that a Switch sets, as a Device is. The Viewer is a Listing that shows a design instead of code. It shows the previews when it is in the Illustrator, and one device when the Illustrator is shown without the Page. The Design Theme is the <Means>$[[ Theme ]]( ./On Themes )</Means> of the manual with the rules of the Viewer added, and a registration makes it the Theme of a Design, as <Means>$[[ On $Chemistry ]]( ./On Chemistry )</Means> shows.
         </Paragraph>
-        <Paragraph>
-            A design starts as a snapshot. A utility beside this chapter opens a Book in a browser and saves the rendered page and its styles to one HTML file. The Viewer displays that file, and a developer can edit it. A second utility captures a chapter again into its existing design: it replaces the page and the styles that the page uses, and it leaves every feature unchanged. Each utility takes the place to capture as an argument and contains the name of no Book.
-        </Paragraph>
         <Listing />
         <Append
             identifier="book"
@@ -77,18 +74,6 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ theme.tsx ]]
-        </Append>
-        <Append
-            identifier="snapshot"
-            type=".mjs"
-        >
-            ![[ snapshot.mjs ]]
-        </Append>
-        <Append
-            identifier="recapture"
-            type=".mjs"
-        >
-            ![[ recapture.mjs ]]
         </Append>
         <Append
             identifier="browser-tests"

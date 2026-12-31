@@ -3,7 +3,7 @@ import { $ } from '@dna-platform/chemistry';
 import { $Chapter, $Heading, $Paragraph, $Section, $Writing, html } from '@dna-platform/public';
 import { $Margin, notes } from './1.7-on-margins~code.tsx';
 import { interactions, rangeOf, textsOf } from './1.8-on-interactions~code.tsx';
-import { ArrowInteractive as arrowInteractive, Interactive as interactive, RemoveInteractive as removeInteractive, SwapInteractive as swapInteractive } from './3.4-on-interactives~code.tsx';
+import { ArrowInteractive as arrowInteractive, Interactive as interactive, RemoveInteractive as removeInteractive, SwapInteractive as swapInteractive } from './3.3-on-interactives~code.tsx';
 import { Label as label } from './1.5-on-running-heads~code.tsx';
 import type { $Book } from './2-on-books~code.tsx';
 import type { $ContentCatalogue } from './2.4.2-on-content-catalogues~code.tsx';
@@ -186,10 +186,11 @@ function boxOf(entry: Entry): DOMRect | undefined {
     const element = document.getElementById(String(entry.margin.writing?.id.value ?? ''));
     if (element === null) return undefined;
     const folded = interactions.content(entry.margin.$place, 'fold');
-    if (element.getClientRects().length === 0 && folded !== undefined && folded !== '') {
+    if (!element.checkVisibility({ visibilityProperty: true }) && folded !== undefined && folded !== '') {
         const figure = (entry.margin.book as $Book | undefined)?.margins.find(one => one.$place === folded)?.writing;
         return figure === undefined ? undefined : document.getElementById(String(figure.id.value ?? ''))?.getBoundingClientRect();
     }
+    if (!element.checkVisibility({ visibilityProperty: true })) return undefined;
     if (entry.kind === 'highlight') {
         const range = entry.margin.highlighted;
         const kept = range === undefined ? undefined : rangeOf(element, range[0], range[1]);
@@ -219,7 +220,7 @@ function sectionOf(writing: $Writing): string {
         one = one.parent;
         if (one instanceof $Section) {
             const heading = one.text.find($Heading)[0];
-            return heading === undefined ? '' : html.copy(heading.text).replace(/\s+/gu, ' ').trim();
+            return heading === undefined ? '' : heading.name.replace(/\s+/gu, ' ').trim();
         }
     }
     return '';

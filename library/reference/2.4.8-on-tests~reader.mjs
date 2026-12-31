@@ -1,7 +1,9 @@
 import { createRequire } from 'node:module';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { preview } from 'vite';
 
 const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer');
@@ -18,6 +20,14 @@ export async function read(address = 'public-design/#books', { width = 1540, hei
     await page.setViewport({ width, height, deviceScaleFactor: 0 });
     await arrive(page, `${library}${address}`);
     return { browser, page };
+}
+
+export async function printed() {
+    const root = fileURLToPath(new URL('../.public/.binding', import.meta.url));
+    const server = await preview({ root, configFile: join(root, 'vite.config.ts'), logLevel: 'error', preview: { port: 0, open: false } });
+    const folder = fileURLToPath(new URL('../.public/.public', import.meta.url));
+    const books = readdirSync(folder).filter(name => existsSync(join(folder, name, 'index.html')));
+    return { address: server.resolvedUrls.local[0], books, close: () => server.close() };
 }
 
 export async function arrive(page, address) {
@@ -38,6 +48,35 @@ export async function reload(page) {
     await page.reload({ waitUntil: 'networkidle0' });
     await page.waitForSelector('.pd-book', { timeout: 60000 });
     await settle(2000);
+}
+
+export async function show(page, id) {
+    const seen = () => page.evaluate(id => document.getElementById(id)?.checkVisibility({ visibilityProperty: true }) ?? false, id);
+    if (await seen()) return true;
+    await page.evaluate(id => {
+        const heading = document.getElementById(id)?.closest('.pd-section')?.querySelector('.pd-heading');
+        if (heading?.id) location.hash = `#${heading.id}`;
+    }, id);
+    await page.waitForFunction(id => document.getElementById(id)?.checkVisibility({ visibilityProperty: true }) ?? false, { timeout: 20000 }, id).catch(() => undefined);
+    await quiet(page);
+    return seen();
+}
+
+export async function quiet(page, still = 400, limit = 8000) {
+    await page.evaluate(([still, limit]) => new Promise(done => {
+        const end = () => {
+            observer.disconnect();
+            clearTimeout(last);
+            done();
+        };
+        const observer = new MutationObserver(() => {
+            clearTimeout(calm);
+            calm = setTimeout(end, still);
+        });
+        let calm = setTimeout(end, still);
+        const last = setTimeout(end, limit);
+        observer.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+    }), [still, limit]);
 }
 
 export async function forget(page) {

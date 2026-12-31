@@ -1,9 +1,10 @@
-import { CSSProperties, ElementType, Fragment, MouseEvent, ReactNode } from 'react';
+import { CSSProperties, ElementType, Fragment, HTMLAttributes, MouseEvent, ReactNode } from 'react';
 import { $, $Chemical, $check } from '@dna-platform/chemistry';
-import { $Figure, $Writing, FigureSpecification, Referent as referent, html, identifier, specify } from '@dna-platform/public';
+import { $Annotation, $Figure, $Writing, AnnotationSpecification, FigureSpecification, Referent as referent, html, identifier, specify } from '@dna-platform/public';
+import { chapterPlace } from './1-on-chapters~code.tsx';
 import { $Listing, ListingBar as listingBar } from './2.4.4-on-listings~code.tsx';
 import { WordsAway } from './2.4.3-on-editors~code.tsx';
-import { notes, writings } from './1.7-on-margins~code.tsx';
+import { fileName, notes, writings } from './1.7-on-margins~code.tsx';
 
 export type Tone = 'tw' | 'ty' | 'tm';
 
@@ -17,7 +18,7 @@ export interface Entry {
     reference: string;
 }
 
-export interface Said {
+export interface Gloss {
     name: string;
     tone: Tone;
     planned: boolean;
@@ -27,7 +28,23 @@ export interface Said {
 
 export interface Plate {
     name: string;
-    art: string;
+    characters: string;
+}
+
+export interface Position {
+    plate: number;
+    row: number;
+    column: number;
+}
+
+export interface LitName extends Position {
+    name: string;
+    over: boolean;
+}
+
+export interface Illustration {
+    $lit: LitName;
+    place(...names: string[]): string;
 }
 
 interface Cell {
@@ -47,25 +64,30 @@ export interface Piece {
     parts?: Piece[];
 }
 
-const width = (pieces: Piece[]): number => pieces.reduce((cells, one) => cells + [...one.text].length, 0);
+export interface Grid {
+    rows: Piece[][];
+    width: number;
+}
+
+const width = (pieces: Piece[]): number => pieces.reduce((cells, piece) => cells + [...piece.text].length, 0);
 
 export class Glossary {
-    protected said = new Map<string, Said>();
+    protected glosses = new Map<string, Gloss>();
 
     constructor(entries: Entry[], address: (entry: Entry) => string | undefined = () => undefined) {
         const named = new Map<string, Entry[]>();
-        for (const one of entries) {
-            const key = Glossary.words(one.name).toLowerCase();
-            named.set(key, [...(named.get(key) ?? []), one]);
+        for (const entry of entries) {
+            const key = Glossary.words(entry.name).toLowerCase();
+            named.set(key, [...(named.get(key) ?? []), entry]);
         }
         for (const [key, all] of named) {
-            const first = all.find(one => one.where === 'manual') ?? all.find(one => one.where === 'planned') ?? all[0];
-            const own = all.every(one => one.where !== 'package') && all.some(one => one.where === 'manual');
-            const says = all.map(one => one.says).find(one => one !== '') ?? '';
-            this.said.set(key, {
+            const first = all.find(entry => entry.where === 'manual') ?? all.find(entry => entry.where === 'planned') ?? all[0];
+            const own = all.every(entry => entry.where !== 'package') && all.some(entry => entry.where === 'manual');
+            const says = all.map(entry => entry.says).find(sentence => sentence !== '') ?? '';
+            this.glosses.set(key, {
                 name: Glossary.words(first.name),
-                tone: own ? 'tm' : all.some(one => one.typed) ? 'ty' : 'tw',
-                planned: all.every(one => one.planned),
+                tone: own ? 'tm' : all.some(entry => entry.typed) ? 'ty' : 'tw',
+                planned: all.every(entry => entry.planned),
                 says: says === '' ? '' : `${says[0].toUpperCase()}${says.slice(1)}.`,
                 address: address(first),
             });
@@ -76,35 +98,35 @@ export class Glossary {
         return name.replace(/^\$/u, '').replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2');
     }
 
-    get empty(): boolean { return this.said.size === 0; }
+    get empty(): boolean { return this.glosses.size === 0; }
 
-    find(word: string): Said | undefined {
+    find(word: string): Gloss | undefined {
         const key = word.toLowerCase();
-        const exact = this.said.get(key);
+        const exact = this.glosses.get(key);
         if (exact !== undefined) return exact;
-        const ending = [...this.said.entries()].filter(([one]) => one.endsWith(` ${key}`));
+        const ending = [...this.glosses.entries()].filter(([name]) => name.endsWith(` ${key}`));
         return ending.length === 1 ? ending[0][1] : undefined;
     }
 }
 
-export const platesOf = (text: string): Plate[] => {
+export const parsePlates = (text: string): Plate[] => {
     const plates: Plate[] = [];
     for (const line of text.replace(/\r\n/gu, '\n').split('\n')) {
         const header = /^\[ (.+?) \]\s*$/u.exec(line);
         if (header !== null) {
-            plates.push({ name: header[1].trim(), art: '' });
+            plates.push({ name: header[1].trim(), characters: '' });
             continue;
         }
-        if (plates.length === 0) plates.push({ name: '', art: '' });
-        plates[plates.length - 1].art += `${line}\n`;
+        if (plates.length === 0) plates.push({ name: '', characters: '' });
+        plates[plates.length - 1].characters += `${line}\n`;
     }
-    return plates.filter(plate => plate.art.trim() !== '');
+    return plates.filter(plate => plate.characters.trim() !== '');
 };
 
-export const drawingsOf = (chapter: $Writing | undefined): $Drawing[] =>
-    chapter === undefined ? [] : writings(chapter).filter((writing): writing is $Drawing => writing instanceof $Drawing);
+export const chapterDiagrams = (chapter: $Writing | undefined): $Diagram[] =>
+    chapter === undefined ? [] : writings(chapter).filter((writing): writing is $Diagram => writing instanceof $Diagram);
 
-export class Art {
+export class PlateGrid implements Grid {
     rows: Piece[][] = [];
     width = 0;
     protected cells: Cell[][];
@@ -118,7 +140,7 @@ export class Art {
         this.cells = lines.map(line => {
             const chars = [...line];
             while (chars.length < width) chars.push(' ');
-            return chars.map(ch => ({ ch, mark: Art.line(ch) || ch === '·' ? 'pd-l' : ch === ' ' ? '' : 'pd-c' }));
+            return chars.map(ch => ({ ch, mark: PlateGrid.line(ch) || ch === '·' ? 'pd-l' : ch === ' ' ? '' : 'pd-c' }));
         });
         this.box();
         this.cells.forEach((row, y) => this.read(row, y));
@@ -126,7 +148,7 @@ export class Art {
         this.rows = this.cells.map(row => {
             const pieces: Piece[] = [];
             for (const cell of row) {
-                const box = cell.inside === true ? Art.inside(pieces) : undefined;
+                const box = cell.inside === true ? PlateGrid.inside(pieces) : undefined;
                 if (box !== undefined) box.text += cell.ch;
                 const into = box?.parts ?? pieces;
                 const last = into[into.length - 1];
@@ -193,11 +215,11 @@ export class Art {
         for (const match of text.matchAll(/‹([^›]+)›(¹?)/gu)) {
             const start = at(match.index ?? 0);
             const word = match[1];
-            const said = this.glossary.find(word);
-            const tone = said?.tone === 'tm' ? 'tm' : 'ty';
+            const gloss = this.glossary.find(word);
+            const tone = gloss?.tone === 'tm' ? 'tm' : 'ty';
             const length = [...match[0]].length;
-            for (let i = 0; i < length; i += 1) Object.assign(row[start + i], { mark: `pd-b pd-${tone} pd-chip`, name: said === undefined && !this.glossary.empty ? undefined : word });
-            for (let i = 1; i <= [...word].length; i += 1) row[start + i].mark = `pd-t pd-${tone} pd-chip${said?.planned ? ' pd-p' : ''}`;
+            for (let i = 0; i < length; i += 1) Object.assign(row[start + i], { mark: `pd-b pd-${tone} pd-chip`, name: gloss === undefined && !this.glossary.empty ? undefined : word });
+            for (let i = 1; i <= [...word].length; i += 1) row[start + i].mark = `pd-t pd-${tone} pd-chip${gloss?.planned ? ' pd-p' : ''}`;
         }
         for (const match of text.matchAll(/\p{Lu}\p{L}*(?: \p{Lu}\p{L}*)*/gu)) {
             const start = at(match.index ?? 0);
@@ -212,8 +234,8 @@ export class Art {
                 }
                 const word = words.slice(from, to).join(' ');
                 const offset = start + words.slice(0, from).join(' ').length + (from > 0 ? 1 : 0);
-                const said = this.glossary.find(word);
-                for (let i = 0; i < word.length; i += 1) Object.assign(row[offset + i], { mark: `pd-n pd-${this.tone(word, false)}${said?.planned ? ' pd-p' : ''}`, name: row[offset + i].name ?? word });
+                const gloss = this.glossary.find(word);
+                for (let i = 0; i < word.length; i += 1) Object.assign(row[offset + i], { mark: `pd-n pd-${this.tone(word, false)}${gloss?.planned ? ' pd-p' : ''}`, name: row[offset + i].name ?? word });
                 from = to;
             }
         }
@@ -288,19 +310,22 @@ export class Art {
 }
 
 const unnamed = new Glossary([]);
+const unlit: LitName = { name: '', plate: -1, row: 0, column: 0, over: false };
 
-export class $Abstraction extends $Listing {
+export class $Abstraction extends $Listing implements Illustration {
     override $identifier = 'abstraction';
-    protected drawings = ['.txt'];
-    $lit = '';
-    $spot = '';
-    $over = '';
+    protected diagrams = ['.txt'];
+    $lit: LitName = unlit;
     override get component(): ElementType { return Abstraction; }
-    override get files() { return super.files.filter(file => this.drawings.includes(file.$type)); }
+    override get files() { return super.files.filter(file => this.diagrams.includes(file.$type)); }
     get glossary(): Glossary { return unnamed; }
     get plates(): Plate[] {
         const file = this.openFile;
-        return file === undefined ? [] : platesOf(html.copy(file.text));
+        return file === undefined ? [] : parsePlates(html.copy(file.text));
+    }
+    get principals(): $Diagram[] {
+        const file = this.openFile;
+        return chapterDiagrams(this.chapter).filter(diagram => diagram.append === file && diagram.annotations.contains($Principal));
     }
 
     override write(): ReactNode {
@@ -308,11 +333,12 @@ export class $Abstraction extends $Listing {
         if (file === undefined || this.hidden) return null;
         const Bar = $(listingBar);
         const plates = this.plates;
+        const principals = this.$illustrator === undefined ? [] : this.principals;
         return (
             <>
                 {this.$illustrator === undefined ? <Bar listing={this} /> : this.options()}
                 <div className="pd-plates">
-                    {plates.map((plate, index) => this.plate(plate, index))}
+                    {plates.map((plate, index) => principals.length === 0 || principals.some(diagram => diagram.$name === plate.name) ? this.plate(plate, index) : null)}
                 </div>
             </>
         );
@@ -322,31 +348,30 @@ export class $Abstraction extends $Listing {
         return null;
     }
 
-    drawingOf(plate: Plate): $Drawing | undefined {
+    plateDiagram(plate: Plate): $Diagram | undefined {
         const file = this.openFile;
-        return plate.name === '' ? undefined : drawingsOf(this.chapter).find(drawing => drawing.$name === plate.name && drawing.append === file);
+        return plate.name === '' ? undefined : chapterDiagrams(this.chapter).find(diagram => diagram.$name === plate.name && diagram.append === file);
     }
 
     address(plate: Plate): string {
-        return `#${this.drawingOf(plate)?.address ?? identifier.slug(this.chapter?.title?.name ?? '')}`;
+        return `#${this.plateDiagram(plate)?.address ?? identifier.slug(this.chapter?.title?.name ?? '')}`;
     }
 
-    lit(index: number): string {
-        const [at] = this.$spot.split(':').map(Number);
-        return this.$lit !== '' && at === index ? this.$lit : '';
+    lit(index: number, lit: LitName): string {
+        return lit.plate === index ? lit.name : '';
     }
 
     plate(plate: Plate, index: number): ReactNode {
         const what = plate.name === '' ? 'this abstraction' : plate.name;
         const place = this.place(...(plate.name === '' ? [] : [`[ ${plate.name} ]`]));
-        const lit = this.lit(index);
-        const drawing = this.drawingOf(plate);
-        const art = new Art(plate.art, this.glossary);
+        const lit = this.lit(index, this.$lit);
+        const diagram = this.plateDiagram(plate);
+        const art = new PlateGrid(plate.characters, this.glossary);
         return (
             <section
                 key={index}
                 className="pd-plate"
-                data-drawing={plate.name}
+                data-diagram={plate.name}
                 style={this.columns(art)}
                 onClick={event => this.pressed(plate, event)}
             >
@@ -355,45 +380,46 @@ export class $Abstraction extends $Listing {
                 </span>
                 {plate.name === '' ? null : this.heading(this.title(plate))}
                 {this.art(art, index)}
-                {drawing === undefined ? null : this.foot(plate, drawing)}
+                {diagram === undefined ? null : this.foot(plate, diagram)}
                 {this.noting.includes(place) ? this.writing(place, what) : null}
                 {lit !== '' && this.noting.includes(this.place(lit)) ? this.writing(this.place(lit), lit) : null}
             </section>
         );
     }
 
-    figure(plate: Plate, drawing: $Drawing): ReactNode {
-        const index = this.plates.findIndex(one => one.name === plate.name);
-        const art = new Art(plate.art, this.glossary);
+    figure(plate: Plate, diagram: $Diagram): ReactNode {
+        const index = parsePlates(diagram.contents).findIndex(other => other.name === plate.name);
+        const art = new PlateGrid(plate.characters, this.glossary);
         return (
             <section
                 className="pd-plate"
-                data-drawing={plate.name}
+                data-diagram={plate.name}
                 style={this.columns(art)}
             >
                 {this.heading(this.bracketed(plate))}
-                {this.art(art, index)}
-                {this.caption(drawing)}
+                {this.art(art, index, diagram)}
+                {this.caption(diagram)}
             </section>
         );
     }
 
-    columns(art: Art): CSSProperties {
+    columns(art: Grid): CSSProperties {
         return { ['--columns']: Math.max(art.width, 62) } as CSSProperties;
     }
 
-    art(art: Art, index: number): ReactNode {
-        const [, y, x] = this.$spot.split(':').map(Number);
-        const lit = this.lit(index);
+    art(art: Grid, index: number, diagram?: $Diagram): ReactNode {
+        const illustration: Illustration = diagram ?? this;
+        const lit = illustration.$lit;
+        const name = this.lit(index, lit);
         return (
             <pre className="pd-art">
                 {art.rows.map((row, line) => (
                     <Fragment key={line}>
-                        {row.map((piece, column) => this.piece(piece, column, index, line, width(row.slice(0, column))))}
+                        {row.map((piece, key) => this.piece(piece, key, { plate: index, row: line, column: width(row.slice(0, key)) }, diagram))}
                         {'\n'}
                     </Fragment>
                 ))}
-                {lit === '' ? null : this.spot(lit, y, x)}
+                {name === '' ? null : this.spot(illustration, lit)}
             </pre>
         );
     }
@@ -414,27 +440,27 @@ export class $Abstraction extends $Listing {
         );
     }
 
-    caption(drawing: $Drawing): ReactNode {
+    caption(diagram: $Diagram): ReactNode {
         return (
             <p className="pd-caption">
                 <span className="pd-label">
-                    {`Figure ${drawing.number}`}
+                    {`Figure ${diagram.number}`}
                 </span>
-                {drawing.caption}
+                {diagram.caption}
             </p>
         );
     }
 
-    foot(plate: Plate, drawing: $Drawing): ReactNode {
+    foot(plate: Plate, diagram: $Diagram): ReactNode {
         return (
             <>
                 <button
                     type="button"
                     className="pd-to-figure"
-                    aria-label={`Figure ${drawing.number} in the chapter`}
+                    aria-label={`Figure ${diagram.number} in the chapter`}
                     onClick={() => this.turn(plate)}
                 />
-                {this.caption(drawing)}
+                {this.caption(diagram)}
             </>
         );
     }
@@ -450,14 +476,14 @@ export class $Abstraction extends $Listing {
         );
     }
 
-    piece(piece: Piece, key: number, plate: number, y: number, start: number): ReactNode {
+    piece(piece: Piece, key: number, at: Position, diagram?: $Diagram): ReactNode {
         const parts = piece.parts;
         if (parts !== undefined) return (
             <span
                 key={key}
                 className={piece.mark}
             >
-                {parts.map((part, at) => this.piece(part, at, plate, y, start + width(parts.slice(0, at))))}
+                {parts.map((part, index) => this.piece(part, index, { ...at, column: at.column + width(parts.slice(0, index)) }, diagram))}
             </span>
         );
         const name = piece.name;
@@ -469,17 +495,20 @@ export class $Abstraction extends $Listing {
                 {piece.text}
             </span>
         );
-        const said = this.glossary.find(name);
-        const noted = notes.shown && notes.of(this.place(name)) !== '';
-        const className = [piece.mark, name === this.$lit ? 'pa-lit' : '', name === this.$over ? 'pa-over' : '', noted ? 'pa-noted' : ''].filter(Boolean).join(' ');
-        const spot = `${plate}:${y}:${piece.end ?? start + [...piece.text].length}`;
-        if (said?.address === undefined) return (
+        const illustration: Illustration = diagram ?? this;
+        const gloss = this.glossary.find(name);
+        const noted = notes.shown && notes.of(illustration.place(name)) !== '';
+        const lit = illustration.$lit;
+        const className = [piece.mark, name === lit.name ? 'pa-lit' : '', lit.over && name === lit.name ? 'pa-over' : '', noted ? 'pa-noted' : ''].filter(Boolean).join(' ');
+        const end = { ...at, column: piece.end ?? at.column + [...piece.text].length };
+        if (gloss?.address === undefined) return (
             <span
                 key={key}
                 className={className}
-                title={said?.says || undefined}
-                onMouseEnter={() => this.light(name, spot)}
-                onMouseLeave={() => this.dim(name)}
+                title={gloss?.says || undefined}
+                onMouseEnter={() => this.light(illustration, name, end)}
+                onMouseLeave={() => this.dim(illustration, name)}
+                {...this.attributes(name, diagram)}
             >
                 {piece.text}
             </span>
@@ -488,38 +517,43 @@ export class $Abstraction extends $Listing {
             <a
                 key={key}
                 className={className}
-                href={said.address}
+                href={gloss.address}
                 target="_blank"
                 rel="noopener"
-                title={said.says || undefined}
-                onMouseEnter={() => this.light(name, spot)}
-                onMouseLeave={() => this.dim(name)}
+                title={gloss.says || undefined}
+                onMouseEnter={() => this.light(illustration, name, end)}
+                onMouseLeave={() => this.dim(illustration, name)}
+                {...this.attributes(name, diagram)}
             >
                 {piece.text}
             </a>
         );
     }
 
-    spot(name: string, y: number, x: number): ReactNode {
+    attributes(_name: string, _diagram?: $Diagram): HTMLAttributes<HTMLElement> {
+        return {};
+    }
+
+    spot(illustration: Illustration, lit: LitName): ReactNode {
         return (
             <span
                 key="spot"
                 className="pd-class-note"
-                style={{ left: `calc(${x} * 1ch)`, top: `calc(${y} * 1lh)` }}
+                style={{ left: `calc(${lit.column} * 1ch)`, top: `calc(${lit.row} * 1lh)` }}
             >
-                {this.square(this.place(name), name)}
+                {this.square(illustration.place(lit.name), lit.name)}
             </span>
         );
     }
 
-    light(name: string, spot: string): void {
-        if (this.$lit !== name) this.$lit = name;
-        if (this.$spot !== spot) this.$spot = spot;
-        if (this.$over !== name) this.$over = name;
+    light(illustration: Illustration, name: string, at: Position): void {
+        illustration.$lit = { ...at, name, over: true };
     }
 
-    dim(name: string): void {
-        if (this.$over === name) this.$over = '';
+    dim(illustration: Illustration, name?: string): void {
+        const lit = illustration.$lit;
+        if (name === undefined) illustration.$lit = unlit;
+        else if (lit.over && lit.name === name) illustration.$lit = { ...lit, over: false };
     }
 
     pressed(plate: Plate, event: MouseEvent<HTMLElement>): void {
@@ -530,16 +564,16 @@ export class $Abstraction extends $Listing {
     turn(plate: Plate): void {
         const book = this.book;
         const address = this.address(plate);
-        const said = book === undefined ? [] : [book.$is].flat();
-        if (book !== undefined && said.includes(WordsAway)) book.$is = said.filter(annotation => annotation !== WordsAway);
-        this.goOnceSettled(address, 60);
+        const given = book === undefined ? [] : [book.$is].flat();
+        if (book !== undefined && given.includes(WordsAway)) book.$is = given.filter(annotation => annotation !== WordsAway);
+        this.goOnceStill(address, 60);
     }
 
-    goOnceSettled(address: string, frames: number): void {
+    goOnceStill(address: string, frames: number): void {
         const place = document.getElementById(address.slice(1));
         const settled = place !== null && place.getClientRects().length > 0 && !this.moving(place);
         if (settled || frames === 0) this.go(address);
-        else requestAnimationFrame(() => this.goOnceSettled(address, frames - 1));
+        else requestAnimationFrame(() => this.goOnceStill(address, frames - 1));
     }
 
     moving(place: Element): boolean {
@@ -559,21 +593,32 @@ export class $Abstraction extends $Listing {
     }
 }
 
-export class $Drawing extends $Figure {
-    override specification = new DrawingSpecification();
+const openedDiagrams = new Set<$Diagram>();
+
+export const restDiagrams = (): void => {
+    for (const diagram of [...openedDiagrams]) diagram.rest();
+};
+
+export class $Diagram extends $Figure implements Illustration {
+    override specification = new DiagramSpecification();
     override $identifier = 'abstraction';
     override $type = '.txt';
     $name = '';
-    get drawn(): Plate | undefined { return platesOf(this.contents).find(plate => plate.name === this.$name); }
+    $lit: LitName = unlit;
+    protected sequence: string[] = [];
+    protected showing: Record<string, number> = {};
+    protected _place = '';
+    get opened(): string[] { return this.sequence; }
+    get drawn(): Plate | undefined { return parsePlates(this.contents).find(plate => plate.name === this.$name); }
     get abstraction(): $Abstraction | undefined {
         const append = this.append;
         return append === undefined ? undefined : this.chapter?.text.find($Abstraction).find(abstraction => abstraction.files.includes(append));
     }
-    get number(): number { return drawingsOf(this.chapter).indexOf(this) + 1; }
+    get number(): number { return chapterDiagrams(this.chapter).indexOf(this) + 1; }
     get address(): string { return `${identifier.slug(this.chapter?.title?.name ?? '')}--${identifier.slug(this.$name)}`; }
     get caption(): string { return html.copy(this.text).trim(); }
 
-    $Drawing(...chemicals: $Chemical[]) {
+    $Diagram(...chemicals: $Chemical[]) {
         this.$Writing(...chemicals);
         this.containers.replace(this, 'span', 'div');
     }
@@ -584,12 +629,49 @@ export class $Drawing extends $Figure {
         return drawn === undefined || abstraction === undefined ? null : abstraction.figure(drawn, this);
     }
 
+    open(name: string): void {
+        const opened = this.opened;
+        const at = opened.indexOf(name);
+        this.sequence = at === -1 ? [...opened, name] : opened.slice(0, at + 1);
+        this.showing = {};
+        openedDiagrams.add(this);
+    }
+
+    back(): void {
+        const opened = this.opened.slice(0, -1);
+        this.sequence = opened;
+        this.showing = {};
+        if (opened.length === 0) openedDiagrams.delete(this);
+    }
+
+    rest(): void {
+        this.sequence = [];
+        this.showing = {};
+        openedDiagrams.delete(this);
+    }
+
+    show(list: string): void {
+        this.showing = { ...this.showing, [list]: (this.showing[list] ?? 0) + 1 };
+    }
+
+    shown(list: string): number {
+        return this.showing[list] ?? 0;
+    }
+
+    place(...names: string[]): string {
+        return [this._place, ...names].join(' / ');
+    }
+
     protected override $Bound(): void {
+        const file = this.append;
+        this._place = [chapterPlace(this.chapter), file === undefined ? '' : fileName(file)].join(' / ');
         const Referent = $(referent);
+        const Openable = $($Openable);
         this.annotations.add(this,
             <Referent>
                 {this.address}
-            </Referent>
+            </Referent>,
+            <Openable />
         );
         this.annotations.define();
         super.$Bound();
@@ -597,37 +679,76 @@ export class $Drawing extends $Figure {
 
     protected override $Define(): void {
         super.$Define();
-        this.classes.add(this, 'pd-drawing', 'pd-abstraction');
+        this.classes.add(this, 'pd-diagram', 'pd-abstraction');
     }
 }
 
-export class DrawingSpecification extends FigureSpecification {
-    @specify('a drawing names an abstraction in its file')
-    $namesAnAbstractionInItsFile(drawing: $Drawing): void {
-        $check(drawing.drawn !== undefined,
-            `a drawing names an abstraction in its file, and "${drawing.$name}" is not one of ${drawing.$identifier}${drawing.$type}`);
+export class DiagramSpecification extends FigureSpecification {
+    @specify('a diagram names an abstraction in its file')
+    $namesAnAbstractionInItsFile(diagram: $Diagram): void {
+        $check(diagram.drawn !== undefined,
+            `a diagram names an abstraction in its file, and "${diagram.$name}" is not one of ${diagram.$identifier}${diagram.$type}`);
     }
 
-    @specify('a drawing is beside the abstraction that shows its file')
-    $besideItsAbstraction(drawing: $Drawing): void {
-        $check(drawing.abstraction !== undefined,
-            `a drawing is beside the abstraction that shows its file, and no abstraction of this chapter shows ${drawing.$identifier}${drawing.$type}`);
+    @specify('a diagram is beside the abstraction that shows its file')
+    $besideItsAbstraction(diagram: $Diagram): void {
+        $check(diagram.abstraction !== undefined,
+            `a diagram is beside the abstraction that shows its file, and no abstraction of this chapter shows ${diagram.$identifier}${diagram.$type}`);
     }
 
-    @specify('a drawing is once in its chapter')
-    $isOnce(drawing: $Drawing): void {
-        $check(drawingsOf(drawing.chapter).filter(one => one.$name === drawing.$name).length === 1,
-            `a drawing is once in its chapter, and "${drawing.$name}" is there more than once`);
+    @specify('a diagram is once in its chapter')
+    $isOnce(diagram: $Diagram): void {
+        $check(chapterDiagrams(diagram.chapter).filter(other => other.$name === diagram.$name).length === 1,
+            `a diagram is once in its chapter, and "${diagram.$name}" is there more than once`);
     }
 
-    @specify('the drawings of a chapter are in the order of their file')
-    $inTheirOrder(drawing: $Drawing): void {
-        const placed = drawingsOf(drawing.chapter).filter(one => one.append === drawing.append).map(one => one.$name);
-        const filed = platesOf(drawing.contents).map(plate => plate.name).filter(name => placed.includes(name));
+    @specify('the diagrams of a chapter are in the order of their file')
+    $inTheirOrder(diagram: $Diagram): void {
+        const placed = chapterDiagrams(diagram.chapter).filter(other => other.append === diagram.append).map(other => other.$name);
+        const filed = parsePlates(diagram.contents).map(plate => plate.name).filter(name => placed.includes(name));
         $check(placed.join('\n') === filed.join('\n'),
-            `the drawings of a chapter are in the order of their file, and this chapter shows ${placed.join(', ')} where the file has ${filed.join(', ')}`);
+            `the diagrams of a chapter are in the order of their file, and this chapter shows ${placed.join(', ')} where the file has ${filed.join(', ')}`);
+    }
+}
+
+export class $Principal extends $Annotation {
+    specification = new PrincipalSpecification();
+
+    override defines(writing: $Writing): void {
+        writing.classes.add(this, 'pa-principal');
+    }
+
+    override erase(writing: $Writing): void {
+        writing.classes.revert(this);
+    }
+}
+
+export class PrincipalSpecification extends AnnotationSpecification {
+    @specify('a principal is an annotation on a diagram')
+    $isOnADiagram(writing: $Writing): void {
+        $check(writing instanceof $Diagram, 'a principal is an annotation on a diagram, and this is not one');
+    }
+}
+
+export class $Openable extends $Annotation {
+    specification = new OpenableSpecification();
+
+    override defines(writing: $Writing): void {
+        if (writing instanceof $Diagram && writing.opened.length > 0) writing.classes.add(this, 'pa-opened');
+    }
+
+    override erase(writing: $Writing): void {
+        writing.classes.revert(this);
+    }
+}
+
+export class OpenableSpecification extends AnnotationSpecification {
+    @specify('an openable is an annotation on a diagram')
+    $isOnADiagram(writing: $Writing): void {
+        $check(writing instanceof $Diagram, 'an openable is an annotation on a diagram, and this is not one');
     }
 }
 
 export const Abstraction = $($Abstraction);
-export const Drawing = $($Drawing);
+export const Diagram = $($Diagram);
+export const Principal = $($Principal);

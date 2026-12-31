@@ -31,7 +31,7 @@ export class $WordsAway extends $Option {
     }
 }
 
-export class $Slide extends $Switch {
+export class $WordsAwaySwitch extends $Switch {
     override $annotation: Given<$Annotation> | undefined = WordsAway;
 
     override container(props: ContainerProps): ReactNode {
@@ -44,7 +44,7 @@ export class $Slide extends $Switch {
 
     protected override $Define(): void {
         super.$Define();
-        this.classes.add(this, 'pd-slide');
+        this.classes.add(this, 'pd-words-away-switch');
     }
 }
 
@@ -85,8 +85,8 @@ export class $Editor extends $Format {
             & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { margin-inline-end: 1rem; }
             & > .pd-book.pa-editing:not(.pa-popped-out) > .pd-illustrator { grid-column: 2; grid-row: 100; position: static; height: auto; padding: 0 2.25rem calc(2 * ${({ theme }) => theme.space}) 1.5rem; }
             & > .pd-book.pa-editing > .pd-illustrator .pd-pane { max-height: 70vh; }
-            & > .pd-book.pa-editing .pd-drawing { container-type: inline-size; }
-            & > .pd-book.pa-editing .pd-drawing :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); }
+            & > .pd-book.pa-editing .pd-diagram { container-type: inline-size; }
+            & > .pd-book.pa-editing .pd-diagram :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); }
             & > .pd-book.pa-editing :is(.pd-paragraph-interactives, .pd-figure-interactives) .pd-tip { inset-inline: auto calc(100% + 6px); }
         }
         @media (max-width: ${({ theme }) => theme.narrowWidth}) {
@@ -94,9 +94,9 @@ export class $Editor extends $Format {
             & > .pd-book.pa-editing { display: block; margin-block: 0; }
             & > .pd-book.pa-editing > * { padding-inline: 12px 34px; }
             & > .pd-book.pa-editing :is(.pd-paragraph-interactives, .pd-figure-interactives) .pd-tip { inset-inline: auto calc(100% + 6px); }
-            & > .pd-book.pa-editing .pd-drawing { margin-inline: -12px 0; padding: 25px 8px 16px; }
-            & > .pd-book.pa-editing .pd-drawing { container-type: inline-size; }
-            & > .pd-book.pa-editing .pd-drawing :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); }
+            & > .pd-book.pa-editing .pd-diagram { margin-inline: -12px 0; padding: 25px 8px 16px; }
+            & > .pd-book.pa-editing .pd-diagram { container-type: inline-size; }
+            & > .pd-book.pa-editing .pd-diagram :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); }
             & > .pd-book.pa-editing > .pd-running-head { min-block-size: calc(${({ theme }) => theme.space} + ${({ theme }) => theme.band}); padding-block-start: ${({ theme }) => theme.space}; }
             & .pd-running-head .pd-book-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
             & .pd-running-head .pd-turns { flex: none; padding-inline-start: 1em; white-space: nowrap; }
@@ -104,13 +104,13 @@ export class $Editor extends $Format {
             & > .pd-book.pa-editing.pa-words-away > :not(.pd-illustrator):not(.pd-container:has(.pa-table-of-contents)) { display: revert; }
             & > .pd-book.pa-editing > .pd-illustrator { position: static; height: auto; padding: 0 0 ${({ theme }) => theme.space}; }
             & > .pd-book.pa-editing > .pd-illustrator .pd-pane { max-height: 70vh; }
-            & > .pd-book.pa-editing > .pd-illustrator .pd-slide { display: none; }
+            & > .pd-book.pa-editing > .pd-illustrator .pd-words-away-switch { display: none; }
         }
         @media (max-width: ${({ theme }) => theme.narrowWidth}) and (hover: none) {
             & > .pd-book.pa-editing > * { padding-inline: 20px; }
             & > .pd-book.pa-editing .pa-page .pd-interactives, & > .pd-book.pa-editing > .pd-illustrator .pd-illustrator-interactives { display: none; }
             & > .pd-book.pa-editing .pa-page .pa-margin::before, & > .pd-book.pa-editing .pa-page .pa-margin::after { content: none; }
-            & > .pd-book.pa-editing .pd-drawing { margin-inline: 0; }
+            & > .pd-book.pa-editing .pd-diagram { margin-inline: 0; }
         }
     `;
     get editing(): boolean {
@@ -145,5 +145,5 @@ export class $Editor extends $Format {
 
 export const EditorMode = $($EditorMode);
 export const WordsAway = $($WordsAway);
-export const Slide = $($Slide);
+export const WordsAwaySwitch = $($WordsAwaySwitch);
 export const Editor = $($Editor);

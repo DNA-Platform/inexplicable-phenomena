@@ -96,7 +96,7 @@
      ├── Part         on a chapter
      └── Append       on a chapter
 
-[ Navigator ]
+[ Content Catalogue ]
   ┌──────────────┐
   │ Chapter      │  ‹Table of Contents›  ‹Content Catalogue›
   └──────┬───────┘  shown the way a code editor shows its files
@@ -126,7 +126,7 @@
                                              in the book, below
      planned: a Navigator, one class for the region
 
-[ Illustrator ]
+[ Listing ]
   ┌─────────────┐
   │ Illustrator │  beside the Page, or slid over it
   └──────┬──────┘
@@ -146,7 +146,7 @@
   └─────────────┘                └──────────┘  the chapter; ← and → cycle
 
   ┌─────────────┐       when clicked     ┌─────────┐
-  │ Abstraction │ ─────────────────────▶ │ Drawing │  scrolls to it
+  │ Abstraction │ ─────────────────────▶ │ Diagram │  scrolls to it
   └─────────────┘                        └─────────┘
      scrolling the Page does not scroll the Illustrator,
      and ↑ ↓ scroll the Page from figure to figure
@@ -164,7 +164,7 @@
   Option             late  added when a Switch is on          a type
   Part Navigation    is    renders the links of the Navigator a class
   Listing            is    renders the files of its chapter   a class
-  Drawing            is    renders one abstraction, captioned a class
+  Diagram            is    renders one abstraction, captioned a class
   Kept               any   planned: a book, a note, an option a type
 
 [ Theme ]
@@ -209,7 +209,7 @@
   sidebar        Content Catalogue  table of contents, not a position
   folder · file  Part · Chapter · Append
                                     the file tree is only its look
-  diagram        Abstraction        a diagram made of text characters
+  diagram        Abstraction        a file of diagrams, not one of them
   reader         Kept               planned: state a person adds
   page · editor  three regions      planned: one way to read, no mode
 
@@ -225,7 +225,6 @@
   Popped Out           and Design Alone, two names for one view
   Part Navigation      named for what it does
   Navigation           one word for two classes
-  Drawing              a drawing is made by a hand
   Fold                 one word for a heading and an interactive
   Interactives         one word for each interactive and their list
   Switch               an interactive written as a word, and the

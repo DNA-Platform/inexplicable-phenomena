@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-28",
+ "captured": "2026-12-31",
  "classes": [
   {
    "id": "package/$Annotation",
@@ -9,7 +9,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Annotation.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -59,7 +59,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Archive.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "an archive contains a direction its writing took that the work no longer follows"
    ],
@@ -88,7 +88,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Blank.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -115,7 +115,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Comment.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a comment contains what a person said about its writing"
    ],
@@ -144,7 +144,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Correction.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a correction contains what was wrong before its writing and what is right"
    ],
@@ -173,7 +173,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Description.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a description contains what its writing is"
    ],
@@ -202,7 +202,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Formalism.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a formalism contains the definition, notation or construction introduced in its writing"
    ],
@@ -231,7 +231,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Idea.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "an idea contains what might be made of its writing"
    ],
@@ -260,7 +260,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Importance.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "an importance contains why its writing matters to its author"
    ],
@@ -289,7 +289,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Matter.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a matter contains what its writing is about"
    ],
@@ -318,7 +318,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Narrative.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -338,7 +338,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Note.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a note contains what a person noted about its writing"
    ],
@@ -367,7 +367,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Parenthetical.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -412,7 +412,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Question.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a question contains what is still open in its writing"
    ],
@@ -441,7 +441,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Reaction.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a reaction contains how its writing struck its reader"
    ],
@@ -470,7 +470,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Remark.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a remark contains an assertion about its writing"
    ],
@@ -499,7 +499,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Reminder.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a reminder contains what to carry forward from its writing"
    ],
@@ -528,7 +528,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Result.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a result contains what is stated, reached or circled in its writing"
    ],
@@ -557,7 +557,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Revision.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a revision contains what its writing replaces or changes, and where the earlier form is"
    ],
@@ -586,7 +586,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Summary.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a summary contains what its writing comes to"
    ],
@@ -615,7 +615,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Thought.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a thought contains what its writing prompted"
    ],
@@ -646,7 +646,7 @@
    "where": "package",
    "file": ".public/package/src/annotations/Turn.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a turn contains what the subject turns to at its writing"
    ],
@@ -675,7 +675,7 @@
    "where": "package",
    "file": ".public/package/src/figures/Code.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -738,7 +738,7 @@
    "where": "package",
    "file": ".public/package/src/figures/Document.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -765,7 +765,7 @@
    "where": "package",
    "file": ".public/package/src/figures/Figure.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a figure names an append of its chapter"
    ],
@@ -824,7 +824,7 @@
    "where": "package",
    "file": ".public/package/src/figures/Image.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -851,7 +851,7 @@
    "where": "package",
    "file": ".public/package/src/figures/Svg.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -878,7 +878,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Biography.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -905,7 +905,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Biography.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "an autobiography is by what it is about"
    ],
@@ -927,7 +927,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Book.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a book has one cover",
     "a book has one synopsis of itself",
@@ -1056,7 +1056,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Chapter.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a chapter has one title"
    ],
@@ -1129,7 +1129,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Cover.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a cover is an annotation on a chapter",
     "a cover carries its author",
@@ -1166,7 +1166,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Cover.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "an author is an annotation on a cover"
    ],
@@ -1207,7 +1207,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Cover.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a subject is an annotation on a cover"
    ],
@@ -1248,7 +1248,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Cover.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a topic is an annotation on a cover"
    ],
@@ -1289,7 +1289,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Cover.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "about is an annotation on a cover",
     "about names its own book"
@@ -1331,7 +1331,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Next.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a next is in a chapter",
     "a next means the chapter after its own"
@@ -1367,7 +1367,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Paginated.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "paginated is an annotation on a book"
    ],
@@ -1421,7 +1421,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Part.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a part is an annotation on a chapter",
     "a part has a name"
@@ -1463,7 +1463,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Previous.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a previous is in a chapter",
     "a previous means the chapter before its own"
@@ -1499,7 +1499,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Synopsis.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a synopsis is an annotation on a chapter",
     "a synopsis means the book it is a synopsis of"
@@ -1567,7 +1567,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/TableOfContents.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a table of contents is an annotation on a chapter"
    ],
@@ -1614,7 +1614,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/TableOfContents.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -1653,7 +1653,7 @@
    "where": "package",
    "file": ".public/package/src/libraries/Title.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a title is in a chapter",
     "a title has the link the compiler gives it"
@@ -1695,7 +1695,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Append.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "an append is an annotation on a chapter"
    ],
@@ -1729,7 +1729,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Bold.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -1748,7 +1748,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Break.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -1775,7 +1775,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Composition.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -1818,7 +1818,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Composition.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a level is an annotation on a composition",
     "a level is a number"
@@ -1840,7 +1840,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Composition.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a strict composition contains parts at its level or one below"
    ],
@@ -1862,7 +1862,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Composition.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a permissive composition contains parts at or below its level"
    ],
@@ -1884,7 +1884,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Composition.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "open is an annotation on a composition"
    ],
@@ -1906,7 +1906,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Composition.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a closed composition contains only writing"
    ],
@@ -1928,7 +1928,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Composition.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "inline is an annotation on a composition"
    ],
@@ -1950,7 +1950,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Composition.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "block is an annotation on a composition"
    ],
@@ -1979,7 +1979,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Date.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a date names a day the machine can read"
    ],
@@ -2033,7 +2033,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Emphasis.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2052,7 +2052,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Equation.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2091,7 +2091,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Format.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2148,7 +2148,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Format.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2186,7 +2186,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Heading.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a heading is in a section"
    ],
@@ -2233,7 +2233,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Letter.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a letter contains no composition"
    ],
@@ -2255,7 +2255,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Line.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2275,7 +2275,7 @@
    "where": "package",
    "file": ".public/package/src/writing/List.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a list is an annotation on a composition with parts"
    ],
@@ -2335,7 +2335,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Math.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2374,7 +2374,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Means.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a means has the url it means"
    ],
@@ -2415,7 +2415,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Mention.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a mention has the identifier it mentions"
    ],
@@ -2450,7 +2450,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Paragraph.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2470,7 +2470,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Reference.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a reference has the address its writing means"
    ],
@@ -2523,7 +2523,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Reference.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2550,7 +2550,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Referent.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a referent has the id its writing is mentioned by",
     "a writing is mentioned once"
@@ -2586,7 +2586,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Section.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a section has a heading"
    ],
@@ -2621,7 +2621,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Sentence.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2641,7 +2641,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Space.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2674,7 +2674,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Table.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a table is an annotation on a composition",
     "a table has the rows declared for it",
@@ -2760,7 +2760,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Theme.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a theme is an annotation on a book"
    ],
@@ -2795,7 +2795,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Underline.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2814,7 +2814,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Word.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2834,7 +2834,7 @@
    "where": "package",
    "file": ".public/package/src/writing/Writing.tsx",
    "chapter": "",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -2980,7 +2980,7 @@
    "where": "manual",
    "file": "reference/1-on-chapters~code.tsx",
    "chapter": "On Chapters",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a chapter has one title"
    ],
@@ -3021,7 +3021,7 @@
    "where": "manual",
    "file": "reference/1-on-chapters~code.tsx",
    "chapter": "On Chapters",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a subtitle is an annotation on a title",
     "a subtitle has its line"
@@ -3072,7 +3072,7 @@
    "where": "manual",
    "file": "reference/1.1-on-contents~code.tsx",
    "chapter": "On Contents",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a table of contents is an annotation on a chapter"
    ],
@@ -3087,6 +3087,315 @@
    ]
   },
   {
+   "id": "manual/$Turning",
+   "name": "$Turning",
+   "base": "$Atom",
+   "baseId": "chemistry/$Atom",
+   "where": "manual",
+   "file": "reference/1.10-on-presentations~code.tsx",
+   "chapter": "On Presentations",
+   "standing": "built",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "hash",
+     "signature": "hash = ''",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "manual/$Presented",
+   "name": "$Presented",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "manual",
+   "file": "reference/1.10-on-presentations~code.tsx",
+   "chapter": "On Presentations",
+   "standing": "built",
+   "says": [
+    "presented is an annotation on a chapter",
+    "a chapter is presented once"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "_presentations",
+     "signature": "_presentations: $Presentation[]",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "presentations",
+     "signature": "get presentations(): $Presentation[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "shownPresentation",
+     "signature": "get shownPresentation(): $Presentation | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Presentation",
+   "name": "$Presentation",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "manual",
+   "file": "reference/1.10-on-presentations~code.tsx",
+   "chapter": "On Presentations",
+   "standing": "built",
+   "says": [
+    "a presentation is an annotation on a section",
+    "a presentation is on a section of its chapter",
+    "a presentation is not inside a presentation",
+    "a presentation has sections"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "_sections",
+     "signature": "_sections: $Section[]",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_slides",
+     "signature": "_slides: $Section[]",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_groups",
+     "signature": "_groups: $Section[][]",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_chains",
+     "signature": "_chains = new Map<string, $Section[]>()",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_rest",
+     "signature": "_rest: $Section[]",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_marks",
+     "signature": "_marks = new Map<$Section, string>()",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "presented",
+     "signature": "get presented(): $Section | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "sections",
+     "signature": "get sections(): $Section[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "slides",
+     "signature": "get slides(): $Section[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "groups",
+     "signature": "get groups(): $Section[][]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "marks",
+     "signature": "get marks(): Map<$Section, string>",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "open",
+     "signature": "get open(): $Section[]",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "here",
+     "signature": "get here(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "shown",
+     "signature": "get shown(): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Presentation",
+     "signature": "$Presentation(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "turnAt",
+     "signature": "turnAt(event: MouseEvent): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "turn",
+     "signature": "turn(section: $Section | undefined, words: ReactNode): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "note",
+     "signature": "note(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "listen",
+     "signature": "listen(): void",
+     "scope": "protected"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Slide",
+   "name": "$Slide",
+   "base": "$Format",
+   "baseId": "package/$Format",
+   "where": "manual",
+   "file": "reference/1.10-on-presentations~code.tsx",
+   "chapter": "On Presentations",
+   "standing": "built",
+   "says": [
+    "a slide is an annotation on a section"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$presentation",
+     "signature": "$presentation: $Presentation | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$SlideMark",
+   "name": "$SlideMark",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/1.10-on-presentations~code.tsx",
+   "chapter": "On Presentations",
+   "standing": "built",
+   "says": [
+    "a slide mark is an annotation on a section"
+   ],
+   "members": [
+    {
+     "kind": "field",
+     "name": "mark",
+     "signature": "mark = ''",
+     "scope": "public"
+    }
+   ]
+  },
+  {
+   "id": "manual/$PresentationBar",
+   "name": "$PresentationBar",
+   "base": "$Chemical",
+   "baseId": "chemistry/$Chemical",
+   "where": "manual",
+   "file": "reference/1.10-on-presentations~code.tsx",
+   "chapter": "On Presentations",
+   "standing": "built",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$presentation",
+     "signature": "$presentation: $Presentation",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "view",
+     "signature": "view(): ReactNode",
+     "scope": "public"
+    }
+   ]
+  },
+  {
    "id": "manual/$Cover",
    "name": "$Cover",
    "base": "$Cover",
@@ -3094,7 +3403,7 @@
    "where": "manual",
    "file": "reference/1.2-on-covers~code.tsx",
    "chapter": "On Covers",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a cover is an annotation on a chapter",
     "a cover carries its author",
@@ -3118,7 +3427,7 @@
    "where": "manual",
    "file": "reference/1.2-on-covers~code.tsx",
    "chapter": "On Covers",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a tagline is an annotation on a cover"
    ],
@@ -3148,7 +3457,7 @@
    "where": "manual",
    "file": "reference/1.2-on-covers~code.tsx",
    "chapter": "On Covers",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a title line is an annotation on a title",
     "the lines of a title are the title\\'s own name"
@@ -3170,7 +3479,7 @@
    "where": "manual",
    "file": "reference/1.2-on-covers~code.tsx",
    "chapter": "On Covers",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3190,7 +3499,7 @@
    "where": "manual",
    "file": "reference/1.2-on-covers~code.tsx",
    "chapter": "On Covers",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3210,7 +3519,7 @@
    "where": "manual",
    "file": "reference/1.2-on-covers~code.tsx",
    "chapter": "On Covers",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3230,7 +3539,7 @@
    "where": "manual",
    "file": "reference/1.2-on-covers~code.tsx",
    "chapter": "On Covers",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3250,7 +3559,7 @@
    "where": "manual",
    "file": "reference/1.2-on-covers~code.tsx",
    "chapter": "On Covers",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3283,7 +3592,7 @@
    "where": "manual",
    "file": "reference/1.2-on-covers~code.tsx",
    "chapter": "On Covers",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3322,7 +3631,7 @@
    "where": "manual",
    "file": "reference/1.3-on-navigations~code.tsx",
    "chapter": "On Navigations",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3349,7 +3658,7 @@
    "where": "manual",
    "file": "reference/1.3-on-navigations~code.tsx",
    "chapter": "On Navigations",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "navigated is an annotation on a chapter"
    ],
@@ -3404,7 +3713,7 @@
    "where": "manual",
    "file": "reference/1.4-on-parts~code.tsx",
    "chapter": "On Parts",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3424,7 +3733,7 @@
    "where": "manual",
    "file": "reference/1.4-on-parts~code.tsx",
    "chapter": "On Parts",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3475,7 +3784,7 @@
    "where": "manual",
    "file": "reference/1.4-on-parts~code.tsx",
    "chapter": "On Parts",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3533,7 +3842,7 @@
    "where": "manual",
    "file": "reference/1.4-on-parts~code.tsx",
    "chapter": "On Parts",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a part cover is an annotation on a chapter",
     "a part cover names the part it covers",
@@ -3564,7 +3873,7 @@
    "where": "manual",
    "file": "reference/1.5-on-running-heads~code.tsx",
    "chapter": "On Running Heads",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3597,7 +3906,7 @@
    "where": "manual",
    "file": "reference/1.5-on-running-heads~code.tsx",
    "chapter": "On Running Heads",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3617,7 +3926,7 @@
    "where": "manual",
    "file": "reference/1.6-on-synopses~code.tsx",
    "chapter": "On Synopses",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a synopsis is an annotation on a chapter",
     "a synopsis means the book it is a synopsis of"
@@ -3707,7 +4016,7 @@
    "where": "manual",
    "file": "reference/1.7-on-margins~code.tsx",
    "chapter": "On Margins",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a margin is an annotation on a title, a heading, a paragraph or a figure",
     "a margin has its place"
@@ -3723,6 +4032,12 @@
      "kind": "field",
      "name": "$interactives",
      "signature": "$interactives: ElementType | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$beneath",
+     "signature": "$beneath: string[]",
      "scope": "public"
     },
     {
@@ -3793,15 +4108,16 @@
     },
     {
      "kind": "getter",
-     "name": "beneath",
-     "signature": "get beneath(): $Margin[]",
+     "name": "interactives",
+     "signature": "get interactives(): ElementType",
      "scope": "public"
     },
     {
      "kind": "getter",
-     "name": "interactives",
-     "signature": "get interactives(): ElementType",
-     "scope": "public"
+     "name": "book",
+     "signature": "get book(): $Book | undefined",
+     "scope": "public",
+     "override": true
     },
     {
      "kind": "method",
@@ -3901,7 +4217,7 @@
    "where": "manual",
    "file": "reference/1.7-on-margins~code.tsx",
    "chapter": "On Margins",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -3920,7 +4236,7 @@
     {
      "kind": "method",
      "name": "cells",
-     "signature": "cells(margin: $Margin, book: $Book): ReactNode[]",
+     "signature": "cells(margin: $Margin): ReactNode[]",
      "scope": "public"
     },
     {
@@ -3938,7 +4254,7 @@
     {
      "kind": "method",
      "name": "reading",
-     "signature": "reading(book: $Book): ReactNode",
+     "signature": "reading(margin: $Margin): ReactNode",
      "scope": "public"
     },
     {
@@ -3950,31 +4266,31 @@
     {
      "kind": "method",
      "name": "bookmark",
-     "signature": "bookmark(margin: $Margin, book: $Book): ReactNode",
+     "signature": "bookmark(margin: $Margin): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "fold",
-     "signature": "fold(margin: $Margin, book: $Book): ReactNode",
+     "signature": "fold(margin: $Margin): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "figuresFold",
-     "signature": "figuresFold(margin: $Margin, book: $Book): ReactNode",
+     "signature": "figuresFold(margin: $Margin): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "turns",
-     "signature": "turns(book: $Book): ReactNode",
+     "signature": "turns(margin: $Margin): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "reset",
-     "signature": "reset(margin: $Margin, book: $Book): ReactNode",
+     "signature": "reset(margin: $Margin): ReactNode",
      "scope": "public"
     },
     {
@@ -3994,13 +4310,13 @@
    "where": "manual",
    "file": "reference/1.7-on-margins~code.tsx",
    "chapter": "On Margins",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
      "kind": "method",
      "name": "cells",
-     "signature": "cells(margin: $Margin, book: $Book): ReactNode[]",
+     "signature": "cells(margin: $Margin): ReactNode[]",
      "scope": "public",
      "override": true
     },
@@ -4021,13 +4337,13 @@
    "where": "manual",
    "file": "reference/1.7-on-margins~code.tsx",
    "chapter": "On Margins",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
      "kind": "method",
      "name": "cells",
-     "signature": "cells(margin: $Margin, book: $Book): ReactNode[]",
+     "signature": "cells(margin: $Margin): ReactNode[]",
      "scope": "public",
      "override": true
     },
@@ -4048,13 +4364,13 @@
    "where": "manual",
    "file": "reference/1.7-on-margins~code.tsx",
    "chapter": "On Margins",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
      "kind": "method",
      "name": "cells",
-     "signature": "cells(margin: $Margin, book: $Book): ReactNode[]",
+     "signature": "cells(margin: $Margin): ReactNode[]",
      "scope": "public",
      "override": true
     },
@@ -4075,13 +4391,13 @@
    "where": "manual",
    "file": "reference/1.7-on-margins~code.tsx",
    "chapter": "On Margins",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
      "kind": "method",
      "name": "cells",
-     "signature": "cells(margin: $Margin, book: $Book): ReactNode[]",
+     "signature": "cells(margin: $Margin): ReactNode[]",
      "scope": "public",
      "override": true
     },
@@ -4102,7 +4418,7 @@
    "where": "manual",
    "file": "reference/1.7-on-margins~code.tsx",
    "chapter": "On Margins",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -4122,7 +4438,7 @@
    "where": "manual",
    "file": "reference/1.7-on-margins~code.tsx",
    "chapter": "On Margins",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -4142,7 +4458,7 @@
    "where": "manual",
    "file": "reference/1.8-on-interactions~code.tsx",
    "chapter": "On Interactions",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -4269,7 +4585,7 @@
    "where": "manual",
    "file": "reference/1.8-on-interactions~code.tsx",
    "chapter": "On Interactions",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -4326,7 +4642,7 @@
    "where": "manual",
    "file": "reference/1.8-on-interactions~code.tsx",
    "chapter": "On Interactions",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -4353,7 +4669,7 @@
    "where": "manual",
    "file": "reference/1.8-on-interactions~code.tsx",
    "chapter": "On Interactions",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -4380,7 +4696,7 @@
    "where": "manual",
    "file": "reference/1.8-on-interactions~code.tsx",
    "chapter": "On Interactions",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -4413,7 +4729,7 @@
    "where": "manual",
    "file": "reference/1.8-on-interactions~code.tsx",
    "chapter": "On Interactions",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -4431,6 +4747,37 @@
    ]
   },
   {
+   "id": "manual/$Trail",
+   "name": "$Trail",
+   "base": "$Atom",
+   "baseId": "chemistry/$Atom",
+   "where": "manual",
+   "file": "reference/1.8-on-interactions~code.tsx",
+   "chapter": "On Interactions",
+   "standing": "built",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "following",
+     "signature": "following = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "followed",
+     "signature": "get followed(): { phrase: string; places: string[]; at: number } | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "places",
+     "signature": "get places(): string[] | undefined",
+     "scope": "public"
+    }
+   ]
+  },
+  {
    "id": "manual/$Summary",
    "name": "$Summary",
    "base": "$Summary",
@@ -4438,7 +4785,7 @@
    "where": "manual",
    "file": "reference/1.9-on-summaries~code.tsx",
    "chapter": "On Summaries",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a summary contains what its writing comes to"
    ],
@@ -4462,7 +4809,7 @@
    "where": "manual",
    "file": "reference/2-on-books~code.tsx",
    "chapter": "On Books",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a book has one cover",
     "a book has one synopsis of itself",
@@ -4532,6 +4879,12 @@
     },
     {
      "kind": "field",
+     "name": "_pointing",
+     "signature": "_pointing: Element",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
      "name": "_part",
      "signature": "_part: string",
      "scope": "protected"
@@ -4550,15 +4903,15 @@
     },
     {
      "kind": "field",
-     "name": "_traced",
-     "signature": "_traced: [string, { trails: Map<string, string[]>; marks: Map<string…",
+     "name": "_approaching",
+     "signature": "_approaching: () => void",
      "scope": "protected"
     },
     {
      "kind": "field",
-     "name": "following",
-     "signature": "following = ''",
-     "scope": "public"
+     "name": "_traced",
+     "signature": "_traced: [string, { trails: Map<string, string[]>; marks: Map<string…",
+     "scope": "protected"
     },
     {
      "kind": "getter",
@@ -4598,18 +4951,6 @@
     },
     {
      "kind": "getter",
-     "name": "followed",
-     "signature": "get followed(): { phrase: string; places: string[]; at: number } | undefined",
-     "scope": "public"
-    },
-    {
-     "kind": "getter",
-     "name": "trail",
-     "signature": "get trail(): string[] | undefined",
-     "scope": "public"
-    },
-    {
-     "kind": "getter",
      "name": "sections",
      "signature": "get sections(): $Section[]",
      "scope": "public"
@@ -4624,6 +4965,20 @@
      "kind": "getter",
      "name": "bookmark",
      "signature": "get bookmark(): $PublicChapter | undefined",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "$bookmark",
+     "signature": "get $bookmark(): string | undefined",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "setter",
+     "name": "$bookmark",
+     "signature": "set $bookmark(value: string | undefined)",
      "scope": "public",
      "override": true
     },
@@ -4780,6 +5135,12 @@
     },
     {
      "kind": "method",
+     "name": "pass",
+     "signature": "pass(target: EventTarget | null): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "up",
      "signature": "up(): void",
      "scope": "public"
@@ -4870,6 +5231,12 @@
     },
     {
      "kind": "method",
+     "name": "approach",
+     "signature": "approach(writing: $Writing | undefined, arrive?: () => void): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
      "name": "restore",
      "signature": "restore(): void",
      "scope": "public"
@@ -4947,7 +5314,7 @@
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5012,7 +5379,7 @@
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "this is an annotation on a book"
    ],
@@ -5041,7 +5408,7 @@
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5061,7 +5428,7 @@
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5081,13 +5448,73 @@
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
      "kind": "method",
      "name": "defines",
      "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$PhoneMark",
+   "name": "$PhoneMark",
+   "base": "$SlideMark",
+   "baseId": "manual/$SlideMark",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~code.tsx",
+   "chapter": "On Designs",
+   "standing": "built",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "mark",
+     "signature": "mark = 'phone'",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$TabletMark",
+   "name": "$TabletMark",
+   "base": "$SlideMark",
+   "baseId": "manual/$SlideMark",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~code.tsx",
+   "chapter": "On Designs",
+   "standing": "built",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "mark",
+     "signature": "mark = 'tablet'",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$DesktopMark",
+   "name": "$DesktopMark",
+   "base": "$SlideMark",
+   "baseId": "manual/$SlideMark",
+   "where": "manual",
+   "file": "reference/2.3-on-designs~code.tsx",
+   "chapter": "On Designs",
+   "standing": "built",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "mark",
+     "signature": "mark = 'desktop'",
      "scope": "public",
      "override": true
     }
@@ -5101,7 +5528,7 @@
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5121,7 +5548,7 @@
    "where": "manual",
    "file": "reference/2.3-on-designs~code.tsx",
    "chapter": "On Designs",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5229,7 +5656,7 @@
    "where": "manual",
    "file": "reference/2.3-on-designs~theme.tsx",
    "chapter": "On Designs",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5261,7 +5688,7 @@
    "where": "manual",
    "file": "reference/2.3.1-on-object-models~code.tsx",
    "chapter": "On Object Models",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5281,7 +5708,7 @@
    "where": "manual",
    "file": "reference/2.3.1-on-object-models~code.tsx",
    "chapter": "On Object Models",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5472,7 +5899,7 @@
    "where": "manual",
    "file": "reference/2.3.1-on-object-models~code.tsx",
    "chapter": "On Object Models",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5529,7 +5956,7 @@
    "where": "manual",
    "file": "reference/2.3.2-on-wireframes~code.tsx",
    "chapter": "On Wireframes",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5540,8 +5967,14 @@
     },
     {
      "kind": "field",
-     "name": "$chosen",
-     "signature": "$chosen = ''",
+     "name": "chosen",
+     "signature": "chosen = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$lit",
+     "signature": "$lit = ''",
      "scope": "public"
     },
     {
@@ -5549,6 +5982,12 @@
      "name": "$slid",
      "signature": "$slid = false",
      "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "places",
+     "signature": "places: Record<string, string>",
+     "scope": "protected"
     },
     {
      "kind": "getter",
@@ -5583,14 +6022,20 @@
     },
     {
      "kind": "method",
-     "name": "lines",
-     "signature": "lines(count: number): ReactNode",
+     "name": "sectionReference",
+     "signature": "sectionReference(address: string | undefined, name: string): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
-     "name": "show",
-     "signature": "show(device: string): void",
+     "name": "fill",
+     "signature": "fill(part: Part): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "lines",
+     "signature": "lines(count: number): ReactNode",
      "scope": "public"
     },
     {
@@ -5598,6 +6043,25 @@
      "name": "press",
      "signature": "press(region: Region, device: string): void",
      "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "key",
+     "signature": "key(event: KeyboardEvent, region: Region, device: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "address",
+     "signature": "address(name: string): string | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Bound",
+     "signature": "$Bound(): void",
+     "scope": "protected",
+     "override": true
     },
     {
      "kind": "constructor",
@@ -5616,7 +6080,7 @@
    "where": "manual",
    "file": "reference/2.3.3-on-abstractions~code.tsx",
    "chapter": "On Abstractions",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -5628,26 +6092,14 @@
     },
     {
      "kind": "field",
-     "name": "drawings",
-     "signature": "drawings = ['.txt']",
+     "name": "diagrams",
+     "signature": "diagrams = ['.txt']",
      "scope": "protected"
     },
     {
      "kind": "field",
      "name": "$lit",
-     "signature": "$lit = ''",
-     "scope": "public"
-    },
-    {
-     "kind": "field",
-     "name": "$spot",
-     "signature": "$spot = ''",
-     "scope": "public"
-    },
-    {
-     "kind": "field",
-     "name": "$over",
-     "signature": "$over = ''",
+     "signature": "$lit: LitName",
      "scope": "public"
     },
     {
@@ -5677,6 +6129,12 @@
      "scope": "public"
     },
     {
+     "kind": "getter",
+     "name": "principals",
+     "signature": "get principals(): $Diagram[]",
+     "scope": "public"
+    },
+    {
      "kind": "method",
      "name": "write",
      "signature": "write(): ReactNode",
@@ -5692,8 +6150,8 @@
     },
     {
      "kind": "method",
-     "name": "drawingOf",
-     "signature": "drawingOf(plate: Plate): $Drawing | undefined",
+     "name": "plateDiagram",
+     "signature": "plateDiagram(plate: Plate): $Diagram | undefined",
      "scope": "public"
     },
     {
@@ -5705,7 +6163,7 @@
     {
      "kind": "method",
      "name": "lit",
-     "signature": "lit(index: number): string",
+     "signature": "lit(index: number, lit: LitName): string",
      "scope": "public"
     },
     {
@@ -5717,19 +6175,19 @@
     {
      "kind": "method",
      "name": "figure",
-     "signature": "figure(plate: Plate, drawing: $Drawing): ReactNode",
+     "signature": "figure(plate: Plate, diagram: $Diagram): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "columns",
-     "signature": "columns(art: Art): CSSProperties",
+     "signature": "columns(art: Grid): CSSProperties",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "art",
-     "signature": "art(art: Art, index: number): ReactNode",
+     "signature": "art(art: Grid, index: number, diagram?: $Diagram): ReactNode",
      "scope": "public"
     },
     {
@@ -5747,13 +6205,13 @@
     {
      "kind": "method",
      "name": "caption",
-     "signature": "caption(drawing: $Drawing): ReactNode",
+     "signature": "caption(diagram: $Diagram): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "foot",
-     "signature": "foot(plate: Plate, drawing: $Drawing): ReactNode",
+     "signature": "foot(plate: Plate, diagram: $Diagram): ReactNode",
      "scope": "public"
     },
     {
@@ -5765,25 +6223,31 @@
     {
      "kind": "method",
      "name": "piece",
-     "signature": "piece(piece: Piece, key: number, plate: number, y: number, start: number): ReactNode",
+     "signature": "piece(piece: Piece, key: number, at: Position, diagram?: $Diagram): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "attributes",
+     "signature": "attributes(_name: string, _diagram?: $Diagram): HTMLAttributes<HTMLElement>",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "spot",
-     "signature": "spot(name: string, y: number, x: number): ReactNode",
+     "signature": "spot(illustration: Illustration, lit: LitName): ReactNode",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "light",
-     "signature": "light(name: string, spot: string): void",
+     "signature": "light(illustration: Illustration, name: string, at: Position): void",
      "scope": "public"
     },
     {
      "kind": "method",
      "name": "dim",
-     "signature": "dim(name: string): void",
+     "signature": "dim(illustration: Illustration, name?: string): void",
      "scope": "public"
     },
     {
@@ -5800,8 +6264,8 @@
     },
     {
      "kind": "method",
-     "name": "goOnceSettled",
-     "signature": "goOnceSettled(address: string, frames: number): void",
+     "name": "goOnceStill",
+     "signature": "goOnceStill(address: string, frames: number): void",
      "scope": "public"
     },
     {
@@ -5826,19 +6290,19 @@
    ]
   },
   {
-   "id": "manual/$Drawing",
-   "name": "$Drawing",
+   "id": "manual/$Diagram",
+   "name": "$Diagram",
    "base": "$Figure",
    "baseId": "package/$Figure",
    "where": "manual",
    "file": "reference/2.3.3-on-abstractions~code.tsx",
    "chapter": "On Abstractions",
-   "standing": "standing",
+   "standing": "built",
    "says": [
-    "a drawing names an abstraction in its file",
-    "a drawing is beside the abstraction that shows its file",
-    "a drawing is once in its chapter",
-    "the drawings of a chapter are in the order of their file"
+    "a diagram names an abstraction in its file",
+    "a diagram is beside the abstraction that shows its file",
+    "a diagram is once in its chapter",
+    "the diagrams of a chapter are in the order of their file"
    ],
    "members": [
     {
@@ -5859,6 +6323,36 @@
      "kind": "field",
      "name": "$name",
      "signature": "$name = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$lit",
+     "signature": "$lit: LitName",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "sequence",
+     "signature": "sequence: string[]",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "showing",
+     "signature": "showing: Record<string, number>",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_place",
+     "signature": "_place = ''",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "opened",
+     "signature": "get opened(): string[]",
      "scope": "public"
     },
     {
@@ -5893,8 +6387,8 @@
     },
     {
      "kind": "constructor",
-     "name": "$Drawing",
-     "signature": "$Drawing(...chemicals: $Chemical[])",
+     "name": "$Diagram",
+     "signature": "$Diagram(...chemicals: $Chemical[])",
      "scope": "public"
     },
     {
@@ -5903,6 +6397,42 @@
      "signature": "write(): ReactNode",
      "scope": "public",
      "override": true
+    },
+    {
+     "kind": "method",
+     "name": "open",
+     "signature": "open(name: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "back",
+     "signature": "back(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "rest",
+     "signature": "rest(): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "show",
+     "signature": "show(list: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "shown",
+     "signature": "shown(list: string): number",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "place",
+     "signature": "place(...names: string[]): string",
+     "scope": "public"
     },
     {
      "kind": "constructor",
@@ -5921,6 +6451,64 @@
    ]
   },
   {
+   "id": "manual/$Principal",
+   "name": "$Principal",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/2.3.3-on-abstractions~code.tsx",
+   "chapter": "On Abstractions",
+   "standing": "built",
+   "says": [
+    "a principal is an annotation on a diagram"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
+   "id": "manual/$Openable",
+   "name": "$Openable",
+   "base": "$Annotation",
+   "baseId": "package/$Annotation",
+   "where": "manual",
+   "file": "reference/2.3.3-on-abstractions~code.tsx",
+   "chapter": "On Abstractions",
+   "standing": "built",
+   "says": [
+    "an openable is an annotation on a diagram"
+   ],
+   "members": [
+    {
+     "kind": "method",
+     "name": "defines",
+     "signature": "defines(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "erase",
+     "signature": "erase(writing: $Writing): void",
+     "scope": "public",
+     "override": true
+    }
+   ]
+  },
+  {
    "id": "manual/$CodeAbstraction",
    "name": "$CodeAbstraction",
    "base": "$Abstraction",
@@ -5928,9 +6516,15 @@
    "where": "manual",
    "file": "reference/2.3.4-on-code-abstractions~code.tsx",
    "chapter": "On Code Abstractions",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
+    {
+     "kind": "field",
+     "name": "_modelFiles",
+     "signature": "_modelFiles: $Append[]",
+     "scope": "protected"
+    },
     {
      "kind": "getter",
      "name": "component",
@@ -5944,6 +6538,150 @@
      "signature": "get glossary(): Glossary",
      "scope": "public",
      "override": true
+    },
+    {
+     "kind": "getter",
+     "name": "model",
+     "signature": "get model(): Model | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "figure",
+     "signature": "figure(plate: Plate, diagram: $Diagram): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "opened",
+     "signature": "opened(plate: Plate, diagram: $Diagram): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "piece",
+     "signature": "piece(piece: Piece & Partial<Count>, key: number, at: Position, diagram?: $Diagram): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "attributes",
+     "signature": "attributes(name: string, diagram?: $Diagram): HTMLAttributes<HTMLElement>",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "press",
+     "signature": "press(event: SyntheticEvent, name: string, diagram: $Diagram): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "key",
+     "signature": "key(event: KeyboardEvent, diagram: $Diagram, name?: string): void",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "read",
+     "signature": "read(file: $Append): Model",
+     "scope": "protected"
+    }
+   ]
+  },
+  {
+   "id": "manual/$Definition",
+   "name": "$Definition",
+   "base": "$Composition",
+   "baseId": "package/$Composition",
+   "where": "manual",
+   "file": "reference/2.3.4-on-code-abstractions~code.tsx",
+   "chapter": "On Code Abstractions",
+   "standing": "built",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "$abstraction",
+     "signature": "$abstraction: $CodeAbstraction | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$diagram",
+     "signature": "$diagram: $Diagram | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "field",
+     "name": "$declaration",
+     "signature": "$declaration: Class | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Definition",
+     "signature": "$Definition(...chemicals: $Chemical[])",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "write",
+     "signature": "write(): ReactNode",
+     "scope": "public",
+     "override": true
+    },
+    {
+     "kind": "method",
+     "name": "relations",
+     "signature": "relations(relations: Relation[], types: Relation[], model: Model): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "members",
+     "signature": "members(relations: Relation[], model: Model): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "subclasses",
+     "signature": "subclasses(relations: Relation[], model: Model): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "references",
+     "signature": "references(name: string, address: string | undefined): ReactNode",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "shown",
+     "signature": "shown(relations: Relation[], list: string): Relation[]",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "count",
+     "signature": "count(more: number, list: string, name: string): ReactNode",
+     "scope": "protected"
+    },
+    {
+     "kind": "method",
+     "name": "attributes",
+     "signature": "attributes(name: string): HTMLAttributes<HTMLElement>",
+     "scope": "public"
+    },
+    {
+     "kind": "constructor",
+     "name": "$Define",
+     "signature": "$Define(): void",
+     "scope": "protected",
+     "override": true
     }
    ]
   },
@@ -5955,7 +6693,7 @@
    "where": "manual",
    "file": "reference/2.4-on-manuals~code.tsx",
    "chapter": "On Manuals",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "every chapter of a reference manual is in a part"
    ],
@@ -5977,7 +6715,7 @@
    "where": "manual",
    "file": "reference/2.4.1-on-appendices~code.tsx",
    "chapter": "On Appendices",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "an appendix is an annotation on a part of a table of contents"
    ],
@@ -6012,7 +6750,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6055,7 +6793,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6119,7 +6857,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6153,7 +6891,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6234,7 +6972,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a turn contains what the subject turns to at its writing"
    ],
@@ -6275,7 +7013,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6338,7 +7076,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a content catalogue is an annotation on a table of contents"
    ],
@@ -6507,7 +7245,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6527,7 +7265,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6547,7 +7285,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6567,7 +7305,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6587,7 +7325,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6607,7 +7345,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6627,7 +7365,7 @@
    "where": "manual",
    "file": "reference/2.4.2-on-content-catalogues~code.tsx",
    "chapter": "On Content Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6703,7 +7441,7 @@
    "where": "manual",
    "file": "reference/2.4.3-on-editors~code.tsx",
    "chapter": "On Editors",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6716,14 +7454,14 @@
    ]
   },
   {
-   "id": "manual/$Slide",
-   "name": "$Slide",
+   "id": "manual/$WordsAwaySwitch",
+   "name": "$WordsAwaySwitch",
    "base": "$Switch",
    "baseId": "manual/$Switch",
    "where": "manual",
    "file": "reference/2.4.3-on-editors~code.tsx",
    "chapter": "On Editors",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6764,7 +7502,7 @@
    "where": "manual",
    "file": "reference/2.4.3-on-editors~code.tsx",
    "chapter": "On Editors",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "this is an annotation on a book"
    ],
@@ -6825,7 +7563,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6845,7 +7583,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6886,7 +7624,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6906,7 +7644,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6947,7 +7685,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -6967,7 +7705,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7035,7 +7773,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7060,6 +7798,18 @@
      "kind": "field",
      "name": "_drafts",
      "signature": "_drafts: Record<string, string>",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_editor",
+     "signature": "_editor: $Editor",
+     "scope": "protected"
+    },
+    {
+     "kind": "field",
+     "name": "_chapterPlace",
+     "signature": "_chapterPlace: string",
      "scope": "protected"
     },
     {
@@ -7196,7 +7946,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7235,7 +7985,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7317,7 +8067,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7410,7 +8160,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7449,7 +8199,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7507,7 +8257,7 @@
    "where": "manual",
    "file": "reference/2.4.4-on-listings~code.tsx",
    "chapter": "On Listings",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7559,7 +8309,7 @@
    "where": "manual",
    "file": "reference/2.4.6-on-switches~code.tsx",
    "chapter": "On Switches",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "this is an annotation on a book"
    ],
@@ -7581,7 +8331,7 @@
    "where": "manual",
    "file": "reference/2.4.6-on-switches~code.tsx",
    "chapter": "On Switches",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7638,7 +8388,7 @@
    "where": "manual",
    "file": "reference/2.4.6-on-switches~code.tsx",
    "chapter": "On Switches",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7677,7 +8427,7 @@
    "where": "manual",
    "file": "reference/2.4.7-on-annotation-catalogues~code.tsx",
    "chapter": "On Annotation Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7764,9 +8514,15 @@
    "where": "manual",
    "file": "reference/2.4.9-on-section-catalogues~code.tsx",
    "chapter": "On Section Catalogues",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
+    {
+     "kind": "field",
+     "name": "$shut",
+     "signature": "$shut: boolean | undefined",
+     "scope": "public"
+    },
     {
      "kind": "field",
      "name": "here",
@@ -7774,9 +8530,27 @@
      "scope": "public"
     },
     {
+     "kind": "field",
+     "name": "addressed",
+     "signature": "addressed = ['.html', '.png', '.jpg', '.jpeg', '.pd…",
+     "scope": "protected"
+    },
+    {
+     "kind": "getter",
+     "name": "standing",
+     "signature": "get standing(): boolean",
+     "scope": "public"
+    },
+    {
      "kind": "getter",
      "name": "open",
      "signature": "get open(): $Chapter | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "appends",
+     "signature": "get appends(): $Append[]",
      "scope": "public"
     },
     {
@@ -7791,6 +8565,18 @@
      "signature": "write(): ReactNode",
      "scope": "public",
      "override": true
+    },
+    {
+     "kind": "method",
+     "name": "groups",
+     "signature": "groups(section: $Section): boolean",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "address",
+     "signature": "address(append: $Append): string | undefined",
+     "scope": "public"
     },
     {
      "kind": "method",
@@ -7821,7 +8607,7 @@
    "where": "manual",
    "file": "reference/3.1-on-journeys~code.tsx",
    "chapter": "On Journeys",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -7881,6 +8667,37 @@
    ]
   },
   {
+   "id": "manual/$Whereabouts",
+   "name": "$Whereabouts",
+   "base": "$Atom",
+   "baseId": "chemistry/$Atom",
+   "where": "manual",
+   "file": "reference/3.1-on-journeys~code.tsx",
+   "chapter": "On Journeys",
+   "standing": "built",
+   "says": [],
+   "members": [
+    {
+     "kind": "field",
+     "name": "address",
+     "signature": "address = ''",
+     "scope": "public"
+    },
+    {
+     "kind": "getter",
+     "name": "spot",
+     "signature": "get spot(): string | undefined",
+     "scope": "public"
+    },
+    {
+     "kind": "method",
+     "name": "move",
+     "signature": "move(address: string): boolean",
+     "scope": "public"
+    }
+   ]
+  },
+  {
    "id": "manual/$Theme",
    "name": "$Theme",
    "base": "$Theme",
@@ -7888,7 +8705,7 @@
    "where": "manual",
    "file": "reference/3.2-on-themes~code.tsx",
    "chapter": "On Themes",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a theme is an annotation on a book"
    ],
@@ -8267,9 +9084,9 @@
    "base": "$Word",
    "baseId": "package/$Word",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8342,9 +9159,9 @@
    "base": "$Interactive",
    "baseId": "manual/$Interactive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8387,9 +9204,9 @@
    "base": "$ShapedInteractive",
    "baseId": "manual/$ShapedInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8428,9 +9245,9 @@
    "base": "$ShapedInteractive",
    "baseId": "manual/$ShapedInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8455,9 +9272,9 @@
    "base": "$ShapedInteractive",
    "baseId": "manual/$ShapedInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8482,9 +9299,9 @@
    "base": "$ShapedInteractive",
    "baseId": "manual/$ShapedInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8535,9 +9352,9 @@
    "base": "$ShapedInteractive",
    "baseId": "manual/$ShapedInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8562,9 +9379,9 @@
    "base": "$ShapedInteractive",
    "baseId": "manual/$ShapedInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8589,9 +9406,9 @@
    "base": "$ShapedInteractive",
    "baseId": "manual/$ShapedInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8616,9 +9433,9 @@
    "base": "$ShapedInteractive",
    "baseId": "manual/$ShapedInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8663,9 +9480,9 @@
    "base": "$ShapedInteractive",
    "baseId": "manual/$ShapedInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8697,9 +9514,9 @@
    "base": "$ShapedInteractive",
    "baseId": "manual/$ShapedInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8738,9 +9555,9 @@
    "base": "$ArrowInteractive",
    "baseId": "manual/$ArrowInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8758,9 +9575,9 @@
    "base": "$ArrowInteractive",
    "baseId": "manual/$ArrowInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8785,9 +9602,9 @@
    "base": "$ArrowInteractive",
    "baseId": "manual/$ArrowInteractive",
    "where": "manual",
-   "file": "reference/3.4-on-interactives~code.tsx",
+   "file": "reference/3.3-on-interactives~code.tsx",
    "chapter": "On Interactives",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8805,9 +9622,9 @@
    "base": "$Annotation",
    "baseId": "package/$Annotation",
    "where": "manual",
-   "file": "reference/3.5-on-references~code.tsx",
+   "file": "reference/3.4-on-references~code.tsx",
    "chapter": "On References",
-   "standing": "standing",
+   "standing": "built",
    "says": [
     "a salience is an annotation on a reference"
    ],
@@ -8840,9 +9657,9 @@
    "base": "$Salience",
    "baseId": "manual/$Salience",
    "where": "manual",
-   "file": "reference/3.5-on-references~code.tsx",
+   "file": "reference/3.4-on-references~code.tsx",
    "chapter": "On References",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8860,9 +9677,9 @@
    "base": "$Salience",
    "baseId": "manual/$Salience",
    "where": "manual",
-   "file": "reference/3.5-on-references~code.tsx",
+   "file": "reference/3.4-on-references~code.tsx",
    "chapter": "On References",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8880,9 +9697,9 @@
    "base": "$Salience",
    "baseId": "manual/$Salience",
    "where": "manual",
-   "file": "reference/3.5-on-references~code.tsx",
+   "file": "reference/3.4-on-references~code.tsx",
    "chapter": "On References",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8900,9 +9717,9 @@
    "base": "$Salience",
    "baseId": "manual/$Salience",
    "where": "manual",
-   "file": "reference/3.5-on-references~code.tsx",
+   "file": "reference/3.4-on-references~code.tsx",
    "chapter": "On References",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8920,9 +9737,9 @@
    "base": "$Salience",
    "baseId": "manual/$Salience",
    "where": "manual",
-   "file": "reference/3.5-on-references~code.tsx",
+   "file": "reference/3.4-on-references~code.tsx",
    "chapter": "On References",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {
@@ -8942,7 +9759,7 @@
    "where": "identity",
    "file": "identity/.subject/1-my-signature~code.tsx",
    "chapter": "My Signature",
-   "standing": "standing",
+   "standing": "built",
    "says": [],
    "members": [
     {

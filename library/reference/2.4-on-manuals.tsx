@@ -30,7 +30,7 @@ export const chapter = () => (
                 Where code is placed determines who may build on it. A Reference Manual is open: its code is there to be used by every Book of its Subject, and to be subclassed and changed by the manual of another. An Appendix is closed, as a private member of a class is: its code serves one Book, and nothing outside that Book uses it or subclasses it.
             </Paragraph>
             <Paragraph>
-                Most types of Book occur in more than one Subject. Another Subject has its own Design and its own Reference Manual, so the question for any piece of code is whether the same type of Book in another Subject would use the code or change it. If so, the code belongs in a Reference Manual, beside the Chapter whose subject it supports, as the code, the tests or a utility of that Chapter. Code that has no use outside its Book, such as the tests of the chapters of that Book, belongs in the Appendix of the Book.
+                Most types of Book occur in more than one Subject. Another Subject has its own Design and its own Reference Manual, so the question for any piece of code is whether the same type of Book in another Subject would use the code or change it. If so, the code belongs in a Reference Manual, beside the Chapter whose subject it supports, as the code or the tests of that Chapter. Code that has no use outside its Book, such as the tests of the chapters of that Book, belongs in the Appendix of the Book.
             </Paragraph>
             <Paragraph>
                 Code in a Reference Manual contains the name of no Book. It receives what it needs from a Book as arguments, so it works for the next Book as it does for the first. Where a Subject needs different behavior, the Reference Manual of that Subject subclasses the code and overrides it, and the base code does not change. Code is never copied from an Appendix. When a second Book needs the code, the code moves to a Reference Manual.
@@ -49,12 +49,8 @@ export const chapter = () => (
                 type=".tsx"
             />
             <Paragraph>
-                The file name of a Chapter is its number and its title. The binder orders Chapters by number, one level at a time, so the second Chapter of the fifth Part inside the second Part is 2.5.2. The mover renames a Chapter together with its files and rewrites every reference to it, so reordering needs no manual edits. The mover prints its planned changes before it makes them.
+                The file name of a Chapter is its number and its title. The binder orders Chapters by number, one level at a time, so the second Chapter of the fifth Part inside the second Part is 2.5.2.
             </Paragraph>
-            <Code
-                identifier="moves"
-                type=".sh"
-            />
             <Paragraph>
                 A new organization is first tried as a sketch in <Means>$[[ .Public Design ]]( Public Design )</Means>.
             </Paragraph>
@@ -89,12 +85,6 @@ export const chapter = () => (
             ![[ table.tsx ]]
         </Append>
         <Append
-            identifier="moves"
-            type=".sh"
-        >
-            ![[ moves.sh ]]
-        </Append>
-        <Append
             identifier="chapter"
             type=".tsx"
         >
@@ -105,12 +95,6 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ code.tsx ]]
-        </Append>
-        <Append
-            identifier="mover"
-            type=".mjs"
-        >
-            ![[ mover.mjs ]]
         </Append>
     </Chapter>
 );

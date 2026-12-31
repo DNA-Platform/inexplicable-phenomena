@@ -200,6 +200,13 @@ export const references = (inventory: Inventory): Plugin => ({
         // The book of the chapter, for the files beside the chapter that a literal may insert. A chapter
         // is in the folder of its book and in no other folder.
         const book = inventory.library().books.find(one => resolve(dirname(file)) === resolve(one.path));
+        // The text of a file beside the chapter becomes part of the chapter here, so the chapter
+        // depends on that file. Without this the dev server kept the chapter as it was transformed, and
+        // a save of an inserted file did not show until the chapter itself was saved. Measured
+        // 2026-12-30 on a caption of Books. Doug: "Yes make that change".
+        if (book !== undefined)
+            for (const one of book.resources.get(basename(file)) ?? [])
+                if (!byAddress(one.type)) this.addWatchFile(join(book.path, one.file));
         const found = transforming(code, file, catalogue, book);
         if (found.missing.length > 0) throw new Error(found.missing.map(m => missing(m, catalogue.keys())).join('\n'));
 

@@ -5,6 +5,11 @@
             "caption": "On a desktop, the Book arranges the regions in three columns.",
             "ratio": 1.75
         },
+        "tablet": {
+            "caption": "On a tablet, the Book keeps the Navigator and shows the Page above the Illustrator.",
+            "ratio": 0.7,
+            "media": "(40rem < width <= 75rem)"
+        },
         "phone": {
             "caption": "On a phone, the Book shows the Page above the Illustrator and hides the Navigator.",
             "ratio": 0.5,
@@ -15,29 +20,77 @@
         {
             "name": "Navigator",
             "kind": "navigator",
-            "lines": 7,
             "says": "The Navigator lists the parts and chapters of the book and marks the current chapter.",
+            "parts": [
+                {
+                    "name": "Contents",
+                    "kind": "contents",
+                    "lines": 5
+                },
+                {
+                    "name": "Sections",
+                    "kind": "sections",
+                    "lines": 3
+                },
+                {
+                    "name": "Annotations",
+                    "kind": "annotations",
+                    "lines": 3
+                }
+            ],
             "boxes": {
                 "desktop": [
                     3,
                     5,
                     17,
                     90
+                ],
+                "tablet": [
+                    4,
+                    3,
+                    24,
+                    94
                 ]
             }
         },
         {
             "name": "Page",
             "kind": "page",
-            "lines": 14,
             "covered": true,
-            "says": "The Page represents the page of a book and shows the open chapter.",
+            "says": "The Page shows the open chapter.",
+            "parts": [
+                {
+                    "name": "Title",
+                    "kind": "title",
+                    "lines": 1
+                },
+                {
+                    "name": "Figure",
+                    "kind": "figure"
+                },
+                {
+                    "name": "Words",
+                    "kind": "words",
+                    "lines": 7
+                },
+                {
+                    "name": "Margin",
+                    "kind": "margin",
+                    "marks": 3
+                }
+            ],
             "boxes": {
                 "desktop": [
                     22,
                     5,
                     44,
                     90
+                ],
+                "tablet": [
+                    30,
+                    3,
+                    66,
+                    58
                 ],
                 "phone": [
                     5,
@@ -50,22 +103,38 @@
         {
             "name": "Illustrator",
             "kind": "illustrator",
-            "lines": 10,
-            "plates": [
-                4,
-                3,
-                3
-            ],
-            "says": "Clicking the Illustrator slides it over the Page, as its arrow does. Clicking it again slides it back.",
+            "says": "The Illustrator shows the illustrations of the open chapter.",
             "captions": {
                 "phone": "On a phone, the Illustrator is below the Page and shows the illustrations of the chapter."
             },
+            "parts": [
+                {
+                    "name": "Tabs",
+                    "kind": "tabs",
+                    "marks": 2
+                },
+                {
+                    "name": "Illustrations",
+                    "kind": "illustrations",
+                    "plates": [
+                        4,
+                        3,
+                        3
+                    ]
+                }
+            ],
             "boxes": {
                 "desktop": [
                     68,
                     5,
                     29,
                     90
+                ],
+                "tablet": [
+                    30,
+                    63,
+                    66,
+                    34
                 ],
                 "phone": [
                     5,

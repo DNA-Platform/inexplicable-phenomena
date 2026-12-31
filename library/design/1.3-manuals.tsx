@@ -2,7 +2,7 @@ import { Append, Heading, Line, List, Means, Paragraph, Section, Title } from '@
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Viewer } from '../reference/2.3-on-designs~code.tsx';
 import { Hierarchy, ObjectModel } from '../reference/2.3.1-on-object-models~code.tsx';
-import { Abstraction, Drawing } from '../reference/2.3.3-on-abstractions~code.tsx';
+import { Abstraction, Diagram } from '../reference/2.3.3-on-abstractions~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -56,12 +56,12 @@ export const chapter = () => (
             <Paragraph>
                 Any book can use an Abstraction. The manual documents its illustrations in two places: Listings in On Manuals, and the other types in On Designs. The two figures below show two options. In the first, On Abstractions and On Code Abstractions are in On Designs, and no other chapter moves. In the second, a new part, On Illustrations, contains every type of illustration that a book shows beside its Page. The choice between the two is open.
             </Paragraph>
-            <Drawing name="On Designs">
+            <Diagram name="On Designs">
                 On Abstractions and On Code Abstractions under On Designs
-            </Drawing>
-            <Drawing name="On Illustrations">
+            </Diagram>
+            <Diagram name="On Illustrations">
                 A new part for every type of illustration beside the Page
-            </Drawing>
+            </Diagram>
         </Section>
         <Section>
             <Heading>The Manual's Questions</Heading>

@@ -19,7 +19,11 @@ export const chapter = () => (
         <Paragraph>
             When no Illustrator is open, the left and right arrow keys step backward and forward through the Journey. Clicking outside the text always does the same: a click to the left of the middle steps backward, and a click to the right steps forward. Stepping past either end wraps around to the other end.
         </Paragraph>
+        <Paragraph>
+            This chapter has two atoms, because where a person is and where that person has been change at different moments. The Whereabouts is the place now: it is the address, it changes at every move, and a <Means>$[[ Presentation ]]( ./On Presentations )</Means> reads it to open the slide at that place. The Journey is the places visited in a day, and it takes a place once a turn has finished. An engineer who needs the place now reads the Whereabouts, and one who needs the places already visited reads the Journey.
+        </Paragraph>
         <Listing identifier="code" />
+        <Listing identifier="unit-tests" />
         <Append
             identifier="walk"
             type=".tsx"
@@ -31,6 +35,12 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ code.tsx ]]
+        </Append>
+        <Append
+            identifier="unit-tests"
+            type=".ts"
+        >
+            ![[ unit-tests.ts ]]
         </Append>
     </Chapter>
 );
