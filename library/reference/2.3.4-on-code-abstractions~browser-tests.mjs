@@ -1,4 +1,4 @@
-import { arrive, library, promises, quiet, read, settle } from './2.4.8-on-tests~reader.mjs';
+import { arrive, followLink, library, promises, quiet, read, settle } from './2.4.8-on-tests~reader.mjs';
 
 const { browser, page } = await read('public-design/#books--book');
 const { check, report } = promises('a figure of a Code Abstraction that a reader navigates');
@@ -6,7 +6,7 @@ const { check, report } = promises('a figure of a Code Abstraction that a reader
 const facts = (diagram = 'Book') => page.evaluate(diagram => {
     const seen = element => element.checkVisibility({ visibilityProperty: true });
     const figure = [...document.querySelectorAll('.pa-page.pa-open .pd-diagram > .pd-plate')].find(plate => plate.dataset.diagram === diagram && seen(plate));
-    const plate = [...document.querySelectorAll('.pd-illustrator .pd-plates > .pd-plate')].find(one => one.dataset.diagram === diagram);
+    const plate = [...document.querySelectorAll('.pd-illustrator .pd-drawn.pa-shown .pd-plates > .pd-plate')].find(one => one.dataset.diagram === diagram);
     const art = figure?.querySelector('.pd-frame > .pd-art') ?? figure?.querySelector('.pd-art');
     const definition = figure?.parentElement.querySelector(':scope > .pd-definition') ?? null;
     const section = figure?.closest('.pd-section');
@@ -26,12 +26,13 @@ const facts = (diagram = 'Book') => page.evaluate(diagram => {
         defined: definition?.querySelector('.pd-definition-name')?.textContent ?? null,
         relations: definition === null ? [] : [...definition.querySelectorAll('.pd-relation:not(.pd-relation-count)')].map(relation => relation.lastChild.textContent.replace(/[‹›]/gu, '')),
         lists: definition === null ? [] : [...definition.querySelectorAll('.pd-relations, .pd-composition-rows, .pd-subclass-names')].map(list => list.querySelectorAll('.pd-relation.pa-type, .pd-composition-row, .pd-subclass').length),
+        lines: definition === null ? [] : [...definition.querySelectorAll('.pd-composition-row')].map(line => line.firstElementChild.textContent),
         paragraphs: section === undefined || section === null ? null : [...section.querySelectorAll(':scope > .pd-paragraph')].filter(seen).length,
         top: box === undefined ? null : Math.round(box.top + scrollY),
         height: box === undefined ? null : Math.round(box.height),
         figure: figure === undefined ? null : [Math.round(figure.parentElement.getBoundingClientRect().width), Math.round(figure.parentElement.getBoundingClientRect().height)].join(' by '),
         length: document.documentElement.scrollHeight,
-        address: location.hash,
+        place: window.openPlace(),
     };
 }, diagram);
 const press = async (within, name, diagram = 'Book') => {
@@ -66,8 +67,37 @@ const point = async element => {
     await settle(300);
     return [pointed, await lights()];
 };
+const word = async text => {
+    const link = (await page.evaluateHandle(text => {
+        const figure = [...document.querySelectorAll('.pa-page.pa-open .pd-diagram > .pd-plate')].find(plate => plate.checkVisibility({ visibilityProperty: true }));
+        return [...figure?.closest('.pd-section').querySelectorAll(':scope > .pd-paragraph a[href]') ?? []].find(link => link.textContent.trim() === text) ?? null;
+    }, text)).asElement();
+    await link?.click();
+    await settle(900);
+    await quiet(page);
+    return link !== null;
+};
+const covered = name => page.evaluate(name => {
+    const figure = [...document.querySelectorAll('.pa-page.pa-open .pd-diagram > .pd-plate')].find(plate => plate.checkVisibility({ visibilityProperty: true }));
+    const square = figure.querySelector('.pd-class-note button')?.getBoundingClientRect();
+    if (square === undefined) return [name, 'no square'];
+    const walker = document.createTreeWalker(figure.querySelector('.pd-art'), NodeFilter.SHOW_TEXT);
+    const under = [];
+    while (walker.nextNode()) {
+        const { currentNode: node } = walker;
+        [...node.data].forEach((character, at) => {
+            if (character.trim() === '') return;
+            const range = new Range();
+            range.setStart(node, at);
+            range.setEnd(node, at + 1);
+            const box = range.getBoundingClientRect();
+            if (box.left < square.right - 1 && box.right > square.left + 1 && box.top < square.bottom - 3 && box.bottom > square.top + 3) under.push(character);
+        });
+    }
+    return under.length === 0 ? null : [name, under.join('')];
+}, name);
 const go = async address => {
-    await page.evaluate(address => { location.hash = address; }, address);
+    await followLink(page, address);
     await settle(900);
     await quiet(page);
 };
@@ -83,13 +113,13 @@ try {
     check('the pointer over a class in a figure brightens the frame of its box, and the square of its note stands beside it', pointed.frame.figure > 0 && pointed.square.figure === 1, pointed);
     check('and no other figure of the chapter and no plate of the Illustrator has that light', pointed.frame.others === 0 && pointed.square.others === 0 && pointed.frame.illustrator === 0 && pointed.square.illustrator === 0, pointed);
     check('and when the pointer leaves, the frame is as it was and the square stays', left.frame.figure === 0 && left.square.figure === 1, left);
-    const [plates] = await point((await page.evaluateHandle(() => [...document.querySelectorAll('.pd-illustrator .pd-plates .pd-art .pd-n')].find(one => one.textContent === 'Chapter') ?? null)).asElement());
+    const [plates] = await point((await page.evaluateHandle(() => [...document.querySelectorAll('.pd-illustrator .pd-drawn.pa-shown .pd-plates .pd-art .pd-n')].find(one => one.textContent === 'Chapter') ?? null)).asElement());
     check('the pointer over a class in a plate of the Illustrator brightens that class in the plates, and nothing in a figure of the Page', plates.frame.illustrator > 0 && plates.square.illustrator === 1 && plates.frame.figure === 0 && plates.frame.others === 0, plates);
 
     const chapter = await press('.pd-art', 'Chapter');
     check('a click on a class shows the diagram of that class', chapter.opened === 'Chapter' && chapter.art.includes('│ Chapter │'), chapter.art);
     check('and the head has the name of the figure and the class', chapter.head === '[ Book › Chapter ]', chapter.head);
-    check('and the address of the page is the same', chapter.address === rest.address, chapter.address);
+    check('and the address of the page is the same', chapter.place === rest.place, chapter.place);
     check('and the figure is where it was', chapter.top === rest.top, [rest.top, chapter.top]);
     check('and the page is as long as it was', chapter.length === rest.length, [rest.length, chapter.length]);
     check('and the class in the Illustrator is a link, as before', chapter.illustrated.length > 0 && chapter.illustrated.every(tag => tag === 'A') && chapter.pressed === 0, [chapter.illustrated, chapter.pressed]);
@@ -107,6 +137,8 @@ try {
     await page.mouse.move(2, 2);
     await settle(300);
     check('the pointer over a class in the diagram lights that class in the diagram and in the words', lit.includes('figure') && lit.includes('words'), [base, lit]);
+
+    check('each line of what a class has begins with many or one, as in the figure', chapter.lines.length > 0 && chapter.lines.every(first => first === 'many' || first === 'one'), chapter.lines);
 
     const second = await press('.pd-art', base);
     check('a click on a class in the diagram shows that class', base !== undefined && second.opened === base && second.head === `[ Book › Chapter › ${base} ]`, second.head);
@@ -129,7 +161,7 @@ try {
     await settle(400);
     const escaped = await facts();
     check('Escape goes back one, and at rest the figure has its own characters', escaped.opened === null && escaped.head === '[ Book ]' && escaped.art === rest.art, escaped.head);
-    check('and the page is still at the same address, with its paragraph', escaped.address === rest.address && escaped.paragraphs === rest.paragraphs, escaped.address);
+    check('and the page is still at the same address, with its paragraph', escaped.place === rest.place && escaped.paragraphs === rest.paragraphs, escaped.place);
 
     const once = await press('.pd-art', 'Chapter');
     const home = await press('.pd-head', 'Book');
@@ -151,6 +183,60 @@ try {
     await go('#books--book');
     const returned = await facts();
     check('a figure is at rest when a reader returns to its slide', returned.opened === null && returned.head === '[ Book ]', returned.head);
+
+    const said = await word('Chapters');
+    const named = await facts();
+    check('a click on a class in the words under a figure opens it in that figure, as a click in the figure does', said && named.opened === 'Chapter' && named.place === rest.place && named.top === rest.top, [named.opened, named.place]);
+    await page.keyboard.press('Escape');
+    await settle(400);
+    const afterwards = await facts();
+    check('and Escape closes it, wherever the focus is, and the words are back', afterwards.opened === null && afterwards.paragraphs === rest.paragraphs && afterwards.place === rest.place, [afterwards.opened, afterwards.paragraphs, afterwards.place]);
+    await go('#books--manual');
+    await word('Book');
+    const crossed = await facts('Manual');
+    check('a word that the figure has opens there, also when it links to another slide', crossed.opened === 'Book' && crossed.place === '#books--manual', [crossed.opened, crossed.place]);
+    await page.keyboard.press('Escape');
+    await settle(400);
+    const elsewhere = await word('Designs');
+    const gone = await page.evaluate(() => ({ address: location.hash, opened: document.querySelectorAll('.pa-page.pa-open .pd-diagram [data-class]').length }));
+    check('and a reference that is no class of the figure goes to its own place', elsewhere && gone.address === '#designs' && gone.opened === 0, gone);
+    await go('#books--book');
+    await word('Chapters');
+    check('and after a visit to another chapter a click on a class in the words still opens it', (await facts()).opened === 'Chapter', (await facts()).opened);
+
+    await go('#books--book');
+    const before = (await browser.pages()).length;
+    const [listed] = await page.evaluate(() => [...document.querySelectorAll('.pd-illustrator .pd-drawn.pa-shown .pd-plates > .pd-plate[data-diagram="Writing"] .pd-art .pd-n')].filter(name => name.textContent === 'Section').map(name => { name.click(); return name.textContent; }).slice(0, 1));
+    await settle(1200);
+    await quiet(page);
+    const paged = await facts('Writing');
+    check('a click on a class in the Illustrator opens it in its figure in the Page, and no other tab', listed === 'Section' && paged.opened === 'Section' && paged.place.endsWith('--writing') && (await browser.pages()).length === before, [paged.opened, paged.place, (await browser.pages()).length - before]);
+
+    await page.keyboard.press('Escape');
+    await settle(400);
+    check('and Escape closes that one too', (await facts('Writing')).opened === null, (await facts('Writing')).opened);
+
+    await go('#books--book');
+    const under = [];
+    for (const name of ['Chapter', 'Theme', 'Cover', 'Synopsis']) {
+        await (await piece('.pd-art', name)).asElement()?.hover();
+        await settle(300);
+        const hidden = await covered(name);
+        if (hidden !== null) under.push(hidden);
+    }
+    await page.mouse.move(2, 2);
+    check('the square of the note on a class covers no character of the figure', under.length === 0, under);
+
+    await press('.pd-art', 'Chapter');
+    const counts = [];
+    for (let turn = 0; turn < 4; turn++) {
+        const at = await page.evaluate(() => { const count = [...document.querySelectorAll('.pa-page.pa-open .pd-relation-count')].find(count => count.checkVisibility({ visibilityProperty: true })); const text = count?.textContent ?? null; count?.click(); return text; });
+        counts.push(at);
+        await settle(200);
+    }
+    const remaining = counts.map(count => /^… (\d+) more$/u.exec(count ?? '')?.[1]).filter(count => count !== undefined).map(Number);
+    check('the count of a long list counts what is left, and after the last classes it leads back to the first', remaining.length > 1 && counts.includes('… first 3') && remaining[1] < remaining[0], counts);
+    await press('.pd-head', 'Book');
 
     const diagrams = await page.evaluate(() => [...document.querySelectorAll('.pa-page.pa-open .pd-diagram')].map(diagram => ({ address: `#${diagram.id}`, name: diagram.querySelector(':scope > .pd-plate')?.dataset.diagram })));
     const longer = [];

@@ -1,6 +1,9 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { Plan, planDevice, planRegion, sliding } from './2.3.2-on-wireframes~code.tsx';
+import { createElement } from 'react';
+import { renderToString } from 'react-dom/server';
+import { $ } from '@dna-platform/chemistry';
+import { $Wireframe, Plan, planDevice, planRegion, sliding } from './2.3.2-on-wireframes~code.tsx';
 
 const plan: Plan = {
     title: 'The Three Regions',
@@ -69,6 +72,27 @@ describe('a wireframe shows a device on which its lit region has a place', () =>
         assert.equal(planDevice(plan, 'phone', 'Navigator'), 'desktop');
         assert.equal(planDevice(plan, 'phone', 'Contents'), 'desktop');
         assert.equal(planDevice(plan, 'tablet', 'Illustrator'), 'desktop');
+    });
+});
+
+describe('a wireframe with a device in its markup', () => {
+    class $PlannedWireframe extends $Wireframe {
+        override get plan(): Plan { return plan; }
+    }
+    const PlannedWireframe = $($PlannedWireframe);
+    const frame = (device: string): { device?: string; regions: string[]; boxes: string[] } => {
+        const drawn = renderToString(createElement(PlannedWireframe, { device } as never));
+        return {
+            device: /data-device="([^"]*)"/u.exec(drawn)?.[1],
+            regions: [...drawn.matchAll(/data-region="([^"]*)"/gu)].map(([, name]) => name),
+            boxes: [...drawn.matchAll(/left:([\d.]+)%;top:([\d.]+)%;width:([\d.]+)%;height:([\d.]+)%/gu)].map(([, ...box]) => box.join(' ')),
+        };
+    };
+
+    it('shows the regions that have a place on that device, each at its place', () => {
+        assert.deepEqual(frame('desktop'), { device: 'desktop', regions: ['Navigator', 'Page', 'Illustrator'], boxes: ['3 5 17 90', '22 5 44 90', '68 5 29 90'] });
+        assert.deepEqual(frame('tablet'), { device: 'tablet', regions: ['Navigator', 'Page'], boxes: ['4 3 24 94', '30 3 66 58'] });
+        assert.deepEqual(frame('phone'), { device: 'phone', regions: ['Page', 'Illustrator'], boxes: ['5 4 90 60', '5 68 90 28'] });
     });
 });
 

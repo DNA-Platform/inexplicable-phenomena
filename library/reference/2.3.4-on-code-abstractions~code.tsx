@@ -4,6 +4,7 @@ import { $Append, $Composition, binder, html } from '@dna-platform/public';
 import { $Abstraction, $Diagram, PlateGrid, Grid, Entry, Glossary, Piece, Plate, Position, chapterDiagrams, parsePlates } from './2.3.3-on-abstractions~code.tsx';
 import { Class, Model, Relation } from './2.3.1-on-object-models~code.tsx';
 import { glossary } from './2.3.4-on-code-abstractions~glossary.tsx';
+import { appendixFile } from './2.4.1-on-appendices~code.tsx';
 
 const entryAddress = (entry: Entry): string | undefined => entry.reference === '' ? undefined : binder.reference(entry.reference)?.identifier;
 
@@ -12,6 +13,10 @@ const library = new Glossary(glossary, entryAddress);
 const places = ['manual', 'package', 'identity', 'planned'];
 
 const models = new WeakMap<$Append, Model>();
+
+const countText = (rest: number, first: number): string => rest > 0 ? `… ${rest} more` : `… first ${first}`;
+
+const wordKey = (text: string): string => text.replace(/[^A-Za-z]/gu, '').toLowerCase().replace(/s$/u, '');
 
 const plainText = (art: Grid): string => art.rows.map(row => `${row.map(piece => piece.text).join('')}\n`).join('');
 
@@ -121,7 +126,7 @@ export class ClassGrid implements Grid {
             for (let slot = 0; slot < list.slots; slot += 1) {
                 const rows = [slot === 0 ? list.head : [], ...first.slice(3 * slot, 3 * slot + 3).map(listed => this.whole(listed))];
                 if (slot > 0 && rows.length === 1) break;
-                if (slot === 0 && list.classes.length > first.length) rows.push(this.count(list, first.length));
+                if (slot === 0 && list.classes.length > first.length) rows.push(this.count(list, list.classes.length - first.length, first.length));
                 columns.push({ list, first: slot === 0, broad: Math.max(...rows.map(row => this.length(row))), offset: 0, room: 0, rows: [] });
             }
         }
@@ -151,11 +156,13 @@ export class ClassGrid implements Grid {
             });
             groups.push({ rows, classes: at - from });
         }
-        const group = groups[(this.shown[list.term] ?? 0) % groups.length];
+        const turned = (this.shown[list.term] ?? 0) % groups.length;
+        const group = groups[turned];
+        const rest = groups.slice(turned + 1).reduce((classes, each) => classes + each.classes, 0);
         columns.forEach((column, index) => {
             column.rows = [column.first ? list.head : [], ...group.rows[index]];
             while (column.first && groups.length > 1 && column.rows.length < 4) column.rows.push([]);
-            if (column.first && groups.length > 1) column.rows.push(this.count(list, group.classes));
+            if (column.first && groups.length > 1) column.rows.push(this.count(list, rest, groups[0].classes));
         });
         return Math.max(0, ...columns.flatMap((column, index) => groups.flatMap(each => each.rows[index].map(row => column.offset + this.length(row)))));
     }
@@ -218,8 +225,8 @@ export class ClassGrid implements Grid {
         ];
     }
 
-    protected count(list: List, classes: number): Count[] {
-        return [{ text: `… ${list.classes.length - classes} more`, mark: 'pd-c', term: list.term }];
+    protected count(list: List, rest: number, first: number): Count[] {
+        return [{ text: countText(rest, first), mark: 'pd-c', term: list.term }];
     }
 
     protected edge(text: string, name: string): Piece {
@@ -246,14 +253,11 @@ export class ClassGrid implements Grid {
 }
 
 export class $CodeAbstraction extends $Abstraction {
-    protected _modelFiles?: $Append[];
+    protected _modelFile?: $Append;
     override get component(): ElementType { return CodeAbstraction; }
     override get glossary(): Glossary { return library; }
     get model(): Model | undefined {
-        const chapter = this.chapter;
-        if (chapter === undefined) return undefined;
-        this._modelFiles ??= [...chapter.annotations.find($Append)].filter(append => append.$identifier === 'model' && append.$type === '.json');
-        const [file] = this._modelFiles;
+        const file = this._modelFile ??= this.appends.find(append => append.$identifier === 'model' && append.$type === '.json') ?? appendixFile(this.chapter, 'model', '.json');
         if (file === undefined) return undefined;
         const model = models.get(file) ?? this.read(file);
         models.set(file, model);
@@ -269,6 +273,7 @@ export class $CodeAbstraction extends $Abstraction {
         const art = new PlateGrid(plate.characters, this.glossary);
         if (declaration === undefined) return (
             <section
+                ref={element => diagram.listen(element)}
                 className="pd-plate"
                 data-diagram={plate.name}
                 style={this.columns(art)}
@@ -283,6 +288,7 @@ export class $CodeAbstraction extends $Abstraction {
         return (
             <>
                 <section
+                    ref={element => diagram.listen(element)}
                     className="pd-plate"
                     data-diagram={plate.name}
                     data-class={model.name(declaration)}
@@ -354,8 +360,9 @@ export class $CodeAbstraction extends $Abstraction {
         );
     }
 
-    override attributes(name: string, diagram?: $Diagram): HTMLAttributes<HTMLElement> {
-        if (diagram === undefined || this.model === undefined) return {};
+    override attributes(name: string, diagram?: $Diagram, at?: Position): HTMLAttributes<HTMLElement> {
+        if (this.model === undefined) return {};
+        if (diagram === undefined) return at === undefined ? {} : { onClick: event => this.openOnPage(event, name, this.plates[at.plate]) };
         const linked = this.glossary.find(name)?.address !== undefined;
         return {
             ...(linked ? {} : { role: 'button', tabIndex: 0 }),
@@ -364,13 +371,40 @@ export class $CodeAbstraction extends $Abstraction {
         };
     }
 
-    press(event: SyntheticEvent, name: string, diagram: $Diagram): void {
+    override declared(text: string, diagram: $Diagram): string | undefined {
+        const drawn = diagram.drawn;
+        if (drawn === undefined) return undefined;
+        const pieces = new PlateGrid(drawn.characters, this.glossary).rows.flat().flatMap(piece => piece.parts ?? [piece]);
+        const named = pieces.find(piece => piece.name !== undefined && wordKey(piece.name) === wordKey(text));
+        return named?.name === undefined ? undefined : this.singular(named.name);
+    }
+
+    protected singular(name: string): string | undefined {
+        return [name, name.replace(/s$/u, '')].find(each => this.model?.find(each) !== undefined);
+    }
+
+    protected native(event: SyntheticEvent): boolean {
         const native = event.nativeEvent;
-        if (native instanceof MouseEvent && (native.ctrlKey || native.metaKey || native.shiftKey || native.button !== 0)) return;
-        if (name !== '' && this.model?.find(name) === undefined) return;
+        return native instanceof MouseEvent && (native.ctrlKey || native.metaKey || native.shiftKey || native.button !== 0);
+    }
+
+    openOnPage(event: SyntheticEvent, name: string, plate: Plate): void {
+        const diagram = this.plateDiagram(plate);
+        const declared = this.singular(name);
+        if (diagram === undefined || declared === undefined || this.native(event)) return;
         event.preventDefault();
-        if (name === '') diagram.rest();
-        else diagram.open(name);
+        event.stopPropagation();
+        this.go(this.address(plate));
+        diagram.rest();
+        diagram.open(declared);
+    }
+
+    press(event: SyntheticEvent, name: string, diagram: $Diagram): void {
+        const declared = name === '' ? '' : this.singular(name);
+        if (declared === undefined || this.native(event)) return;
+        event.preventDefault();
+        if (declared === '') diagram.rest();
+        else diagram.open(declared);
         this.dim(diagram);
     }
 
@@ -453,7 +487,7 @@ export class $Definition extends $Composition {
                         )}
                     </span>
                 ))}
-                {this.count(types.length - shown.length, 'types', 'pd-relation pd-relation-count')}
+                {this.count(types, 'types', 'pd-relation pd-relation-count')}
             </p>
         );
     }
@@ -473,18 +507,18 @@ export class $Definition extends $Composition {
                             className="pd-composition-row"
                             {...this.attributes(model.name(relation.object))}
                         >
-                            <span className="pd-composition-member">
-                                {relation.members[0] ?? ''}
-                            </span>
                             <span className="pd-composition-term">
                                 {relation.term === 'has many' ? 'many' : 'one'}
                             </span>
                             <span className="pd-composition-object">
                                 {model.name(relation.object)}
                             </span>
+                            <span className="pd-composition-member">
+                                {relation.members[0] ?? ''}
+                            </span>
                         </span>
                     ))}
-                    {this.count(relations.length - shown.length, 'members', 'pd-composition-count')}
+                    {this.count(relations, 'members', 'pd-composition-count')}
                 </div>
             </div>
         );
@@ -514,7 +548,7 @@ export class $Definition extends $Composition {
                             </span>
                         </Fragment>
                     ))}
-                    {this.count(relations.length - shown.length, 'subclasses', 'pd-composition-count pd-subclass-count')}
+                    {this.count(relations, 'subclasses', 'pd-composition-count pd-subclass-count')}
                 </div>
             </div>
         );
@@ -541,8 +575,6 @@ export class $Definition extends $Composition {
                     <a
                         className="pd-definition-reference"
                         href={address}
-                        target="_blank"
-                        rel="noopener"
                     >
                         {name}
                         <span className="pd-term">
@@ -562,10 +594,11 @@ export class $Definition extends $Composition {
         return relations.slice(first, first + 3);
     }
 
-    protected count(more: number, list: string, name: string): ReactNode {
-        const abstraction = this.$abstraction;
+    protected count(relations: Relation[], list: string, name: string): ReactNode {
         const diagram = this.$diagram;
-        if (more === 0 || abstraction === undefined || diagram === undefined) return null;
+        const shown = this.shown(relations, list);
+        if (shown.length === relations.length || diagram === undefined) return null;
+        const rest = relations.length - relations.indexOf(shown[0]) - shown.length;
         return (
             <span
                 className={name}
@@ -574,7 +607,7 @@ export class $Definition extends $Composition {
                 onClick={() => diagram.show(list)}
                 onKeyDown={event => event.key === 'Enter' || event.key === ' ' ? diagram.show(list) : undefined}
             >
-                {`… ${more} more`}
+                {countText(rest, 3)}
             </span>
         );
     }

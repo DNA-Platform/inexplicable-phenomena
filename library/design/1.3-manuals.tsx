@@ -79,12 +79,6 @@ export const chapter = () => (
         <Viewer />
         <Abstraction />
         <Append
-            identifier="model"
-            type=".json"
-        >
-            ![[ model.json ]]
-        </Append>
-        <Append
             identifier="design"
             type=".html"
         >

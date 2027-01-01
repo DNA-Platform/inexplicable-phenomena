@@ -2,6 +2,7 @@ import { ElementType, Fragment, KeyboardEvent, MouseEvent, ReactElement, ReactNo
 import { $, $Atom, $check } from '@dna-platform/chemistry';
 import { $Annotation, $Append, $Chapter, $Figure, $Format, $Heading, $Paragraph, $Section, $Summary, $Title, $Word, $Writing, AnnotationSpecification, html, identifier, specify } from '@dna-platform/public';
 import { chapterPlace } from './1-on-chapters~code.tsx';
+import { fileName } from './2.4.1-on-appendices~code.tsx';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
 import { BookmarkInteractive as bookmarkInteractive, CanonicalInteractive as canonicalInteractive, FiguresFoldInteractive as figuresFoldInteractive, FoldInteractive as foldInteractive, NotesInteractive as notesInteractive, ReadingInteractive as readingInteractive, RedoInteractive as redoInteractive, ResetInteractive as resetInteractive, SummaryInteractive as summaryInteractive, UndoInteractive as undoInteractive } from './3.3-on-interactives~code.tsx';
 import type { $Book } from './2-on-books~code.tsx';
@@ -51,6 +52,10 @@ export const notes = new $Notes();
 
 export const phone = '(max-width: 40rem) and (hover: none)';
 
+const touched = (): boolean => matchMedia('(hover: none)').matches;
+
+const focus = (note: HTMLTextAreaElement | null): void => note?.focus({ preventScroll: !touched() });
+
 export class $Margin extends $Format {
     specification = new MarginSpecification();
     $place = '';
@@ -58,6 +63,7 @@ export class $Margin extends $Format {
     $beneath: string[] = [];
     bands = '';
     holding = false;
+    interactive = false;
     protected draft?: string;
     get noted(): string { return notes.of(this.$place); }
     get noting(): boolean { return notes.expands(this.$place); }
@@ -66,6 +72,7 @@ export class $Margin extends $Format {
     get summarizes(): boolean { return this.writing?.is($Summary) === true; }
     get folded(): boolean { return interactions.content(this.$place, 'fold') !== undefined; }
     get bookmarked(): boolean { return interactions.content(this.$place, 'bookmark') !== undefined; }
+    get inUse(): boolean { return this.folded || this.noting || this.noted !== ''; }
     get highlighted(): [number, number] | undefined {
         const range = interactions.content(this.$place, 'highlight')?.split(' ').map(Number);
         return range === undefined ? undefined : [range[0], range[1]];
@@ -99,10 +106,10 @@ export class $Margin extends $Format {
                         className="pd-note"
                         aria-label={`the note on ${this.$place}`}
                         defaultValue={this.noted}
-                        autoFocus
+                        ref={focus}
                         onFocus={event => this.room(event.currentTarget)}
                         onClick={event => event.preventDefault()}
-                        onChange={event => { this.draft = event.currentTarget.value; }}
+                        onChange={event => this.change(event.currentTarget)}
                         onBlur={event => this.wrote(event.currentTarget.value)}
                         onKeyDown={event => this.key(event)}
                     />
@@ -123,6 +130,11 @@ export class $Margin extends $Format {
                 press={event => this.press(event)}
             />
         );
+    }
+
+    arrange(element: HTMLElement | null): void {
+        this.interactive = element !== null && !matchMedia(phone).matches && (this.interactive || this.inUse || element.checkVisibility({ visibilityProperty: true }));
+        if (element !== null) this.measure(element);
     }
 
     measure(element: Element): void {
@@ -165,7 +177,7 @@ export class $Margin extends $Format {
             const edge = first + Math.round((middle - first - line / 2) / line) * line;
             const top = snap(edge);
             const start = snap(left);
-            const bottom = snap(edge + Math.round(line * devicePixelRatio) / devicePixelRatio);
+            const bottom = snap(edge + line);
             return [start - box.left, top - box.top, snap(right) - start, bottom - top];
         }));
     }
@@ -195,8 +207,14 @@ export class $Margin extends $Format {
     }
 
     room(note: HTMLTextAreaElement): void {
-        const bottom = note.getBoundingClientRect().top + Number.parseFloat(getComputedStyle(note).maxHeight);
-        if (bottom > innerHeight) scrollBy({ top: bottom - innerHeight + 16, behavior: 'smooth' });
+        if (touched()) return;
+        const { top, bottom } = note.getBoundingClientRect();
+        if (top < 0 || bottom > innerHeight) note.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    change(note: HTMLTextAreaElement): void {
+        this.draft = note.value;
+        this.room(note);
     }
 
     wrote(text: string): void {
@@ -217,8 +235,7 @@ export class $Margin extends $Format {
         const SummaryInteraction = $(summaryInteraction);
         const said = matchMedia(phone).matches ? [] : interactions.of(this.$place).map(([kind, content]) => interaction(kind, content)).filter((given): given is ReactElement => given !== undefined);
         writing.$is = this.holding ? [...said, <SummaryInteraction />] : said;
-        const element = document.getElementById(String(writing.id.value ?? ''));
-        if (element !== null) this.measure(element);
+        this.arrange(document.getElementById(String(writing.id.value ?? '')));
     }
 
     hold(held: boolean): void {
@@ -391,7 +408,13 @@ export class $Interactives extends $Word {
     }
 }
 
-export class $ParagraphInteractives extends $Interactives {
+export class $WritingInteractives extends $Interactives {
+    override write(): ReactNode {
+        return this.$margin?.interactive === true ? super.write() : null;
+    }
+}
+
+export class $ParagraphInteractives extends $WritingInteractives {
     override cells(margin: $Margin): ReactNode[] {
         if (interactions.plain) return [this.note(margin), this.reading(margin), this.notes()];
         return [this.note(margin), this.reading(margin), this.notes(), this.summary(margin), this.turns(margin), this.reset(margin)];
@@ -403,7 +426,7 @@ export class $ParagraphInteractives extends $Interactives {
     }
 }
 
-export class $FigureInteractives extends $Interactives {
+export class $FigureInteractives extends $WritingInteractives {
     override cells(margin: $Margin): ReactNode[] {
         if (margin.folded) return [this.fold(margin), this.bookmark(margin), margin.noted === '' ? null : this.note(margin)];
         return [this.fold(margin), this.bookmark(margin), this.note(margin), this.notes(), this.turns(margin), this.reset(margin)];
@@ -415,7 +438,7 @@ export class $FigureInteractives extends $Interactives {
     }
 }
 
-export class $HeadingInteractives extends $Interactives {
+export class $HeadingInteractives extends $WritingInteractives {
     override cells(margin: $Margin): ReactNode[] {
         return [this.note(margin), this.notes(), this.fold(margin), this.figuresFold(margin), this.turns(margin), this.reset(margin)];
     }
@@ -426,7 +449,7 @@ export class $HeadingInteractives extends $Interactives {
     }
 }
 
-export class $TitleInteractives extends $Interactives {
+export class $TitleInteractives extends $WritingInteractives {
     override cells(margin: $Margin): ReactNode[] {
         return [this.note(margin), this.notes(), this.figuresFold(margin), this.turns(margin), this.reset(margin)];
     }
@@ -451,7 +474,6 @@ export class $IllustratorInteractives extends $Interactives {
     }
 }
 
-export const fileName = (file: $Append | $Figure): string => `${file.$identifier}${file.$type}`;
 
 export function margins(chapter: $Chapter, author: $Writing): void {
     const place = chapterPlace(chapter);

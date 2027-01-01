@@ -2,10 +2,11 @@ import { ElementType, KeyboardEvent, ReactNode } from 'react';
 import { $, $Chemical } from '@dna-platform/chemistry';
 import { $Append, $Chapter, $Figure, $Paragraph, $Section, $Word, $Writing, Code as code, ContainerProps } from '@dna-platform/public';
 import { chapterPlace } from './1-on-chapters~code.tsx';
+import { appendixFile, appendixFiles, fileName } from './2.4.1-on-appendices~code.tsx';
 import { specifying } from './2.4.5-on-specifications~code.tsx';
 import { $Option, $Switch } from './2.4.6-on-switches~code.tsx';
 import { $Editor, WordsAwaySwitch as wordsAwaySwitch } from './2.4.3-on-editors~code.tsx';
-import { IllustratorInteractives, Margin as margin, fileName, notes } from './1.7-on-margins~code.tsx';
+import { IllustratorInteractives, Margin as margin, notes } from './1.7-on-margins~code.tsx';
 import { CanonicalInteractive as canonicalInteractive } from './3.3-on-interactives~code.tsx';
 
 export class $LightCode extends $Option {
@@ -96,19 +97,27 @@ export class $Listing extends $Paragraph {
     protected _drafts?: Record<string, string>;
     protected _editor?: $Editor;
     protected _chapterPlace?: string;
+    protected _appends?: $Append[];
+    protected _figures?: $Figure[];
+    protected _shared?: $Append;
     protected languages: Record<string, string> = { tsx: 'typescript', ts: 'typescript', mjs: 'javascript', js: 'javascript', css: 'css', html: 'xml', svg: 'xml', json: 'json', md: 'markdown' };
     get editor(): $Editor | undefined { return this._editor ??= this.book?.annotations.expressed($Editor); }
+    get appends(): $Append[] { return this._appends ??= [...this.chapter?.annotations.find($Append).reverse() ?? [], ...appendixFiles(this.chapter)]; }
     get files(): $Append[] {
-        const appends = [...(this.chapter?.annotations.find($Append) ?? [])].reverse();
-        if (this.$identifier !== '')
-            return appends.filter(append => append.$identifier === this.$identifier && (this.$type === '' || append.$type === this.$type));
+        const appends = this.appends;
+        if (this.$identifier !== '') {
+            const named = appends.filter(append => append.$identifier === this.$identifier && (this.$type === '' || append.$type === this.$type));
+            const shared = named.length > 0 ? undefined : this._shared ??= appendixFile(this.chapter, this.$identifier, this.$type);
+            return shared === undefined ? named : [shared];
+        }
         const figures = this.figures;
         return appends.filter(append => !figures.some(figure => figure.append === append));
     }
     get figures(): $Figure[] {
+        if (this._figures !== undefined) return this._figures;
         const chapter = this.chapter;
         if (chapter === undefined) return [];
-        return [chapter, ...chapter.text.find($Section)].flatMap(writing => writing.text.find($Figure));
+        return this._figures = [chapter, ...chapter.text.find($Section)].flatMap(writing => writing.text.find($Figure));
     }
     get openFile(): $Append | undefined {
         const files = this.files;
@@ -256,7 +265,7 @@ export class $FileTab extends $Word {
     $file: $Append | undefined = undefined;
     get holder(): $Listing | $Illustrator | undefined { return this.$illustrator ?? this.$listing; }
     get on(): boolean { return this.$file !== undefined && this.holder?.openFile === this.$file; }
-    get name(): string { return this.$file === undefined ? '' : `${this.$file.$identifier}${this.$file.$type}`; }
+    get name(): string { return this.$file === undefined ? '' : fileName(this.$file); }
 
     $FileTab(...chemicals: $Chemical[]) {
         this.$Writing(...chemicals);
@@ -273,7 +282,9 @@ export class $FileTab extends $Word {
                 <span className="pd-mark">
                     ‹›
                 </span>
-                {this.name}
+                <span className="pd-tab-name">
+                    {this.name}
+                </span>
             </>
         );
     }
@@ -297,6 +308,7 @@ export class $Illustrator extends $Paragraph {
     $popOut: ((name: string) => void) | undefined = undefined;
     $expanded = false;
     shown = 3;
+    protected _drawn: $Listing[] = [];
     get editor(): $Editor | undefined { return this.book?.annotations.expressed($Editor); }
     get open(): $Chapter | undefined {
         const book = this.book;
@@ -332,6 +344,8 @@ export class $Illustrator extends $Paragraph {
         if (open === undefined || file === undefined) return null;
         const Bar = $(illustratorBar);
         const Margin = $(margin);
+        const shown = this.illustrations.filter(illustration => illustration.files.includes(file));
+        this._drawn = this.kept(shown);
         return (
             <>
                 <Bar illustrator={this}>
@@ -341,21 +355,46 @@ export class $Illustrator extends $Paragraph {
                     />
                 </Bar>
                 <div className="pd-illustrations">
-                    {this.illustrations.filter(illustration => illustration.files.includes(file)).map((illustration, index) => {
-                        const Shown = illustration.component;
+                    {this._drawn.map(illustration => {
+                        const Drawn = illustration.component;
+                        const place = this.place(illustration);
                         return (
-                            <Shown
-                                key={index}
-                                chapter={open}
-                                identifier={illustration.$identifier}
-                                type={illustration.$type}
-                                illustrator={this}
-                            />
+                            <div
+                                key={place}
+                                className={shown.includes(illustration) ? 'pd-drawn pa-shown' : 'pd-drawn'}
+                                data-place={place}
+                            >
+                                <Drawn
+                                    chapter={illustration.chapter}
+                                    identifier={illustration.$identifier}
+                                    type={illustration.$type}
+                                    illustrator={this}
+                                />
+                            </div>
                         );
                     })}
                 </div>
             </>
         );
+    }
+
+    place(illustration: $Listing): string {
+        const { chapter } = illustration;
+        return [chapterPlace(chapter), chapter?.text.find($Listing).indexOf(illustration)].join(' / ');
+    }
+
+    protected kept(shown: $Listing[]): $Listing[] {
+        const places = shown.map(illustration => this.place(illustration));
+        const kept = this._drawn.filter(illustration => {
+            const place = this.place(illustration);
+            return shown.includes(illustration) || !places.includes(place) && this.isLoaded(place);
+        });
+        return [...new Set([...kept, ...shown])];
+    }
+
+    protected isLoaded(place: string): boolean {
+        const drawn = [...document.querySelectorAll<HTMLElement>('.pd-illustrator .pd-drawn')].find(({ dataset }) => dataset.place === place);
+        return [...drawn?.querySelectorAll('iframe') ?? []].every(({ contentDocument }) => contentDocument?.readyState === 'complete' && contentDocument.URL !== 'about:blank');
     }
 
     protected override $Define(): void {
@@ -464,7 +503,7 @@ export class $PopOut extends $Word {
 
     press(): void {
         const file = this.$illustrator?.openFile;
-        if (file !== undefined) this.$illustrator?.$popOut?.(`${file.$identifier}${file.$type}`);
+        if (file !== undefined) this.$illustrator?.$popOut?.(fileName(file));
     }
 
     protected override $Define(): void {

@@ -14,6 +14,7 @@ export class $Theme extends $PublicTheme {
     label = '0.8125rem';
     leading = '1.5';
     measure = '40rem';
+    depth = '382px';
     narrowWidth = '40rem';
     mediumWidth = '75rem';
     space = '1.25rem';
@@ -103,7 +104,7 @@ export class $Theme extends $PublicTheme {
     holdingInk = '#1f8a80';
     // Kind Violet: the light listing's colour for a keyword, the line of a type of a type.
     kindInk = '#5a4fa8';
-    style: ElementType = selection.div`${this.parts()}`;
+    style: ElementType = selection.div.withConfig({ componentId: 'theme-style' })`${this.parts()}`;
 
     protected parts(): RuleSet[] {
         return [this.page(), this.levels(), this.labels(), this.links(), this.apparatus(), this.figures(), this.front(), this.navigation(), this.listing(), this.insets(), this.squares(), this.wireframes(), this.margins(), this.looks(), this.abstractions()];
@@ -178,9 +179,9 @@ export class $Theme extends $PublicTheme {
             .pd-abstraction .pd-plates > .pd-plate > .pd-caption { padding-inline: 28px; }
             .pd-abstraction .pd-caption { margin: 14px 0 0; text-align: center; font: italic 400 13px/1.4 ${({ theme }) => theme.font}; color: color-mix(in oklch, var(--glow) 72%, var(--sheet)); }
             .pd-abstraction .pd-caption .pd-label { margin-inline-end: .8em; font-style: normal; font-size: ${({ theme }) => theme.label}; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in oklch, var(--glow) 58%, var(--sheet)); }
-            .pd-diagram { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 22px 28px; box-sizing: border-box; width: auto; max-width: none; margin: ${({ theme }) => theme.space} 0; padding: 18px 20px 16px; background: var(--night); color: var(--glow); }
+            .pd-diagram { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 22px 28px; container-type: inline-size; box-sizing: border-box; width: auto; max-width: none; margin: ${({ theme }) => theme.space} 0; padding: 18px 20px 16px; background: var(--night); color: var(--glow); }
             .pd-diagram > .pd-plate { flex: none; container-type: normal; box-sizing: border-box; width: fit-content; max-width: 100%; margin: 0; padding: 12px 16px 10px; cursor: auto; }
-            .pd-diagram :is(.pd-art, .pd-head) { font-size: 12px; line-height: 1.2; }
+            .pd-diagram :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); line-height: 1.2; }
             .pd-diagram .pd-caption { margin-block-start: 10px; }
             .pd-diagram .pd-frame { display: grid; }
             .pd-diagram .pd-frame > * { grid-area: 1 / 1; min-width: 0; }
@@ -208,8 +209,8 @@ export class $Theme extends $PublicTheme {
             .pd-definition .pd-composition { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 20px; align-items: baseline; margin-block-start: 12px; padding-block: 5px; border-block: 1px solid color-mix(in oklch, ${({ theme }) => theme.ink} 12%, ${({ theme }) => theme.paper}); }
             .pd-definition .pd-composition + .pd-composition { margin-block-start: 0; border-block-start: 0; }
             .pd-definition .pd-composition > .pd-term { margin: 0; line-height: 22px; }
-            .pd-definition .pd-composition-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); column-gap: 28px; }
-            .pd-definition .pd-composition-row { display: grid; grid-template-columns: 14ch 46px minmax(0, 1fr); align-items: baseline; font: 400 12px/22px ${({ theme }) => theme.codeFont}; cursor: pointer; }
+            .pd-definition .pd-composition-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); column-gap: 28px; }
+            .pd-definition .pd-composition-row { display: grid; grid-template-columns: 46px max-content minmax(0, 1fr); column-gap: 10px; align-items: baseline; font: 400 12px/22px ${({ theme }) => theme.codeFont}; cursor: pointer; }
             .pd-definition .pd-composition-member { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: color-mix(in oklch, ${({ theme }) => theme.ink} 72%, ${({ theme }) => theme.paper}); }
             .pd-definition .pd-composition-term { font: 400 10.5px/22px ${({ theme }) => theme.font}; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in oklch, ${({ theme }) => theme.ink} 55%, ${({ theme }) => theme.paper}); }
             .pd-definition .pd-composition-object, .pd-definition .pd-subclass-names { font: 400 14px/22px ${({ theme }) => theme.font}; }
@@ -294,7 +295,7 @@ export class $Theme extends $PublicTheme {
             .pd-wireframe .pd-part-illustrations { gap: 7px; }
             .pd-wireframe .pd-caption > span { grid-area: 1 / 1; }
             .pd-wireframe .pd-caption > [aria-hidden='true'] { visibility: hidden; }
-            .pd-wireframe .pd-caption { display: grid; min-height: 1.4em; margin: 12px auto 0; text-align: center; font: italic 13px/1.4 ${({ theme }) => theme.font}; color: color-mix(in oklch, var(--glow) 72%, var(--night)); }
+            .pd-wireframe .pd-caption { display: grid; min-height: 1lh; margin: 12px auto 0; text-align: center; font: italic 13px/18px ${({ theme }) => theme.font}; color: color-mix(in oklch, var(--glow) 72%, var(--night)); }
         `;
     }
 
@@ -305,7 +306,7 @@ export class $Theme extends $PublicTheme {
             :is(.pd-paragraph, .pd-figure).pa-margin::before { right: 100%; width: 3.5rem; }
             :is(.pd-paragraph, .pd-figure).pa-margin::after { left: 100%; width: 1.5rem; }
             .pa-margin > .pd-note { display: block; box-sizing: border-box; width: 100%; margin-block: .5em 0; padding: 4px 10px; border: 1px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: ${({ theme }) => theme.dougsAnnotationLightBlue}; font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: ${({ theme }) => theme.ink}; caret-color: ${({ theme }) => theme.ink}; white-space: pre-wrap; overflow-anchor: none; }
-            .pa-margin > textarea.pd-note { field-sizing: content; min-height: 3lh; padding-block: 8px 10px; max-height: min(45vh, 12lh); overflow-y: auto; scrollbar-width: thin; outline: 0; resize: none; }
+            .pa-margin > textarea.pd-note { scroll-margin-block: 1rem; field-sizing: content; min-height: 3lh; padding-block: 8px 10px; max-height: min(45vh, 12lh); overflow-y: auto; scrollbar-width: thin; outline: 0; resize: none; }
             .pd-title.pa-margin { display: flex; flex-wrap: wrap; align-items: baseline; }
             .pd-title.pa-margin > .pa-subtitle { order: 1; flex-basis: 100%; }
             .pd-title.pa-margin > .pd-note { order: 2; }
@@ -325,12 +326,12 @@ export class $Theme extends $PublicTheme {
             .pd-figure-interactives > .pd-fold-interactive { position: absolute; inset-block-start: 0; inset-inline-end: calc(100% + 4px); color: color-mix(in oklch, var(--glow) 72%, var(--night)); }
             .pd-figure-interactives > .pd-fold-interactive:is(:hover, :focus-visible, :active) { color: var(--glow); }
             .pd-tip { display: none; }
-            :is(.pd-interactives, .pd-catalogue-head, .pd-parts, .pd-trace-chip) .pd-tip { display: block; position: absolute; z-index: 6; padding: 3px 8px 4px; border: 1px solid ${({ theme }) => theme.hairline}; border-radius: 3px; background: ${({ theme }) => theme.paper}; color: ${({ theme }) => theme.ink}; font: 400 12px/1.35 ${({ theme }) => theme.font}; letter-spacing: 0; text-transform: none; white-space: nowrap; box-shadow: 0 8px 18px -10px rgb(0 0 0 / .4); opacity: 0; pointer-events: none; transition: opacity .1s ease; }
+            :is(.pd-interactives, .pd-catalogue-head, .pd-parts, .pd-trace-chip, .pd-marks) .pd-tip { display: block; position: absolute; z-index: 6; padding: 3px 8px 4px; border: 1px solid ${({ theme }) => theme.hairline}; border-radius: 3px; background: ${({ theme }) => theme.paper}; color: ${({ theme }) => theme.ink}; font: 400 12px/1.35 ${({ theme }) => theme.font}; letter-spacing: 0; text-transform: none; white-space: nowrap; box-shadow: 0 8px 18px -10px rgb(0 0 0 / .4); opacity: 0; pointer-events: none; transition: opacity .1s ease; }
             :is(.pd-paragraph-interactives, .pd-figure-interactives) .pd-tip { inset-inline-start: calc(100% + 6px); inset-block-start: 50%; transform: translateY(-50%); }
             .pd-figure-interactives > .pd-fold-interactive > .pd-tip { inset-inline: auto calc(100% + 2px); }
-            :is(.pd-title-interactives, .pd-heading-interactives, .pd-navigator-interactives, .pd-illustrator-interactives, .pd-catalogue-head, .pd-parts) .pd-tip { inset-block-start: calc(100% + 6px); inset-inline-start: 50%; transform: translateX(-50%); }
+            :is(.pd-title-interactives, .pd-heading-interactives, .pd-navigator-interactives, .pd-illustrator-interactives, .pd-catalogue-head, .pd-parts, .pd-marks) .pd-tip { inset-block-start: calc(100% + 6px); inset-inline-start: 50%; transform: translateX(-50%); }
             .pd-trace-chip .pd-tip { inset-block-end: calc(100% + 10px); inset-inline-start: 50%; transform: translateX(-50%); }
-            :is(.pd-interactives, .pd-catalogue-head, .pd-parts, .pd-trace-chip) .pd-interactive:is(:hover, :focus-visible) > .pd-tip { opacity: 1; transition-delay: .45s; }
+            :is(.pd-interactives, .pd-catalogue-head, .pd-parts, .pd-trace-chip) .pd-interactive:is(:hover, :focus-visible) > .pd-tip, .pd-mark:hover > .pd-tip, .pd-mark > a:focus-visible + .pd-tip { opacity: 1; transition-delay: .45s; }
             .pd-catalogue-entry > .pd-interactive:first-child > .pd-tip { display: block; position: absolute; z-index: 6; inset-block-start: 50%; inset-inline-start: calc(100% + 4px); transform: translateY(-50%); padding: 3px 8px 4px; border: 1px solid ${({ theme }) => theme.hairline}; border-radius: 3px; background: ${({ theme }) => theme.paper}; color: ${({ theme }) => theme.visualStudioCodeRedLight}; font: 400 12px/1.35 ${({ theme }) => theme.font}; white-space: nowrap; box-shadow: 0 8px 18px -10px rgb(0 0 0 / .4); opacity: 0; pointer-events: none; transition: opacity .1s ease; }
             .pd-catalogue-entry > .pd-interactive:first-child:is(:hover, :focus-visible) > .pd-tip { opacity: 1; transition-delay: .45s; }
             .pd-paragraph.pa-folded { display: none; }
@@ -373,6 +374,7 @@ export class $Theme extends $PublicTheme {
             .pd-book.pa-light-code .pd-listing { box-shadow: inset 0 0 0 1px color-mix(in srgb, ${({ theme }) => theme.ink} 12%, transparent); }
             .pd-listing-bar { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1px; min-width: 0; margin-block: 0; padding: 0 0 0 2px; background: linear-gradient(180deg, var(--dusk-top), var(--dusk)); border-block-end: thin solid var(--bar-line); }
             .pd-listing-bar .pd-file-tab { display: flex; align-items: center; white-space: nowrap; gap: 7px; padding: 9px 14px 8px 12px; border: 0; border-block-start: 2px solid transparent; background: none; font: 500 12px/1 ${({ theme }) => theme.codeFont}; color: color-mix(in oklch, var(--glow) 62%, var(--night)); cursor: pointer; }
+            .pd-listing-bar .pd-file-tab:hover { color: var(--glow); }
             .pd-listing-bar .pd-file-tab[aria-pressed='true'] { color: var(--glow); background: var(--night); border-block-start-color: var(--brass); }
             .pd-listing-bar .pd-mark { color: #9aa4b3; font-size: 13px; letter-spacing: -1px; }
             .pd-listing-bar .pd-file-tab[aria-pressed='true'] .pd-mark { color: var(--brass); }
@@ -385,6 +387,7 @@ export class $Theme extends $PublicTheme {
             .pd-listing-bar .pd-modes .pd-switch { color: var(--brass); }
             .pd-listing-bar .pd-light-switch { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; }
             .pd-listing-bar .pd-light-switch .pd-dark, .pd-listing-bar .pd-light-switch .pd-light { box-sizing: border-box; width: 10px; height: 10px; border-radius: 50%; border: 1px solid color-mix(in oklch, var(--glow) 40%, transparent); }
+            .pd-listing-bar .pd-light-switch:hover :is(.pd-dark, .pd-light) { border-color: var(--glow); }
             .pd-listing-bar .pd-light-switch .pd-dark { background: ${({ theme }) => theme.night}; }
             .pd-listing-bar .pd-light-switch .pd-light { background: ${({ theme }) => theme.paper}; }
             .pd-listing-bar .pd-light-switch[aria-pressed='false'] .pd-dark, .pd-listing-bar .pd-light-switch[aria-pressed='true'] .pd-light { box-shadow: 0 0 0 2px var(--dusk), 0 0 0 3px var(--brass); }
@@ -400,6 +403,8 @@ export class $Theme extends $PublicTheme {
             .pd-illustrator-interactives .pd-interactive:is(:hover, :focus-visible, :active) { color: var(--glow); }
             .pd-illustrator-bar.pa-margin > .pd-note { position: absolute; inset-block-start: 100%; inset-inline: 0; z-index: 4; width: auto; margin: 0; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--note); color: var(--glow); caret-color: var(--glow); }
             .pd-illustrator-bar > .pd-file-tab { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+            .pd-illustrator-bar > .pd-file-tab[aria-pressed='true'] { flex-shrink: 0; }
+            .pd-tab-name { min-width: 0; overflow-x: clip; text-overflow: ellipsis; }
             .pd-tab-count { flex: none; align-self: center; box-sizing: border-box; inline-size: 22px; block-size: 22px; margin-inline-start: 6px; padding: 0; border: 1px solid color-mix(in oklch, var(--glow) 32%, transparent); border-radius: 3px; background: none; font: 500 11px/20px ${({ theme }) => theme.codeFont}; color: color-mix(in oklch, var(--glow) 72%, var(--night)); text-align: center; cursor: pointer; }
             .pd-tab-count:hover, .pd-tab-count[aria-expanded='true'] { border-color: color-mix(in oklch, var(--glow) 62%, transparent); color: var(--glow); }
             .pd-tab-list { position: absolute; inset-block-start: 100%; inset-inline-start: 0; z-index: 3; display: flex; flex-direction: column; min-inline-size: 14rem; padding-block: 4px; background: var(--dusk); box-shadow: 0 8px 20px rgb(0 0 0 / .3); }
@@ -419,6 +424,7 @@ export class $Theme extends $PublicTheme {
             .pd-options .pd-switch:is(.pd-wrap-switch, .pd-numbers-switch), .pd-listing > .pd-options .pd-switch { position: relative; inline-size: 28px; block-size: 24px; padding: 0; border: 0; border-radius: 3px; background: none; color: color-mix(in oklch, var(--glow) 55%, var(--night)); font-size: 0; letter-spacing: 0; cursor: pointer; }
             .pd-options .pd-switch:is(.pd-wrap-switch, .pd-numbers-switch):hover, .pd-listing > .pd-options .pd-switch:hover, .pd-options .pd-switch:is(.pd-wrap-switch, .pd-numbers-switch)[aria-pressed='true'], .pd-listing > .pd-options .pd-switch[aria-pressed='true'] { color: var(--glow); }
             .pd-options .pd-switch:is(.pd-wrap-switch, .pd-numbers-switch)[aria-pressed='true'], .pd-listing > .pd-options .pd-switch[aria-pressed='true'] { background: color-mix(in oklch, var(--glow) 10%, transparent); }
+            .pd-options .pd-switch:is(.pd-wrap-switch, .pd-numbers-switch)[aria-pressed='true']:hover, .pd-listing > .pd-options .pd-switch[aria-pressed='true']:hover { background: color-mix(in oklch, var(--glow) 20%, transparent); }
             .pd-options .pd-wrap-switch::before { content: '↵'; font: 400 15px/24px ${({ theme }) => theme.codeFont}; }
             .pd-options .pd-numbers-switch::before { content: '#'; font: 400 14px/24px ${({ theme }) => theme.codeFont}; }
             .pd-object-model > .pd-options .pd-switch::before { content: ''; position: absolute; inset: 7px 8px; border-block: 1px solid currentColor; }
@@ -502,8 +508,9 @@ export class $Theme extends $PublicTheme {
             .pd-book { margin-block: calc(2 * ${({ theme }) => theme.space}) ${({ theme }) => theme.space}; counter-reset: chapter equation; }
             .pd-chapter { margin-block: ${({ theme }) => theme.space}; scroll-margin-block-start: ${({ theme }) => theme.space}; }
             .pa-page.pa-open { margin-block-start: calc(${({ theme }) => theme.space} / 2); }
+            .pa-page:focus { outline: none; }
             .pd-section { margin-block: ${({ theme }) => theme.space}; }
-            .pd-paragraph { margin-block: ${({ theme }) => theme.space}; }
+            .pd-paragraph { margin-block: calc(.8 * ${({ theme }) => theme.size}); }
             .pa-item { margin-block: calc(${({ theme }) => theme.space} / 4); }
             .pa-list .pa-item { list-style-position: outside; margin-inline-start: 1.2em; }
             .pd-title { font-size: calc(1.5 * ${({ theme }) => theme.size}); font-weight: normal; margin-block-end: ${({ theme }) => theme.space}; }
@@ -512,7 +519,7 @@ export class $Theme extends $PublicTheme {
             .pd-section > .pd-heading { margin-block-start: 0; }
             .pd-section:not(:has(.pd-paragraph:not(.pa-parenthetical))):not(:has(.pd-figure)):not(:has(> .pa-reference:not(.pa-self-reference))) { display: none; }
             .pd-presentations, .pa-presentation > :is(.pd-presentation-bar, .pd-veil) { display: none; }
-            .pa-presentation .pa-slide { background: linear-gradient(var(--night), var(--night)) top / 100% 36px no-repeat; }
+            .pa-presentation .pa-slide { background: linear-gradient(var(--night), var(--night)) top / 100% 37px no-repeat; }
             .pa-presentation .pa-slide > .pa-self-reference { position: relative; z-index: 1; display: block; width: fit-content; max-width: 55%; padding: 14px 18px 0; }
             .pa-presentation .pa-slide .pd-heading { min-height: 22px; margin: 0; font: 400 ${({ theme }) => theme.label}/22px ${({ theme }) => theme.font}; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; color: color-mix(in oklch, var(--glow) 70%, var(--night)); }
             .pa-presentation .pa-slide > .pd-figure { margin-block-start: 0; }
@@ -524,7 +531,7 @@ export class $Theme extends $PublicTheme {
             @media not all and (max-width: ${({ theme }) => theme.narrowWidth}) {
                 .pa-presented { position: relative; }
                 .pa-presentation:not(.pa-shown) { display: none; }
-                .pa-presentation { display: grid; grid-template-columns: minmax(0, 1fr); }
+                .pa-presentation { display: grid; grid-template-columns: minmax(0, 1fr); container: presentation / inline-size; }
                 .pa-presentation .pd-section:not(.pa-slide) { display: contents; }
                 .pa-presentation .pd-section:not(.pa-slide):not(.pa-open) > :not(.pd-section) { display: none; }
                 :is(.pa-presentation, .pa-presentation .pd-section:not(.pa-slide)) > .pa-self-reference { grid-area: 1 / 1; align-self: start; }
@@ -535,6 +542,16 @@ export class $Theme extends $PublicTheme {
                 .pa-presentation > .pd-veil { grid-area: 1 / 1; z-index: 2; display: block; opacity: 0; pointer-events: none; background: color-mix(in srgb, ${({ theme }) => theme.paper} 60%, transparent); }
                 .pa-presentation > .pd-veil.pa-turning { opacity: 1; transition: opacity .12s ease-out; }
                 .pa-presentation .pd-heading { scroll-margin-block-start: 100vh; }
+                .pa-presentation .pa-slide > .pd-figure { scroll-margin-block-start: 50vh; }
+                .pa-presentation .pa-slide > .pd-figure:not(.pa-folded) { box-sizing: border-box; min-height: calc(${({ theme }) => theme.depth} - 36px); }
+                .pa-presentation .pa-slide > .pd-wireframe:not(.pa-folded) { min-height: ${({ theme }) => theme.depth}; }
+                @container presentation (max-width: 540px) {
+                    .pa-presentation .pa-slide > .pd-figure:not(.pa-folded) { min-height: calc(${({ theme }) => theme.depth} - 18px); }
+                    .pa-presentation .pa-slide > .pd-wireframe:not(.pa-folded) { min-height: calc(${({ theme }) => theme.depth} + 18px); }
+                }
+                .pa-presentation .pa-slide > .pd-diagram:not(.pa-folded) { align-content: center; }
+                .pa-presentation .pa-slide > .pd-diagram .pd-art { min-height: 10lh; }
+                .pa-presentation .pa-slide:has(> .pd-diagram) { padding-block-end: ${({ theme }) => theme.space}; }
                 .pa-presentation .pd-heading:not(.pa-slide *) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
                 .pa-presentation .pa-slide > .pd-diagram.pa-opened ~ .pd-paragraph { visibility: hidden; }
                 .pa-presentation .pa-slide > .pd-diagram.pa-opened { position: relative; }
@@ -542,17 +559,19 @@ export class $Theme extends $PublicTheme {
                 .pd-presentations { position: absolute; inset-block-start: 0; inset-inline-end: 0; display: flex; align-items: center; gap: 16px; height: calc(1.5 * ${({ theme }) => theme.size} * ${({ theme }) => theme.leading}); font: 400 ${({ theme }) => theme.label}/1 ${({ theme }) => theme.font}; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
                 .pa-presented .pd-presentations a { color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); text-decoration: none; }
                 .pa-presented .pd-presentations :is(a:hover, .pa-here > a) { color: ${({ theme }) => theme.ink}; }
-                .pa-presentation > .pd-presentation-bar { grid-area: 1 / 1; align-self: start; justify-self: end; z-index: 3; display: flex; align-items: center; gap: 9px; height: 22px; margin: 14px 112px 0 0; font-size: 11px; line-height: 22px; color: var(--dim); }
+                .pa-presentation > .pd-presentation-bar { grid-area: 1 / 1; align-self: start; justify-self: end; z-index: 3; display: flex; align-items: center; gap: min(6px, 1cqw); max-width: calc(100% - 46px - 11rem); height: 22px; margin: 14px clamp(28px, calc(100% - 528px), 112px) 0 0; font-size: 11px; line-height: 22px; color: var(--dim); }
                 .pa-presentation > .pd-presentation-bar a { color: inherit; text-decoration: none; }
                 .pa-presentation > .pd-presentation-bar a:hover { color: var(--glow); }
-                .pa-presentation .pd-marks { display: inline-flex; gap: 1px; }
-                .pa-presentation .pd-mark > a { position: relative; display: block; width: 14px; height: 22px; overflow: hidden; font-size: 0; }
-                .pa-presentation .pd-mark > a::before { content: ''; position: absolute; inset: 7px 3px; box-sizing: border-box; border: 1px solid currentColor; }
+                .pa-presentation .pd-marks { display: flex; gap: 1px; min-width: 0; }
+                .pa-presentation .pd-mark { position: relative; width: 14px; min-width: 5px; }
+                .pa-presentation .pd-mark > a { position: relative; display: block; height: 22px; overflow: hidden; font-size: 0; }
+                .pa-presentation .pd-mark > a::before { content: ''; position: absolute; inset: 7px max(1px, 50% - 4px); box-sizing: border-box; border: 1px solid currentColor; }
                 .pa-presentation .pd-mark.pa-here > a { color: var(--brass); }
                 .pa-presentation .pd-mark.pa-here > a::before { background: currentColor; }
+                .pa-presentation .pd-mark-desktop { flex: none; }
                 .pa-presentation .pd-mark-desktop > a::before { inset: 7px 1px 8px; }
-                .pa-presentation .pd-mark-tablet > a::before { inset: 5px 3px; }
-                .pa-presentation .pd-mark-phone > a::before { inset: 6px 4px; border-radius: 2px; }
+                .pa-presentation .pd-mark-tablet > a::before { inset: 5px max(1px, 50% - 4px); }
+                .pa-presentation .pd-mark-phone > a::before { inset: 6px max(1px, 50% - 3px); border-radius: 2px; }
             }
             @media (prefers-reduced-motion: reduce) {
                 .pa-presentation .pa-slide { transition: none; }
@@ -577,11 +596,14 @@ export class $Theme extends $PublicTheme {
 
     protected links(): RuleSet {
         return css`
+            :is(a[href], button, [role='button']):not(.pd-interactive):active, .pd-interactive:not(.pd-summary-interactive):active > :not(.pd-tip) { opacity: .6; transition: none; }
             a.pa-reference { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; text-decoration-color: transparent; transition: text-decoration-color 0.6s ease ${({ theme }) => theme.linger}; }
             a.pa-reference:hover { text-decoration-color: currentColor; transition: none; }
             a.pa-reference:has(> .pa-silent) { cursor: text; text-decoration-color: transparent; }
             a.pa-reference:has(> .pa-quiet), .pa-table-of-contents a.pa-reference, .pd-navigation a.pa-reference { text-decoration-color: transparent; }
+            .pa-table-of-contents a.pa-reference:hover { text-decoration-color: currentColor; }
             a.pa-reference:has(> .pa-marked) { color: ${({ theme }) => theme.pencilGrey}; text-decoration-color: transparent; }
+            a.pa-reference:has(> .pa-marked):hover { text-decoration-color: currentColor; }
             a.pa-reference:has(> .pa-cited) { color: ${({ theme }) => theme.pencilGrey}; text-decoration-color: currentColor; }
             .pa-self-reference { color: inherit; text-decoration: none; }
             .pd-heading.pa-self-reference { color: ${({ theme }) => theme.slate}; }

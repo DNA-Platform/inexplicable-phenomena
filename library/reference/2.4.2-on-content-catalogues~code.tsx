@@ -8,10 +8,11 @@ import { $Listing } from './2.4.4-on-listings~code.tsx';
 import { $Editor } from './2.4.3-on-editors~code.tsx';
 import { $Option, Tab as tab } from './2.4.6-on-switches~code.tsx';
 import { $AnnotationCatalogue, AnnotationCatalogue as annotationCatalogue } from './2.4.7-on-annotation-catalogues~code.tsx';
+import { fileName } from './2.4.1-on-appendices~code.tsx';
 import { $SectionCatalogue, SectionCatalogue as sectionCatalogue } from './2.4.9-on-section-catalogues~code.tsx';
 import { SwapInteractive as swapInteractive } from './3.3-on-interactives~code.tsx';
 
-export class $Navigation extends $Atom {
+export class $Arrangement extends $Atom {
     split = 0;
     swapped = false;
     folded = '';
@@ -30,7 +31,7 @@ export class $Navigation extends $Atom {
     }
 }
 
-export const navigation = new $Navigation();
+export const arrangement = new $Arrangement();
 
 export class $Leaf extends $Word {
     $branch: $Branch | undefined = undefined;
@@ -47,7 +48,7 @@ export class $Leaf extends $Word {
     }
 
     override write(): ReactNode {
-        return this.$file === undefined ? '' : `${this.$file.$identifier}${this.$file.$type}`;
+        return this.$file === undefined ? '' : fileName(this.$file);
     }
 
     press(): void {
@@ -212,7 +213,7 @@ export class $PartNavigation extends $Paragraph {
     override write(): ReactNode {
         const places = this.places;
         const at = this.at;
-        const swapped = navigation.swapped;
+        const swapped = arrangement.swapped;
         const Label = $(label);
         const Turn = $(turn);
         const SwapInteractive = $(swapInteractive);
@@ -248,9 +249,9 @@ export class $PartNavigation extends $Paragraph {
 
 export class $ContentCatalogue extends $Format {
     specification = new ContentCatalogueSpecification();
-    override style = selection.div`
+    override style = selection.div.withConfig({ componentId: 'content-catalogue-style' })`
         & > .pd-parts, & > .pd-annotation-catalogue, & > .pd-divider, .pd-section-catalogue, .pd-files, a.pd-canonical-interactive, .pd-toggle { display: none; }
-        .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) { display: grid; grid-template-rows: auto fit-content(60%) 9px minmax(0, 1fr); grid-template-areas: 'head' 'tree' 'divider' 'annotations'; height: 100%; }
+        .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) { display: grid; grid-template-rows: auto minmax(0, 1fr) 9px fit-content(30%); grid-template-areas: 'head' 'tree' 'divider' 'annotations'; height: 100%; }
         .pd-book.pa-editing &[data-split]:has(> .pd-annotation-catalogue:not(:empty)) { grid-template-rows: auto minmax(0, 1fr) 9px minmax(0, calc((1 - var(--split)) * 100% - 9px)); }
         .pd-book.pa-editing &[data-swapped]:has(> .pd-annotation-catalogue:not(:empty)) { grid-template-rows: minmax(0, calc(var(--split, .5) * 100%)) 9px auto minmax(0, 1fr); grid-template-areas: 'annotations' 'divider' 'head' 'tree'; }
         .pd-book.pa-editing &:has(> .pd-annotation-catalogue:not(:empty)) > .pd-parts { grid-area: head; }
@@ -293,15 +294,6 @@ export class $ContentCatalogue extends $Format {
         .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a { display: flex; flex: 1; align-items: center; min-width: 0; }
         .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a::before { content: ''; flex: none; box-sizing: border-box; width: 8px; height: 8px; margin-inline: 4px; border: 1px solid color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder { display: block; margin-block-start: 8px; padding-block-start: 6px; border-block-start: 1px solid color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); font-family: ${({ theme }) => theme.codeFont}; font-size: .92em; }
-        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder > .pd-toggle { display: flex; justify-content: flex-start; width: auto; padding: 0 12px 0 calc(1.5rem - 16px); color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder > .pd-toggle::before { flex: none; margin: 0 5px 3px; color: color-mix(in srgb, ${({ theme }) => theme.ink} 55%, ${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder > .pd-toggle[aria-expanded='false']::before { margin: 0 6px 0 4px; }
-        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder > .pd-toggle:hover { color: ${({ theme }) => theme.ink}; }
-        .pd-book.pa-editing & .pd-section-catalogue .pd-file { display: flex; align-items: center; height: 22px; padding: 0 12px 0 calc(1.5rem + 26px); white-space: nowrap; color: color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & .pd-section-catalogue .pd-file > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-        .pd-book.pa-editing & .pd-section-catalogue .pd-file > a { color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
-        .pd-book.pa-editing & .pd-section-catalogue .pd-file > a:hover { color: ${({ theme }) => theme.ink}; }
         .pd-book.pa-editing & :is(a.pd-canonical-interactive:has(+ a > .pd-paragraph.pa-open), .pd-catalogue-entry.pa-here > a)::before { border-color: oklch(from ${({ theme }) => theme.dougsTiffanyBlue} .58 max(c, .085) h); background: color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 45%, transparent); }
         .pd-book.pa-editing & { font: 400 13px/22px ${({ theme }) => theme.font}; color: color-mix(in srgb, ${({ theme }) => theme.ink} 78%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & > .pd-parts:not(:empty), .pd-book.pa-editing & .pd-catalogue-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: nowrap; align-items: center; min-height: 33px; margin: 0; padding: 0 10px 0 1.5rem; background: ${({ theme }) => theme.tint}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); }
@@ -349,12 +341,12 @@ export class $ContentCatalogue extends $Format {
     protected _layer?: ElementType;
     protected _element?: HTMLElement;
     protected _dragging = false;
-    get closed(): string[] { return navigation.closed; }
-    get swapped(): boolean { return navigation.swapped; }
+    get closed(): string[] { return arrangement.closed; }
+    get swapped(): boolean { return arrangement.swapped; }
     get share(): number {
         const element = this._element;
         const divider = element?.querySelector(':scope > .pd-divider');
-        if (element === undefined || divider === null || divider === undefined || element.clientHeight === 0) return navigation.split;
+        if (element === undefined || divider === null || divider === undefined || element.clientHeight === 0) return arrangement.split;
         return (divider.getBoundingClientRect().top - element.getBoundingClientRect().top) / element.clientHeight;
     }
     get parts(): $Section[] {
@@ -404,13 +396,13 @@ export class $ContentCatalogue extends $Format {
     hold(element: HTMLElement | null): void {
         if (element === null) return;
         this._element = element;
-        this.arrange(navigation.split);
+        this.arrange(arrangement.split);
     }
 
     arrange(split: number): void {
         const element = this._element;
         if (element === undefined) return;
-        element.toggleAttribute('data-swapped', navigation.swapped);
+        element.toggleAttribute('data-swapped', arrangement.swapped);
         element.toggleAttribute('data-split', split > 0);
         if (split > 0) element.style.setProperty('--split', String(split));
         else element.style.removeProperty('--split');
@@ -418,13 +410,13 @@ export class $ContentCatalogue extends $Format {
     }
 
     swap(): void {
-        navigation.split = this.share;
-        navigation.swapped = !navigation.swapped;
-        this.arrange(navigation.split);
+        arrangement.split = this.share;
+        arrangement.swapped = !arrangement.swapped;
+        this.arrange(arrangement.split);
     }
 
     fold(group: string, closed?: boolean): void {
-        navigation.fold(group, closed);
+        arrangement.fold(group, closed);
     }
 
     locate(): void {
@@ -450,8 +442,8 @@ export class $ContentCatalogue extends $Format {
     drop(event: PointerEvent<HTMLElement>): void {
         if (!this._dragging) return;
         this._dragging = false;
-        navigation.split = this.shareAt(event.clientY);
-        this.arrange(navigation.split);
+        arrangement.split = this.shareAt(event.clientY);
+        this.arrange(arrangement.split);
     }
 
     nudge(event: KeyboardEvent<HTMLElement>): void {
@@ -460,13 +452,13 @@ export class $ContentCatalogue extends $Format {
         if (by === 0 || element === undefined) return;
         event.preventDefault();
         const box = element.getBoundingClientRect();
-        navigation.split = this.shareAt(box.top + this.share * box.height + 4 + by);
-        this.arrange(navigation.split);
+        arrangement.split = this.shareAt(box.top + this.share * box.height + 4 + by);
+        this.arrange(arrangement.split);
     }
 
     protected shareAt(y: number): number {
         const element = this._element;
-        if (element === undefined || element.clientHeight === 0) return navigation.split;
+        if (element === undefined || element.clientHeight === 0) return arrangement.split;
         const box = element.getBoundingClientRect();
         const least = 33 + 2 * 22;
         return Math.min(Math.max(y - 4 - box.top, least), box.height - 9 - least) / box.height;

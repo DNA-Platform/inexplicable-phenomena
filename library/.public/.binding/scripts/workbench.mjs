@@ -82,7 +82,8 @@ const open = async () => {
     });
 
     const puppeteer = createRequire(join(binding, 'package.json'))('puppeteer');
-    const browser = await puppeteer.launch({ headless: true, ignoreDefaultArgs: ['--hide-scrollbars'] });
+    const start = () => puppeteer.launch({ headless: true, ignoreDefaultArgs: ['--hide-scrollbars'] });
+    let browser = await start();
     const tabs = new Map();
     let saved = 0;
     watch(library, { recursive: true }, () => { saved = Date.now(); });
@@ -98,7 +99,13 @@ const open = async () => {
     }, { timeout: 20000, polling: 50 }).catch(() => undefined);
 
     // A page behind another draws nothing and cannot be photographed, so the one looked at is brought forward.
+    // The browser can go while the workbench is open, as it does when the computer sleeps. The next look starts another.
     const tab = async (address, device, fresh) => {
+        if (!browser.connected) {
+            tabs.clear();
+            browser = await start();
+            record();
+        }
         const key = `${device} ${address}`;
         const held = tabs.get(key);
         if (held !== undefined && !held.page.isClosed()) {
@@ -112,7 +119,7 @@ const open = async () => {
         }
         const page = await browser.newPage();
         const opened = { page, wrong: [] };
-        page.on('pageerror', error => opened.wrong.push(String(error.message ?? error)));
+        page.on('pageerror', error => opened.wrong.push(String(error?.message ?? error)));
         page.on('console', message => { if (message.type() === 'error') opened.wrong.push(message.text()); });
         await page.setViewport({ ...devices[device], deviceScaleFactor: 1 });
         await page.goto(address, { waitUntil: 'load' });
@@ -286,7 +293,7 @@ const open = async () => {
         return [`${route || 'the library'} at a ${device}, ${wanted.has('built') ? 'built' : 'live'}, in ${Date.now() - began}ms`, ...says].join('\n');
     };
 
-    const shut = async () => {
+    const shut = async (last = () => undefined) => {
         rmSync(note, { force: true });
         await browser.close().catch(() => undefined);
         if (process.platform === 'win32') {
@@ -294,8 +301,12 @@ const open = async () => {
                 execSync(`taskkill /pid ${live.pid} /T /F`, { stdio: 'ignore' });
             } catch { /* it had already stopped */ }
         } else live.kill();
+        await last();
         process.exit(0);
     };
+
+    // The note says where the site is and how to reach the open browser, so a script or a test uses that browser.
+    const record = () => writeFileSync(note, JSON.stringify({ port: answering.address().port, site, browser: browser.wsEndpoint() }));
 
     let turn = Promise.resolve();
     const answering = createServer((request, response) => {
@@ -306,8 +317,10 @@ const open = async () => {
         };
         if (wanted.pathname === '/open') return answer('open');
         if (wanted.pathname === '/close') {
-            answer('the workbench is closed');
-            return void shut();
+            return void shut(() => new Promise(done => {
+                response.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
+                response.end('the workbench is closed', done);
+            }));
         }
         // A page that never answers is closed after thirty seconds, so one stuck look does not hold up the next.
         turn = turn.then(async () => {
@@ -324,12 +337,12 @@ const open = async () => {
         }).then(answer);
     });
     answering.listen(0, '127.0.0.1', () => {
-        writeFileSync(note, JSON.stringify({ port: answering.address().port, site }));
+        record();
         console.log(`the library is live at ${site}`);
         console.log('look at a book with: look <its address>');
     });
-    process.on('SIGINT', shut);
-    process.on('SIGTERM', shut);
+    process.on('SIGINT', () => void shut());
+    process.on('SIGTERM', () => void shut());
 };
 
 if (verb === undefined) await open();

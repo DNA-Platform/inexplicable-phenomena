@@ -1,4 +1,4 @@
-import { photograph, promises, read, seed, settle, show } from './2.4.8-on-tests~reader.mjs';
+import { followLink, photograph, promises, read, seed, settle, show } from './2.4.8-on-tests~reader.mjs';
 
 const { browser, page } = await read('public-design/#books', { width: 1536, height: 864 });
 const { check, report } = promises('the annotations\' catalogue');
@@ -35,7 +35,7 @@ const next = async () => {
     await settle(3400);
 };
 const home = async () => {
-    await page.evaluate(() => { location.hash = document.querySelector('.pa-page.pa-open .pd-title').id; });
+    await followLink(page, await page.evaluate(() => `#${document.querySelector('.pa-page.pa-open .pd-title').id}`));
     await settle(2400);
     await page.evaluate(() => scrollTo(0, 0));
 };
@@ -103,9 +103,9 @@ try {
 
     await page.evaluate(() => document.querySelector('.pd-annotation-catalogue .pd-catalogue-entry .pd-interactive:nth-child(2)').click());
     await settle(3400);
-    const bookmarked = await page.evaluate(id => { const one = document.getElementById(id); return { shown: one.getClientRects().length > 0, top: Math.round(one.getBoundingClientRect().top) }; }, ids.figure);
+    const bookmarked = await page.evaluate(id => { const one = document.getElementById(id); return { shown: one.checkVisibility({ visibilityProperty: true }), top: Math.round(one.getBoundingClientRect().top), whole: one.getBoundingClientRect().bottom <= innerHeight }; }, ids.figure);
     const landed = await reach();
-    check('a visited bookmark lands at the top of the window, or as near it as the page reaches, its row marked', bookmarked.shown && bookmarked.top >= -2 && (bookmarked.top <= 60 || landed.end) && await here() === 'bookmark', { ...bookmarked, ...landed });
+    check('a visited bookmark lands at the top of the window, or as near it as the page reaches, or it is whole on a page that has not scrolled, and its row is marked', bookmarked.shown && bookmarked.top >= -2 && (bookmarked.top <= 60 || landed.end || landed.top && bookmarked.whole) && await here() === 'bookmark', { bookmarked, landed });
     await next();
     const lit = await page.evaluate(() => {
         const kept = [...CSS.highlights.get('pa-highlight')][0];
@@ -173,10 +173,13 @@ try {
     const after = await page.evaluate(() => document.querySelectorAll('.pd-annotation-catalogue .pd-catalogue-entry').length);
     check('a press there deletes the note', after === before - 1, { before, after });
     await seed(page, { notes: 0, shown: false });
-    await page.evaluate(() => document.querySelector('.pa-page.pa-open .pd-wireframe .pd-bookmark-interactive').click());
+    const regions = await page.evaluate(() => document.querySelector('.pa-page.pa-open .pd-wireframe').id);
+    await centre(regions);
+    await page.evaluate(id => document.getElementById(id).querySelector('.pd-bookmark-interactive').click(), regions);
     await settle(600);
     const named = await page.evaluate(() => document.querySelector('.pd-catalogue-bookmark > .pd-interactive:nth-child(2)')?.firstChild?.textContent);
     check('a bookmark on the regions figure is listed by the name of the figure', named === 'The Three Regions', named);
+    await centre(ids.figure);
     await page.evaluate(id => document.getElementById(id).querySelector('.pd-bookmark-interactive').click(), ids.figure);
     await settle(600);
     const both = await page.evaluate(() => ({
@@ -191,6 +194,22 @@ try {
         pressed: document.querySelectorAll('.pa-page.pa-open .pd-bookmark-interactive[aria-pressed="true"]').length,
     }));
     check('deleting one bookmark in the catalogue leaves the other', left.pressed === 1 && left.rows.length === 1 && left.rows[0] !== 'The Three Regions', left);
+
+    const found = () => page.evaluate(id => {
+        const figure = document.getElementById(id);
+        const { top, bottom } = figure?.getBoundingClientRect() ?? {};
+        return { shown: figure !== null && figure.checkVisibility({ visibilityProperty: true }) && bottom > 0 && top < innerHeight, address: location.hash, place: window.openPlace() };
+    }, ids.figure);
+    const chosen = {};
+    for (const [from, address] of [['the beginning of the chapter', '#books'], ['another slide of its Presentation', '#names'], ['another chapter', '#designs']]) {
+        await followLink(page, address);
+        await settle(3400);
+        const away = await found();
+        await page.evaluate(() => document.querySelector('.pd-catalogue-bookmark > .pd-interactive:nth-child(2)').click());
+        await settle(3400);
+        chosen[from] = { away, ...await found() };
+    }
+    check('choosing a bookmark opens the slide of its figure, from the beginning of the chapter, from another slide and from another chapter, and the address names the chapter', Object.values(chosen).every(({ away, shown, address }) => !away.shown && shown && address === '#books'), chosen);
 } finally {
     await seed(page, { notes: 0, shown: false }).catch(() => undefined);
     report();

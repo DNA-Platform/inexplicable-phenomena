@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { renderToString } from 'react-dom/server';
+import { render, act } from '@testing-library/react';
 import { $ } from '@dna-platform/chemistry';
-import { $Book, Book, $Chapter, Chapter, Cover, Title, Author, Subject, $Paragraph, Paragraph, Emphasis, Append, $Figure, Figure, FigureSpecification } from '@dna-platform/public';
+import { $Book, Book, $Chapter, Chapter, Cover, Title, Author, Subject, $Paragraph, Paragraph, Emphasis, Append, $Figure, Figure, FigureSpecification, Paginated } from '@dna-platform/public';
 
 const built = <T,>(element: React.ReactNode): T => $(element as never) as T;
 const served = (writing: $Book | $Chapter): string => { const Drawn = $(writing); return renderToString(<Drawn />); };
@@ -106,5 +107,63 @@ describe('a figure', () => {
         const figure = (book.parts[1] as $Chapter).text.find($Paragraph)[0].text.find($Figure)[0];
         expect(figure.append?.$identifier).toBe('version1');
         expect(figure.contents).toBe('export const wheel = 1;');
+    });
+
+    it('named anew, interfaces the append of its new name', () => {
+        const book = shelf(
+            <Paragraph>
+                <Figure identifier="version1" />
+            </Paragraph>
+        );
+        const figure = (book.parts[1] as $Chapter).text.find($Paragraph)[0].text.find($Figure)[0];
+        expect(figure.append?.$identifier).toBe('version1');
+        figure.$identifier = '';
+        figure.$type = '.ts';
+        expect(figure.contents).toBe('export const field = 2;');
+        figure.$identifier = 'nowhere';
+        expect(figure.append).toBeUndefined();
+    });
+
+    it('is not drawn again when the page of its chapter is turned', async () => {
+        Element.prototype.scrollIntoView = () => {};
+        let drawn = 0;
+        class $Counted extends $Figure {
+            override write(): React.ReactNode {
+                drawn++;
+                return super.write();
+            }
+        }
+        const Counted = $($Counted);
+        const book = $(
+            <Book bookmark="/a-paper/the-plate/">
+                <Paginated />
+                <Chapter>
+                    <Cover />
+                    <Title>[A Paper](/a-paper/)</Title>
+                </Chapter>
+                <Chapter>
+                    <Title>[The Plate](/a-paper/the-plate/)</Title>
+                    <Paragraph>
+                        <Counted identifier="version1" />
+                    </Paragraph>
+                    <Append
+                        identifier="version1"
+                        type=".ts"
+                    >
+                        {'export const wheel = 1;'}
+                    </Append>
+                </Chapter>
+            </Book>
+        ) as unknown as $Book;
+        const Drawn = $(book);
+        await act(async () => { render(<Drawn />); });
+        await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+        expect(drawn).toBeGreaterThan(0);
+        drawn = 0;
+        const chapter = book.parts[1] as $Chapter;
+        expect([...chapter.classes]).toContain('pa-open');
+        await act(async () => { book.$bookmark = '/a-paper/'; });
+        expect([...chapter.classes]).not.toContain('pa-open');
+        expect(drawn).toBe(0);
     });
 });

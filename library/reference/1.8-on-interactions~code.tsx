@@ -278,6 +278,48 @@ export class $Trail extends $Atom {
 
 export const trail = new $Trail();
 
+export interface Sentence {
+    place: string;
+    element: HTMLElement;
+    start: number;
+    end: number;
+    length: number;
+}
+
+export class Focus {
+    delay = 2000;
+    shown = false;
+    protected sentence?: Sentence;
+    protected waiting?: ReturnType<typeof setTimeout>;
+
+    point(sentence: Sentence | undefined): void {
+        if (sentence?.place === this.sentence?.place) return;
+        const entered = sentence?.element !== this.sentence?.element;
+        this.sentence = sentence;
+        if (entered) this.wait();
+        else if (this.shown) this.show(sentence);
+    }
+
+    show(sentence: Sentence | undefined): void {
+        this.shown = sentence !== undefined;
+        if (sentence === undefined) {
+            CSS.highlights.delete('pa-unfocused');
+            return;
+        }
+        const { element, start, end, length } = sentence;
+        const ranges = [start > 0 ? rangeOf(element, 0, start) : undefined, end < length ? rangeOf(element, end, length) : undefined].filter((range): range is StaticRange => range !== undefined);
+        CSS.highlights.set('pa-unfocused', new Highlight(...ranges));
+    }
+
+    protected wait(): void {
+        clearTimeout(this.waiting);
+        this.show(undefined);
+        if (this.sentence !== undefined) this.waiting = setTimeout(() => this.show(this.sentence), this.delay);
+    }
+}
+
+export const focus = new Focus();
+
 export const Trace = $($Trace);
 export const HighlightInteraction = $($HighlightInteraction);
 export const FoldInteraction = $($FoldInteraction);

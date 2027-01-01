@@ -1,11 +1,12 @@
 import { ElementType, ReactNode, SyntheticEvent } from 'react';
-import { $ } from '@dna-platform/chemistry';
-import { $Annotation, $Append, $Writing, Given, Theme as PublicTheme, html } from '@dna-platform/public';
+import { $, $Chemical } from '@dna-platform/chemistry';
+import { $Annotation, $Append, $Figure, $Writing, Given, Theme as PublicTheme, html } from '@dna-platform/public';
 import { DesignTheme } from './2.3-on-designs~theme.tsx';
 import { $SlideMark } from './1.10-on-presentations~code.tsx';
 import { $Book } from './2-on-books~code.tsx';
 import { EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 import { Whisper as whisper } from './2.4.2-on-content-catalogues~code.tsx';
+import { appendixFile, fileName } from './2.4.1-on-appendices~code.tsx';
 import { $Listing, $PoppedOut } from './2.4.4-on-listings~code.tsx';
 import { $Option, OfABookSpecification, Tab as tab } from './2.4.6-on-switches~code.tsx';
 
@@ -127,10 +128,82 @@ export class $DesignAlone extends $Option {
     }
 }
 
+export const designAddress = (file: $Append): string => html.copy(file.text).trim();
+
+export const openDesign = (file: $Append, device: string): void => {
+    open(`${designAddress(file)}?device=${device}`, `${file.$identifier}-${device}`);
+};
+
+export const deviceFrame = (screen: ReactNode, press?: () => void): ReactNode => (
+    <div className="pd-device">
+        <div className="pd-body">
+            <div className="pd-screen">
+                {screen}
+                {press === undefined ? null : (
+                    <button
+                        type="button"
+                        className="pd-open"
+                        aria-label="open this design in a browser tab of its own"
+                        onClick={press}
+                    />
+                )}
+            </div>
+            <span className="pd-island" />
+            <span className="pd-lens" />
+        </div>
+        <div className="pd-base" />
+    </div>
+);
+
+export class $Preview extends $Figure {
+    override $type = '.html';
+    $device = 'desktop';
+    protected _file?: $Append;
+    override get append(): $Append | undefined { return this._file ??= super.append ?? appendixFile(this.chapter, this.$identifier, this.$type); }
+    get caption(): string { return html.copy(this.text).trim(); }
+
+    $Preview(...chemicals: $Chemical[]) {
+        this.$Writing(...chemicals);
+        this.containers.replace(this, 'span', 'div');
+    }
+
+    override write(): ReactNode {
+        const file = this.append;
+        const device = this.$device;
+        if (file === undefined) return null;
+        const screen = (
+            <iframe
+                src={`${designAddress(file)}?device=${device}`}
+                title={fileName(file)}
+                loading="lazy"
+                tabIndex={-1}
+            />
+        );
+        return (
+            <>
+                <div className={`pd-preview pd-${device}`}>
+                    <div className="pd-frame">
+                        {deviceFrame(screen, () => openDesign(file, device))}
+                    </div>
+                </div>
+                <span className="pd-caption">
+                    {this.caption}
+                </span>
+            </>
+        );
+    }
+
+    protected override $Define(): void {
+        super.$Define();
+        this.classes.add(this, 'pd-viewer', 'pd-preview-figure');
+    }
+}
+
 export class $Viewer extends $Listing {
     protected designs = ['.html', '.png', '.jpg'];
     override get component(): ElementType { return Viewer; }
     override get files(): $Append[] { return super.files.filter(file => this.designs.includes(file.$type)).slice(0, 1); }
+    override get figures(): $Figure[] { return super.figures.filter(figure => !(figure instanceof $Preview)); }
     get screens(): $Append[] { return super.files.filter(file => this.designs.includes(file.$type)).slice(1); }
     get designBook(): $Design | undefined {
         const book = this.book;
@@ -168,7 +241,7 @@ export class $Viewer extends $Listing {
                             {this.square(this.place(names[index]), `the ${names[index]}`)}
                         </span>
                         <div className="pd-frame">
-                            {this.device(file, names[index], () => this.choose(file, names[index]))}
+                            {this.device(file, names[index], () => openDesign(file, names[index]))}
                         </div>
                         {this.noting.includes(this.place(names[index])) ? this.writing(this.place(names[index]), `the ${names[index]}`) : null}
                     </div>
@@ -195,42 +268,15 @@ export class $Viewer extends $Listing {
                     {this.square(place, `the ${name}`)}
                 </span>
                 <div className="pd-frame">
-                    {this.device(file, 'screen', () => this.choose(file, 'desktop'))}
+                    {this.device(file, 'screen', () => openDesign(file, 'desktop'))}
                 </div>
                 {this.noting.includes(place) ? this.writing(place, `the ${name}`) : null}
             </div>
         );
     }
 
-    address(file: $Append): string {
-        return html.copy(file.text).trim();
-    }
-
     device(file: $Append, device: string, press?: () => void): ReactNode {
-        return (
-            <div className="pd-device">
-                <div className="pd-body">
-                    <div className="pd-screen">
-                        {this.draw(file, device)}
-                        {press === undefined ? null : (
-                            <button
-                                type="button"
-                                className="pd-open"
-                                aria-label="open this design in a browser tab of its own"
-                                onClick={press}
-                            />
-                        )}
-                    </div>
-                    <span className="pd-island" />
-                    <span className="pd-lens" />
-                </div>
-                <div className="pd-base" />
-            </div>
-        );
-    }
-
-    choose(file: $Append, device: string): void {
-        open(`${this.address(file)}?device=${device}`, `${file.$identifier}-${device}`);
+        return deviceFrame(this.draw(file, device), press);
     }
 
     override options(): ReactNode {
@@ -270,15 +316,15 @@ export class $Viewer extends $Listing {
         if (file.$type !== '.html') {
             return (
                 <img
-                    src={this.address(file)}
+                    src={designAddress(file)}
                     alt=""
                 />
             );
         }
         return (
             <iframe
-                src={device === '' ? this.address(file) : `${this.address(file)}?device=${device}`}
-                title={`${file.$identifier}${file.$type}`}
+                src={device === '' ? designAddress(file) : `${designAddress(file)}?device=${device}`}
+                title={fileName(file)}
                 loading="lazy"
                 onLoad={this.loaded}
             />
@@ -306,6 +352,7 @@ export const PhoneMark = $($PhoneMark);
 export const TabletMark = $($TabletMark);
 export const DesktopMark = $($DesktopMark);
 export const DesignAlone = $($DesignAlone);
+export const Preview = $($Preview);
 export const Viewer = $($Viewer);
 $(Design, PublicTheme)(DesignTheme);
 

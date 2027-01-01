@@ -4,7 +4,7 @@ import type { Book, Library } from '../inventory/library';
 import { dotChapters, type Accompanying } from '../inventory/filenames';
 import { annotating, type Reading, type Said } from './annotations';
 import { source, type Source } from './source';
-import { itself, key, last, separator, tidy, titled, type End, type Literal, type Name, type Relation } from './language';
+import { itself, key, last, literal, separator, tidy, titled, type End, type Literal, type Name, type Relation } from './language';
 
 // The library, compiled into a structure that the compiler can check.
 //
@@ -32,6 +32,9 @@ export type Edge = { relation: Relation; from: SpotId; to: SpotId; ends: Half[] 
 // slug of the words that it shows.
 export type Naming = { spot: SpotId; at: Where; words: string };
 export type Listing = { of: SpotId; kind: 'chapter' | 'book'; canonical: boolean; at: Where };
+// An entry of an index: a file, by identifier and type, and the chapter that the entry refers to. `Indexed`
+// is a proxy name.
+export type Indexed = { by: SpotId; of: SpotId; identifier: string; type: string; at: Where };
 
 // Every place in which the library names an entity that must exist: a reference, `$[[ X ]]`, in any
 // file, or an edge whose other end is not in the library. Since Sprint 82 the compiler reads nothing
@@ -54,6 +57,9 @@ export type Structure = {
     subjectOf: Map<SpotId, SpotId>;
     topicsOf: Map<SpotId, Set<SpotId>>;
     lists: Map<SpotId, Map<SpotId, Listing>>;
+    // Every entry of the index in the table of each book, so that `wellformed` can check the entries against
+    // the files beside the chapters.
+    indexed: Indexed[];
     // The colouring: the origin and the set of books that may author. Doug: "it referentially colors
     // the tree in an interesting way, including the tree that contains the authors."
     origin?: SpotId;
@@ -204,6 +210,7 @@ export const structure = (found: Library): Structure => {
     const spots = new Map<SpotId, Spot>();
     const names = new Map<string, Naming[]>();
     const named = new Map<SpotId, string>();
+    const displayed = new Map<SpotId, string>();
     const edges = new Map<string, Edge>();
     const mentions: Mention[] = [];
     const refused: Structure['refused'] = [];
@@ -215,6 +222,7 @@ export const structure = (found: Library): Structure => {
     const calls = (said: string, spot: SpotId, at: Where, words: string): void => {
         names.set(said, [...(names.get(said) ?? []), { spot, at, words }]);
         named.set(spot, last(said));
+        displayed.set(spot, words);
     };
 
     // ---- the books, named by their covers ----
@@ -392,6 +400,25 @@ export const structure = (found: Library): Structure => {
         lists.set(one.book.folder, listings);
     }
 
+    // ---- the index, which lists the files beside each chapter ----
+    //
+    // An entry shows the name of a file, by identifier and type as a literal does, and refers to the chapter
+    // that has the file: `$[[ code.ts ]]( ./The Sheet )`. The compiler reads no element, so this form is the
+    // entry, whatever annotation its paragraph has. A reference that shows the title of its chapter is a link
+    // to the chapter and not an entry, because a title may look like a file: `Node.js`.
+    const indexed: Indexed[] = [];
+    for (const one of read) {
+        if (one.file !== '.table.tsx') continue;
+        for (const referring of one.reading.references) {
+            const file = literal(referring.words);
+            const spot = reaches(referring.name, one.book.folder);
+            if (file?.of !== 'file' || spot === undefined) continue;
+            if (spot !== one.book.folder && spots.get(spot)?.kind !== 'chapter') continue;
+            if (referring.words === named.get(spot) || referring.words === displayed.get(spot)) continue;
+            indexed.push({ by: one.book.folder, of: spot, identifier: file.identifier, type: file.type, at: { file: one.path, line: referring.line } });
+        }
+    }
+
     // ---- the books that may author ----
     //
     // Doug, 2026-09-25, states the whole rule: "1. A book that is by its subject — There can be
@@ -412,5 +439,5 @@ export const structure = (found: Library): Structure => {
     // ---- the headings, each with the id that the render makes from its words ----
     const headings: Structure['headings'] = read.flatMap(one => one.headings.map(heading => ({ book: one.book.folder, by: speaks(one.book, one.file), file: one.path, line: heading.line, words: heading.words })));
 
-    return { spots, names, named, of, reaches, spells, edges, authorOf, subjectOf, topicsOf, lists, origin, authors, mentions, headings, refused, untitled, about, titledTwice, referred, inserting };
+    return { spots, names, named, of, reaches, spells, edges, authorOf, subjectOf, topicsOf, lists, indexed, origin, authors, mentions, headings, refused, untitled, about, titledTwice, referred, inserting };
 };

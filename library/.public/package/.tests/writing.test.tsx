@@ -821,7 +821,7 @@ describe('while a define runs the annotations are one generation: the genome it 
         expect(writing.annotations.find($Mark).length).toBe(1);
     });
 
-    it('drawn, settles once the genome stops changing: two generations of additions cost the three draws of any mount, each draw a define', async () => {
+    it('drawn, settles once the genome stops changing: two generations of additions cost the two draws of any mount and two more for the change, each draw a define', async () => {
         const writing = built<$Counted>(
             <Counted>
                 a <Glossing />
@@ -832,7 +832,7 @@ describe('while a define runs the annotations are one generation: the genome it 
         await act(async () => { render(<Drawn />); });
         await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
         expect(writing.annotations.find($Mark).length).toBe(1);
-        expect(draws).toBe(3);
+        expect(draws).toBe(4);
     });
 
     it('answers at an index what it answers by iterating, which for the annotations is what the last define established', () => {

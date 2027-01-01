@@ -1,6 +1,7 @@
 import { ElementType, KeyboardEvent, ReactNode } from 'react';
 import { $, $Chemical } from '@dna-platform/chemistry';
-import { $Figure, $Writing } from '@dna-platform/public';
+import { $Append, $Figure, $Writing } from '@dna-platform/public';
+import { appendixFile } from './2.4.1-on-appendices~code.tsx';
 import { $Listing } from './2.4.4-on-listings~code.tsx';
 import { $Option, Switch as switchOf } from './2.4.6-on-switches~code.tsx';
 import { notes } from './1.7-on-margins~code.tsx';
@@ -153,6 +154,8 @@ export class $Hierarchy extends $Figure {
     $folded = '';
     $shown = '';
     protected drafts: Record<string, string> = {};
+    protected _file?: $Append;
+    override get append(): $Append | undefined { return this._file ??= super.append ?? appendixFile(this.chapter, this.$identifier, this.$type); }
     get model(): Class[] {
         try {
             return JSON.parse(this.contents).classes ?? [];

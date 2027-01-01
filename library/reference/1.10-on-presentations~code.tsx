@@ -1,7 +1,7 @@
 import { Fragment, ReactNode } from 'react';
-import { $, $Atom, $check, $Chemical, next } from '@dna-platform/chemistry';
+import { $, $Atom, $check, $Chemical, persist } from '@dna-platform/chemistry';
 import { $Annotation, $Chapter, $Format, $Referent, $Section, $Writing, AnnotationSpecification, Reference as reference, Word as word, specify } from '@dna-platform/public';
-import { around } from './2-on-books~code.tsx';
+import { around, linkAt, Series, type $Book } from './2-on-books~code.tsx';
 import { whereabouts } from './3.1-on-journeys~code.tsx';
 
 const inside = (writing: $Writing): $Section[] => writing.text.find($Section);
@@ -19,6 +19,9 @@ const sectionAddress = (section: $Section): string => new URL(section.mention?.i
 
 const reducedMotion = '(prefers-reduced-motion: reduce)';
 
+export const shownPresentations = (chapters: $Chapter[]): $Presentation[] =>
+    chapters.flatMap(chapter => chapter.annotations.expressed($Presented)?.shownPresentation ?? []);
+
 export const opened = <Section,>(sections: Section[], sectionsOf: (section: Section) => Section[], holding: (section: Section) => boolean): Section[] => {
     if (sections.length === 0) return [];
     const section = sections.find(holding) ?? sections[0];
@@ -30,6 +33,7 @@ export class $Turning extends $Atom {
 }
 
 export const turning = new $Turning();
+turning[persist] = false;
 
 export class $Presented extends $Format {
     specification = new PresentedSpecification();
@@ -56,7 +60,7 @@ export class $Presented extends $Format {
     }
 }
 
-export class $Presentation extends $Format {
+export class $Presentation extends $Format implements Series {
     specification = new PresentationSpecification();
     protected _sections: $Section[] = [];
     protected _slides: $Section[] = [];
@@ -69,38 +73,61 @@ export class $Presentation extends $Format {
     get slides(): $Section[] { return this._slides; }
     get groups(): $Section[][] { return this._groups; }
     get marks(): Map<$Section, string> { return this._marks; }
-    get open(): $Section[] {
-        const spot = whereabouts.spot;
-        return (spot === undefined ? undefined : this._chains.get(spot)) ?? this._rest;
-    }
-    get here(): boolean {
-        const spot = whereabouts.spot;
-        return spot !== undefined && this._chains.has(spot);
-    }
+    get open(): $Section[] { return this._chains.get(whereabouts.spot) ?? this._rest; }
+    get here(): boolean { return this._chains.has(whereabouts.spot); }
     get shown(): boolean { return this.chapter?.annotations.expressed($Presented)?.shownPresentation === this; }
-
-    $Presentation(...chemicals: $Chemical[]) {
-        this.$Format(...chemicals);
-        void this[next]('mount').then(() => this.listen());
+    get marked(): $Section | undefined {
+        return this.sections.filter(section => turning.hash !== '' && sectionAddress(section) === turning.hash).flatMap(slidesUnder)[0] ?? this.open.at(-1);
+    }
+    get element(): Element | undefined {
+        const heading = this.presented === undefined ? null : document.getElementById(decodeURIComponent(sectionAddress(this.presented).slice(1)));
+        return heading?.closest('.pa-presentation') ?? undefined;
+    }
+    get head(): Element | undefined {
+        const head = this.element?.querySelector(':scope > .pd-presentation-bar');
+        return head?.checkVisibility({ visibilityProperty: true }) === true ? head : undefined;
     }
 
     turnAt(event: MouseEvent): void {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !this.shown) return;
-        const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
-        if (!(anchor instanceof HTMLAnchorElement) || anchor.target !== '') return;
-        const url = new URL(anchor.href);
-        if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash === '') return;
-        const section = this.sections.find(section => sectionAddress(section) === url.hash);
-        const heading = section === undefined ? null : document.getElementById(decodeURIComponent(sectionAddress(slidesUnder(section)[0]).slice(1)));
-        if (section === undefined || this.open.includes(section) || heading === null || getComputedStyle(heading).visibility !== 'hidden' || matchMedia(reducedMotion).matches) return;
+        const link = linkAt(event);
+        if (link === undefined || !this.shown || this.element?.checkVisibility() !== true) return;
+        const section = this.sections.find(section => sectionAddress(section) === link);
+        if (section === undefined || this.open.includes(section)) return;
         event.preventDefault();
+        this.turnTo(section);
+    }
+
+    step(by: number): boolean {
+        if (this.head === undefined) return false;
+        const at = this.marked === undefined ? -1 : this.slides.indexOf(this.marked);
+        const slide = at === -1 ? undefined : this.slides[at + by];
+        if (slide !== undefined) this.turnTo(slide);
+        return true;
+    }
+
+    protected turnTo(section: $Section): void {
+        const address = sectionAddress(section);
+        if (turning.hash !== '' || this.fades(section)) this.fadeTo(address);
+        else this.go(address);
+    }
+
+    protected go(address: string): void {
+        (this.book as $Book | undefined)?.go(address);
+    }
+
+    protected fades(section: $Section): boolean {
+        const heading = document.getElementById(decodeURIComponent(sectionAddress(slidesUnder(section)[0]).slice(1)));
+        return heading !== null && getComputedStyle(heading).visibility === 'hidden' && !matchMedia(reducedMotion).matches;
+    }
+
+    protected fadeTo(address: string): void {
         const scheduled = turning.hash !== '';
-        turning.hash = url.hash;
+        turning.hash = address;
         if (scheduled) return;
         const move = (): void => {
             clearTimeout(timeout);
             if (turning.hash === '') return;
-            location.assign(turning.hash);
+            this.go(turning.hash);
             turning.hash = '';
         };
         const timeout = setTimeout(move, 100);
@@ -149,12 +176,6 @@ export class $Presentation extends $Format {
     override erase(writing: $Writing): void {
         super.erase(writing);
         writing.classes.revert(this);
-    }
-
-    protected listen(): void {
-        const turnAt = (event: MouseEvent): void => this.turnAt(event);
-        addEventListener('click', turnAt, true);
-        void this[next]('unmount').then(() => removeEventListener('click', turnAt, true));
     }
 
     protected override $Bound(): void {
@@ -218,7 +239,7 @@ export class $PresentationBar extends $Chemical {
         const slides = presentation.slides;
         const open = presentation.open.at(-1);
         const at = open === undefined ? -1 : slides.indexOf(open);
-        const marked = presentation.sections.filter(section => turning.hash !== '' && sectionAddress(section) === turning.hash).flatMap(slidesUnder)[0] ?? open;
+        const marked = presentation.marked;
         return (
             <>
                 <span
@@ -243,6 +264,12 @@ export class $PresentationBar extends $Chemical {
                                     ].join(' ')}
                                 >
                                     {presentation.turn(slide, slide.canonical?.name)}
+                                    <span
+                                        className="pd-tip"
+                                        aria-hidden="true"
+                                    >
+                                        {slide.canonical?.name}
+                                    </span>
                                 </span>
                             ))}
                         </span>

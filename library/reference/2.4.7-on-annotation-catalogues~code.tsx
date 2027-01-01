@@ -32,8 +32,8 @@ export class $AnnotationCatalogue extends $Paragraph {
                     entries.push({ margin, kind, text: wholeWords(shown(writing) ?? words, start, end) || words, group });
                 }
                 if (kind === 'bookmark') {
-                    const { name = '', number = 0 } = writing as unknown as { name?: string; number?: number };
-                    entries.push({ margin, kind, text: words || name, group: chapter, figure: number > 0 ? `Figure ${number}` : undefined });
+                    const { number = 0 } = writing as unknown as { number?: number };
+                    entries.push({ margin, kind, text: shortName(writing) || words, group: chapter, figure: number > 0 ? `Figure ${number}` : undefined });
                 }
             }
             if (noted !== '') entries.push({ margin, kind: 'note', text: noted, group });
@@ -208,6 +208,11 @@ function boxOf(entry: Entry): DOMRect | undefined {
 function shown(writing: $Writing): string | undefined {
     const element = document.getElementById(String(writing.id.value ?? ''));
     return element === null ? undefined : textsOf(element).map(text => text.data).join('');
+}
+
+function shortName(writing: $Writing): string {
+    const { $name = '' } = writing as unknown as { $name?: string };
+    return $name || sectionOf(writing) || titleOf(writing);
 }
 
 function titleOf(writing: $Writing): string {

@@ -1,10 +1,12 @@
 import { CSSProperties, ElementType, Fragment, HTMLAttributes, MouseEvent, ReactNode } from 'react';
 import { $, $Chemical, $check } from '@dna-platform/chemistry';
-import { $Annotation, $Figure, $Writing, AnnotationSpecification, FigureSpecification, Referent as referent, html, identifier, specify } from '@dna-platform/public';
+import { $Annotation, $Append, $Figure, $Writing, AnnotationSpecification, FigureSpecification, Referent as referent, html, identifier, specify } from '@dna-platform/public';
 import { chapterPlace } from './1-on-chapters~code.tsx';
+import { appendixFile, fileName } from './2.4.1-on-appendices~code.tsx';
 import { $Listing, ListingBar as listingBar } from './2.4.4-on-listings~code.tsx';
 import { WordsAway } from './2.4.3-on-editors~code.tsx';
-import { fileName, notes, writings } from './1.7-on-margins~code.tsx';
+import { notes, writings } from './1.7-on-margins~code.tsx';
+import type { $Book } from './2-on-books~code.tsx';
 
 export type Tone = 'tw' | 'ty' | 'tm';
 
@@ -218,7 +220,7 @@ export class PlateGrid implements Grid {
             const gloss = this.glossary.find(word);
             const tone = gloss?.tone === 'tm' ? 'tm' : 'ty';
             const length = [...match[0]].length;
-            for (let i = 0; i < length; i += 1) Object.assign(row[start + i], { mark: `pd-b pd-${tone} pd-chip`, name: gloss === undefined && !this.glossary.empty ? undefined : word });
+            for (let i = 0; i < length; i += 1) Object.assign(row[start + i], { mark: `pd-b pd-${tone} pd-chip`, name: gloss === undefined && !this.glossary.empty ? undefined : word, end: start + length });
             for (let i = 1; i <= [...word].length; i += 1) row[start + i].mark = `pd-t pd-${tone} pd-chip${gloss?.planned ? ' pd-p' : ''}`;
         }
         for (const match of text.matchAll(/\p{Lu}\p{L}*(?: \p{Lu}\p{L}*)*/gu)) {
@@ -315,6 +317,7 @@ const unlit: LitName = { name: '', plate: -1, row: 0, column: 0, over: false };
 export class $Abstraction extends $Listing implements Illustration {
     override $identifier = 'abstraction';
     protected diagrams = ['.txt'];
+    protected _chapterDiagrams?: $Diagram[];
     $lit: LitName = unlit;
     override get component(): ElementType { return Abstraction; }
     override get files() { return super.files.filter(file => this.diagrams.includes(file.$type)); }
@@ -323,9 +326,10 @@ export class $Abstraction extends $Listing implements Illustration {
         const file = this.openFile;
         return file === undefined ? [] : parsePlates(html.copy(file.text));
     }
+    get chapterDiagrams(): $Diagram[] { return this._chapterDiagrams ??= chapterDiagrams(this.chapter); }
     get principals(): $Diagram[] {
         const file = this.openFile;
-        return chapterDiagrams(this.chapter).filter(diagram => diagram.append === file && diagram.annotations.contains($Principal));
+        return this.chapterDiagrams.filter(diagram => diagram.append === file && diagram.annotations.contains($Principal));
     }
 
     override write(): ReactNode {
@@ -350,7 +354,7 @@ export class $Abstraction extends $Listing implements Illustration {
 
     plateDiagram(plate: Plate): $Diagram | undefined {
         const file = this.openFile;
-        return plate.name === '' ? undefined : chapterDiagrams(this.chapter).find(diagram => diagram.$name === plate.name && diagram.append === file);
+        return plate.name === '' ? undefined : this.chapterDiagrams.find(diagram => diagram.$name === plate.name && diagram.append === file);
     }
 
     address(plate: Plate): string {
@@ -392,6 +396,7 @@ export class $Abstraction extends $Listing implements Illustration {
         const art = new PlateGrid(plate.characters, this.glossary);
         return (
             <section
+                ref={element => diagram.listen(element)}
                 className="pd-plate"
                 data-diagram={plate.name}
                 style={this.columns(art)}
@@ -508,7 +513,7 @@ export class $Abstraction extends $Listing implements Illustration {
                 title={gloss?.says || undefined}
                 onMouseEnter={() => this.light(illustration, name, end)}
                 onMouseLeave={() => this.dim(illustration, name)}
-                {...this.attributes(name, diagram)}
+                {...this.attributes(name, diagram, at)}
             >
                 {piece.text}
             </span>
@@ -518,20 +523,22 @@ export class $Abstraction extends $Listing implements Illustration {
                 key={key}
                 className={className}
                 href={gloss.address}
-                target="_blank"
-                rel="noopener"
                 title={gloss.says || undefined}
                 onMouseEnter={() => this.light(illustration, name, end)}
                 onMouseLeave={() => this.dim(illustration, name)}
-                {...this.attributes(name, diagram)}
+                {...this.attributes(name, diagram, at)}
             >
                 {piece.text}
             </a>
         );
     }
 
-    attributes(_name: string, _diagram?: $Diagram): HTMLAttributes<HTMLElement> {
+    attributes(_name: string, _diagram?: $Diagram, _at?: Position): HTMLAttributes<HTMLElement> {
         return {};
+    }
+
+    declared(_text: string, _diagram: $Diagram): string | undefined {
+        return undefined;
     }
 
     spot(illustration: Illustration, lit: LitName): ReactNode {
@@ -583,8 +590,7 @@ export class $Abstraction extends $Listing implements Illustration {
     }
 
     go(address: string): void {
-        if (location.hash !== address) location.assign(address);
-        else document.getElementById(address.slice(1))?.scrollIntoView();
+        (this.book as $Book | undefined)?.go(address);
     }
 
     protected override $Define(): void {
@@ -593,7 +599,11 @@ export class $Abstraction extends $Listing implements Illustration {
     }
 }
 
+const drawnDiagrams = new Set<$Diagram>();
+
 const openedDiagrams = new Set<$Diagram>();
+
+export const opensDiagram = (event: globalThis.MouseEvent): boolean => [...drawnDiagrams].some(diagram => diagram.declaredAt(event) !== undefined);
 
 export const restDiagrams = (): void => {
     for (const diagram of [...openedDiagrams]) diagram.rest();
@@ -608,14 +618,21 @@ export class $Diagram extends $Figure implements Illustration {
     protected sequence: string[] = [];
     protected showing: Record<string, number> = {};
     protected _place = '';
+    protected _abstraction?: $Abstraction;
+    protected _number?: number;
+    protected _address?: string;
+    protected _file?: $Append;
+    protected _listening?: AbortController;
+    override get append(): $Append | undefined { return this._file ??= super.append ?? appendixFile(this.chapter, this.$identifier, this.$type); }
     get opened(): string[] { return this.sequence; }
     get drawn(): Plate | undefined { return parsePlates(this.contents).find(plate => plate.name === this.$name); }
     get abstraction(): $Abstraction | undefined {
         const append = this.append;
-        return append === undefined ? undefined : this.chapter?.text.find($Abstraction).find(abstraction => abstraction.files.includes(append));
+        if (append === undefined) return undefined;
+        return this._abstraction ??= this.chapter?.text.find($Abstraction).find(abstraction => abstraction.files.includes(append));
     }
-    get number(): number { return chapterDiagrams(this.chapter).indexOf(this) + 1; }
-    get address(): string { return `${identifier.slug(this.chapter?.title?.name ?? '')}--${identifier.slug(this.$name)}`; }
+    get number(): number { return this._number ??= chapterDiagrams(this.chapter).indexOf(this) + 1; }
+    get address(): string { return this._address ??= `${identifier.slug(this.chapter?.title?.name ?? '')}--${identifier.slug(this.$name)}`; }
     get caption(): string { return html.copy(this.text).trim(); }
 
     $Diagram(...chemicals: $Chemical[]) {
@@ -627,6 +644,45 @@ export class $Diagram extends $Figure implements Illustration {
         const drawn = this.drawn;
         const abstraction = this.abstraction;
         return drawn === undefined || abstraction === undefined ? null : abstraction.figure(drawn, this);
+    }
+
+    listen(element: HTMLElement | null): void {
+        this._listening?.abort();
+        this._listening = element === null ? undefined : new AbortController();
+        const signal = this._listening?.signal;
+        if (signal === undefined) {
+            drawnDiagrams.delete(this);
+            return;
+        }
+        drawnDiagrams.add(this);
+        document.addEventListener('click', event => this.openAt(event), { capture: true, signal });
+        document.addEventListener('keydown', event => this.closeAt(event), { signal });
+    }
+
+    declaredAt(event: globalThis.MouseEvent): string | undefined {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return undefined;
+        const words = event.target instanceof Element ? event.target.closest('.pd-paragraph a[href]') : null;
+        const section = document.getElementById(this.address)?.closest('.pd-section');
+        if (words === null || section === undefined || section === null || words.closest('.pd-section') !== section) return undefined;
+        return this.abstraction?.declared(words.textContent ?? '', this);
+    }
+
+    openAt(event: globalThis.MouseEvent): void {
+        const name = this.declaredAt(event);
+        if (name === undefined) return;
+        event.preventDefault();
+        event.stopPropagation();
+        this.open(name);
+    }
+
+    closeAt(event: globalThis.KeyboardEvent): void {
+        if (event.key !== 'Escape' || event.defaultPrevented || this.opened.length === 0) return;
+        if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]') !== null) return;
+        const drawn = document.getElementById(this.address);
+        const box = drawn?.getBoundingClientRect();
+        if (box === undefined || drawn?.checkVisibility({ visibilityProperty: true }) !== true || box.bottom <= 0 || box.top >= innerHeight) return;
+        event.preventDefault();
+        this.back();
     }
 
     open(name: string): void {

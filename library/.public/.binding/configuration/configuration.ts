@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { inventory, type Inventory } from '../inventory/configuration';
+import { catalogue, type Catalogue } from '../catalogue/configuration';
 import { resolution, type Resolution } from '../resolution/configuration';
 import { rendering, type Rendering } from '../rendering/configuration';
 import { specification, type Specification } from '../specification/configuration';
@@ -17,6 +18,7 @@ export type Slice<T> = {
 
 export type Configuration = {
     inventory: Inventory;
+    catalogue: Catalogue;
     resolution: Resolution;
     rendering: Rendering;
     specification: Specification;
@@ -26,7 +28,7 @@ export type Configuration = {
     compilation: Compilation;
 };
 
-const slices: { [K in keyof Configuration]: Slice<Configuration[K]> } = { inventory, resolution, rendering, specification, manifest, bundling, testing, compilation };
+const slices: { [K in keyof Configuration]: Slice<Configuration[K]> } = { inventory, catalogue, resolution, rendering, specification, manifest, bundling, testing, compilation };
 
 export const configure = (binding: string): Configuration => {
     const at = join(binding, '.pubconfig');

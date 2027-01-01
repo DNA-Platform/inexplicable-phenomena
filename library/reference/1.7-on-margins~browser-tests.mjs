@@ -1,4 +1,4 @@
-import { photograph, promises, read, settle, show } from './2.4.8-on-tests~reader.mjs';
+import { arrive, library, photograph, promises, read, reload, settle, show } from './2.4.8-on-tests~reader.mjs';
 
 const { browser, page } = await read('public-design/#books', { width: 1536, height: 864, scale: 1.5 });
 const { check, report } = promises('the Interactives');
@@ -239,6 +239,8 @@ try {
     const hollow = await page.evaluate(() => [...document.querySelectorAll('.pd-arrow-interactive .pd-shape')].filter(one => one.classList.contains('pa-on')).length);
     check('every arrow is hollow', hollow === 0, { filled: hollow });
 
+    await page.setViewport({ width: 600, height: 864, deviceScaleFactor: 0 });
+    await settle(1200);
     const placed = await page.evaluate(() => {
         const labels = scope => [...document.querySelectorAll(`${scope} [aria-label^="a note on "]`)].map(square => square.getAttribute('aria-label').slice('a note on '.length));
         return { page: labels('.pa-page.pa-open'), illustrator: labels('.pa-page.pa-open .pd-illustrator, .pd-illustrator') };
@@ -248,6 +250,131 @@ try {
     const numbers = own.map(place => Number(place.split(' / ')[2].split(' ')[0]));
     check('the place of every Writing is its book, its chapter, its number and its first words, and the numbers go up', book !== '' && chapter === 'Books' && own.length > 50 && own.every(place => place.startsWith(`${book} / ${chapter} / `)) && numbers.every((number, index) => index === 0 || number > numbers[index - 1]), { first: own.slice(0, 3), count: own.length });
     check('and no two Writings of a chapter have one place, so a note belongs to one Writing', new Set(own).size === own.length, own.filter((place, index) => own.indexOf(place) !== index));
+    await page.setViewport({ width: 1536, height: 864, deviceScaleFactor: 0 });
+    await settle(600);
+    const high = async height => {
+        await page.setViewport({ width: 1536, height, deviceScaleFactor: 0 });
+        await settle(600);
+    };
+    const note = async () => {
+        await page.evaluate(() => document.querySelector('.pd-notes-interactive[aria-pressed="false"]')?.click());
+        await settle(400);
+        const from = await page.evaluate(() => Math.round(scrollY));
+        await page.evaluate(id => document.getElementById(id).querySelector('.pd-canonical-interactive').click(), ids.tall);
+        await settle(900);
+        return { from, ...await place() };
+    };
+    const place = () => page.evaluate(id => {
+        const { top, bottom } = document.getElementById(id).querySelector('textarea.pd-note').getBoundingClientRect();
+        return { scroll: Math.round(scrollY), top: Math.round(top), bottom: Math.round(bottom), window: innerHeight };
+    }, ids.tall);
+    const shut = async () => {
+        await page.evaluate(id => document.getElementById(id).querySelector('textarea.pd-note').select(), ids.tall);
+        await page.keyboard.press('Delete');
+        await page.keyboard.press('Escape');
+        await settle(400);
+    };
+    await high(Math.round((await boxOf(ids.tall)).bottom) + 90);
+    const whole = await note();
+    check('a note that is whole on the screen moves nothing when it opens', whole.bottom <= whole.window && whole.scroll === whole.from, whole);
+    await shut();
+    await page.evaluate(() => scrollTo(0, 0));
+    await high(Math.round((await boxOf(ids.tall)).bottom) + 14);
+    const opened = await note();
+    check('a note that opens past the foot of the screen comes whole into view, and the page moves no further', opened.scroll > opened.from && opened.bottom <= opened.window && opened.window - opened.bottom <= 20, opened);
+    for (let line = 0; line < 6; line += 1) {
+        await page.keyboard.type(`line ${line + 1}`);
+        await page.keyboard.press('Enter');
+    }
+    await settle(700);
+    const grown = await place();
+    check('a note that grows as it is written stays whole on the screen', grown.scroll > opened.scroll && grown.bottom - grown.top > opened.bottom - opened.top && grown.bottom <= grown.window && grown.window - grown.bottom <= 20, { opened, grown });
+    await shut();
+
+    const drawn = await read('public-design/#books', { width: 1536, height: 864 });
+    try {
+        const squares = () => drawn.page.evaluate(() => {
+            const margins = [...document.querySelectorAll('.pa-page.pa-open .pa-margin')].map(margin => ({ shown: margin.checkVisibility({ visibilityProperty: true }), count: margin.querySelectorAll(':scope > .pd-interactives .pd-interactive, :scope > .pd-wireframe-head > .pd-interactives .pd-interactive').length }));
+            const inSlides = [...document.querySelectorAll('.pa-page.pa-open .pa-slide')].map(slide => slide.querySelectorAll('.pd-interactives .pd-interactive').length);
+            return { shown: margins.filter(one => one.shown).length, without: margins.filter(one => one.shown && one.count === 0).length, slides: inSlides.filter(count => count > 0).length, squares: margins.reduce((sum, one) => sum + one.count, 0) };
+        });
+        const arrived = await squares();
+        check('on arrival only the slide that is shown has its Interactives, and every Writing on the screen has them', arrived.slides === 1 && arrived.shown > 3 && arrived.without === 0, arrived);
+        await drawn.page.keyboard.press('ArrowRight');
+        await settle(1200);
+        const turned = await squares();
+        check('a slide that a reader turns to has them too, and the slide before keeps its own', turned.slides === 2 && turned.without === 0, turned);
+        await drawn.page.evaluate(() => { location.hash = '#designs'; });
+        await settle(1500);
+        const elsewhere = await squares();
+        await drawn.page.evaluate(() => { location.hash = '#books'; });
+        await settle(2000);
+        const again = await squares();
+        check('another chapter has all of its own, and Books opens again with those that it had', elsewhere.shown > 3 && elsewhere.without === 0 && again.slides === turned.slides && again.without === 0, { elsewhere, again });
+        const fold = () => drawn.page.evaluate(() => [...document.querySelectorAll('.pa-page.pa-open .pa-slide.pa-open .pd-fold-interactive')].find(one => one.closest('.pa-margin.pd-figure') !== null).click());
+        await fold();
+        await settle(600);
+        await drawn.page.evaluate(() => { location.hash = '#designs'; });
+        await settle(1500);
+        await drawn.page.evaluate(() => { location.hash = '#books'; });
+        await settle(2000);
+        const folded = await squares();
+        await fold();
+        await settle(600);
+        const unfolded = await squares();
+        check('a paragraph that comes out of a fold has them', folded.shown < unfolded.shown && unfolded.without === 0, { folded, unfolded });
+        await drawn.page.keyboard.press('ArrowRight');
+        await settle(1200);
+        await fold();
+        await settle(600);
+        await drawn.page.evaluate(() => { location.hash = '#designs'; });
+        await settle(1500);
+        await drawn.page.evaluate(() => { location.hash = '#books'; });
+        await settle(2000);
+        const away = await drawn.page.evaluate(() => {
+            const figure = document.querySelector('.pa-page.pa-open .pa-slide .pd-figure.pa-folded');
+            return { shown: figure.checkVisibility({ visibilityProperty: true }), folds: figure.querySelectorAll(':scope > .pd-interactives > .pd-fold-interactive').length };
+        });
+        check('a folded figure on a slide that is not shown has them already, so that its sign comes with the slide', !away.shown && away.folds === 1, away);
+        await drawn.page.evaluate(() => [...document.querySelectorAll('.pa-page.pa-open .pd-presentations a')].at(-1).click());
+        await settle(1500);
+        const other = await squares();
+        check('the slide of another Presentation has them when a reader changes to it', other.shown > 3 && other.without === 0, other);
+        await drawn.page.setViewport({ width: 600, height: 864 });
+        await settle(1200);
+        const narrow = await squares();
+        check('in a narrow window with a mouse, where every slide is shown, every slide has them', narrow.slides > 20 && narrow.without === 0, narrow);
+        await drawn.page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+        await arrive(drawn.page, `${library}public-design/#books`);
+        await reload(drawn.page);
+        const phone = await squares();
+        check('on a phone, where none is shown, none is drawn', phone.shown > 50 && phone.squares === 0, phone);
+    } finally {
+        await drawn.browser.close();
+    }
+
+    const tablet = await read('public-design/#books', { width: 820, height: 1180 });
+    try {
+        await tablet.page.setViewport({ width: 820, height: 1180, isMobile: true, hasTouch: true });
+        await reload(tablet.page);
+        const last = () => tablet.page.evaluate(() => {
+            const paragraph = [...document.querySelectorAll('.pa-page.pa-open .pd-paragraph.pa-margin')].filter(one => one.checkVisibility({ visibilityProperty: true }) && one.querySelector(':scope > .pd-interactives > .pd-canonical-interactive') !== null).at(-1);
+            return { id: paragraph.id, bottom: Math.round(paragraph.getBoundingClientRect().bottom), window: innerHeight };
+        });
+        await tablet.page.setViewport({ width: 820, height: (await last()).bottom + 14, isMobile: true, hasTouch: true });
+        await settle(600);
+        const low = await last();
+        await tablet.page.evaluate(id => document.getElementById(id).querySelector('.pd-canonical-interactive').click(), low.id);
+        await settle(1200);
+        const lifted = await tablet.page.evaluate(id => {
+            const note = document.getElementById(id).querySelector('textarea.pd-note');
+            const { top, bottom } = note.getBoundingClientRect();
+            return { top: Math.round(top), bottom: Math.round(bottom), written: document.activeElement === note };
+        }, low.id);
+        check('on a touch screen a note that opens low is lifted to the middle, clear of the keyboard', low.window - low.bottom < 20 && lifted.written && lifted.top > 0 && lifted.top < low.window / 2, { low, lifted });
+    } finally {
+        await tablet.browser.close();
+    }
     check('no script errors', errors.length === 0, errors);
 } finally {
     report();

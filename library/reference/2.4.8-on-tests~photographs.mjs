@@ -110,6 +110,14 @@ const looking = () => {
         const lines = [...range.getClientRects()];
         return { from: [lines[0].left + 1, middle(lines[0])[1]], to: [lines.at(-1).right - 1, middle(lines.at(-1))[1]], middle: [Math.min(lines[0].left + 40, middle(lines[0])[0]), middle(lines[0])[1]] };
     };
+    const place = decodeURIComponent(location.hash.slice(1));
+    let opened = place === '';
+    const pencil = document.createElement('canvas').getContext('2d');
+    const width = typeface => {
+        pencil.font = `40px ${typeface}`;
+        return pencil.measureText('mill Wow 019 {}').width;
+    };
+    const arrived = typeface => ['serif', 'monospace'].some(substitute => width(`${typeface}, ${substitute}`) !== width(substitute));
     window.sight = {
         words(text, size) {
             const all = texts().filter(({ node }) => node.data.includes(text) || node.data.toUpperCase().includes(text) && getComputedStyle(node.parentElement).textTransform === 'uppercase');
@@ -128,7 +136,7 @@ const looking = () => {
             return stretch(one.node, start, start + words.slice(0, count ?? words.length).join('').length);
         },
         control(name, near) {
-            const said = element => [element.getAttribute('aria-label'), ...[...element.childNodes].filter(one => one.nodeType === 3 || one.getAttribute?.('aria-hidden') === 'true').map(one => one.textContent)].map(one => one?.trim());
+            const said = element => [element.getAttribute('aria-label'), ...[...element.childNodes].map(one => one.textContent)].map(one => one?.trim());
             const all = [...document.querySelectorAll('button, a, [role="button"]')].filter(element => said(element).includes(name) && shown(element) && inside(element.getBoundingClientRect()));
             const pointed = near === null ? null : document.elementFromPoint(...near)?.closest('.pa-margin') ?? null;
             const one = all.find(element => pointed?.contains(element)) ?? all[0];
@@ -144,9 +152,19 @@ const looking = () => {
             const once = list => [...new Set(list.filter(one => one !== undefined))].sort();
             return { words: written.map(({ node }) => node.data.trim()).join(' ').replace(/\s+/gu, ' '), look: { types: once(types), columns: once(columns), grounds: once(grounds), lines: once(lines).filter(one => !one.endsWith('rgba(0, 0, 0, 0)')) } };
         },
+        awaited() {
+            const writing = document.getElementById(place);
+            opened ||= writing !== null && shown(writing);
+            if (!opened) return `the writing at #${place}`;
+            const written = texts();
+            if (written.length < 3) return 'the words';
+            const typeface = [...new Set(written.map(({ node }) => getComputedStyle(node.parentElement).fontFamily.split(',')[0]))].find(typeface => !arrived(typeface));
+            if (typeface !== undefined) return `the typeface ${typeface.replaceAll('"', '')}`;
+            if (document.fonts.status !== 'loaded' || [...document.fonts].some(face => face.status === 'error')) return 'a typeface';
+            return [...document.images].some(image => !image.complete && inside(image.getBoundingClientRect())) ? 'an image' : '';
+        },
         rest() {
             const written = texts();
-            if (written.length < 3 || document.fonts.status !== 'loaded' || [...document.images].some(one => !one.complete && inside(one.getBoundingClientRect()))) return '';
             return `${written.map(({ box }) => [box.left, box.top, box.width].map(Math.round).join(' ')).join()} ${document.querySelectorAll('*').length} ${[...CSS.highlights].map(([name, one]) => `${name} ${one.size}`).join()}`;
         },
         async painted() {
@@ -219,14 +237,16 @@ const reading = page => {
 const rested = async page => {
     let before = '';
     let held = 0;
+    let awaited = '';
     for (let tries = 0; tries < 120; tries += 1) {
-        const now = await page.evaluate(() => window.sight.rest()).catch(() => '');
-        held = now !== '' && now === before ? held + 1 : 0;
+        const [waiting, now] = await page.evaluate(() => [window.sight.awaited(), window.sight.rest()]).catch(() => ['the page', '']);
+        held = waiting === '' && now === before ? held + 1 : 0;
         if (held === 3) return;
         before = now;
+        awaited = waiting;
         await new Promise(resolve => setTimeout(resolve, 80));
     }
-    throw new Error('the page never came to rest');
+    throw new Error(awaited === '' ? 'the page never came to rest' : `the page was drawn without ${awaited}`);
 };
 
 const settled = async page => {

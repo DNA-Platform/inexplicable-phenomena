@@ -14,13 +14,13 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A Journey is the sequence of places that a person visits in the <Means>$[[ Library ]]( ./On Libraries )</Means> in one day. It is <Mention>[[[ kept in the browser ]]]</Mention>, so it survives a refresh, and a new Journey starts each day.
+            A Journey is the sequence of chapters that a person visits in the <Means>$[[ Library ]]( ./On Libraries )</Means> in one day. It is <Mention>[[[ kept in the browser ]]]</Mention>, so it survives a refresh, and a new Journey starts each day.
         </Paragraph>
         <Paragraph>
-            When no Illustrator is open, the left and right arrow keys step backward and forward through the Journey. Clicking outside the text always does the same: a click to the left of the middle steps backward, and a click to the right steps forward. Stepping past either end wraps around to the other end.
+            The left and right arrow keys step backward and forward through the Journey when no Presentation is on the screen and no Illustrator is open. Clicking outside the text always does the same: a click to the left of the middle steps backward, and a click to the right steps forward. Stepping past either end wraps around to the other end.
         </Paragraph>
         <Paragraph>
-            This chapter has two atoms, because where a person is and where that person has been change at different moments. The Whereabouts is the place now: it is the address, it changes at every move, and a <Means>$[[ Presentation ]]( ./On Presentations )</Means> reads it to open the slide at that place. The Journey is the places visited in a day, and it takes a place once a turn has finished. An engineer who needs the place now reads the Whereabouts, and one who needs the places already visited reads the Journey.
+            This chapter has two atoms, because where a person is and where that person has been change at different moments. The Whereabouts is the place where the person is inside the open chapter. It is empty at the beginning of the chapter, it changes when the person opens a section or a figure, and a <Means>$[[ Presentation ]]( ./On Presentations )</Means> reads it to choose its slide. Outside a tab that is editing, the browser does not store it, so after a refresh the chapter is at its beginning. The Journey is the chapters visited in a day, and it takes a chapter once the page has turned to it. Adding a question mark and the word edit to an address opens the book for editing in that tab of the browser, and the tab keeps that through clicks, a refresh and other books, until it closes or an address sets edit to off. A tab that is editing also keeps the place inside the open chapter, so a refresh or a change to the writing opens the chapter where the person was. An engineer who needs the place inside the open chapter reads the Whereabouts, and one who needs the chapters already visited reads the Journey.
         </Paragraph>
         <Listing identifier="code" />
         <Listing identifier="unit-tests" />

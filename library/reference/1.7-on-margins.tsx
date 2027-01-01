@@ -16,19 +16,12 @@ export const chapter = () => (
             In the browser, <Mention>[[[ the Notes atom ]]]</Mention> stores the notes, so they survive a refresh. Every <Means>$[[ Book ]]( ./On Books )</Means> <Mention>[[[ adds a margin to every writing ]]]</Mention> of every chapter when it is bound. The notes switch in every list of Interactives shows or hides the notes of the whole library at once. Its icon is two squares, one in front of the other, and it is Tiffany Blue while the notes are shown. While the notes are hidden, no list of Interactives has a square for a note. The switch is off by default, and the Notes atom stores its state with the notes, so the state persists between visits.
         </Paragraph>
         <Listing identifier="code" />
-        <Listing identifier="unit-tests" />
         <Listing identifier="browser-tests" />
         <Append
             identifier="code"
             type=".tsx"
         >
             ![[ code.tsx ]]
-        </Append>
-        <Append
-            identifier="unit-tests"
-            type=".ts"
-        >
-            ![[ unit-tests.ts ]]
         </Append>
         <Append
             identifier="browser-tests"

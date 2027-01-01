@@ -19,7 +19,10 @@ export const chapter = () => (
             The reader utility opens the library in a browser and records the result of each browser test: the sentence of the test and the measured value. The photographs are saved in the temporary folder of the computer. The workbench draws each page in the browser and prints none, so a test that looks for a fault of a printed page opens the pages that the last bind wrote.
         </Paragraph>
         <Paragraph>
-            The View test does not depend on the structure of the code. It navigates by the text on the page and the accessible names of the interactives, and it refers to no class, element or file. It photographs twenty six views of the library, at rest and in use, on a laptop, a tablet and a phone, and compares each photograph with the approved photograph of that view. Where the text is the same, the photographs must match, so a refactor can change any name or structure in the code without changing the rendered page. The comparison detects text that moves by one pixel and ignores differences in how a browser renders the same content from one run to the next. Where the text has changed, the test compares the look instead: the typefaces, the colors, the lines and the columns. To approve a view, run the test with the word approve and the name of the view, after looking at the new photograph. The approved views are below, each at a quarter of its size.
+            The Visit test goes through the library with a mouse, a keyboard and a touch screen, as a reader does. There are three visits: one on a laptop, from the cover of the library to a book and through its sections, its figures and its notes; one that begins at a link to a section; and one on a phone. A visit finds each link and each button by its text or its accessible name. After each step, the test checks what is on the screen and whether the page has moved, and it measures the time until the screen changes. To print the measurements, run the test with the word felt.
+        </Paragraph>
+        <Paragraph>
+            The View test does not depend on the structure of the code. It navigates by the text on the page and the accessible names of the interactives, and it refers to no class, element or file. It photographs twenty six views of the library, at rest and in use, on a laptop, a tablet and a phone, and compares each photograph with the approved photograph of that view. Before a photograph, it waits until the chapter is open and every typeface on the page is loaded. If a typeface cannot be loaded, the test fails and gives its name. Where the text is the same, the photographs must match, so a refactor can change any name or structure in the code without changing the rendered page. The comparison detects text that moves by one pixel and ignores differences in how a browser renders the same content from one run to the next. Where the text has changed, the test compares the look instead: the typefaces, the colors, the lines and the columns. To approve a view, run the test with the word approve and the whole name of the view, after looking at the new photograph. The approved views are below, each at a quarter of its size.
         </Paragraph>
         <Image
             identifier="approved"
@@ -37,6 +40,12 @@ export const chapter = () => (
             type=".mjs"
         >
             ![[ view-tests.mjs ]]
+        </Append>
+        <Append
+            identifier="visit-tests"
+            type=".mjs"
+        >
+            ![[ visit-tests.mjs ]]
         </Append>
         <Append
             identifier="photographs"

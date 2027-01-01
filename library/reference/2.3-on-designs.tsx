@@ -35,6 +35,9 @@ export const chapter = () => (
             The Viewer shows a design on a desktop, and below it on a tablet and a phone. Each device loads the design from its own address, and the address contains the name of the device. Any other design of the chapter is on a separate screen below the phone. Clicking a device opens its address in a new browser tab, and each device has a square for a note about the version.
         </Paragraph>
         <Paragraph>
+            A Preview shows a design of its chapter on a slide, on a desktop, a tablet or a phone, in the same frame that the Viewer uses in the Illustrator. The design loads when its slide opens, so a chapter with several Previews loads them one at a time.
+        </Paragraph>
+        <Paragraph>
             A Device is the screen on which a design is shown, <Mention>[[[ one at a time ]]]</Mention>. A Device is an Annotation on the Book. Selecting a Device sets it, and it adds a class to the Book that the theme reads. Every option of a Book is selected with a <Means>$[[ Switch ]]( ./On Switches )</Means>, and a Switch sets an Annotation. A Design that needs another device declares a Device and lists it.
         </Paragraph>
         <Code

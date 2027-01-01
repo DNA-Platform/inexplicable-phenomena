@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { approved, develop, judged, views } from '../reference/2.4.8-on-tests~photographs.mjs';
-import { arrive, library, photograph, promises, read, settle, show } from '../reference/2.4.8-on-tests~reader.mjs';
+import { arrive, followLink, library, photograph, promises, read, settle, show } from '../reference/2.4.8-on-tests~reader.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const promised = readdirSync(here)
@@ -15,12 +15,13 @@ const byEye = [
     'In design.html, the page is centered in its device on a dark background, and the panel is beside the device and never covers it.',
 ];
 
+const words = process.argv.slice(2);
 const width = 1536;
 const height = 864;
 const { browser, page } = await read('public-design/#books', { width, height });
 const { check, report } = promises('the promises');
 
-await page.evaluate(() => {
+const helpers = () => {
     const dot = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const seen = colour => {
         dot.clearRect(0, 0, 1, 1);
@@ -40,11 +41,17 @@ await page.evaluate(() => {
     window.whole = one => { const { left, top, right, bottom, width } = one.getBoundingClientRect(); return { left, top, right, bottom, width, middle: (left + right) / 2 }; };
     window.drawn = selector => [...document.querySelectorAll(`.pa-page.pa-open ${selector}`)].filter(one => one.getClientRects().length > 0);
     window.schematic = () => [...document.querySelectorAll('.pa-page.pa-open .pd-wireframe')].find(one => one.checkVisibility({ visibilityProperty: true }));
-});
+};
+await page.evaluateOnNewDocument(helpers);
+await page.evaluate(helpers);
 const tab = name => page.evaluate(name => [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].find(one => one.textContent.includes(name)).click(), name);
 const top = () => page.evaluate(() => scrollTo(0, 0));
 const turn = async address => {
     await page.evaluate(address => { location.hash = address; }, address);
+    await settle(2600);
+};
+const start = async () => {
+    await followLink(page, '#books');
     await settle(2600);
 };
 const figure = name => page.evaluate(name => {
@@ -82,7 +89,7 @@ const checks = {
     'The Page has a white background, and every illustration has a dark background.': async () => {
         const seen = await page.evaluate(() => ({
             page: groundOf(drawn('.pd-paragraph.pa-margin')[0]),
-            illustrations: [...document.querySelectorAll('.pa-page.pa-open :is(.pd-wireframe, .pd-diagram .pd-plate)'), document.querySelector('.pd-previews, .pd-plates')].map(one => Math.round(light(groundOf(one)) * 100) / 100),
+            illustrations: [...document.querySelectorAll('.pa-page.pa-open :is(.pd-wireframe, .pd-diagram .pd-plate)'), document.querySelector('.pd-illustrator .pd-drawn.pa-shown :is(.pd-previews, .pd-plates)')].map(one => Math.round(light(groundOf(one)) * 100) / 100),
         }));
         return [seen.page.join() === '255,255,255' && seen.illustrations.length > 10 && seen.illustrations.every(one => one < .25), seen];
     },
@@ -91,7 +98,7 @@ const checks = {
         const seen = await page.evaluate(() => ({ title: whole(drawn('.pd-title')[0]).top, figure: whole(drawn('.pd-wireframe')[0]).top, words: whole(drawn('.pd-paragraph.pa-margin')[0]).bottom }));
         return [seen.title < 90 && seen.figure < 170 && seen.words < 710, seen];
     },
-    'In The Three Regions, clicking a region shows the caption of that region, and each of the frames Desktop, Tablet and Phone shows how that device arranges the regions.': async () => {
+    'In The Three Regions, clicking a region shows the caption of that region.': async () => {
         await top();
         const figure = () => page.evaluate(() => ({ says: [...schematic().querySelectorAll('.pd-caption > [aria-hidden="false"]')].map(one => one.textContent).join(' | '), places: [...schematic().querySelectorAll('.pd-region')].map(one => Math.round(whole(one).left)).join() }));
         const press = selector => page.evaluate(selector => [...schematic().querySelectorAll(selector)].at(-1).click(), selector);
@@ -99,15 +106,23 @@ const checks = {
         await press('.pd-region-name > a, .pd-region-name[role="button"]');
         await settle(3200);
         const region = await figure();
-        const devices = {};
-        for (const name of ['desktop', 'tablet', 'phone']) {
+        await arrive(page, `${library}public-design/#books`);
+        await settle(1200);
+        return [region.says !== rest.says, { rest, region }];
+    },
+    'The frames Desktop, Tablet and Phone show the design of this chapter on that device, the frame Interactives shows the interactives, and a design loads when its frame opens and not before.': async () => {
+        await arrive(page, `${library}public-design/#books`);
+        await settle(1200);
+        const designs = () => page.evaluate(() => [...document.querySelectorAll('.pa-page.pa-open .pd-preview-figure iframe')].map(one => ({ design: one.contentWindow.location.href.split('~').at(-1), open: one.checkVisibility({ visibilityProperty: true }) })));
+        const before = await designs();
+        const shown = {};
+        for (const name of ['interactives', 'desktop', 'tablet', 'phone']) {
             await turn(`#${name}`);
-            devices[name] = { ...await figure(), device: await page.evaluate(() => schematic().querySelector('.pd-frame').dataset.device) };
+            shown[name] = (await designs()).filter(one => one.open).map(one => one.design).join();
         }
         await arrive(page, `${library}public-design/#books`);
         await settle(1200);
-        const shown = Object.values(devices);
-        return [region.says !== rest.says && Object.entries(devices).every(([name, one]) => one.device === name) && new Set(shown.map(one => one.places)).size === 3 && new Set(shown.map(one => one.says)).size === 3, { rest, region, devices }];
+        return [before.length === 4 && before.every(one => one.design === 'about:blank') && shown.interactives === 'books-interactives.html?device=desktop' && ['desktop', 'tablet', 'phone'].every(name => shown[name] === `books-design.html?device=${name}`), { before, shown }];
     },
     'On a desktop, a tablet and a phone, clicking a region changes neither the size of The Three Regions nor the length of the page.': async () => {
         const seen = {};
@@ -125,9 +140,10 @@ const checks = {
             let moves = 0;
             for (; at < await count(); at += 1) {
                 const moved = await pressing.evaluate(at => {
-                    const before = location.hash;
+                    const slide = () => document.querySelector('.pa-page.pa-open .pa-presentation.pa-shown > .pd-presentation-bar .pd-mark.pa-here > a')?.textContent.trim();
+                    const before = slide();
                     [...document.querySelectorAll('.pa-page.pa-open .pd-wireframe')].find(one => one.checkVisibility({ visibilityProperty: true })).querySelectorAll(':is(.pd-region-name > a, .pd-region-name[role="button"])')[at].click();
-                    return new Promise(resolve => setTimeout(() => resolve(location.hash !== before), 400));
+                    return new Promise(resolve => setTimeout(() => resolve(slide() !== before), 400));
                 }, at);
                 await settle(moved ? 2800 : 700);
                 pressed.push(await facts());
@@ -204,7 +220,7 @@ const checks = {
             await turn(`#${name.toLowerCase()}`);
             opened[name] = filled(await drawn());
         }
-        await turn('#books');
+        await start();
         await top();
         const [desktop, tablet, phone] = devices.map(name => rest.find(mark => mark.name === name));
         const squares = rest.filter(mark => !devices.includes(mark.name));
@@ -244,13 +260,19 @@ const checks = {
         return [waiting.length === 0 && same, waiting.length === 0 ? seen : { waiting }];
     },
     'The icons are approved as they are: every icon has the same size and a line one pixel wide, and no arrow is filled.': async () => {
-        const seen = await page.evaluate(() => {
+        const narrow = await browser.newPage();
+        await narrow.setViewport({ width: 600, height });
+        await arrive(narrow, `${library}public-design/#books`);
+        await settle(1200);
+        const seen = await narrow.evaluate(() => {
             const icons = [...document.querySelectorAll('button[aria-label]')].flatMap(button => [...button.querySelectorAll('svg')].map(svg => ({ says: button.getAttribute('aria-label'), svg })));
             const arrows = icons.filter(({ says }) => /^(Undo|Redo|The annotation before|The next annotation|Move the )/u.test(says));
             const widths = icons.map(({ svg }) => Number(svg.getAttribute('width')));
             const lines = icons.map(({ svg }) => Math.round(Number(svg.getAttribute('width')) / svg.viewBox.baseVal.width * devicePixelRatio * 100) / 100);
             return { icons: icons.length, sizes: [...new Set(widths)], lines: [...new Set(lines)], arrows: arrows.length, filled: arrows.filter(({ svg }) => [...svg.querySelectorAll('path')].some(path => getComputedStyle(path).fill !== 'none')).length };
         });
+        await narrow.close();
+        await page.bringToFront();
         return [seen.icons > 100 && seen.sizes.length === 1 && seen.lines.join() === '1' && seen.arrows > 50 && seen.filled === 0, seen];
     },
     "When a bookmark is set, its fill and its outline are Tiffany Blue.": async () => {
@@ -311,7 +333,7 @@ const checks = {
         await settle(400);
         return [Object.values(seen).every(one => one.on && one.area === 1 && one.rest > .4 && one.rest < .8), seen];
     },
-    'Every abstraction is light monospaced text on a dark background with a border, and clicking an abstraction in the Illustrator scrolls the Page to the figure of that abstraction.': async () => {
+    'Every abstraction is light monospaced text on a dark background with a border, and clicking an abstraction in the Illustrator shows its figure without scrolling the Page.': async () => {
         await tab('abstraction');
         await settle(700);
         const seen = await page.evaluate(() => [...document.querySelectorAll('.pd-illustrator .pd-plate, .pa-page.pa-open .pd-diagram .pd-plate')].map(plate => {
@@ -319,18 +341,17 @@ const checks = {
             return { ground: light(ground), border: light(seen(getComputedStyle(plate).borderTopColor)), words: light(seen(getComputedStyle(plate.querySelector('.pd-art')).color)), mono: getComputedStyle(plate.querySelector('.pd-art')).fontFamily.includes('Mono') };
         }));
         const clicked = await page.evaluate(() => {
-            const plate = [...document.querySelectorAll('.pd-illustrator .pd-plates > .pd-plate')].at(-1);
+            const plate = [...document.querySelectorAll('.pd-illustrator .pd-drawn.pa-shown .pd-plates > .pd-plate')].at(-1);
             plate.click();
             return plate.dataset.diagram;
         });
         await settle(2600);
-        const turned = await page.evaluate(clicked => { const { top, bottom } = whole(document.querySelector(`.pa-page.pa-open .pd-diagram:has(> .pd-plate[data-diagram="${clicked}"])`)); return { top, bottom, window: innerHeight }; }, clicked);
-        await page.evaluate(() => { location.hash = '#books'; });
-        await settle(2600);
+        const turned = await page.evaluate(clicked => { const { top, bottom } = whole(document.querySelector(`.pa-page.pa-open .pd-diagram:has(> .pd-plate[data-diagram="${clicked}"])`)); return { top, bottom, window: innerHeight, scrolled: Math.round(scrollY) }; }, clicked);
+        await start();
         await top();
         await tab('design');
         await settle(1500);
-        return [seen.length > 10 && seen.every(one => one.ground < .25 && one.border > one.ground + .25 && one.words > .6 && one.mono) && turned.top < turned.window && turned.bottom > 0, { diagrams: seen.length, first: seen[0], turned }];
+        return [seen.length > 10 && seen.every(one => one.ground < .25 && one.border > one.ground + .25 && one.words > .6 && one.mono) && turned.top < turned.window && turned.bottom > 0 && turned.scrolled === 0, { diagrams: seen.length, first: seen[0], turned }];
     },
     'In the Navigator, the Sections pane is directly below the Contents pane when the current chapter has sections, and the Annotations pane is directly below both when the book has an annotation. The border of the Navigator and the border under the running head are the same grey.': async () => {
         await page.evaluate(() => document.querySelector('.pa-page.pa-open .pd-figure .pd-bookmark-interactive').click());
@@ -347,27 +368,8 @@ const checks = {
         const right = gap => gap !== null && gap >= 0 && gap < 40;
         return [right(seen.sections) && right(seen.annotations) && seen.rows > 0 && seen.around === seen.under, seen];
     },
-    'In the Navigator, the Sections pane ends with a row whose name is the word this, and clicking that row lists the files that the chapter inserts.': async () => {
-        const row = () => page.evaluate(() => {
-            const catalogue = document.querySelector('nav .pd-section-catalogue');
-            const folder = catalogue?.querySelector(':scope > .pd-folder') ?? null;
-            const toggle = folder?.querySelector(':scope > .pd-toggle') ?? null;
-            if (folder === null || toggle === null) return null;
-            return { last: catalogue.lastElementChild === folder, name: toggle.textContent.trim(), open: toggle.getAttribute('aria-expanded') === 'true', files: [...folder.querySelectorAll('.pd-file')].filter(file => file.getClientRects().length > 0).map(file => file.textContent.trim()) };
-        });
-        const click = async () => {
-            await page.evaluate(() => document.querySelector('nav .pd-section-catalogue > .pd-folder > .pd-toggle')?.click());
-            await settle(500);
-        };
-        const shut = await row();
-        await click();
-        const open = await row();
-        await click();
-        const inserted = [...readFileSync(join(here, '1.1-books.tsx'), 'utf8').matchAll(/<Append\s+identifier="([^"]+)"\s+type="([^"]+)"/gu)].map(([, identifier, type]) => `${identifier}${type}`);
-        return [shut !== null && shut.last && shut.name === 'this' && !shut.open && shut.files.length === 0 && open.open && inserted.length > 0 && open.files.join() === inserted.join(), { shut, open, inserted }];
-    },
     'The Illustrator shows the devices in one column, in the order desktop, tablet, phone and then any other design, each centered below the previous one.': async () => {
-        const seen = await page.evaluate(() => ({ illustrator: whole(document.querySelector('.pd-illustrator-bar')), devices: [...document.querySelectorAll('.pd-viewer .pd-preview')].map(one => ({ name: [...one.querySelector('.pd-caption').childNodes].filter(node => !(node instanceof Element && node.matches('.pd-interactive, .pd-interactives'))).map(node => node.textContent).join('').trim(), ...whole(one.querySelector('.pd-frame')) })) }));
+        const seen = await page.evaluate(() => ({ illustrator: whole(document.querySelector('.pd-illustrator-bar')), devices: [...document.querySelectorAll('.pd-illustrator .pd-drawn.pa-shown .pd-viewer .pd-preview')].map(one => ({ name: [...one.querySelector('.pd-caption').childNodes].filter(node => !(node instanceof Element && node.matches('.pd-interactive, .pd-interactives'))).map(node => node.textContent).join('').trim(), ...whole(one.querySelector('.pd-frame')) })) }));
         const down = seen.devices.every((one, at) => at === 0 || (one.top > seen.devices[at - 1].bottom && Math.abs(one.middle - seen.devices[0].middle) < 1));
         const inside = seen.devices.every(one => one.left >= seen.illustrator.left && one.right <= seen.illustrator.right);
         return [down && inside && Math.abs(seen.devices[0].middle - seen.illustrator.middle) < 2 && seen.devices.slice(0, 3).map(one => one.name).join() === 'desktop,tablet,phone' && seen.devices.slice(3).every(one => one.name !== ''), seen.devices.map(({ name, top, middle }) => [name, Math.round(top), Math.round(middle)])];
@@ -410,31 +412,31 @@ const checks = {
         await tab('abstraction');
         await settle(700);
         const illustrator = () => page.evaluate(() => {
-            const pane = document.querySelector('.pd-illustrator .pd-plates');
-            return { address: location.hash, tab: [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].find(one => one.getAttribute('aria-pressed') === 'true')?.textContent.replace(/[^\w.]/gu, '') ?? null, scrolled: Math.round(pane.scrollTop), plates: pane.querySelectorAll(':scope > .pd-plate').length, drawn: pane.innerHTML };
+            const pane = document.querySelector('.pd-illustrator .pd-drawn.pa-shown .pd-plates');
+            return { address: location.hash, slide: document.querySelector('.pa-page.pa-open .pa-presentation.pa-shown > .pd-presentation-bar .pd-mark.pa-here > a')?.textContent.trim(), tab: [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].find(one => one.getAttribute('aria-pressed') === 'true')?.textContent.replace(/[^\w.]/gu, '') ?? null, scrolled: Math.round(pane.scrollTop), plates: pane.querySelectorAll(':scope > .pd-plate').length, drawn: pane.innerHTML };
         });
         const click = async selector => {
             await page.evaluate(selector => [...document.querySelectorAll(selector)].find(one => one.checkVisibility({ visibilityProperty: true })).click(), selector);
             await settle(2600);
             return illustrator();
         };
-        await page.evaluate(() => { document.querySelector('.pd-illustrator .pd-plates').scrollTop = 240; });
+        await page.evaluate(() => { document.querySelector('.pd-illustrator .pd-drawn.pa-shown .pd-plates').scrollTop = 240; });
         await settle(300);
         const rest = await illustrator();
         const section = await click('nav .pd-section-catalogue .pd-catalogue-entry:not(.pa-here) a');
         const side = await click('.pd-presentations > :not(.pa-here) a');
-        await page.evaluate(() => { document.querySelector('.pd-illustrator .pd-plates').scrollTop = 0; location.hash = '#books'; });
-        await settle(2600);
+        await page.evaluate(() => { document.querySelector('.pd-illustrator .pd-drawn.pa-shown .pd-plates').scrollTop = 0; });
+        await start();
         await top();
         await tab('design');
         await settle(1500);
         const same = one => one.tab === rest.tab && one.scrolled === rest.scrolled && one.drawn === rest.drawn;
-        return [rest.scrolled > 0 && section.address !== rest.address && side.address !== section.address && same(section) && same(side), { tab: [rest.tab, section.tab, side.tab], scrolled: [rest.scrolled, section.scrolled, side.scrolled], plates: rest.plates, addresses: [rest.address, section.address, side.address], same: [section.drawn === rest.drawn, side.drawn === rest.drawn] }];
+        return [rest.scrolled > 0 && section.slide !== rest.slide && side.slide !== section.slide && [rest, section, side].every(one => one.address === '#books') && same(section) && same(side), { tab: [rest.tab, section.tab, side.tab], scrolled: [rest.scrolled, section.scrolled, side.scrolled], plates: rest.plates, slides: [rest.slide, section.slide, side.slide], addresses: [rest.address, section.address, side.address], same: [section.drawn === rest.drawn, side.drawn === rest.drawn] }];
     },
     "Each device shows the page on a white background, without the panel of the design page.": async () => {
         const seen = {};
         for (const [device, wide] of Object.entries({ desktop: 1536, tablet: 820, phone: 390 })) {
-            const frame = page.frames().find(one => one.url().includes(`design.html?device=${device}`));
+            const frame = await (await page.$(`.pd-illustrator .pd-drawn.pa-shown iframe[src*="design.html?device=${device}"]`))?.contentFrame();
             await frame?.waitForSelector('.pa-page.pa-open .pd-title', { timeout: 20000 });
             seen[device] = await frame?.evaluate(wide => ({ wide: innerWidth === wide, panel: document.querySelectorAll('.pd-adjust, .pd-stage-bar').length, title: document.querySelector('.pa-page.pa-open .pd-title').getClientRects().length > 0, grounds: [...new Set([[innerWidth / 2, 6], [innerWidth / 2, innerHeight - 4]].map(([x, y]) => document.elementFromPoint(x, y)).map(one => { for (let each = one; each !== null; each = each.parentElement) { const { backgroundColor } = getComputedStyle(each); if (backgroundColor !== 'rgba(0, 0, 0, 0)') return backgroundColor; } return 'rgb(255, 255, 255)'; }))] }), wide);
         }
@@ -480,7 +482,7 @@ const checks = {
         const rest = await figure('Book');
         const opened = await press('Book', '.pd-art', 'Chapter');
         const back = await press('Book', '.pd-head', 'Book');
-        await turn('#books');
+        await start();
         await top();
         return [rest.opened === null && opened.opened === 'Chapter' && opened.art.includes('│ Chapter │') && opened.top === rest.top && opened.length === rest.length && back.art === rest.art, { head: opened.head, top: [rest.top, opened.top], length: [rest.length, opened.length] }];
     },
@@ -497,7 +499,7 @@ const checks = {
         await settle(500);
         const before = await figure('Book');
         const home = await press('Book', '.pd-head', 'Book');
-        await turn('#books');
+        await start();
         await top();
         return [base !== undefined && second.head === `[ Book › Chapter › ${base} ]` && earlier.head === '[ Book › Chapter ]' && again.opened === base && before.opened === 'Chapter' && home.opened === null && home.art === rest.art, { heads: [first.head, second.head, earlier.head, before.head, home.head] }];
     },
@@ -507,7 +509,7 @@ const checks = {
         await turn('#books--writing');
         await turn('#books--book');
         const returned = await figure('Book');
-        await turn('#books');
+        await start();
         await top();
         return [opened.opened === 'Chapter' && returned.opened === null && returned.head === '[ Book ]', { opened: opened.head, returned: returned.head }];
     },
@@ -516,7 +518,7 @@ const checks = {
         await settle(700);
         await turn('#books--book');
         const illustrated = () => page.evaluate(() => {
-            const pane = document.querySelector('.pd-illustrator .pd-plates');
+            const pane = document.querySelector('.pd-illustrator .pd-drawn.pa-shown .pd-plates');
             const classes = [...pane.querySelectorAll(':scope > .pd-plate[data-diagram="Book"] .pd-art .pd-n')];
             return { tab: [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].find(one => one.getAttribute('aria-pressed') === 'true')?.textContent.replace(/[^\w.]/gu, '') ?? null, scrolled: Math.round(pane.scrollTop), words: pane.textContent.length, pressed: pane.querySelectorAll('.pd-art [role="button"]').length, classes: classes.length, links: classes.filter(one => one.matches('a[href]')).length, manual: classes.filter(one => one.matches('a[href*="reference-manual"]')).length };
         });
@@ -524,7 +526,7 @@ const checks = {
         const opened = await press('Book', '.pd-art', 'Chapter');
         const after = await illustrated();
         await press('Book', '.pd-head', 'Book');
-        await turn('#books');
+        await start();
         await top();
         await tab('design');
         await settle(1500);
@@ -535,12 +537,12 @@ const checks = {
 try {
     await tab('design');
     await settle(2500);
-    for (const promise of promised.filter(one => !byEye.includes(one))) {
+    for (const promise of promised.filter(one => !byEye.includes(one) && (words.length === 0 || words.some(word => one.includes(word))))) {
         if (checks[promise] === undefined) {
             check(`${promise} Nobody checks this.`, false, null);
             continue;
         }
-        check(promise, ...await checks[promise]());
+        check(promise, ...await checks[promise]().catch(error => [false, error.message]));
     }
     for (const one of [...Object.keys(checks), ...byEye].filter(one => !promised.includes(one))) check(`${one} Nobody promises this.`, false, null);
     for (const one of byEye.filter(one => promised.includes(one))) console.log(`KEPT BY EYE  ${one}`);

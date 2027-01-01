@@ -1,4 +1,4 @@
-import { Append, Heading, Means, Paragraph, Parenthetical, Section, Title } from '@dna-platform/public';
+import { Heading, Means, Paragraph, Parenthetical, Section, Title } from '@dna-platform/public';
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Summary } from '../reference/1.9-on-summaries~code.tsx';
 import { Presentation } from '../reference/1.10-on-presentations~code.tsx';
@@ -6,9 +6,9 @@ import { Trace } from '../reference/1.8-on-interactions~code.tsx';
 import { Wireframe } from '../reference/2.3.2-on-wireframes~code.tsx';
 import { Diagram, Principal } from '../reference/2.3.3-on-abstractions~code.tsx';
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
-import { DesktopMark, PhoneMark, TabletMark, Viewer } from '../reference/2.3-on-designs~code.tsx';
+import { DesktopMark, PhoneMark, Preview, TabletMark, Viewer } from '../reference/2.3-on-designs~code.tsx';
 import { Looks } from '../reference/2.4.2-on-content-catalogues~code.tsx';
-import { Quiet } from '../reference/3.4-on-references~code.tsx';
+import { Marked, Quiet } from '../reference/3.4-on-references~code.tsx';
 
 export const chapter = () => (
     <Chapter>
@@ -31,7 +31,11 @@ export const chapter = () => (
         </Paragraph>
         <Paragraph>
             <Parenthetical />
-            In The Three Regions, clicking a region shows the caption of that region, and each of the frames Desktop, Tablet and Phone shows how that device arranges the regions.
+            In The Three Regions, clicking a region shows the caption of that region.
+        </Paragraph>
+        <Paragraph>
+            <Parenthetical />
+            The frames Desktop, Tablet and Phone show the design of this chapter on that device, the frame Interactives shows the interactives, and a design loads when its frame opens and not before.
         </Paragraph>
         <Paragraph>
             <Parenthetical />
@@ -55,21 +59,33 @@ export const chapter = () => (
                     type=".json"
                 />
                 <Paragraph>
-                    Every other chapter of this book is the design of one type of book, and this one is the design of the <Means>$[[ Book ]]( Public Reference Manual / On Books )</Means> abstraction that all of those types share, so it applies to every book in the library.
+                    Every other chapter of this book is the design of one type of book, and this one is the design of the <Means><Marked />$[[ Book ]]( Public Reference Manual / On Books )</Means> abstraction that all of those types share, so it applies to every book in the library.
                     <Summary>
                         This chapter is the design of the Book abstraction that every type of book shares.
                     </Summary>
                 </Paragraph>
                 <Paragraph>
-                    Every book has the three regions above. You navigate a book with the <Means><Quiet />$[[ ./Navigator ]]</Means>. You read the chapter on the <Means><Quiet />$[[ ./Page ]]</Means> and look at the illustrations of the chapter in the <Means><Quiet />$[[ ./Illustrator ]]</Means>.
+                    Every book has the three regions above. You navigate a book with the <Means>$[[ ./Navigator ]]</Means>. You read the chapter on the <Means>$[[ ./Page ]]</Means> and look at the illustrations of the chapter in the <Means>$[[ ./Illustrator ]]</Means>.
                     <Summary>
                         A book has three regions: the Navigator, the Page and the Illustrator.
                     </Summary>
                 </Paragraph>
                 <Paragraph>
-                    The table of contents moves from the front of the book to the side, where you find it in the first of three panes, with <Means><Quiet />$[[ ./Sections ]]</Means> and <Means><Quiet />$[[ ./Annotations ]]</Means> beneath it. The Illustrator gives you a second way to navigate, by illustration rather than by name. On a laptop the two frame a single Page, and you are reading a chapter of a book in a library.
+                    The table of contents moves from the front of the book to the side, where you find it in the first of three panes, with <Means>$[[ ./Sections ]]</Means> and <Means>$[[ ./Annotations ]]</Means> beneath it. The Illustrator gives you a second way to navigate, by illustration rather than by name. On a laptop the two frame a single Page, and you are reading a chapter of a book in a library.
                     <Summary>
                         The table of contents moves to the side as three panes, the Illustrator is a second way to navigate, and on a laptop the two frame a single Page.
+                    </Summary>
+                </Paragraph>
+            </Section>
+            <Section>
+                <Heading>Interactives</Heading>
+                <Preview identifier="interactives">
+                    Every interactive of the library, with its shape and its colors
+                </Preview>
+                <Paragraph>
+                    Every mark a person presses in this library is a square, a triangle or a line, drawn at one size, so a reader learns the three shapes once and meets them everywhere. The shapes share the colors of the library. This page shows all of them at once.
+                    <Summary>
+                        Every interactive is a square, a triangle or a line at one size.
                     </Summary>
                 </Paragraph>
             </Section>
@@ -83,7 +99,7 @@ export const chapter = () => (
                         lit="Navigator"
                     />
                     <Paragraph>
-                        In a printed book <Means>$[[ the table of contents ]]( Public Reference Manual / On Contents )</Means> is at the front, and finding another chapter means turning back to it. Here it stays at the side, in view from every chapter.
+                        In a printed book <Means><Marked />$[[ the table of contents ]]( Public Reference Manual / On Contents )</Means> is at the front, and finding another chapter means turning back to it. Here it stays at the side, in view from every chapter.
                         <Summary>
                             The table of contents stays at the side, in view from every chapter.
                         </Summary>
@@ -97,7 +113,7 @@ export const chapter = () => (
                         lit="Contents"
                     />
                     <Paragraph>
-                        Contents is the table of contents itself, still a chapter of the book, and the <Means><Quiet />$[[ ./Navigator ]]</Means> shows it as a tree with the open chapter marked. The tree expands only the part that contains the current chapter.
+                        Contents is the table of contents itself, still a chapter of the book, and the <Means>$[[ ./Navigator ]]</Means> shows it as a tree with the open chapter marked. The tree expands only the part that contains the current chapter.
                         <Summary>
                             Contents is the table of contents of the book, shown at the side as a tree.
                         </Summary>
@@ -111,7 +127,7 @@ export const chapter = () => (
                         lit="Sections"
                     />
                     <Paragraph>
-                        <Means>$[[ Sections ]]( Public Reference Manual / On Section Catalogues )</Means> lists the sections of the open chapter, in two levels, directly below <Means><Quiet />$[[ ./Contents ]]</Means>. A long chapter needs contents of its own, so the second pane gives the chapter what the first gives the book. At its end, under the name this, you open the files that the chapter itself is made of.
+                        <Means><Marked />$[[ Sections ]]( Public Reference Manual / On Section Catalogues )</Means> lists the sections of the open chapter, in two levels, directly below <Means>$[[ ./Contents ]]</Means>. A long chapter needs contents of its own, so the second pane gives the chapter what the first gives the book. At its end, under the name this, you open the files that the chapter itself is made of.
                         <Summary>
                             Sections lists the sections of the open chapter, as Contents lists the chapters of the book.
                         </Summary>
@@ -125,7 +141,7 @@ export const chapter = () => (
                         lit="Annotations"
                     />
                     <Paragraph>
-                        You mark the pages of a printed book and write in its margins, and you find those marks again only by leafing through it. <Means>$[[ Annotations ]]( Public Reference Manual / On Annotation Catalogues )</Means> lists the marks you leave here: the notes, the highlights and the bookmarks of the book, each one a place to return to.
+                        You mark the pages of a printed book and write in its margins, and you find those marks again only by leafing through it. <Means><Marked />$[[ Annotations ]]( Public Reference Manual / On Annotation Catalogues )</Means> lists the marks you leave here: the notes, the highlights and the bookmarks of the book, each one a place to return to.
                         <Summary>
                             Annotations lists the notes, the highlights and the bookmarks of the book as places to return to.
                         </Summary>
@@ -142,7 +158,7 @@ export const chapter = () => (
                         lit="Page"
                     />
                     <Paragraph>
-                        Only the Page represents the page of a book, because <Means>$[[ a chapter ]]( Public Reference Manual / On Chapters )</Means> is written on pages. It shows one chapter at a time, and on a laptop its text keeps one width, as the text of a printed page does.
+                        Only the Page represents the page of a book, because <Means><Marked />$[[ a chapter ]]( Public Reference Manual / On Chapters )</Means> is written on pages. It shows one chapter at a time, and on a laptop its text keeps one width, as the text of a printed page does.
                         <Summary>
                             Only the Page represents the page of a book, because a chapter is written on pages.
                         </Summary>
@@ -156,7 +172,7 @@ export const chapter = () => (
                         lit="Figure"
                     />
                     <Paragraph>
-                        A figure stands in the text, next to the paragraphs about it, as it does in a printed book. The <Means><Quiet />$[[ ./Illustrator ]]</Means> shows the same illustration beside the <Means><Quiet />$[[ ./Page ]]</Means>, so it is still in view after you scroll past the figure.
+                        A figure stands in the text, next to the paragraphs about it, as it does in a printed book. The <Means>$[[ ./Illustrator ]]</Means> shows the same illustration beside the <Means>$[[ ./Page ]]</Means>, so it is still in view after you scroll past the figure.
                         <Summary>
                             A figure stands in the text next to the paragraphs about it, and the Illustrator shows the same illustration beside the Page.
                         </Summary>
@@ -170,7 +186,7 @@ export const chapter = () => (
                         lit="Margin"
                     />
                     <Paragraph>
-                        A note goes in the <Means>$[[ Margin ]]( Public Reference Manual / On Margins )</Means>, beside the writing it is about, and the author's notes stand there alongside yours. The place is what makes it a note on that writing rather than an entry in a list.
+                        A note goes in the <Means><Marked />$[[ Margin ]]( Public Reference Manual / On Margins )</Means>, beside the writing it is about, and the author's notes stand there alongside yours. The place is what makes it a note on that writing rather than an entry in a list.
                         <Summary>
                             A note goes in the Margin, beside the writing it is about.
                         </Summary>
@@ -187,7 +203,7 @@ export const chapter = () => (
                         lit="Illustrator"
                     />
                     <Paragraph>
-                        The Illustrator shows the illustrations of a chapter, in the sense in which a speaker illustrates a point. It is one of three regions and the layout is built around it, rather than fitted around a layout that was finished without it. Scrolling the <Means><Quiet />$[[ ./Page ]]</Means> does not scroll the Illustrator.
+                        The Illustrator shows the illustrations of a chapter, in the sense in which a speaker illustrates a point. It is one of three regions and the layout is built around it, rather than fitted around a layout that was finished without it. Scrolling the <Means>$[[ ./Page ]]</Means> does not scroll the Illustrator.
                         <Summary>
                             The Illustrator is one of three regions, with the layout built around it, and it does not follow the Page.
                         </Summary>
@@ -201,7 +217,7 @@ export const chapter = () => (
                         lit="Tabs"
                     />
                     <Paragraph>
-                        The tabs are the two sides a book is designed on, the interface and the code that makes it, and both are on this page. A tab changes the <Means><Quiet />$[[ ./Illustrator ]]</Means> alone, so the <Means><Quiet />$[[ ./Page ]]</Means> stays where it is.
+                        The tabs are the two sides a book is designed on, the interface and the code that makes it, and both are on this page. A tab changes the <Means>$[[ ./Illustrator ]]</Means> alone, so the <Means>$[[ ./Page ]]</Means> stays where it is.
                         <Summary>
                             The tabs are the two sides a book is designed on, and a tab changes the Illustrator alone.
                         </Summary>
@@ -215,7 +231,7 @@ export const chapter = () => (
                         lit="Illustrations"
                     />
                     <Paragraph>
-                        Under the design tab the illustrations are the chapter on each device, in one column: a desktop, a tablet, a phone and then any other design. Under the abstraction tab they are <Means>$[[ the abstractions ]]( Public Reference Manual / On Abstractions )</Means> of the chapter, and clicking one scrolls the <Means><Quiet />$[[ ./Page ]]</Means> to its figure, so the illustrations are a table of contents of their own.
+                        Under the design tab the illustrations are the chapter on each device, in one column: a desktop, a tablet, a phone and then any other design. Under the abstraction tab they are <Means><Marked />$[[ the abstractions ]]( Public Reference Manual / On Abstractions )</Means> of the chapter, and clicking one scrolls the <Means>$[[ ./Page ]]</Means> to its figure, so the illustrations are a table of contents of their own.
                         <Summary>
                             The illustrations are a table of contents of their own, the designs under one tab and the abstractions under the other.
                         </Summary>
@@ -230,7 +246,7 @@ export const chapter = () => (
                         slid
                     />
                     <Paragraph>
-                        Clicking the <Means><Quiet />$[[ ./Illustrator ]]</Means> slides it over the <Means><Quiet />$[[ ./Page ]]</Means>, and clicking it again slides it back. An illustration that needs the room takes the whole width, and the chapter is where you left it when the Illustrator slides back.
+                        Clicking the <Means>$[[ ./Illustrator ]]</Means> slides it over the <Means>$[[ ./Page ]]</Means>, and clicking it again slides it back. An illustration that needs the room takes the whole width, and the chapter is where you left it when the Illustrator slides back.
                         <Summary>
                             The Illustrator slides over the Page for an illustration that needs the room.
                         </Summary>
@@ -242,13 +258,14 @@ export const chapter = () => (
                 <Section>
                     <DesktopMark />
                     <Heading>Desktop</Heading>
-                    <Wireframe
-                        identifier="regions"
-                        type=".json"
+                    <Preview
+                        identifier="design"
                         device="desktop"
-                    />
+                    >
+                        The page at the width of a desktop
+                    </Preview>
                     <Paragraph>
-                        The text of the <Means><Quiet />$[[ ./Page ]]</Means> keeps one measure, 656 pixels, with a margin of 56 on either side where a note stands. The <Means><Quiet />$[[ ./Navigator ]]</Means> takes 240 at the left and the <Means><Quiet />$[[ ./Illustrator ]]</Means> 496 at the right, so the two frame the column you read without narrowing it.
+                        The text of the <Means>$[[ ./Page ]]</Means> keeps one measure, 656 pixels, with a margin of 56 on either side where a note stands. The <Means>$[[ ./Navigator ]]</Means> takes 240 at the left and the <Means>$[[ ./Illustrator ]]</Means> 496 at the right, so the two frame the column you read without narrowing it.
                         <Summary>
                             The text of the Page keeps one measure, and the Navigator and the Illustrator frame it without narrowing it.
                         </Summary>
@@ -257,13 +274,14 @@ export const chapter = () => (
                 <Section>
                     <TabletMark />
                     <Heading>Tablet</Heading>
-                    <Wireframe
-                        identifier="regions"
-                        type=".json"
+                    <Preview
+                        identifier="design"
                         device="tablet"
-                    />
+                    >
+                        The page at the width of a tablet
+                    </Preview>
                     <Paragraph>
-                        The screen is too narrow for three columns, so the <Means><Quiet />$[[ ./Illustrator ]]</Means> goes below the <Means><Quiet />$[[ ./Page ]]</Means>. Finding a chapter by name stays beside the text and looking at an illustration moves under it, because reading is continuous and looking is occasional.
+                        The screen is too narrow for three columns, so the <Means>$[[ ./Illustrator ]]</Means> goes below the <Means>$[[ ./Page ]]</Means>. Finding a chapter by name stays beside the text and looking at an illustration moves under it, because reading is continuous and looking is occasional.
                         <Summary>
                             The Illustrator goes below the Page, and finding a chapter by name stays beside the text.
                         </Summary>
@@ -272,13 +290,14 @@ export const chapter = () => (
                 <Section>
                     <PhoneMark />
                     <Heading>Phone</Heading>
-                    <Wireframe
-                        identifier="regions"
-                        type=".json"
+                    <Preview
+                        identifier="design"
                         device="phone"
-                    />
+                    >
+                        The page at the width of a phone
+                    </Preview>
                     <Paragraph>
-                        A phone has no room to frame anything, so the <Means><Quiet />$[[ ./Navigator ]]</Means> is not shown and the contents become a page of their own, which you reach from the square between the previous and next links. You scroll a chapter, and every frame is down the page, each with its heading, its figure and its words.
+                        A phone has no room to frame anything, so the <Means>$[[ ./Navigator ]]</Means> is not shown and the contents become a page of their own, which you reach from the square between the previous and next links. You scroll a chapter, and every frame is down the page, each with its heading, its figure and its words.
                         <Summary>
                             A phone has no Navigator, the contents are a page of their own, and a chapter is scrolled.
                         </Summary>
@@ -317,16 +336,16 @@ export const chapter = () => (
                 </Paragraph>
                 <Paragraph>
                     <Parenthetical />
-                    Every abstraction is light monospaced text on a dark background with a border, and clicking an abstraction in the Illustrator scrolls the Page to the figure of that abstraction.
+                    Every abstraction is light monospaced text on a dark background with a border, and clicking an abstraction in the Illustrator shows its figure without scrolling the Page.
                 </Paragraph>
                 <Paragraph>
-                    The library is <Means>$[[ dedicated to Douglas Hofstadter ]]( Public Identity / My Dedication )</Means>. Its fixed points, this chapter among them, are an homage to Gödel, Escher, Bach, a book that has never been digitized, reflected here in the mirror of metaphorical media.
+                    The library is <Means><Marked />$[[ dedicated to Douglas Hofstadter ]]( Public Identity / My Dedication )</Means>. Its fixed points, this chapter among them, are an homage to Gödel, Escher, Bach, a book that has never been digitized, reflected here in the mirror of metaphorical media.
                     <Summary>
                         The library is dedicated to Douglas Hofstadter, whose best known book has never been digitized.
                     </Summary>
                 </Paragraph>
                 <Paragraph>
-                    No region is a class. The layout comes from a type on the Book: <Means>$[[ Editor ]]( Public Reference Manual / On Editors )</Means> is a Format on a Book, and its grid has one column for each region. The classes are in what a column holds. The <Means>$[[ Content Catalogue ]]( Public Reference Manual / On Content Catalogues )</Means> is a Format on the table of contents, the Section Catalogue and the Annotation Catalogue are each a Paragraph, and the <Means>$[[ Illustrator ]]( Public Reference Manual / On Listings )</Means> is the Paragraph in the third column, named for the region it fills. A page is no class at all: it is a Chapter that Paginated marks.
+                    No region is a class. The layout comes from a type on the Book: <Means><Quiet />$[[ Editor ]]( Public Reference Manual / On Editors )</Means> is a Format on a Book, and its grid has one column for each region. The classes are in what a column holds. The <Means><Marked />$[[ Content Catalogue ]]( Public Reference Manual / On Content Catalogues )</Means> is a Format on the table of contents, the Section Catalogue and the Annotation Catalogue are each a Paragraph, and the <Means><Quiet />$[[ Illustrator ]]( Public Reference Manual / On Listings )</Means> is the Paragraph in the third column, named for the region it fills. A page is no class at all: it is a Chapter that Paginated marks.
                     <Summary>
                         No region is a class: the Editor's grid gives one column to each region, and the classes are in what a column holds.
                     </Summary>
@@ -357,7 +376,7 @@ export const chapter = () => (
                         The Reference Manual, a subclass of Book
                     </Diagram>
                     <Paragraph>
-                        A <Means>$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a <Means><Quiet />$[[ ./Book ]]</Means> whose Chapters are grouped into Parts. The library <Means>$[[ subclasses Book once, at the base ]]( Public / Subclass Once, at the Base )</Means>, and a textbook, a project or a blog <Means>$[[ adds one subclass of Book and one subclass of Chapter ]]( Public / Three Subjects, Worked )</Means>. The design book is designed in <Means>$[[ Designs ]]( ./Designs )</Means>, and <Means>$[[ Libraries ]]( ./Libraries )</Means> and <Means>$[[ Biographies ]]( ./Biographies )</Means> use Book without a subclass. The next section describes the Chapter.
+                        A <Means><Quiet />$[[ Reference Manual ]]( Public Reference Manual / On Manuals )</Means> is a <Means><Quiet />$[[ ./Book ]]</Means> whose Chapters are grouped into Parts. The library <Means><Marked />$[[ subclasses Book once, at the base ]]( Public / Subclass Once, at the Base )</Means>, and a textbook, a project or a blog <Means><Marked />$[[ adds one subclass of Book and one subclass of Chapter ]]( Public / Three Subjects, Worked )</Means>. The design book is designed in <Means>$[[ Designs ]]( ./Designs )</Means>, and <Means>$[[ Libraries ]]( ./Libraries )</Means> and <Means>$[[ Biographies ]]( ./Biographies )</Means> use Book without a subclass. The next section describes the Chapter.
                         <Summary>
                             The library subclasses Book once, and every type of book extends that subclass.
                         </Summary>
@@ -385,13 +404,13 @@ export const chapter = () => (
                         A Chapter, its Title, and the types on it
                     </Diagram>
                     <Paragraph>
-                        A Chapter has one Title and is composed of Sections, Paragraphs and Figures. Its types are annotations on it: a <Means><Quiet />$[[ ./Cover ]]</Means>, a Synopsis and a Table of Contents, each <Means>$[[ a type on one Chapter ]]( Public Reference Manual / a type on one Chapter )</Means>, then a <Means>$[[ Part ]]( Public Reference Manual / On Parts )</Means>, an Append, a Part Cover and <Means>$[[ Navigated ]]( Public Reference Manual / On Navigations )</Means>.
+                        A Chapter has one Title and is composed of Sections, Paragraphs and Figures. Its types are annotations on it: a <Means><Quiet />$[[ ./Cover ]]</Means>, a Synopsis and a Table of Contents, each <Means><Marked />$[[ a type on one Chapter ]]( Public Reference Manual / a type on one Chapter )</Means>, then a <Means><Quiet />$[[ Part ]]( Public Reference Manual / On Parts )</Means>, an Append, a Part Cover and <Means><Quiet />$[[ Navigated ]]( Public Reference Manual / On Navigations )</Means>.
                         <Summary>
                             A chapter has one title and is composed of sections, paragraphs and figures. A cover or a synopsis is a type on a chapter.
                         </Summary>
                     </Paragraph>
                     <Paragraph>
-                        If each type were a subclass of Chapter, every library that subclasses Chapter would have to subclass each type again. That duplication is a parallel hierarchy. Because a type is an <Means><Quiet />$[[ ./Annotation ]]</Means>, the library <Means>$[[ subclasses Chapter once ]]( Public / Subclassing and Composition )</Means>, and every type applies to the subclass without further code.
+                        If each type were a subclass of Chapter, every library that subclasses Chapter would have to subclass each type again. That duplication is a parallel hierarchy. Because a type is an <Means>$[[ ./Annotation ]]</Means>, the library <Means><Marked />$[[ subclasses Chapter once ]]( Public / Subclassing and Composition )</Means>, and every type applies to the subclass without further code.
                         <Summary>
                             Because a type is an Annotation on a Chapter, a library subclasses Chapter once and every type applies to the subclass.
                         </Summary>
@@ -403,7 +422,7 @@ export const chapter = () => (
                         The Cover type, and the Front that the Book renders for it
                     </Diagram>
                     <Paragraph>
-                        The layout of a Book reads the types on each <Means><Quiet />$[[ ./Writing ]]</Means> and renders the Writing according to them: <Means>$[[ the layout reads types ]]( Public / The Layout Reads Types )</Means>. A type can wrap its Writing and add a mark or a note to it, but a type cannot replace what its Writing renders. For that reason the Book, and not the Cover type, renders a Front <Means>$[[ in place of what the cover renders ]]( Public Reference Manual / in place of what the cover renders )</Means>.
+                        The layout of a Book reads the types on each <Means>$[[ ./Writing ]]</Means> and renders the Writing according to them: <Means><Marked />$[[ the layout reads types ]]( Public / The Layout Reads Types )</Means>. A type can wrap its Writing and add a mark or a note to it, but a type cannot replace what its Writing renders. For that reason the Book, and not the Cover type, renders a Front <Means><Marked />$[[ in place of what the cover renders ]]( Public Reference Manual / in place of what the cover renders )</Means>.
                         <Summary>
                             The layout of a Book reads the types on each Writing. A type cannot replace what its Writing renders, so the Book renders the Front of a Cover.
                         </Summary>
@@ -417,48 +436,60 @@ export const chapter = () => (
                     The Annotation classes, grouped by function
                 </Diagram>
                 <Paragraph>
-                    An Annotation is a type on a Writing. It adds one property to the Writing, and the class of the Annotation is named for that property. A Format wraps its Writing in a layer and styles it; <Means><Quiet />$[[ ./Theme ]]</Means> and <Means>$[[ Margin ]]( Public Reference Manual / On Margins )</Means> are Formats. A Note contains the text that a person wrote about its Writing. A Subtitle or a Summary has its own line of text and renders it. Note is planned as the base class of Thought, Subtitle, Tagline and Summary.
+                    An Annotation is a type on a Writing. It adds one property to the Writing, and the class of the Annotation is named for that property. A Format wraps its Writing in a layer and styles it; <Means><Quiet />$[[ ./Theme ]]</Means> and <Means><Quiet />$[[ Margin ]]( Public Reference Manual / On Margins )</Means> are Formats. A Note contains the text that a person wrote about its Writing. A Subtitle or a Summary has its own line of text and renders it. Note is planned as the base class of Thought, Subtitle, Tagline and Summary.
                     <Summary>
                         An Annotation adds one property to a Writing and is named for that property. A Format styles its Writing, and a Note contains the text that a person wrote about its Writing.
                     </Summary>
                 </Paragraph>
                 <Paragraph>
-                    An Annotation has four capabilities: it can validate its Writing at bind time, modify the Writing on each render, undo its previous modification, and <Means>$[[ render through a layer or a note ]]( Public / A Type Draws Through a Layer or Its Note )</Means>. It cannot render in place of its Writing.
+                    An Annotation has four capabilities: it can validate its Writing at bind time, modify the Writing on each render, undo its previous modification, and <Means><Marked />$[[ render through a layer or a note ]]( Public / A Type Draws Through a Layer or Its Note )</Means>. It cannot render in place of its Writing.
                     <Summary>
                         An Annotation has four capabilities: it can validate its Writing at bind time, modify it on each render, undo its previous modification, and render through a layer or a note.
                     </Summary>
                 </Paragraph>
             </Section>
             <Section>
-                <Heading>[[[ Content Catalogue ]]]</Heading>
+                <Heading>The Content Catalogue</Heading>
                 <Paragraph>
                     <Parenthetical />
                     In the Navigator, the Sections pane is directly below the Contents pane when the current chapter has sections, and the Annotations pane is directly below both when the book has an annotation. The border of the Navigator and the border under the running head are the same grey.
                 </Paragraph>
-                <Paragraph>
-                    <Parenthetical />
-                    In the Navigator, the Sections pane ends with a row whose name is the word this, and clicking that row lists the files that the chapter inserts.
-                </Paragraph>
-                <Diagram name="Content Catalogue">
-                    <Principal />
-                    The structure of the Content Catalogue
-                </Diagram>
-                <Paragraph>
-                    The table of contents is a Chapter, and the <Means>$[[ Content Catalogue ]]( Public Reference Manual / On Content Catalogues )</Means> is a Format on it, so the tree is that chapter and the library keeps no second list. The Section Catalogue and the Annotation Catalogue are Paragraphs and not Formats, because neither restyles a writing that the book already has.
-                    <Summary>
-                        A Format on the table of contents renders it as a tree, so the library keeps no second list of chapters.
-                    </Summary>
-                </Paragraph>
-                <Looks />
-                <Paragraph>
-                    The look of the Navigator is an Option on the Book. There are five looks, and a Book has <Means>$[[ one at a time ]]( Public Reference Manual / one at a time )</Means>. A subject adds one by extending Navigator Look, with a rule in its Editor.
-                    <Summary>
-                        The look of the Navigator is an Option on the Book, and a Book has one of five at a time.
-                    </Summary>
-                </Paragraph>
+                <Section>
+                    <Heading>[[[ Content Catalogue ]]]</Heading>
+                    <Diagram name="Content Catalogue">
+                        <Principal />
+                        The structure of the Content Catalogue
+                    </Diagram>
+                    <Paragraph>
+                        The table of contents is a Chapter, and the <Means><Quiet />$[[ Content Catalogue ]]( Public Reference Manual / On Content Catalogues )</Means> is a Format on it, so the tree is that chapter and the library keeps no second list.
+                        <Summary>
+                            A Format on the table of contents renders it as a tree, so the library keeps no second list of chapters.
+                        </Summary>
+                    </Paragraph>
+                </Section>
+                <Section>
+                    <Heading>Catalogues</Heading>
+                    <Diagram name="Catalogues">
+                        <Principal />
+                        The parts of the Content Catalogue, and the Navigator planned for its region
+                    </Diagram>
+                    <Paragraph>
+                        The Section Catalogue and the Annotation Catalogue are Paragraphs and not Formats, because neither restyles a writing that the book already has.
+                        <Summary>
+                            Neither the Section Catalogue nor the Annotation Catalogue restyles an existing writing, so both are Paragraphs.
+                        </Summary>
+                    </Paragraph>
+                    <Looks />
+                    <Paragraph>
+                        The look of the Navigator is an Option on the Book. There are five looks, and a Book has <Means><Marked />$[[ one at a time ]]( Public Reference Manual / one at a time )</Means>. A subject adds one by extending Navigator Look, with a rule in its Editor.
+                        <Summary>
+                            The look of the Navigator is an Option on the Book, and a Book has one of five at a time.
+                        </Summary>
+                    </Paragraph>
+                </Section>
             </Section>
             <Section>
-                <Heading>Listing</Heading>
+                <Heading>The Listing</Heading>
                 <Paragraph>
                     <Parenthetical />
                     The Illustrator shows the devices in one column, in the order desktop, tablet, phone and then any other design, each centered below the previous one.
@@ -495,22 +526,32 @@ export const chapter = () => (
                     <Parenthetical />
                     Clicking a class in a Figure in the Page changes nothing in the Illustrator, where a class is a link.
                 </Paragraph>
-                <Diagram name="Listing">
-                    <Principal />
-                    The Illustrator and the types of illustration
-                </Diagram>
-                <Paragraph>
-                    A <Means>$[[ Listing ]]( Public Reference Manual / On Listings )</Means> shows a file that its chapter appends. An <Means>$[[ Abstraction ]]( Public Reference Manual / On Abstractions )</Means> shows a diagram of text characters, a Viewer shows the design of a page, and an <Means>$[[ Object Model ]]( Public Reference Manual / On Object Models )</Means> shows the classes of a codebase, and each one extends the Listing. A new type of book adds a type of illustration by extending it.
-                    <Summary>
-                        A Listing shows a file that its chapter appends, and every type of illustration extends it.
-                    </Summary>
-                </Paragraph>
-                <Paragraph>
-                    A figure in the text and the illustration beside it are two writings of one file the chapter appends, so neither can fall out of step with the other. Clicking an illustration in the Illustrator scrolls the Page to its figure, and the <Means>$[[ Journey ]]( Public Reference Manual / On Journeys )</Means> of the book records each place as it is reached, so a person can return to the one before.
-                    <Summary>
-                        A figure and the illustration beside it are two writings of one file, and clicking the illustration scrolls the Page to its figure and records the place in the Journey.
-                    </Summary>
-                </Paragraph>
+                <Section>
+                    <Heading>Listing</Heading>
+                    <Diagram name="Listing">
+                        <Principal />
+                        The Illustrator and the types of illustration
+                    </Diagram>
+                    <Paragraph>
+                        A <Means><Quiet />$[[ Listing ]]( Public Reference Manual / On Listings )</Means> shows a file that its chapter appends. An <Means><Quiet />$[[ Abstraction ]]( Public Reference Manual / On Abstractions )</Means> shows a diagram of text characters, a Viewer shows the design of a page, and an <Means><Quiet />$[[ Object Model ]]( Public Reference Manual / On Object Models )</Means> shows the classes of a codebase, and each one extends the Listing. A new type of book adds a type of illustration by extending it.
+                        <Summary>
+                            A Listing shows a file that its chapter appends, and every type of illustration extends it.
+                        </Summary>
+                    </Paragraph>
+                </Section>
+                <Section>
+                    <Heading>Files and Switches</Heading>
+                    <Diagram name="Files and Switches">
+                        <Principal />
+                        The File Tabs of the Illustrator and the Switch that sets an Option on its Book
+                    </Diagram>
+                    <Paragraph>
+                        A figure in the text and the illustration beside it are two writings of one file the chapter appends, so neither can fall out of step with the other. Clicking an illustration in the Illustrator scrolls the Page to its figure.
+                        <Summary>
+                            A figure and the illustration beside it are two writings of one file, and clicking the illustration scrolls the Page to its figure.
+                        </Summary>
+                    </Paragraph>
+                </Section>
             </Section>
             <Section>
                 <Heading>Test</Heading>
@@ -530,13 +571,13 @@ export const chapter = () => (
                     The test, applied to the types and classes of this chapter
                 </Diagram>
                 <Paragraph>
-                    Every abstraction in this chapter is checked with <Means>$[[ the same test ]]( Public / The Test )</Means>: three questions, asked in order, and the first yes decides. Can the abstraction be on more than one class of Writing? Can a Writing be it and another abstraction of the same rank at the same time? Is it added after the Writing is created? If an answer is yes, the abstraction is a type. An abstraction becomes a class only when it needs a capability that only a class provides.
+                    Every abstraction in this chapter is checked with <Means><Marked />$[[ the same test ]]( Public / The Test )</Means>: three questions, asked in order, and the first yes decides. Can the abstraction be on more than one class of Writing? Can a Writing be it and another abstraction of the same rank at the same time? Is it added after the Writing is created? If an answer is yes, the abstraction is a type. An abstraction becomes a class only when it needs a capability that only a class provides.
                     <Summary>
                         Every abstraction is checked with the same three questions in the same order. An abstraction becomes a class only when it needs a capability that only a class provides.
                     </Summary>
                 </Paragraph>
                 <Paragraph>
-                    The Diagram is a class. A Figure renders its whole file, and a Diagram renders one abstraction from that file. A type could wrap or mark that output, but a type can <Means>$[[ never render ]]( Public / A Type Cannot Change What Its Writing Writes )</Means> it. The subclass relation also holds: a Diagram is a Figure.
+                    The Diagram is a class. A Figure renders its whole file, and a Diagram renders one abstraction from that file. A type could wrap or mark that output, but a type can <Means><Marked />$[[ never render ]]( Public / A Type Cannot Change What Its Writing Writes )</Means> it. The subclass relation also holds: a Diagram is a Figure.
                     <Summary>
                         A Diagram is a class: it renders one abstraction from the file of a Figure, which a type cannot do, and a Diagram is a Figure.
                     </Summary>
@@ -548,7 +589,7 @@ export const chapter = () => (
                     The Theme class, its subclasses and the planned Chapter Theme
                 </Diagram>
                 <Paragraph>
-                    A Theme sets one background color, one text color and one typeface, and a Book can change only the accent colors. Every color is named for a real object: a 9B pencil, Hofstadter's black, Tiffany's blue. A Theme is <Means>$[[ registered once ]]( Chemistry / A Stand-In Is Registered Once, Before Anything Draws )</Means> on a type of book, and every style rule <Means>$[[ reads its values from the Theme that provides them ]]( Chemistry / A Theme Reaches Every Rule Through the Chemical That Provides It )</Means>.
+                    A Theme sets one background color, one text color and one typeface, and a Book can change only the accent colors. Every color is named for a real object: a 9B pencil, Hofstadter's black, Tiffany's blue. A Theme is <Means><Marked />$[[ registered once ]]( Chemistry / A Stand-In Is Registered Once, Before Anything Draws )</Means> on a type of book, and every style rule <Means><Marked />$[[ reads its values from the Theme that provides them ]]( Chemistry / A Theme Reaches Every Rule Through the Chemical That Provides It )</Means>.
                     <Summary>
                         A Theme sets one background color, one text color and one typeface. A Book can change only the accent colors, and every color is named for a real object.
                     </Summary>
@@ -576,7 +617,7 @@ export const chapter = () => (
                     </Summary>
                 </Paragraph>
                 <Paragraph>
-                    Kept is the type planned for all four. With Kept on a <Means><Quiet />$[[ ./Book ]]</Means>, the bookmark of the Book survives a refresh, and with Kept on a Note, the Note survives. Kept needs no new mechanism: <Means>$[[ the fields of an atom survive a refresh ]]( Chemistry / State Shared Across a Page Is an Atom Made Once )</Means> already, and each of the four is <Means>$[[ a value that an atom can store ]]( Chemistry / An Atom Keeps Only Strings, Numbers, Booleans and Null )</Means>.
+                    Kept is the type planned for all four. With Kept on a <Means><Quiet />$[[ ./Book ]]</Means>, the bookmark of the Book survives a refresh, and with Kept on a Note, the Note survives. Kept needs no new mechanism: <Means><Marked />$[[ the fields of an atom survive a refresh ]]( Chemistry / State Shared Across a Page Is an Atom Made Once )</Means> already, and each of the four is <Means><Marked />$[[ a value that an atom can store ]]( Chemistry / An Atom Keeps Only Strings, Numbers, Booleans and Null )</Means>.
                     <Summary>
                         Kept is the type planned for this state. With Kept on it, a Book, a Note or an Option survives a refresh.
                     </Summary>
@@ -596,7 +637,7 @@ export const chapter = () => (
                         </Summary>
                     </Paragraph>
                     <Paragraph>
-                        The names in the illustrations are checked against the code. A utility of the <Means>$[[ Reference Manual ]]( Public Reference Manual / On Object Models )</Means> captures every class from the code. An illustration then sets a planned name in italics and a name that the code does not contain in plain text, which shows the parts of a design that still need a name.
+                        The names in the illustrations are checked against the code. A utility of the <Means><Marked />$[[ Reference Manual ]]( Public Reference Manual / On Object Models )</Means> captures every class from the code. An illustration then sets a planned name in italics and a name that the code does not contain in plain text, which shows the parts of a design that still need a name.
                         <Summary>
                             The names in the illustrations are checked against the code. A planned name is in italics, and a name that the code does not contain is in plain text.
                         </Summary>
@@ -618,47 +659,5 @@ export const chapter = () => (
         </Section>
         <Viewer />
         <CodeAbstraction />
-        <Append
-            identifier="design"
-            type=".html"
-        >
-            ![[ design.html ]]
-        </Append>
-        <Append
-            identifier="content"
-            type=".html"
-        >
-            ![[ content.html ]]
-        </Append>
-        <Append
-            identifier="interactives"
-            type=".html"
-        >
-            ![[ interactives.html ]]
-        </Append>
-        <Append
-            identifier="regions"
-            type=".json"
-        >
-            ![[ regions.json ]]
-        </Append>
-        <Append
-            identifier="abstraction"
-            type=".txt"
-        >
-            ![[ abstraction.txt ]]
-        </Append>
-        <Append
-            identifier="model"
-            type=".json"
-        >
-            ![[ model.json ]]
-        </Append>
-        <Append
-            identifier="design"
-            type=".ts"
-        >
-            ![[ design.ts ]]
-        </Append>
     </Chapter>
 );

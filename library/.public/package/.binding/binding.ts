@@ -25,15 +25,18 @@ import { keepable, rendering, type Drawing, type Drawn, type Kept } from './rend
 import { manifest, type Manifest, type Page } from './manifest/manifest';
 import { departed, removal } from './manifest/removal';
 import { bundling } from './bundling/bundling';
-import { testing } from './testing/testing';
+import { testing, untested } from './testing/testing';
 import type { App, Chunk, Shared } from './manifest/manifest';
 
 // The binder is a compiler. It runs a sequence of named tasks in order. Each task reports what it
-// did, and the sequence stops at the first task that fails. `tsx binding.ts` runs every task.
+// did, and the sequence stops at the first task that fails. `tsx binding.ts` runs every task except
+// `test`.
 // `tsx binding.ts assemble specify` runs a subset of the tasks in this order, for debugging.
 // `tsx binding.ts fresh` reuses nothing from the previous bind: it reads every book, renders every
 // page and writes the records again. Until 2026-10-17 that required deleting two files by hand
 // before every measurement. From a copy, run `npm run build -- fresh`, so that the sync runs first.
+// `tsx binding.ts tested` also runs the tests of the books. Without that word a bind runs no test, and it
+// names the books that it left untested, in its last line and in the manifest.
 //
 // The task `resolve` runs before the task `specify`. `catalogue/reading.ts` reads the name of every
 // book from the source in a tenth of a second, so the catalogue phase has the name and the address
@@ -281,6 +284,7 @@ export const tasks: Task[] = [
         const found = need(state.found, 'test');
         const scope = state.scope.length ? state.scope : found.books.map(book => book.folder);
         const { tested, unchanged, answers, failures } = await testing(state.binding, found, scope, state.fresh, need(state.chosen, 'test'), binderDigest(state.binding));
+        manifest.write(state.binding, { ...manifest.read(state.binding), untested: waiting(state) });
         if (failures.length) {
             for (const answer of answers.filter(one => !one.kept)) console.error(`\n${answer.out.trim()}\n`);
             for (const failure of failures) console.error(problem(failure));
@@ -292,17 +296,21 @@ export const tasks: Task[] = [
 
 // Writes the record of a bind for the given pages: it writes the manifest from the state of the bind,
 // removes the files that the source no longer writes, and removes the markup of every page that the
-// manifest does not name, so that `.pages/` contains exactly the pages in the manifest. The task
+// manifest does not name, so that `.pages/` contains exactly the pages in the manifest. A bind with
+// `fresh` reuses nothing of the bind before, and it removes the files of that bind all the same. The task
 // `record` calls it, and the task `proof` calls it for the pages that passed when another page failed.
 const recorded = (state: State, pages: Record<string, Page>, rendered: string[]): string => {
-    const previous = need(state.previous, 'record');
-    const current = manifest.write(state.binding, { assembled: state.assembled, written: state.written, rendered, bundled: state.bundled, placed: state.placed, pages, chunks: state.chunks, shared: state.shared, app: state.app, face: facing(state) });
+    const previous = state.fresh ? manifest.read(state.binding) : need(state.previous, 'record');
+    const current = manifest.write(state.binding, { assembled: state.assembled, written: state.written, rendered, bundled: state.bundled, placed: state.placed, pages, chunks: state.chunks, shared: state.shared, app: state.app, face: facing(state), untested: waiting(state) });
     const gone = removal(state.host, state.face, state.departed ? { ...previous, rendered: [], bundled: [], placed: [], pages: {}, app: undefined } : previous, current);
     const named = new Set(Object.values(pages).map(one => one.markup));
     const orphaned = Object.values(previous.pages).map(one => one.markup).filter(markup => !named.has(markup));
     for (const markup of orphaned) rmSync(join(state.binding, markup), { force: true });
     return `manifest written${gone.length ? ` · removed ${plural(gone.length, 'file')} the source no longer writes` : ''}`;
 };
+
+const waiting = (state: State): string[] =>
+    untested(state.binding, need(state.found, 'record'), need(state.chosen, 'record'), binderDigest(state.binding));
 
 // The path of the face as a record stores it: relative to the root of the library, separated by /.
 const facing = (state: State): string => relative(state.library, state.face).split(sep).join('/');
@@ -347,12 +355,12 @@ const binderDigest = (binding: string, chosen?: Configuration): string => {
     return hash.digest('hex').slice(0, 16);
 };
 
-export const bind = async (binding: string, only: string[] = [], scope: string[] = [], fresh = false): Promise<State> => {
+export const bind = async (binding: string, only: string[] = [], scope: string[] = [], fresh = false, tested = false): Promise<State> => {
     const { host, face, library } = around(binding);
     const state: State = { binding, host, face, library, scope, fresh, assembled: [], written: [], bundled: [], rendered: [], placed: [], departed: false, drawn: [], pages: {}, chunks: {} };
     const unknown = only.filter(name => !tasks.some(task => task.name === name));
     if (unknown.length) throw new Error(`no such task: ${unknown.join(', ')} — the tasks are ${tasks.map(task => task.name).join(', ')}`);
-    const chosen = only.length ? tasks.filter(task => only.includes(task.name)) : tasks;
+    const chosen = only.length ? tasks.filter(task => only.includes(task.name)) : tasks.filter(task => tested || task.name !== 'test');
     const started = Date.now();
     for (const task of chosen) {
         const at = Date.now();
@@ -368,13 +376,15 @@ export const bind = async (binding: string, only: string[] = [], scope: string[]
         }
     }
     console.log(`bound ${state.library} in ${((Date.now() - started) / 1000).toFixed(1)}s`);
+    const left = only.length ? [] : waiting(state);
+    if (left.length) console.log(`not tested: ${left.join(', ')} · the deployment refuses this site until \`npm run bind -- tested\` passes`);
     return state;
 };
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const said = process.argv.slice(2);
     const names = tasks.map(task => task.name);
-    // An argument is the name of a task, the folder of a book, or `fresh`.
-    const words = ['fresh'];
-    await bind(dirname(fileURLToPath(import.meta.url)), said.filter(one => names.includes(one)), said.filter(one => !names.includes(one) && !words.includes(one)), said.includes('fresh'));
+    // An argument is the name of a task, the folder of a book, `fresh` or `tested`.
+    const words = ['fresh', 'tested'];
+    await bind(dirname(fileURLToPath(import.meta.url)), said.filter(one => names.includes(one)), said.filter(one => !names.includes(one) && !words.includes(one)), said.includes('fresh'), said.includes('tested'));
 }

@@ -1,7 +1,4 @@
-import { readFileSync } from 'node:fs';
 import { arrive, library, photograph, promises, read, seed, settle } from './2.4.8-on-tests~reader.mjs';
-
-const inserted = name => [...readFileSync(new URL(`../design/${name}`, import.meta.url), 'utf8').matchAll(/<Append\s+identifier="([^"]+)"\s+type="([^"]+)"/gu)].map(([, identifier, type]) => `${identifier}${type}`);
 
 const { browser, page } = await read('public-design/#manuals');
 const { check, report } = promises('the Section Catalogue');
@@ -27,6 +24,8 @@ const measure = () => page.evaluate(() => {
     };
     return {
         address: location.hash,
+        place: window.openPlace(),
+        entries: history.length,
         scroll: Math.round(scrollY),
         line: innerHeight * .4,
         viewport: innerHeight,
@@ -42,23 +41,7 @@ const measure = () => page.evaluate(() => {
             edge: getComputedStyle(row).borderInlineStartColor,
             square: square(row.querySelector('a')),
         })),
-        folder: (() => {
-            const folder = catalogue?.querySelector(':scope > .pd-folder') ?? null;
-            const toggle = folder?.querySelector(':scope > .pd-toggle') ?? null;
-            if (folder === null || toggle === null) return null;
-            return {
-                last: catalogue.lastElementChild === folder,
-                name: toggle.textContent.trim(),
-                open: toggle.getAttribute('aria-expanded') === 'true',
-                reached: toggle.tabIndex === 0 && toggle.getAttribute('role') === 'button',
-                font: getComputedStyle(toggle).fontFamily,
-                words: getComputedStyle(catalogue.querySelector('.pd-catalogue-entry')).fontFamily,
-                line: Number.parseFloat(getComputedStyle(folder).borderTopWidth),
-                files: [...folder.querySelectorAll('.pd-file')].map(file => ({ name: file.textContent.trim(), href: file.querySelector('a')?.getAttribute('href') ?? null, shown: shown(file), font: getComputedStyle(file).fontFamily })),
-                ...box(folder),
-            };
-        })(),
-        all: [...(catalogue?.children ?? [])].filter(row => !row.classList.contains('pd-folder')).slice(2).map(row => ({ group: row.classList.contains('pd-catalogue-group'), href: row.querySelector('a') === null ? null : new URL(row.querySelector('a').href).hash })),
+        all: [...(catalogue?.children ?? [])].slice(2).map(row => ({ group: row.classList.contains('pd-catalogue-group'), href: row.querySelector('a') === null ? null : new URL(row.querySelector('a').href).hash })),
         turns: [...(catalogue?.querySelectorAll('.pd-turns > *') ?? [])].map(turn => turn.getAttribute('href')),
         nested: catalogue?.querySelectorAll('a a').length ?? 0,
         headings: [...document.querySelectorAll('.pd-chapter.pa-open .pd-section .pd-heading')].filter(heading => heading.closest('nav') === null).map(heading => ({ id: heading.id, text: heading.textContent.trim(), top: Math.round(heading.getBoundingClientRect().top), depth: depth(heading) })),
@@ -80,32 +63,19 @@ try {
     check('the rows stand under the chapter\'s name, a link to the chapter\'s top', seen.group?.text === 'Manuals' && seen.group.href?.endsWith('#manuals') === true, seen.group);
     check('at the top of the chapter no section is marked, and only the forward turn goes anywhere', marked(seen).length === 0 && seen.turns[0] === null && seen.turns[1] === rows[0].href, { marked: marked(seen), turns: seen.turns });
 
-    const shut = seen.folder;
-    check('the part ends with a folder named this, in lowercase and in the font of code, under a line, and it is shut', shut !== null && shut.last && shut.name === 'this' && !shut.open && shut.reached && shut.line > 0 && shut.font !== shut.words && /mono/iu.test(shut.font) && shut.files.length > 0 && shut.files.every(file => !file.shown), shut);
-    seen = await click('nav .pd-section-catalogue > .pd-folder > .pd-toggle');
-    const files = inserted('1.3-manuals.tsx');
-    check('a click on it lists every file that the chapter inserts, in the chapter\'s order, each by its name and its type', seen.folder.open && seen.folder.files.every(file => file.shown) && seen.folder.files.map(file => file.name).join() === files.join() && files.length > 0, { shown: seen.folder.files.map(file => file.name), inserted: files });
-    check('a file that the library serves at an address is a link to that address, and any other file is its name alone', seen.folder.files.some(file => file.href !== null) && seen.folder.files.some(file => file.href === null) && seen.folder.files.every(file => (file.href !== null) === /\.(html|png|jpe?g|pdf)$/u.test(file.name) && (file.href === null || file.href.endsWith(file.name))), seen.folder.files.map(file => `${file.name}: ${file.href}`));
-    check('the rows of the sections keep their places when it opens, and the Navigator still stands inside the window', seen.rows.length === rows.length && seen.rows.every((one, at) => one.href === rows[at].href) && seen.nav.bottom <= seen.viewport, { rows: seen.rows.length, nav: seen.nav.bottom, viewport: seen.viewport });
-    await photograph(page, 'sections-this', { width: 300 });
-    seen = await click('nav .pd-section-catalogue > .pd-folder > .pd-toggle');
-    check('a second click shuts it', !seen.folder.open && seen.folder.files.every(file => !file.shown), { open: seen.folder.open });
-
+    const { entries } = seen;
     seen = await click(row(3));
-    check('clicking a row turns the page to its section and puts the section\'s address in the bar', seen.address === rows[3].href && seen.headings[3].top >= -1 && seen.headings[3].top <= seen.line, { address: seen.address, top: seen.headings[3].top });
+    check('clicking a row turns the page to its section, and the address still names the chapter', seen.place === rows[3].href && seen.address === '#manuals' && seen.headings[3].top >= -1 && seen.headings[3].top <= seen.line, { address: seen.address, place: seen.place, top: seen.headings[3].top });
     check('that row alone is marked', marked(seen).join() === '3', { marked: marked(seen) });
     check('the mark is the open chapter\'s in the contents, the same line at the edge and the same square', seen.contents !== null && seen.rows[3].edge === seen.contents.edge && seen.rows[3].square === seen.contents.square && seen.rows[2].edge !== seen.rows[3].edge && seen.rows[2].square !== seen.rows[3].square, { row: [seen.rows[3].edge, seen.rows[3].square], unmarked: [seen.rows[2].edge, seen.rows[2].square], contents: seen.contents });
     await photograph(page, 'sections', { width: 300 });
 
     seen = await click('nav .pd-section-catalogue .pd-turns > :last-child');
-    const forward = seen.address;
+    const forward = seen.place;
     seen = await click('nav .pd-section-catalogue .pd-turns > :first-child');
-    check('clicking a turn in the head steps one section, forward or back', forward === rows[4].href && seen.address === rows[3].href && marked(seen).join() === '3', { forward, back: seen.address });
+    check('clicking a turn in the head steps one section, forward or back', forward === rows[4].href && seen.place === rows[3].href && marked(seen).join() === '3', { forward, back: seen.place });
 
-    await page.goBack();
-    await settle(900);
-    seen = await measure();
-    check('the browser\'s back arrow turns the page back to the section before', seen.address === rows[4].href && marked(seen).join() === '4', { address: seen.address, marked: marked(seen) });
+    check('and the history of the browser has one entry for the chapter, however many sections were opened', seen.entries === entries && seen.address === '#manuals', { address: seen.address, before: entries, after: seen.entries });
 
     seen = await click('nav .pa-table-of-contents a[href$="#manuals"]:not(.pd-canonical-interactive)');
     const down = seen.rows;
@@ -113,7 +83,7 @@ try {
     await page.evaluate(top => scrollTo(0, scrollY + top - 100), seen.headings[1].top);
     await settle(500);
     seen = await measure();
-    check('the mark follows the page as it scrolls, and the address stays', down.length > 4 && marked(seen).join() === '1' && seen.address === down[3].href, { marked: marked(seen), address: seen.address });
+    check('the mark follows the page as it scrolls, and the place that the reader opened stays', down.length > 4 && marked(seen).join() === '1' && seen.place === down[3].href, { marked: marked(seen), place: seen.place });
 
     const last = down.length - 1;
     await page.setViewport({ width: 1540, height: 2000 });
@@ -153,10 +123,6 @@ try {
     await arrive(page, `${library}public-design/#books`);
     await settle(1500);
     seen = await measure();
-    if (seen.folder?.open === false) seen = await click('nav .pd-section-catalogue > .pd-folder > .pd-toggle');
-    const many = inserted('1.1-books.tsx');
-    check('in another chapter it lists the files of that chapter', seen.folder?.open === true && seen.folder.files.map(file => file.name).join() === many.join() && many.join() !== files.join(), { shown: seen.folder?.files.map(file => file.name), inserted: many });
-
     await page.setViewport({ width: 390, height: 844 });
     await arrive(page, `${library}public-design/#table-of-contents`);
     const bare = await page.evaluate(() => [...document.querySelectorAll('.pd-section-catalogue')].filter(one => one.getClientRects().length > 0).length);

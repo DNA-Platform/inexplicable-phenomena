@@ -35,11 +35,10 @@ try {
     check('the desktop and the tablet stand whole on the first screen', [desktop, tablet].every(one => one.bottom <= height), previews);
     const other = await page.evaluate(() => [...document.querySelector('.pd-screen-preview .pd-caption').childNodes].filter(node => !(node instanceof Element && node.matches('.pd-interactive, .pd-interactives'))).map(node => node.textContent).join('').trim());
     check('another design of the chapter stands on a screen of its own, as wide as the phone, and not in a tab', other !== '' && Math.abs(screen.left - phone.left) < 2 && Math.abs(screen.right - phone.right) < 2 && !(await page.evaluate(name => [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].some(one => one.textContent.includes(`${name}.html`)), other)), { other, screen, phone });
-    const pressed = new Promise(done => browser.once('targetcreated', done));
     await page.evaluate(() => document.querySelector('.pd-screen-preview .pd-open').click());
-    const opened = await pressed;
-    check('and a press on it opens that design', other !== '' && opened.url().includes(`${other}.html`), [other, opened.url()]);
-    await (await opened.page())?.close();
+    const opened = await browser.waitForTarget(target => target.url().includes(`${other}.html`), { timeout: 10000 }).catch(() => undefined);
+    check('and a press on it opens that design', other !== '' && opened !== undefined, [other, opened?.url()]);
+    await (await opened?.page())?.close();
     await photograph(page, 'devices-viewer', { x: previews.illustrator.left, width: previews.illustrator.right - previews.illustrator.left });
 
     const opening = new Promise(done => browser.once('targetcreated', done));

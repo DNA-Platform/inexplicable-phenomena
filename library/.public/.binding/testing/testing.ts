@@ -22,6 +22,14 @@ const run = async (binding: string, suites: Suite[]): Promise<Answer[]> => {
     return JSON.parse(lastLine(out)) as Answer[];
 };
 
+// The books whose tests have not passed since the book or the binder changed. The record of a book has the
+// digest at which its tests last passed.
+export const untested = (binding: string, found: Library, chosen: Configuration, binder: string): string[] => {
+    const inputs = [...fixed(binding), binder];
+    const passed = new Map(graph.read(binding).books.map(entry => [entry.folder, entry.tested]));
+    return found.books.filter(book => suitesOf(book, chosen).length > 0 && passed.get(book.folder) !== graph.digest(book, inputs)).map(book => book.folder);
+};
+
 export const testing = async (binding: string, found: Library, folders: string[], fresh: boolean, chosen: Configuration, binder: string): Promise<Verdict> => {
     const asked = new Set(folders);
     const books = found.books.filter(book => asked.has(book.folder) && suitesOf(book, chosen).length > 0);

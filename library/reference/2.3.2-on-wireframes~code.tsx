@@ -1,8 +1,9 @@
 import { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { $, $Chemical, next } from '@dna-platform/chemistry';
-import { $Figure, $Writing, Reference as reference, Word as word } from '@dna-platform/public';
+import { $Append, $Figure, $Writing, Reference as reference, Word as word } from '@dna-platform/public';
 import { writings } from './1.7-on-margins~code.tsx';
 import { enclosingPlace } from './2-on-books~code.tsx';
+import { appendixFile } from './2.4.1-on-appendices~code.tsx';
 
 export interface Part {
     name: string;
@@ -49,6 +50,8 @@ export class $Wireframe extends $Figure {
     $lit = '';
     $slid = false;
     protected places: Record<string, string> = {};
+    protected _file?: $Append;
+    override get append(): $Append | undefined { return this._file ??= super.append ?? appendixFile(this.chapter, this.$identifier, this.$type); }
     get plan(): Plan {
         try {
             return JSON.parse(this.contents);

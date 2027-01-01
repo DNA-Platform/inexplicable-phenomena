@@ -52,7 +52,7 @@ export class $Editor extends $Format {
     specification = new OfABookSpecification();
     stylesheet = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap';
     $openFile: $Append | undefined = undefined;
-    override style: ElementType = selection.div`
+    override style: ElementType = selection.div.withConfig({ componentId: 'editor-style' })`
         body:has(& > .pd-book.pa-editing) { margin: 0; }
         &:has(> .pd-book.pa-editing) { display: grid; grid-template-columns: 17rem minmax(0, 44rem) minmax(34rem, 1fr); align-items: start; min-height: 100vh; transition: grid-template-columns .25s ease; }
         &:has(> .pd-book.pa-editing.pa-words-away) { grid-template-columns: 17rem 0rem minmax(34rem, 1fr); transition-delay: 0s; }
@@ -76,17 +76,20 @@ export class $Editor extends $Format {
         & > .pd-book.pa-editing > .pd-illustrator { display: grid; grid-column: 3; grid-row: 1 / span 99; grid-template-rows: auto minmax(0, 1fr); position: sticky; top: 0; height: 100vh; padding: calc(2 * ${({ theme }) => theme.space}) 2rem ${({ theme }) => theme.space}; margin-block: 0; background: ${({ theme }) => theme.paper}; }
         & > .pd-book.pa-editing > .pd-illustrator .pd-listing { margin: 0; min-height: 0; }
         & > .pd-book.pa-editing > .pd-illustrator .pd-pane { max-height: none; }
-        & > .pd-book.pa-editing > .pd-illustrator > .pd-illustrations { display: grid; grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+        & > .pd-book.pa-editing > .pd-illustrator > .pd-illustrations { display: grid; grid-auto-rows: minmax(0, 1fr); min-height: 0; position: relative; isolation: isolate; }
+        & > .pd-book.pa-editing > .pd-illustrator > .pd-illustrations > .pd-drawn { display: grid; grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+        & > .pd-book.pa-editing > .pd-illustrator > .pd-illustrations > .pd-drawn:not(.pa-shown) { position: absolute; inset: 0; z-index: -1; content-visibility: hidden; }
         & > .pd-book.pa-editing.pa-popped-out > .pd-illustrator { position: fixed; inset: 0; z-index: 40; height: 100vh; padding: 0; }
         .pd-illustrator, .pa-table-of-contents .pd-files, .pa-table-of-contents .pd-canonical-interactive, .pa-table-of-contents .pd-toggle { display: none; }
+        @media (width > ${({ theme }) => theme.mediumWidth}) {
+            & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents), & > .pd-book.pa-editing > .pd-illustrator :is(.pd-pane, .pd-plates, .pd-previews) { overscroll-behavior: contain; }
+        }
         @media (${({ theme }) => theme.narrowWidth} < width <= ${({ theme }) => theme.mediumWidth}) {
             &:has(> .pd-book.pa-editing), &:has(> .pd-book.pa-editing.pa-words-away) { grid-template-columns: 13rem minmax(0, 44rem); }
             & > .pd-book.pa-editing > * { padding-inline: 1.5rem 2.25rem; }
             & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { margin-inline-end: 1rem; }
             & > .pd-book.pa-editing:not(.pa-popped-out) > .pd-illustrator { grid-column: 2; grid-row: 100; position: static; height: auto; padding: 0 2.25rem calc(2 * ${({ theme }) => theme.space}) 1.5rem; }
             & > .pd-book.pa-editing > .pd-illustrator .pd-pane { max-height: 70vh; }
-            & > .pd-book.pa-editing .pd-diagram { container-type: inline-size; }
-            & > .pd-book.pa-editing .pd-diagram :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); }
             & > .pd-book.pa-editing :is(.pd-paragraph-interactives, .pd-figure-interactives) .pd-tip { inset-inline: auto calc(100% + 6px); }
         }
         @media (max-width: ${({ theme }) => theme.narrowWidth}) {
@@ -95,12 +98,10 @@ export class $Editor extends $Format {
             & > .pd-book.pa-editing > * { padding-inline: 12px 34px; }
             & > .pd-book.pa-editing :is(.pd-paragraph-interactives, .pd-figure-interactives) .pd-tip { inset-inline: auto calc(100% + 6px); }
             & > .pd-book.pa-editing .pd-diagram { margin-inline: -12px 0; padding: 25px 8px 16px; }
-            & > .pd-book.pa-editing .pd-diagram { container-type: inline-size; }
-            & > .pd-book.pa-editing .pd-diagram :is(.pd-art, .pd-head) { font-size: clamp(6px, calc((100cqw - 32px) / (var(--columns, 62) * 0.6 + 0.6)), 12px); }
             & > .pd-book.pa-editing > .pd-running-head { min-block-size: calc(${({ theme }) => theme.space} + ${({ theme }) => theme.band}); padding-block-start: ${({ theme }) => theme.space}; }
             & .pd-running-head .pd-book-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
             & .pd-running-head .pd-turns { flex: none; padding-inline-start: 1em; white-space: nowrap; }
-            & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { display: none; }
+            & > .pd-book.pa-editing > .pd-container:has(.pa-table-of-contents) { display: none; transition: none; }
             & > .pd-book.pa-editing.pa-words-away > :not(.pd-illustrator):not(.pd-container:has(.pa-table-of-contents)) { display: revert; }
             & > .pd-book.pa-editing > .pd-illustrator { position: static; height: auto; padding: 0 0 ${({ theme }) => theme.space}; }
             & > .pd-book.pa-editing > .pd-illustrator .pd-pane { max-height: 70vh; }

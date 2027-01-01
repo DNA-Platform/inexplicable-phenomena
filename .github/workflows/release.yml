@@ -34,6 +34,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # A bind runs no tests unless it is asked to, and its record names the books that it left untested.
+      - name: Refuse a site with an untested book
+        run: |
+          untested="$(jq -r '(.untested // []) | join(", ")' library/.public/.binding/.manifest.json)"
+          if [ -n "$untested" ]; then
+            echo "::error::not tested: $untested. Run npm run bind -- tested in library/.public/.binding."
+            exit 1
+          fi
+
       - name: Name the release after the commit
         id: name
         run: |

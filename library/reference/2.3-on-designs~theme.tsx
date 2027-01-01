@@ -38,6 +38,8 @@ export class $DesignTheme extends $Theme {
             .pd-viewer .pd-screen iframe, .pd-viewer .pd-screen img { display: block; width: 100%; height: 100%; border: 0; background: #ffffff; object-fit: cover; }
             .pd-viewer .pd-preview iframe { pointer-events: none; }
             .pd-viewer .pd-open { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+            .pd-viewer .pd-open:hover { background: color-mix(in srgb, ${({ theme }) => theme.night} 7%, transparent); }
+            .pd-viewer .pd-open:active { opacity: 1; background: color-mix(in srgb, ${({ theme }) => theme.night} 16%, transparent); }
             .pd-viewer .pd-preview:hover .pd-body { outline-color: ${({ theme }) => theme.dougsTiffanyBlue}; }
             .pd-viewer .pd-island { display: none; position: absolute; inset-block-start: calc((var(--bezel) + 11) * 1px); inset-inline-start: 50%; width: 110px; height: 32px; margin-inline-start: -55px; border-radius: 16px; background: var(--frame); outline: calc(1.5px / var(--s)) solid var(--frame-line); }
             .pd-viewer .pd-lens { position: absolute; inset-block-start: calc(var(--bezel) * 0.5px - 4px); inset-inline-start: 50%; width: 8px; height: 8px; margin-inline-start: -4px; border-radius: 50%; outline: calc(1.5px / var(--s)) solid var(--frame-line); }
@@ -46,6 +48,19 @@ export class $DesignTheme extends $Theme {
             .pd-design.pa-phone-device .pd-stage .pd-island, .pd-viewer .pd-preview.pd-phone .pd-island { display: block; }
             .pd-design.pa-phone-device .pd-stage .pd-lens, .pd-viewer .pd-preview.pd-phone .pd-lens { display: none; }
             .pd-design.pa-phone-device .pd-stage .pd-base, .pd-design.pa-tablet-device .pd-stage .pd-base, .pd-viewer .pd-preview.pd-phone .pd-base, .pd-viewer .pd-preview.pd-tablet .pd-base { display: none; }
+            .pd-preview-figure { container-type: inline-size; display: flex; flex-direction: column; align-items: center; margin-block: ${({ theme }) => theme.space}; padding: 4px 18px 14px; background: var(--night); color: var(--glow); }
+            .pd-preview-figure > .pd-preview { --k: min(tan(atan2(290px, calc(var(--drawn-height) * 1px))), tan(atan2(calc(100cqw - 20px), calc(var(--drawn-width) * 1px)))); --s: var(--k); }
+            .pd-preview-figure > .pd-caption { margin: 12px auto 0; text-align: center; text-transform: none; letter-spacing: normal; font: italic 13px/18px ${({ theme }) => theme.font}; color: color-mix(in oklch, var(--glow) 72%, var(--night)); }
+            .pd-figure.pd-preview-figure.pa-folded > .pd-caption { display: block; margin: 0; line-height: 26px; }
+            @media not all and (max-width: ${({ theme }) => theme.narrowWidth}) {
+                .pa-presentation .pa-slide:not(.pa-open) > .pd-preview-figure iframe { display: none; }
+                .pa-presentation .pa-slide > .pd-figure.pd-preview-figure { margin-block-start: -36px; }
+                .pa-presentation .pa-slide > .pd-figure.pd-preview-figure:not(.pa-folded) { min-height: ${({ theme }) => theme.depth}; padding-block-start: 40px; }
+                .pa-presentation .pa-slide > .pd-figure.pd-preview-figure.pa-folded > .pd-caption { visibility: hidden; }
+                @container presentation (max-width: 540px) {
+                    .pa-presentation .pa-slide > .pd-figure.pd-preview-figure:not(.pa-folded) { min-height: calc(${({ theme }) => theme.depth} + 18px); }
+                }
+            }
             .pd-design.pa-design-alone .pd-viewer .pd-stage { container-type: normal; }
             .pd-design.pa-design-alone .pd-viewer .pd-device { position: static; transform: none; }
             .pd-design.pa-design-alone .pd-viewer .pd-screen iframe, .pd-design.pa-design-alone .pd-viewer .pd-screen img { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100vh; }

@@ -33,6 +33,7 @@ import { chapter as OnSwitches } from '../../../../reference/2.4.6-on-switches';
 import { chapter as OnAnnotationCatalogues } from '../../../../reference/2.4.7-on-annotation-catalogues';
 import { chapter as OnTests } from '../../../../reference/2.4.8-on-tests';
 import { chapter as OnSectionCatalogues } from '../../../../reference/2.4.9-on-section-catalogues';
+import { chapter as OnIndexes } from '../../../../reference/2.4.10-on-indexes';
 import { chapter as OnSubjectCatalogues } from '../../../../reference/2.5-on-subject-catalogues';
 import { chapter as OnSubjects } from '../../../../reference/2.6-on-subjects';
 import { chapter as OnLibraries3 } from '../../../../reference/3-on-libraries';
@@ -80,6 +81,7 @@ export const book = () => (
         {OnAnnotationCatalogues()}
         {OnTests()}
         {OnSectionCatalogues()}
+        {OnIndexes()}
         {OnSubjectCatalogues()}
         {OnSubjects()}
         {OnLibraries3()}

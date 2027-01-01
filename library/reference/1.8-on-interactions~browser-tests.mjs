@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { photograph, photos, promises, read, settle, show } from './2.4.8-on-tests~reader.mjs';
+import { pause, photograph, photos, promises, read, reload, settle, show } from './2.4.8-on-tests~reader.mjs';
 
 const { check, report } = promises('the interactions');
 
@@ -77,15 +77,52 @@ const reading = async () => {
             return { x: left + 2, y: top + height / 2 };
         }, ids.sentences);
         await page.mouse.move(spot.x, spot.y, { steps: 4 });
-        await settle(40);
-        const early = await page.evaluate(() => CSS.highlights.get('pa-unfocused')?.size ?? 0);
-        await settle(360);
-        const dimmed = await page.evaluate(() => CSS.highlights.get('pa-unfocused')?.size ?? 0);
-        check('pointing at a sentence dims the paragraph\'s other sentences, with nothing pressed first', dimmed > 0, { dimmed });
-        check('the dimming waits until the pointer has rested on the sentence, so a pointer passing over it changes nothing', early === 0, { early });
+        const sizeOfDimming = () => page.evaluate(() => CSS.highlights.get('pa-unfocused')?.size ?? 0);
+        await pause(1200);
+        const early = await sizeOfDimming();
+        await page.mouse.move(spot.x + 3, spot.y);
+        await pause(500);
+        await page.mouse.move(spot.x + 8, spot.y);
+        await pause(600);
+        const dimmed = await sizeOfDimming();
+        check('two seconds after the pointer reaches a sentence, the other sentences of the paragraph dim, also when the pointer moves inside the sentence', dimmed > 0, { dimmed });
+        check('before two seconds nothing dims', early === 0, { early });
+        await page.mouse.move(spot.x + 6, spot.y);
+        await settle(60);
+        check('and a move inside the sentence keeps the dimming', (await sizeOfDimming()) === dimmed, {});
         await page.mouse.move(4, spot.y, { steps: 4 });
-        await settle(300);
-        check('and pointing away from the paragraph takes the dimming away', !(await page.evaluate(() => CSS.highlights.has('pa-unfocused'))), {});
+        await settle(60);
+        check('and pointing away from the paragraph takes the dimming away at once', !(await page.evaluate(() => CSS.highlights.has('pa-unfocused'))), {});
+        const box = await page.evaluate(id => { const { left, top, width, height } = document.getElementById(id).getBoundingClientRect(); return { left, top, width, height }; }, ids.sentences);
+        const undimmedPage = await page.screenshot({ clip: { x: box.left, y: box.top, width: box.width, height: box.height }, captureBeyondViewport: false });
+        const undimmed = () => page.evaluate(() => [...(CSS.highlights.get('pa-unfocused') ?? [])].map(kept => `${kept.startOffset} ${kept.endOffset} ${kept.startContainer.data?.slice(0, 20)}`).join());
+        const entered = Date.now();
+        for (let step = 0; step < 15; step += 1) {
+            await page.mouse.move(box.left + box.width * .6 - step * 12, box.top + box.height - 8 - (box.height - 16) * step / 14);
+            await pause(80);
+        }
+        const crossing = await sizeOfDimming();
+        await page.waitForFunction(() => (CSS.highlights.get('pa-unfocused')?.size ?? 0) > 0, { polling: 20, timeout: 5000 }).catch(() => undefined);
+        const waited = Date.now() - entered;
+        check('a hand that crosses several sentences on its way waits two seconds in all, from the moment it enters the paragraph', crossing === 0 && waited > 1900 && waited < 2400, { crossing, waited });
+        const shown = await page.screenshot({ clip: { x: box.left, y: box.top, width: box.width, height: box.height }, captureBeyondViewport: false });
+        check('and the dimming is seen on the page', !Buffer.from(shown).equals(Buffer.from(undimmedPage)), {});
+        const standing = await undimmed();
+        await page.mouse.move(box.left + box.width * .5, box.top + box.height - 8);
+        await pause(60);
+        const followed = await undimmed();
+        check('after that the sentence under the pointer stands out at once', followed !== '' && followed !== standing, { standing, followed });
+        await page.mouse.move(4, spot.y, { steps: 4 });
+        await pause(60);
+        await page.mouse.move(spot.x, spot.y);
+        await page.mouse.down();
+        await page.mouse.move(spot.x + 8, spot.y, { steps: 2 });
+        await settle(2300);
+        const dragging = await sizeOfDimming();
+        await page.mouse.move(spot.x, spot.y, { steps: 2 });
+        await page.mouse.up();
+        await page.mouse.move(4, spot.y, { steps: 4 });
+        check('nothing dims while the button of the mouse is down, so a person can take time to select', dragging === 0, { dragging });
         check('no interactive stands for it by the title', (await page.evaluate(id => document.getElementById(id).querySelectorAll('.pd-focus-interactive').length, ids.title)) === 0, {});
 
         const figure = await page.evaluate(() => [...document.querySelectorAll('.pa-page.pa-open .pd-figure.pa-margin')].find(one => /Bookmark/u.test(one.textContent))?.id ?? null);
@@ -259,6 +296,7 @@ const highlighting = async scale => {
         await settle(300);
         const selecting = await page.screenshot({ clip: spot.clip, captureBeyondViewport: false, encoding: 'base64' });
         await page.mouse.up();
+        await page.mouse.move(spot.to[0] + 1, spot.to[1]);
         await settle(600);
         const left = await page.screenshot({ clip: spot.clip, captureBeyondViewport: false, encoding: 'base64' });
         const kept = await page.evaluate(() => CSS.highlights.get('pa-highlight')?.size ?? 0);
@@ -284,8 +322,40 @@ const highlighting = async scale => {
     }
 };
 
+const touching = async () => {
+    const { browser, page } = await read('public-design/#books--book', { width: 390, height: 844 });
+    try {
+        await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+        await reload(page);
+        const light = () => page.evaluate(() => [CSS.highlights.get('pa-lit-figure')?.size ?? 0, CSS.highlights.get('pa-lit-word')?.size ?? 0, document.querySelectorAll('.pd-wireframe [data-lit]').length]);
+        const touched = [];
+        for (const name of ['Chapter', 'Theme', 'Cover']) {
+            const at = await page.evaluate(name => {
+                const named = [...document.querySelectorAll('.pa-page.pa-open .pd-diagram .pd-n')].find(one => one.textContent === name && one.checkVisibility({ visibilityProperty: true }));
+                named.scrollIntoView({ block: 'center' });
+                const { x, y, width, height } = named.getBoundingClientRect();
+                return { x: x + width / 2, y: y + height / 2 };
+            }, name);
+            await settle(300);
+            await page.touchscreen.touchStart(at.x, at.y);
+            await settle(150);
+            const under = await light();
+            await page.touchscreen.touchEnd();
+            await settle(700);
+            touched.push({ name, under, after: await light() });
+            await page.keyboard.press('Escape');
+            await page.keyboard.press('Escape');
+            await settle(200);
+        }
+        check('a name is lit while a finger is on it, and nothing stays lit when the finger has gone', touched.every(({ under, after }) => under[0] > 0 && after.join() === '0,0,0'), touched);
+    } finally {
+        await browser.close();
+    }
+};
+
 try {
     await reading();
+    await touching();
     await highlighting(1.25);
     await highlighting(2);
 } finally {

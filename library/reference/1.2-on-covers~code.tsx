@@ -5,7 +5,7 @@ import { signatureOf } from '../identity/.subject/1-my-signature~code.tsx';
 import { Label as label } from './1.5-on-running-heads~code.tsx';
 
 export class $Cover extends $PublicCover {
-    override style = selection.header`
+    override style = selection.header.withConfig({ componentId: 'cover-style' })`
         .pd-chapter.pa-cover { margin-block: ${({ theme }) => theme.space} calc(2 * ${({ theme }) => theme.space}); }
         .pa-cover .pd-title { margin-block: 0; font-size: calc(2.25 * ${({ theme }) => theme.size}); line-height: 1.2; }
         .pa-cover .pd-title::before { content: 'Cover'; }

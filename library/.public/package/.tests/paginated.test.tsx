@@ -79,6 +79,22 @@ describe('a paginated book shows one chapter at a time, the one its bookmark nam
         expect(paged(book)).toHaveLength(5);
     });
 
+    it('the bookmark moved on a drawn book, the page turns, and no component is changed while another draws', async () => {
+        const errors: string[] = [];
+        const error = console.error;
+        console.error = (...said: unknown[]) => { errors.push(said.map(String).join(' ')); };
+        try {
+            const book = shelf(<Paginated />, '/a-paper/a/');
+            const page = await drawn(book);
+            await act(async () => { book.$bookmark = '/a-paper/b/'; });
+            expect(page.querySelectorAll('.pa-open')).toHaveLength(1);
+            expect(page.querySelector('.pa-open')?.textContent).toContain('the words of B');
+        } finally {
+            console.error = error;
+        }
+        expect(errors.filter(one => one.includes('while rendering a different component'))).toEqual([]);
+    });
+
     it('the bookmark set where it stands, no chapter\'s classes change', () => {
         const book = shelf(<Paginated />, '/a-paper/a/');
         book.annotations.define();

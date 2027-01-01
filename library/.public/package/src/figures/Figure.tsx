@@ -9,16 +9,22 @@ export class $Figure extends $Letter {
     specification = new FigureSpecification();
     $identifier = '';
     $type = '';
+    protected _append?: $Append;
 
     get names(): boolean { return this.$identifier !== '' || this.$type !== ''; }
     get append(): $Append | undefined {
         if (!this.names) return undefined;
-        return this.chapter?.annotations.find($Append).find(append =>
-            append.$identifier === this.$identifier && (this.$type === '' || append.$type === this.$type));
+        if (this._append === undefined || !this.isNamed(this._append))
+            this._append = this.chapter?.annotations.find($Append).find(append => this.isNamed(append));
+        return this._append;
     }
     get contents(): string {
         const append = this.append;
         return append === undefined ? '' : html.copy(append.text);
+    }
+
+    protected isNamed(append: $Append): boolean {
+        return append.$identifier === this.$identifier && (this.$type === '' || append.$type === this.$type);
     }
 
     override write(): ReactNode {

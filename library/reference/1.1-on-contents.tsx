@@ -14,7 +14,11 @@ export const chapter = () => (
         <Paragraph>
             A Table of Contents lists the <Means>$[[ Parts ]]( ./On Parts )</Means> and <Means>$[[ Chapters ]]( ./On Chapters )</Means> of its Book in their order, and in a parenthesis it lists the Book's <Means>$[[ Cover ]]( ./On Covers )</Means>, its <Means>$[[ Synopsis ]]( ./On Synopses )</Means> and itself.
         </Paragraph>
+        <Paragraph>
+            A paragraph after the entry of a chapter can be an <Means>$[[ Index ]]( ./On Indexes )</Means>, which names the files beside that chapter and the classes it defines.
+        </Paragraph>
         <Listing identifier="code" />
+        <Listing identifier="unit-tests" />
         <Append
             identifier="specification"
             type=".md"
@@ -26,6 +30,12 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ code.tsx ]]
+        </Append>
+        <Append
+            identifier="unit-tests"
+            type=".ts"
+        >
+            ![[ unit-tests.ts ]]
         </Append>
     </Chapter>
 );

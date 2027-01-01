@@ -30,6 +30,8 @@ export type Catalogue = {
     // The one reading of the library. It is stored here so that no code reads the library a second
     // time: the validator and the catalogue use the same structure and cannot disagree.
     readonly structure: Structure;
+    // The settings of the catalogue, for the check that a library switches on.
+    readonly chosen: Configuration['catalogue'];
     // The places of the library, as data for a child process of a bind. See `Places` below.
     readonly places: Places;
     where(key: string): string | undefined;
@@ -161,5 +163,5 @@ export const catalogue = (found: Library, chosen: Configuration, given?: Structu
 
     const places: Places = { table, at: [...at], inside, base: chosen.resolution.base };
 
-    return { structure, places, ...directory(places) };
+    return { structure, chosen: chosen.catalogue, places, ...directory(places) };
 };

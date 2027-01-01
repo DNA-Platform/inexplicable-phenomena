@@ -9,10 +9,11 @@ const { check, report } = promises('the Abstraction in the Illustrator');
 const facts = () => page.evaluate(() => {
     const seen = element => element.checkVisibility({ visibilityProperty: true });
     const named = diagram => diagram.querySelector('.pd-plate')?.dataset.diagram ?? '';
-    const pane = document.querySelector('.pd-illustrator .pd-plates');
+    const pane = document.querySelector('.pd-illustrator .pd-drawn.pa-shown .pd-plates');
     const diagrams = [...document.querySelectorAll('.pa-page.pa-open .pd-diagram')];
     return {
         address: location.hash,
+        place: window.openPlace(),
         tab: [...document.querySelectorAll('.pd-illustrator-bar .pd-file-tab')].find(tab => tab.getAttribute('aria-pressed') === 'true')?.textContent.replace(/[^\w.]/gu, '') ?? null,
         plates: pane === null ? [] : [...pane.querySelectorAll(':scope > .pd-plate')].map(plate => plate.dataset.diagram),
         scrolled: pane === null ? null : Math.round(pane.scrollTop),
@@ -28,9 +29,9 @@ const places = () => page.evaluate(() => {
     return journey === undefined || journey.path === '' ? [] : journey.path.split('\n');
 });
 const moved = async act => {
-    const before = await page.evaluate(() => location.hash);
+    const before = await page.evaluate(() => window.openPlace());
     await act();
-    await page.waitForFunction(before => location.hash !== before, { timeout: 8000 }, before).catch(() => undefined);
+    await page.waitForFunction(before => window.openPlace() !== before, { timeout: 8000 }, before).catch(() => undefined);
     await quiet(page);
     return facts();
 };
@@ -49,22 +50,22 @@ try {
 
     const last = first.plates.at(-1);
     const before = await places();
-    const went = await moved(() => page.evaluate(name => document.querySelector(`.pd-illustrator .pd-plates > .pd-plate[data-diagram="${name}"]`).click(), last));
+    const went = await moved(() => page.evaluate(name => document.querySelector(`.pd-illustrator .pd-drawn.pa-shown .pd-plates > .pd-plate[data-diagram="${name}"]`).click(), last));
     await settle(900);
     const after = await places();
-    check('a click on one in the Illustrator shows the Section of its Diagram in the Page', went.address !== first.address && went.shown.includes(last), { address: went.address, shown: went.shown, clicked: last });
-    check('and the Journey of the book gains the place of that Section', after.length === before.length + 1 && (after.at(-1) ?? '').endsWith(went.address), { before, after });
+    check('a click on one in the Illustrator shows the Section of its Diagram in the Page', went.place !== first.place && went.shown.includes(last), { place: went.place, shown: went.shown, clicked: last });
+    check('and the address and the Journey keep the chapter', went.address === first.address && after.join() === before.join() && (after.at(-1) ?? '').endsWith(went.address), { address: went.address, before, after });
 
-    await page.evaluate(() => { document.querySelector('.pd-illustrator .pd-plates').scrollTop = 240; });
+    await page.evaluate(() => { document.querySelector('.pd-illustrator .pd-drawn.pa-shown .pd-plates').scrollTop = 240; });
     await settle(300);
     const rest = await facts();
     const rows = await page.evaluate(() => [...document.querySelectorAll('nav .pd-section-catalogue .pd-catalogue-entry a')].map(row => row.getAttribute('href')));
-    const other = rows.find(address => address !== rest.address);
+    const other = rows.find(address => address !== rest.place);
     const section = await moved(() => page.evaluate(address => document.querySelector(`nav .pd-section-catalogue .pd-catalogue-entry a[href="${address}"]`).click(), other));
-    check('a click on another Section changes neither the tab of the Illustrator, nor its scroll, nor a mark in it', section.address === other && rest.scrolled > 0 && section.tab === rest.tab && section.scrolled === rest.scrolled && section.drawn === rest.drawn, { address: section.address, tab: section.tab, scrolled: section.scrolled, was: rest.scrolled, same: section.drawn === rest.drawn });
+    check('a click on another Section changes neither the tab of the Illustrator, nor its scroll, nor a mark in it', section.place === other && rest.scrolled > 0 && section.tab === rest.tab && section.scrolled === rest.scrolled && section.drawn === rest.drawn, { place: section.place, tab: section.tab, scrolled: section.scrolled, was: rest.scrolled, same: section.drawn === rest.drawn });
     const name = await page.evaluate(() => [...document.querySelectorAll('.pd-presentations > :not(.pa-here) a')].find(one => one.checkVisibility({ visibilityProperty: true }))?.getAttribute('href') ?? null);
     const side = await moved(() => page.evaluate(address => [...document.querySelectorAll(`.pd-presentations a[href="${address}"]`)].find(one => one.checkVisibility({ visibilityProperty: true })).click(), name));
-    check('and neither does a click on the name of the other Presentation', name !== null && side.address === name && side.tab === rest.tab && side.scrolled === rest.scrolled && side.drawn === rest.drawn, { address: side.address, tab: side.tab, scrolled: side.scrolled, same: side.drawn === rest.drawn });
+    check('and neither does a click on the name of the other Presentation', name !== null && side.place === name && side.tab === rest.tab && side.scrolled === rest.scrolled && side.drawn === rest.drawn, { place: side.place, tab: side.tab, scrolled: side.scrolled, same: side.drawn === rest.drawn });
 
     await arrive(page, `${library}public-design/#manuals`);
     await settle(1500);

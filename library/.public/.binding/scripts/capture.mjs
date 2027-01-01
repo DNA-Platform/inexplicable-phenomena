@@ -4,7 +4,7 @@
 //
 // It takes the folder of a book that the binder knows. It parses the package, the code and the themes of the
 // Reference Manual, the code of Public Identity, and each file of the book that ends in ~design.ts, where a
-// planned class is declared. It writes the same ~model.json beside every chapter of the book that inserts a model,
+// planned class is declared. It writes ~model.json beside the chapter of the book that inserts a model,
 // and it writes the glossary of the manual, reference/2.3.4-on-code-abstractions~glossary.tsx. Run it after a
 // class changes. Never edit a model by hand.
 
@@ -46,7 +46,7 @@ const sources = [
 const chapters = kept.filter(file => file.endsWith('.tsx') && !file.includes('~') && readFileSync(resolve(book, file), 'utf8').includes('identifier="model"')).map(file => file.slice(0, -4));
 
 const titled = file => {
-    const named = /^[\d.]+-([a-z-]+)~/u.exec(file.split('/').pop() ?? '');
+    const named = /^o?[\d.]+-([a-z-]+)~/u.exec(file.split('/').pop() ?? '');
     return named === null ? '' : named[1].split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
 };
 

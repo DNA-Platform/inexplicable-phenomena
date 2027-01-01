@@ -1,10 +1,11 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { configure } from '../configuration/configuration';
 import { walk } from '../inventory/walk';
 import { catalogue } from '../catalogue/catalogue';
 import { placeOf } from '../rendering/place';
+import { manifest } from '../manifest/manifest';
 import { bound, pulled } from './galleys';
 
 // A bind reuses what did not change. Sprint 109, D11, on Doug's "If the binder doesn't work on ones most
@@ -48,5 +49,17 @@ describe('a bind of the test library that keeps its pages', () => {
         expect(fourth).toMatch(/^specify +\d+ books read in \d+ child(ren)? · 0 unchanged/mu);
         expect(fourth).toMatch(/^render +\d+ pages drawn in \d+ child(ren)? · 0 kept/mu);
         expect(pageOf('A Paper')).toContain('One more sentence, said after the first bind.');
+    });
+
+    // A full rebuild starts from no record, so until 2027-01-02 it left every file of the bind before in the face.
+    it('removes the files of the bind before when told fresh', () => {
+        const before = manifest.read(galley.binding).bundled;
+        const chapter = join(galley.library, 'paper', '1-the-argument.tsx');
+        writeFileSync(chapter, readFileSync(chapter, 'utf8').replace('said after the first bind', 'said before the last bind'));
+        bound(galley, ['fresh']);
+        const after = new Set(manifest.read(galley.binding).bundled);
+        const left = before.filter(file => !after.has(file));
+        expect(left.length).toBeGreaterThan(0);
+        expect(left.filter(file => existsSync(join(galley.face, file)))).toEqual([]);
     });
 });

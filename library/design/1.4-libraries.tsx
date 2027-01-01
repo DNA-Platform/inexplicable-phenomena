@@ -40,11 +40,5 @@ export const chapter = () => (
         >
             ![[ abstraction.txt ]]
         </Append>
-        <Append
-            identifier="model"
-            type=".json"
-        >
-            ![[ model.json ]]
-        </Append>
     </Chapter>
 );

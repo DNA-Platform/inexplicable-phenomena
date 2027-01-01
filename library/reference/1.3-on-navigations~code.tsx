@@ -44,7 +44,7 @@ export function turns(chapter: $Chapter, book: $Book): ReactElement[] {
 
 export class $Navigated extends $Format {
     specification = new NavigatedSpecification();
-    override style = selection.div`
+    override style = selection.div.withConfig({ componentId: 'navigation-style' })`
         &:not(:has(.pa-page.pa-open)) { display: none; }
         & > .pd-chapter.pa-page.pa-open { margin-block-start: 0; }
     `;

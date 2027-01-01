@@ -1,6 +1,7 @@
 import { CSSProperties, ReactNode } from 'react';
 import { $, $check, selection } from '@dna-platform/chemistry';
 import { $Annotation, $Chapter as $PublicChapter, $Cover, $Title, $Writing, AnnotationSpecification, ContainerProps, html, specify } from '@dna-platform/public';
+import { $TableOfContents } from './1.1-on-contents~code.tsx';
 import { Navigated as navigated } from './1.3-on-navigations~code.tsx';
 
 export const chapterPlace = (chapter: $PublicChapter | undefined): string =>
@@ -13,9 +14,18 @@ export class $Chapter extends $PublicChapter {
         return numbered.indexOf(this) + 1;
     }
 
+    override get next(): $PublicChapter { return this.turn(1); }
+    override get previous(): $PublicChapter { return this.turn(-1); }
+
     override container(props: ContainerProps): ReactNode {
         const style = { '--index': this.index } as CSSProperties;
         return super.container({ style, ...props });
+    }
+
+    protected turn(by: 1 | -1): $PublicChapter {
+        const chapters = this.book?.table?.annotations.expressed($TableOfContents)?.chapters ?? this.book?.text.find($PublicChapter) ?? [];
+        const at = chapters.indexOf(this);
+        return at === -1 ? this : chapters[at + by] ?? this;
     }
 
     protected override $Bound(): void {
@@ -32,7 +42,7 @@ export class $Chapter extends $PublicChapter {
 
 export class $Subtitle extends $Annotation {
     specification = new SubtitleSpecification();
-    span = selection.span.attrs({ className: 'pa-subtitle' })``;
+    span = selection.span.withConfig({ componentId: 'subtitle-style' }).attrs({ className: 'pa-subtitle' })``;
     get line(): string { return html.copy(this.text).trim(); }
 
     override note(): ReactNode {

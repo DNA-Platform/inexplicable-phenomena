@@ -22,7 +22,11 @@ export const chapter = () => (
         <Paragraph>
             A Chapter of an Appendix has the layout of a <Means>$[[ Reference Manual ]]( ./On Manuals )</Means>: an <Means>$[[ Editor ]]( ./On Editors )</Means> with the files of the Chapter beside the text, whatever layout the rest of its Book has. The code of a Reference Manual therefore works for every Appendix, and code that only one Book uses is in the Appendix of that Book and not in a manual. An Appendix is closed: no code outside its Book uses or subclasses the code in it. Code that another Book could reuse belongs in a Reference Manual.
         </Paragraph>
-        <Listing />
+        <Paragraph>
+            A figure takes its file from its own chapter or from the Appendix of its book. A file in the Appendix begins with the name of the chapter that uses it, unless the whole book shares it.
+        </Paragraph>
+        <Listing identifier="code" />
+        <Listing identifier="unit-tests" />
         <Append
             identifier="table"
             type=".tsx"
@@ -34,6 +38,12 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ code.tsx ]]
+        </Append>
+        <Append
+            identifier="unit-tests"
+            type=".ts"
+        >
+            ![[ unit-tests.ts ]]
         </Append>
     </Chapter>
 );

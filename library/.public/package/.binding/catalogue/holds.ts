@@ -22,7 +22,7 @@ export const holds = (found: Library, held: Catalogue): Diagnostic[] => {
     // The shape first, the addresses second. Otherwise a book whose catalogue names nothing is
     // reported twice: as an invalid library, and as a name that the catalogue cannot find. The second
     // report is a symptom of the first.
-    const shape = wellformed(held.structure);
+    const shape = wellformed(held.structure, held.chosen);
     if (shape.length > 0) return shape;
 
     // Every name that the prose uses resolves to an address. `wellformed` checks whether the library

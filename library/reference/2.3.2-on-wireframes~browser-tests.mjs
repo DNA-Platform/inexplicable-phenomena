@@ -10,7 +10,7 @@ const facts = () => page.evaluate(() => {
     const named = one => one.classList.contains('pd-region') ? one.querySelector('.pd-region-name').textContent.trim() : [...one.classList].find(name => name.startsWith('pd-part-') && name !== 'pd-part-mark').slice(8);
     const box = one => { const { left, top, width, height } = one.getBoundingClientRect(); return { left: Math.round(left), top: Math.round(top), width: Math.round(width), height: Math.round(height) }; };
     return {
-        place: location.hash,
+        place: window.openPlace(),
         name: [...(figure.closest('.pd-section')?.querySelector('.pd-heading')?.childNodes ?? [])].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim(),
         lit: [...figure.querySelectorAll('.pd-lit')].map(named),
         chosen: [...figure.querySelectorAll('.pd-region-name[aria-pressed="true"]')].map(one => named(one.closest('.pd-region'))),
@@ -36,9 +36,9 @@ const press = async (selector, wait = 900) => {
     return pressed;
 };
 const moved = async (act, wait = 3200) => {
-    const before = await page.evaluate(() => location.hash);
+    const before = await page.evaluate(() => window.openPlace());
     await act();
-    await page.waitForFunction(before => location.hash !== before, { timeout: 8000 }, before).catch(() => undefined);
+    await page.waitForFunction(before => window.openPlace() !== before, { timeout: 8000 }, before).catch(() => undefined);
     await settle(wait);
     return facts();
 };
@@ -62,12 +62,12 @@ try {
     const marks = await page.evaluate(() => [...document.querySelectorAll('.pa-presentation.pa-shown > .pd-presentation-bar .pd-mark > a')].map(one => one.getAttribute('href')));
     for (const address of marks.slice(1)) {
         const at = await moved(() => page.evaluate(address => document.querySelector(`.pa-presentation.pa-shown > .pd-presentation-bar .pd-mark > a[href="${address}"]`).click(), address), 1600);
-        lights.push({ name: at.name, place: at.place, lit: at.lit, covered: at.regions.some(each => each.covered), says: at.says, figure: at.figure.height, top: at.figure.top, page: at.page, device: at.device, frame: at.frame.width });
+        if (at === null) continue;
+        lights.push({ address, name: at.name, place: at.place, lit: at.lit, covered: at.regions.some(each => each.covered), says: at.says, figure: at.figure.height, top: at.figure.top, page: at.page, device: at.device, frame: at.frame.width });
     }
     const one = lights.filter(each => each.lit.length === 1);
     const fixed = lights.filter(each => each.lit.length === 0);
-    check('every other wireframe of the plan lights the one region or part that its markup names, or lights nothing and shows a device', one.length > 0 && one.length + fixed.length === lights.length, lights.map(each => `${each.name}: ${each.lit.join(' ') || each.device}`));
-    check('the wireframes with a device in their markup show the regions at their places on it, each on a device of its own', fixed.length > 1 && new Set(fixed.map(each => each.device)).size === fixed.length && new Set(fixed.map(each => each.frame)).size === fixed.length, fixed.map(each => `${each.name}: ${each.device}, a frame ${each.frame} wide`));
+    check('every other wireframe of the plan lights the one region or part that its markup names, or lights nothing and shows a device', one.length > 0 && one.length + fixed.length === lights.length && lights.length === rest.wireframes - 1, lights.map(each => `${each.name}: ${each.lit.join(' ') || each.device}`));
     check('the figure has one height and one place at every one of them, and the page is as long', new Set(lights.map(each => each.figure)).size === 1 && new Set(lights.map(each => each.top)).size === 1 && new Set(lights.map(each => each.page)).size === 1 && lights[0].figure === rest.figure.height, { figure: [...new Set(lights.map(each => each.figure))], top: [...new Set(lights.map(each => each.top))], page: [...new Set(lights.map(each => each.page))], rest: rest.figure.height });
 
     await moved(() => page.evaluate(address => document.querySelector(`.pa-presentation.pa-shown > .pd-presentation-bar .pd-mark > a[href="${address}"]`).click(), marks[0]), 1600);
@@ -79,8 +79,8 @@ try {
     check('a click on a part of a region goes to the section whose wireframe lights the part', partly.lit.join() === part && partly.place !== went.place, { name: partly.name, lit: partly.lit, place: partly.place });
 
     await moved(() => page.evaluate(address => document.querySelector(`.pa-presentation.pa-shown > .pd-presentation-bar .pd-mark > a[href="${address}"]`).click(), marks[0]), 1600);
-    const over = lights.findIndex(each => each.covered);
-    const slid = over === -1 ? null : await moved(() => page.evaluate(address => document.querySelector(`.pa-presentation.pa-shown > .pd-presentation-bar .pd-mark > a[href="${address}"]`).click(), marks[over + 1]), 1600);
+    const over = lights.find(each => each.covered)?.address;
+    const slid = over === undefined ? null : await moved(() => page.evaluate(address => document.querySelector(`.pa-presentation.pa-shown > .pd-presentation-bar .pd-mark > a[href="${address}"]`).click(), over), 1600);
     check('a wireframe that is slid in its markup shows its region at the second place, over the region that it covers', slid !== null && slid.regions.some(each => each.covered) && slid.regions.find(each => each.name === 'Illustrator').width > rest.regions.find(each => each.name === 'Illustrator').width, slid?.regions.map(each => `${each.name} ${each.width}${each.covered ? ' covered' : ''}`));
     const back = slid === null ? null : (await press('.pd-region.pd-lit > .pd-region-name'), await facts());
     const again = slid === null ? null : (await press('.pd-region.pd-lit > .pd-region-name'), await facts());
@@ -144,16 +144,16 @@ try {
         const spot = await leading();
         await page.evaluate(() => [...document.querySelectorAll('.pa-page.pa-open .pd-wireframe')].find(element => element.checkVisibility({ visibilityProperty: true })).querySelector('.pd-region-name > a').focus());
         await page.keyboard.press(key);
-        await page.waitForFunction(href => location.hash === href, { timeout: 8000 }, spot.region).catch(() => undefined);
+        await page.waitForFunction(href => window.openPlace() === href, { timeout: 8000 }, spot.region).catch(() => undefined);
         await settle(1200);
-        return { href: spot.region, place: await page.evaluate(() => location.hash) };
+        return { href: spot.region, place: await page.evaluate(() => window.openPlace()) };
     };
     const entered = await keyed('Enter');
     const spaced = await keyed('Space');
     check('Enter and Space on the link of a region follow it, as a click does', entered.place === entered.href && spaced.place === spaced.href, { entered, spaced });
 
     const spot = await leading();
-    const stayed = await page.evaluate(() => location.hash);
+    const stayed = await page.evaluate(() => window.openPlace());
     const tabs = await browser.pages();
     if (spot?.beside) {
         await page.keyboard.down('Control');
@@ -162,9 +162,15 @@ try {
     }
     await settle(1600);
     const opened = (await browser.pages()).filter(other => !tabs.includes(other));
-    const addresses = opened.map(other => other.url());
-    const still = await page.evaluate(() => location.hash);
-    check('a click with Ctrl beside the parts of a region that leads opens its section in a new tab, and the page stays where it was', Boolean(spot?.beside) && opened.length === 1 && addresses[0].endsWith(spot.region) && still === stayed, { addresses, still, stayed });
+    const shown = await Promise.all(opened.map(async other => {
+        await other.bringToFront();
+        await other.waitForFunction(() => location.hash === '#books' && [...document.querySelectorAll('.pa-page.pa-open .pa-slide')].some(slide => slide.checkVisibility({ visibilityProperty: true })), { timeout: 20000 }).catch(() => undefined);
+        await settle(600);
+        return other.evaluate(() => `#${[...document.querySelectorAll('.pa-page.pa-open .pa-slide')].find(slide => slide.checkVisibility({ visibilityProperty: true }))?.querySelector('.pd-heading').id}`);
+    }));
+    await page.bringToFront();
+    const still = await page.evaluate(() => window.openPlace());
+    check('a click with Ctrl beside the parts of a region that leads opens its section in a new tab, and the page stays where it was', Boolean(spot?.beside) && shown.length === 1 && shown[0] === spot.region && still === stayed, { shown, still, stayed });
     for (const other of opened) await other.close();
 
     const menu = await page.evaluate(() => [...[...document.querySelectorAll('.pa-page.pa-open .pd-wireframe')].find(element => element.checkVisibility({ visibilityProperty: true })).querySelectorAll('.pd-frame a')].map(link => link.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }))));
@@ -245,9 +251,9 @@ try {
         if (spot === null || spot[where] === null) return null;
         const href = where === 'on' ? spot.part : spot.region;
         await page.touchscreen.tap(spot[where].x, spot[where].y);
-        await page.waitForFunction(href => location.hash === href, { timeout: 8000 }, href).catch(() => undefined);
+        await page.waitForFunction(href => window.openPlace() === href, { timeout: 8000 }, href).catch(() => undefined);
         await settle(1200);
-        return { href, place: await page.evaluate(() => location.hash) };
+        return { href, place: await page.evaluate(() => window.openPlace()) };
     };
     const onPart = await tapped('on');
     const besidePart = await tapped('beside');

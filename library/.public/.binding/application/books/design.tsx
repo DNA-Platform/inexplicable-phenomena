@@ -10,6 +10,7 @@ import { chapter as Manuals } from '../../../../design/1.3-manuals';
 import { chapter as Libraries } from '../../../../design/1.4-libraries';
 import { chapter as Biographies } from '../../../../design/1.5-biographies';
 import { chapter as Appendixo1 } from '../../../../design/o1-appendix';
+import { chapter as Files } from '../../../../design/o1.1-files';
 import { chapter as Tests } from '../../../../design/o1.2-tests';
 import { chapter as Templates } from '../../../../design/o1.3-templates';
 
@@ -26,6 +27,7 @@ export const book = () => (
         {Libraries()}
         {Biographies()}
         {Appendixo1()}
+        {Files()}
         {Tests()}
         {Templates()}
     </Book>

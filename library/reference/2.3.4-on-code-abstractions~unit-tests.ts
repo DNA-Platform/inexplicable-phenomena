@@ -94,11 +94,11 @@ describe('the diagram of one class', () => {
         assert.equal(count(diagram)?.text, '… 2 more');
     });
 
-    it('turns the count to the next three, and keeps the count on its row', () => {
+    it('turns the count to the next three, counts what is left, and keeps the count on its row', () => {
         const first = of('Chapter');
         const second = of('Chapter', { subclass: 1 });
         assert.deepEqual(names(second.rows).filter(name => name === 'Library' || name === 'Biography' || name === 'Design'), ['Library', 'Biography']);
-        assert.equal(count(second)?.text, '… 3 more');
+        assert.equal(count(second)?.text, '… first 3');
         assert.equal(count(second)?.row, count(first)?.row);
     });
 

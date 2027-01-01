@@ -26,14 +26,15 @@
     "styled-components": "^6.1.0"
   },
   "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.1.2",
     "@babel/plugin-proposal-decorators": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^4.7.0",
-    "happy-dom": "^20.8.9",
+    "happy-dom": "^21.0.4",
     "tsx": "^4.20.3",
-    "typescript": "^5.9.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^7.0.0",
-    "vitest": "^4.0.0"
+    "vitest": "^5.1.2"
   }
 }

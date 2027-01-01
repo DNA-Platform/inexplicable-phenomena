@@ -1,4 +1,4 @@
-import { $Atom } from '@dna-platform/chemistry';
+import { $Atom, persist } from '@dna-platform/chemistry';
 
 export class $Journey extends $Atom {
     path = '';
@@ -35,18 +35,36 @@ export class $Journey extends $Atom {
 
 export const journey = new $Journey();
 
-export class $Whereabouts extends $Atom {
-    address = '';
-    get spot(): string | undefined {
-        const [, spot] = this.address.split('#');
-        return spot || undefined;
+export class Manuscript {
+    protected readonly key = 'manuscript';
+    get isOpen(): boolean { return this.record !== undefined; }
+    get spot(): string { return this.record?.spot ?? ''; }
+    set spot(spot: string) {
+        if (this.isOpen) this.store?.setItem(this.key, JSON.stringify({ ...this.record, spot }));
     }
+    protected get store(): Storage | undefined { return typeof sessionStorage === 'undefined' ? undefined : sessionStorage; }
+    protected get record(): { spot?: string } | undefined { return JSON.parse(this.store?.getItem(this.key) ?? 'null') ?? undefined; }
 
-    move(address: string): boolean {
-        if (address === this.address) return false;
-        this.address = address;
+    enter(search: string): boolean {
+        const edit = new URLSearchParams(search).get('edit');
+        if (edit === 'off') this.store?.removeItem(this.key);
+        else if (edit !== null && !this.isOpen) this.store?.setItem(this.key, '{}');
+        return edit !== null;
+    }
+}
+
+export const manuscript = new Manuscript();
+
+export class $Whereabouts extends $Atom {
+    spot = '';
+
+    move(spot: string): boolean {
+        if (spot === this.spot) return false;
+        this.spot = spot;
+        manuscript.spot = spot;
         return true;
     }
 }
 
 export const whereabouts = new $Whereabouts();
+whereabouts[persist] = false;

@@ -2,6 +2,9 @@
   "inventory": {
     "root": "Public Library"
   },
+  "catalogue": {
+    "index": true
+  },
   "rendering": {
     "title": "Inexplicable Phenomena",
     "budget": 2,

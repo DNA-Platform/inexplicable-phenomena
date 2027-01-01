@@ -1,6 +1,7 @@
-import { beforeEach, describe, it } from 'node:test';
+import { afterEach, beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { journey, whereabouts } from './3.1-on-journeys~code.tsx';
+import { persist } from '@dna-platform/chemistry';
+import { journey, manuscript, whereabouts } from './3.1-on-journeys~code.tsx';
 
 const visit = (...places: string[]): void => places.forEach(place => journey.arrive(place));
 
@@ -8,7 +9,7 @@ beforeEach(() => {
     journey.path = '';
     journey.at = 0;
     journey.day = '';
-    whereabouts.address = '';
+    whereabouts.spot = '';
 });
 
 describe('a Journey is the sequence of places that a person visits in one day', () => {
@@ -74,29 +75,67 @@ describe('a person steps through a Journey in a ring', () => {
     });
 });
 
-describe('the Whereabouts is the address where the person is', () => {
-    it('moves when the address changes', () => {
-        assert.equal(whereabouts.move('/library/#books'), true);
-        assert.equal(whereabouts.address, '/library/#books');
-        assert.equal(whereabouts.move('/library/#chapters'), true);
-        assert.equal(whereabouts.address, '/library/#chapters');
+describe('the Manuscript is the book that a tab of the browser has open for editing', () => {
+    const tab = new Map<string, string>();
+
+    beforeEach(() => {
+        tab.clear();
+        Object.assign(globalThis, { sessionStorage: {
+            getItem: (key: string) => tab.get(key) ?? null,
+            setItem: (key: string, value: string) => void tab.set(key, value),
+            removeItem: (key: string) => void tab.delete(key),
+        } });
+    });
+    afterEach(() => { Reflect.deleteProperty(globalThis, 'sessionStorage'); });
+
+    it('is open after an address with `edit`, and at every later address of the tab', () => {
+        assert.deepEqual([manuscript.enter(''), manuscript.isOpen], [false, false]);
+        assert.deepEqual([manuscript.enter('?edit'), manuscript.isOpen], [true, true]);
+        assert.deepEqual([manuscript.enter(''), manuscript.isOpen], [false, true]);
     });
 
-    it('does not move when the address is the same', () => {
-        whereabouts.move('/library/#books');
-        assert.equal(whereabouts.move('/library/#books'), false);
-        assert.equal(whereabouts.address, '/library/#books');
+    it('is closed by `edit=off`, and the tab then stores nothing', () => {
+        manuscript.enter('?edit');
+        whereabouts.move('the-page');
+        assert.deepEqual([manuscript.enter('?edit=off'), manuscript.isOpen, manuscript.spot, tab.size], [true, false, '', 0]);
     });
 
-    it('has the fragment of the address as its spot', () => {
-        whereabouts.move('/library/#books--the-page');
-        assert.equal(whereabouts.spot, 'books--the-page');
+    it('keeps the place inside the open chapter, and keeps it when `edit` is in the address again', () => {
+        manuscript.enter('?edit');
+        whereabouts.move('the-page');
+        whereabouts.move('the-navigator');
+        manuscript.enter('?edit');
+        assert.equal(manuscript.spot, 'the-navigator');
     });
 
-    it('has no spot when the address has no fragment, or an empty one', () => {
-        whereabouts.move('/library/');
-        assert.equal(whereabouts.spot, undefined);
-        whereabouts.move('/library/#');
-        assert.equal(whereabouts.spot, undefined);
+    it('stores no place where no Manuscript is open', () => {
+        whereabouts.move('the-page');
+        assert.deepEqual([manuscript.spot, tab.size], ['', 0]);
+    });
+});
+
+describe('the Whereabouts is the place where the person is inside the open chapter', () => {
+    it('moves when the place changes', () => {
+        assert.equal(whereabouts.move('the-page'), true);
+        assert.equal(whereabouts.spot, 'the-page');
+        assert.equal(whereabouts.move('the-navigator'), true);
+        assert.equal(whereabouts.spot, 'the-navigator');
+    });
+
+    it('does not move when the place is the same', () => {
+        whereabouts.move('the-page');
+        assert.equal(whereabouts.move('the-page'), false);
+        assert.equal(whereabouts.spot, 'the-page');
+    });
+
+    it('has an empty spot at the beginning of a chapter', () => {
+        whereabouts.move('the-page');
+        assert.equal(whereabouts.move(''), true);
+        assert.equal(whereabouts.spot, '');
+    });
+
+    it('is not stored in the browser, and the Journey is', () => {
+        assert.equal(whereabouts[persist], false);
+        assert.equal(journey[persist], true);
     });
 });

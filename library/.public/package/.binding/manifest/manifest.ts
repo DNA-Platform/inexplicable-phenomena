@@ -57,6 +57,10 @@ export type Manifest = {
     chunks: Record<string, Chunk>;
     shared?: Shared;
     app?: App;
+    // The books that have tests and that did not pass them as they are now. A bind runs no tests unless it
+    // is asked to, so it records the books that it leaves untested, and the deployment refuses a site whose
+    // record names one. Doug, 2027-01-01: "I don't believe tests need to necessarily be run on bind."
+    untested?: string[];
 };
 
 const empty = (): Manifest => ({ assembled: [], written: [], rendered: [], bundled: [], placed: [], pages: {}, chunks: {} });

@@ -16,6 +16,7 @@ export class $Book extends $Composition {
     set $bookmark(value: string | undefined) {
         if (value === this._bookmark) return;
         this._bookmark = value;
+        this.annotations.define();
         void this[next]('mount').then(() => this[next]('layout')).then(() => this.turn());
     }
     get cover(): $Chapter | undefined { return this.canonical; }

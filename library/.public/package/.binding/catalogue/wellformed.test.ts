@@ -46,6 +46,8 @@ type Made = {
     // library that is wrong in one way.
     resource?: string;
     inserts?: string[];
+    // The entries of the index in the table of contents, each as written.
+    index?: string[];
 };
 
 const where = mkdtempSync(join(tmpdir(), 'binder-wellformed-'));
@@ -110,6 +112,7 @@ const built = (books: Made[]): Library => {
                 const synopsis = one.synopsised === false ? '' : ` <Means>$[[ ${of} / Synopsis ]]</Means>`;
                 return `<Paragraph><Means>${answer}</Means>${synopsis}</Paragraph>`;
             }),
+            ...(one.index ?? []).map(entry => `<Paragraph><Index /><Word><Content>${entry}</Content></Word></Paragraph>`),
         ]));
         // A resource beside the synopsis, with the lines that the case gives.
         if (one.shared !== undefined) {
@@ -122,7 +125,7 @@ const built = (books: Made[]): Library => {
     return { root, books: library };
 };
 
-const faultsOf = (books: Made[]): string[] => wellformed(structure(built(books))).map(fault => fault.fault ?? 'SPEC');
+const faultsOf = (books: Made[], chosen?: { index: boolean }): string[] => wellformed(structure(built(books)), chosen).map(fault => fault.fault ?? 'SPEC');
 
 // A valid library, and a persona who writes in it. Every case below is this library with one part
 // removed, so that a fault names the removed part and not the structure of the test. The library and
@@ -397,7 +400,7 @@ describe('a table of contents, the link aggregator', () => {
 
         expect(faultsOf(books)).toEqual([]);
         expect(Object.values(faults)).not.toContain('NO-SYNOPSIS');
-        expect(Object.values(faults)).toHaveLength(23);
+        expect(Object.values(faults)).toHaveLength(24);
     });
 
     it('asks a topical catalogue for the same and no more', () => {
@@ -600,6 +603,84 @@ describe('the files beside a chapter', () => {
         books[2].shared = ['<Paragraph>![[ this ]]</Paragraph>'];
 
         expect(faultsOf(books)).toEqual([]);
+    });
+});
+
+// An index is the part of a table of contents that lists the files beside each chapter. Doug, 2027-01-01, on this
+// check: "We want it enforcing what is in the book". An entry for a file that does not exist is refused in every
+// library. A file that the index leaves out is refused in a library that has set `index`, because a library may
+// have no index at all.
+describe('the index of a table of contents', () => {
+    const having = (index: string[]): Made[] => {
+        const books = whole();
+        books[2].chapters = ['The Work', 'The Plan'];
+        books[2].resource = 'code.ts';
+        books[2].inserts = ['![[ code.ts ]]'];
+        books[2].index = index;
+
+        return books;
+    };
+
+    it('holds together when it lists every file beside a chapter', () => {
+        expect(faultsOf(having(['$[[ code.ts ]]( ./The Work )']), { index: true })).toEqual([]);
+        expect(faultsOf(having(['$[[ code.ts ]]( ./The Work )']))).toEqual([]);
+    });
+
+    it('raises an entry for a file that its chapter does not have, in every library, naming the file and the chapter', () => {
+        const books = having(['$[[ code.ts ]]( ./The Work )', '$[[ regions.json ]]( ./The Work )']);
+
+        expect(faultsOf(books)).toEqual([faults.unknownFile]);
+        const said = wellformed(structure(built(books)), { index: true });
+        expect(said.map(fault => fault.fault)).toEqual([faults.unknownFile]);
+        expect(said[0].says).toContain('"regions.json" beside "The Work"');
+        expect(said[0].file).toMatch(/\.table\.tsx$/u);
+    });
+
+    it('raises a file that it leaves out, in a library that has an index, with the entry to write', () => {
+        const said = wellformed(structure(built(having([]))), { index: true });
+
+        expect(said.map(fault => fault.fault)).toEqual([faults.fileNotListed]);
+        expect(said[0].says).toContain('9-chapter.code.ts');
+        expect(said[0].says).toContain('$[[ code.ts ]]( ./The Work )');
+        expect(said[0].file).toMatch(/\.table\.tsx$/u);
+    });
+
+    it('asks nothing of a library that has no index', () => {
+        expect(faultsOf(having([]))).toEqual([]);
+        expect(faultsOf(having([]), { index: false })).toEqual([]);
+    });
+
+    it('raises a file listed under another chapter twice, as an entry for no file and as a file left out', () => {
+        expect(faultsOf(having(['$[[ code.ts ]]( ./The Plan )']), { index: true })).toEqual([faults.unknownFile, faults.fileNotListed]);
+    });
+
+    it('reads the table of the book and no other, so an entry in another book lists nothing', () => {
+        const books = having([]);
+        books[4].index = ['$[[ code.ts ]]( Some Projects / The Work )'];
+
+        expect(faultsOf(books, { index: true })).toEqual([faults.fileNotListed]);
+    });
+
+    it('asks for a file beside a dot-chapter as well', () => {
+        const books = whole();
+        books[2].shared = ['<Paragraph>What it says.</Paragraph>'];
+        expect(faultsOf(books, { index: true })).toEqual([faults.fileNotListed]);
+
+        books[2].index = ['$[[ tsx.tsx ]]( ./Synopsis )'];
+        expect(faultsOf(books, { index: true })).toEqual([]);
+    });
+
+    it('checks no entry that names a class, since a class is not a file', () => {
+        expect(faultsOf(having(['$[[ code.ts ]]( ./The Work )', '$[[ Sheet ]]( ./The Work )']), { index: true })).toEqual([]);
+    });
+
+    // A title may look like a file, because a library imports the titles of conversations. `.Doug` is how the
+    // catalogue of the public library shows the title of a book.
+    it('reads a link that shows the title of its chapter as a link, whatever the title looks like', () => {
+        const books = having(['$[[ code.ts ]]( ./The Work )', '$[[ Node.js ]]( ./Node..js )', '$[[ .Doug ]]( ./The Plan )']);
+        books[2].chapters = ['The Work', 'The Plan', 'Node..js'];
+
+        expect(faultsOf(books, { index: true })).toEqual([]);
     });
 });
 

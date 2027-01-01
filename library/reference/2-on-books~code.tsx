@@ -2,21 +2,53 @@ import { ReactNode, Suspense } from 'react';
 import { $, $Chemical, next } from '@dna-platform/chemistry';
 import { $Append, $Book as $PublicBook, $Chapter as $PublicChapter, $Cover, $Figure, $Heading, $Paragraph, $Part, $Referent, $Section, $TableOfContents, $Writing, Paginated as paginated, Theme as PublicTheme } from '@dna-platform/public';
 import { $Chapter } from './1-on-chapters~code.tsx';
+import { $TableOfContents as $IndexedTableOfContents } from './1.1-on-contents~code.tsx';
+import { $Presentation, shownPresentations } from './1.10-on-presentations~code.tsx';
 import { $Fold } from './1.4-on-parts~code.tsx';
 import { Front as front } from './1.2-on-covers~code.tsx';
 import { RunningHead as runningHead } from './1.5-on-running-heads~code.tsx';
 import { Theme } from './3.2-on-themes~code.tsx';
-import { journey, whereabouts } from './3.1-on-journeys~code.tsx';
+import { journey, manuscript, whereabouts } from './3.1-on-journeys~code.tsx';
 import { Illustrator as illustrator, PoppedOut, chapterTabs } from './2.4.4-on-listings~code.tsx';
-import { appendixOf } from './2.4.1-on-appendices~code.tsx';
+import { appendixFiles, appendixOf, fileName } from './2.4.1-on-appendices~code.tsx';
 import { $Editor, $EditorMode, Editor as editor, EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 import { $Branch, $ContentCatalogue, $PartNavigation, Branch as branch, ContentCatalogue as contentCatalogue } from './2.4.2-on-content-catalogues~code.tsx';
 import { $Margin, margins, NavigatorInteractives, notes, phone, withMargin, writings } from './1.7-on-margins~code.tsx';
-import { restDiagrams } from './2.3.3-on-abstractions~code.tsx';
-import { $Trace, interactions, offsetOf, rangeOf, textsOf, trail } from './1.8-on-interactions~code.tsx';
+import { opensDiagram, restDiagrams } from './2.3.3-on-abstractions~code.tsx';
+import { $Trace, Sentence, focus, interactions, offsetOf, rangeOf, textsOf, trail } from './1.8-on-interactions~code.tsx';
 import { ArrowInteractive as arrowInteractive, Interactive as interactive } from './3.3-on-interactives~code.tsx';
 
-type Sentence = { place: string; element: HTMLElement; start: number; end: number; length: number };
+type Point = Pick<MouseEvent, 'target' | 'clientX' | 'clientY'>;
+
+export interface Series {
+    element: Element | undefined;
+    step(by: number): boolean;
+}
+
+const isSeries = <Chemical extends object>(chemical: Chemical): chemical is Chemical & Series => 'element' in chemical && 'step' in chemical;
+
+const seriesIn = (writing: $Writing): Series[] => [
+    ...[writing, ...writing.annotations].filter(isSeries),
+    ...[...writing.text].filter((chemical): chemical is $Section | $Figure => chemical instanceof $Section || chemical instanceof $Figure).flatMap(seriesIn),
+];
+
+const onScreen = (element: Element): boolean => {
+    const { top, bottom } = element.getBoundingClientRect();
+    return element.checkVisibility() && top < innerHeight && bottom > 0;
+};
+
+const distance = (element: Element, at: Element | null, line: number): number => {
+    const { top, bottom } = element.getBoundingClientRect();
+    return element.contains(at) ? -1 : Math.max(top - line, line - bottom, 0);
+};
+
+export const linkAt = (event: MouseEvent): string | undefined => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return undefined;
+    const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!(anchor instanceof HTMLAnchorElement) || anchor.target !== '') return undefined;
+    const url = new URL(anchor.href);
+    return url.origin === location.origin && url.pathname === location.pathname && url.hash !== '' ? url.hash : undefined;
+};
 
 export const around = (writing: $Writing): $Writing[] => writing.parent instanceof $Writing && writing.parent !== writing ? [writing.parent, ...around(writing.parent)] : [];
 
@@ -28,22 +60,21 @@ export const holds = (writing: $Writing, spot: string): boolean =>
     || [...writing.text].some(chemical => chemical instanceof $Writing && holds(chemical, spot));
 
 export class $Book extends $PublicBook {
-    protected _held?: [string, $PublicChapter | undefined];
     protected _hold?: ReturnType<typeof setTimeout>;
     protected _holding?: $Margin;
     protected _from?: [number, number];
     protected _quiet = false;
+    protected _fromWindowMargin = false;
     protected _touched = false;
-    protected _focused?: string;
-    protected _focusing?: [string | undefined, ReturnType<typeof setTimeout>];
     protected _lit?: string;
     protected _over?: string;
     protected _pointing?: Element;
     protected _part?: string;
     protected _poppedOut?: $PublicChapter;
     protected _mounted: $PublicChapter[] = [];
-    protected _openedEarly?: $PublicChapter;
-    protected _aimed?: HTMLElement;
+    protected _openedEarly: $PublicChapter[] = [];
+    protected _at?: Element | [number, number];
+    protected _point?: [number, number];
     protected _approaching?: () => void;
     protected _traced?: [string, { trails: Map<string, string[]>; marks: Map<string, [string, number, number][]> }];
     get start(): $PublicChapter | undefined {
@@ -52,32 +83,43 @@ export class $Book extends $PublicBook {
     }
     get editing(): boolean { return this.annotations.expressed($Editor)?.editing === true; }
     get appendix() { return appendixOf(this); }
+    get index(): Map<string, $PublicChapter> { return this.table?.annotations.expressed($IndexedTableOfContents)?.index ?? new Map(); }
     get placed(): string { return `${this.title?.name ?? ''} / `; }
     get margins(): $Margin[] {
         return this.marginsIn(this.text.find($Chapter));
+    }
+    get presentations(): $Presentation[] { return shownPresentations(this.text.find($PublicChapter)); }
+    get at(): Element | null {
+        if (this._at === undefined) return this.spot === '' ? null : document.getElementById(this.spot);
+        return this._at instanceof Element ? this._at : document.elementFromPoint(...this._at);
+    }
+    get tabs(): Series {
+        return { element: document.querySelector('.pd-illustrator') ?? undefined, step: by => this.moveTab(by) };
+    }
+    get series(): Series[] {
+        const at = this.at;
+        const tabs = this.tabs;
+        if (this._poppedOut !== undefined || at !== null && tabs.element?.contains(at) === true) return [tabs];
+        const line = this._at === undefined ? innerHeight / 2 : this._at instanceof Element ? this._at.getBoundingClientRect().top : this._at[1];
+        const open = this.bookmark ?? this.cover;
+        const shown = (open === undefined ? [] : seriesIn(open)).flatMap(series => series.element !== undefined && onScreen(series.element) ? [{ series, element: series.element, far: distance(series.element, at, line) }] : []);
+        shown.sort((one, other) => one.far - other.far || (one.element.contains(other.element) ? 1 : -1));
+        return [...shown.map(({ series }) => series), tabs];
     }
     get catalogue(): $ContentCatalogue | undefined { return this.table?.annotations.expressed($ContentCatalogue); }
     get sections(): $Section[] {
         const sections = this.table?.text.find($Section) ?? [];
         return sections.flatMap(section => [section, ...section.text.find($Section)]);
     }
-    get spot(): string | undefined {
-        const [, spot] = this.$bookmark?.split('#') ?? [];
-        return spot || undefined;
-    }
-    override get bookmark(): $PublicChapter | undefined {
-        const named = super.bookmark;
-        const spot = this.spot;
-        if (named !== undefined || spot === undefined) return named;
-        if (this._held?.[0] !== spot) this._held = [spot, this.text.find($Chapter).find(chapter => holds(chapter, spot))];
-        return this._held[1];
-    }
+    get spot(): string { return whereabouts.spot; }
     override get $bookmark(): string | undefined { return super.$bookmark; }
     override set $bookmark(value: string | undefined) {
-        super.$bookmark = value;
-        const open = this.bookmark;
-        if (open !== undefined && open !== this.cover && !this._mounted.includes(open)) this._openedEarly = open;
-        if (whereabouts.move(value ?? '')) restDiagrams();
+        const [chapter, spot] = this.chapterAt(value ?? '');
+        const address = chapter?.mention?.identifier ?? value;
+        if (chapter !== undefined && spot !== '') history.replaceState(null, '', address);
+        if (chapter !== undefined && chapter !== this.cover && !this._mounted.includes(chapter)) this._openedEarly = [...this._openedEarly, chapter];
+        const isMadeAgain = super.$bookmark === undefined && spot === '' && manuscript.spot !== '';
+        this.openAt(address, isMadeAgain && chapter !== undefined && holds(chapter, manuscript.spot) ? manuscript.spot : spot);
     }
 
     $Book(...chemicals: $Chemical[]) {
@@ -123,11 +165,11 @@ export class $Book extends $PublicBook {
         const open = this.bookmark ?? this.cover;
         const table = this.table;
         return [...this.text].map((chemical, index) => {
-            if (editing && chemical instanceof $Chapter && chemical !== open && chemical !== table) return null;
+            if (editing && chemical instanceof $Chapter && chemical !== open && chemical !== table && !this._mounted.includes(chemical)) return null;
             const Chemical = $(chemical);
             if (!(chemical instanceof $Chapter) || chemical === this.cover || chemical === table) return <Chemical key={index} />;
             return (
-                <Suspense key={chemical === this._openedEarly ? `${index} early` : index}>
+                <Suspense key={this._openedEarly.includes(chemical) ? `${index} early` : index}>
                     <Chemical />
                 </Suspense>
             );
@@ -271,7 +313,7 @@ export class $Book extends $PublicBook {
     press(event: MouseEvent): void {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         if (getSelection()?.isCollapsed === false) return;
-        if (!(event.target instanceof Element) || event.target.closest('.pd-chapter, .pd-paragraph') !== null) return;
+        if (!this._fromWindowMargin || !this.inWindowMargin(event.target)) return;
         if (event.clientX < innerWidth / 2) this.back();
         else this.forward();
     }
@@ -283,28 +325,19 @@ export class $Book extends $PublicBook {
             this.popIn();
             return;
         }
-        const along = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
-        if (along !== 0) {
-            if (this.moveFigure(along)) event.preventDefault();
+        if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+            this.focusPage();
             return;
         }
         const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
         if (step === 0) return;
-        if (this.moveTab(step)) event.preventDefault();
+        if (this.series.some(series => series.step(step))) event.preventDefault();
         else if (step < 0) this.back();
         else this.forward();
     }
 
-    moveFigure(step: number): boolean {
-        const open = this.bookmark ?? this.cover;
-        const figures = (open === undefined ? [] : writings(open)).filter(writing => writing instanceof $Figure).map(writing => document.getElementById(String(writing.id.value ?? ''))).filter((element): element is HTMLElement => element !== null && element.checkVisibility({ visibilityProperty: true }));
-        const offset = (figure: HTMLElement): number => figure.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(figure).scrollMarginBlockStart || '0');
-        const aimed = this._aimed === undefined ? -1 : figures.indexOf(this._aimed);
-        const next = aimed !== -1 ? figures[aimed + step] : step > 0 ? figures.find(figure => offset(figure) > 4) : [...figures].reverse().find(figure => offset(figure) < -4);
-        if (next === undefined) return false;
-        this._aimed = next;
-        next.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        return true;
+    enter(target: EventTarget | null): void {
+        if (target instanceof Element && !target.classList.contains('pa-page')) this._at = target;
     }
 
     moveTab(step: number): boolean {
@@ -323,6 +356,25 @@ export class $Book extends $PublicBook {
         this.$is = [this.$is].flat().filter(annotation => annotation !== PoppedOut);
     }
 
+    protected inWindowMargin(target: EventTarget | null): boolean {
+        return target instanceof Element && target.closest('.pd-chapter, .pd-paragraph, a, button, [role="button"], textarea') === null;
+    }
+
+    protected pointAt({ clientX, clientY }: Point): void {
+        if (this._point !== undefined && Math.hypot(clientX - this._point[0], clientY - this._point[1]) <= 4) return;
+        this._point = [clientX, clientY];
+        this._at = this._point;
+        if (document.activeElement?.tagName === 'IFRAME') (document.activeElement as HTMLElement).blur();
+    }
+
+    protected focusPage(): void {
+        if (this._at instanceof Element || this._poppedOut !== undefined) return;
+        const page = document.querySelector<HTMLElement>('.pa-page.pa-open');
+        if (page === null || page.contains(document.activeElement)) return;
+        page.tabIndex = -1;
+        page.focus({ preventScroll: true });
+    }
+
     protected focusOpenTab(): void {
         document.querySelector<HTMLElement>('.pd-illustrator-bar > .pd-file-tab[aria-pressed="true"]')?.focus();
     }
@@ -334,8 +386,11 @@ export class $Book extends $PublicBook {
     }
 
     down(event: PointerEvent): void {
+        this._point = undefined;
+        this.pointAt(event);
         clearTimeout(this._hold);
         this._quiet = false;
+        this._fromWindowMargin = this.inWindowMargin(event.target);
         this._touched = event.pointerType === 'touch';
         if (this._touched || interactions.plain || event.button !== 0 || !event.isPrimary || !(event.target instanceof Element) || event.target.closest('button, textarea') !== null) return;
         const margin = this.marginOf(event.target);
@@ -350,6 +405,7 @@ export class $Book extends $PublicBook {
 
     move(event: PointerEvent): void {
         this.focusAt(event);
+        this.pointAt(event);
         if (this._from === undefined || Math.hypot(event.clientX - this._from[0], event.clientY - this._from[1]) <= 4) return;
         clearTimeout(this._hold);
         this._from = undefined;
@@ -357,28 +413,10 @@ export class $Book extends $PublicBook {
 
     focusAt(event: PointerEvent): void {
         if (interactions.plain || event.pointerType === 'touch') return;
-        const sentence = this.sentenceAt(event);
-        const focused = sentence?.place;
-        if (this._focusing !== undefined && this._focusing[0] === focused) return;
-        clearTimeout(this._focusing?.[1]);
-        this._focusing = undefined;
-        if (focused === this._focused) return;
-        this._focusing = [focused, setTimeout(() => this.focusOn(sentence), 150)];
+        focus.point(event.buttons === 0 ? this.sentenceAt(event) : undefined);
     }
 
-    focusOn(sentence: Sentence | undefined): void {
-        this._focusing = undefined;
-        this._focused = sentence?.place;
-        if (sentence === undefined) {
-            CSS.highlights.delete('pa-unfocused');
-            return;
-        }
-        const { element, start, end, length } = sentence;
-        const ranges = [start > 0 ? rangeOf(element, 0, start) : undefined, end < length ? rangeOf(element, end, length) : undefined].filter((range): range is StaticRange => range !== undefined);
-        CSS.highlights.set('pa-unfocused', new Highlight(...ranges));
-    }
-
-    sentenceAt(event: PointerEvent): Sentence | undefined {
+    sentenceAt(event: Point): Sentence | undefined {
         const margin = this.marginOf(event.target);
         const writing = margin?.writing;
         const element = writing instanceof $Paragraph ? document.getElementById(String(writing.id.value ?? '')) : null;
@@ -424,6 +462,7 @@ export class $Book extends $PublicBook {
     }
 
     up(): void {
+        if (this._touched) this.light(null);
         clearTimeout(this._hold);
         this._from = undefined;
         if (this._holding === undefined) return;
@@ -530,7 +569,10 @@ export class $Book extends $PublicBook {
     }
 
     relocate(): void {
-        requestAnimationFrame(() => this.catalogue?.locate());
+        requestAnimationFrame(() => {
+            this.catalogue?.locate();
+            requestAnimationFrame(() => this.place());
+        });
     }
 
     boundTo(margin: $Margin): $Margin[] {
@@ -566,8 +608,8 @@ export class $Book extends $PublicBook {
 
     arrive(margin: $Margin, kind: string): void {
         const element = document.getElementById(String(margin.writing?.id.value ?? ''));
+        if (element?.checkVisibility({ visibilityProperty: true }) !== true && this.approach(margin.writing, () => this.arrive(margin, kind))) return;
         if (element === null) return;
-        if (!element.checkVisibility({ visibilityProperty: true }) && this.approach(margin.writing, () => this.arrive(margin, kind))) return;
         const range = kind === 'highlight' ? margin.highlighted : undefined;
         const kept = range === undefined ? undefined : rangeOf(element, range[0], range[1]);
         if (kept !== undefined) {
@@ -584,10 +626,40 @@ export class $Book extends $PublicBook {
 
     approach(writing: $Writing | undefined, arrive?: () => void): boolean {
         const place = writing === undefined ? undefined : enclosingPlace(writing);
-        if (place === undefined || place === `#${this.spot}` || place === this.$bookmark) return false;
+        if (place === undefined) return false;
+        const [chapter, spot] = this.chapterAt(place);
+        if (chapter === this.bookmark && spot === this.spot) return false;
         this._approaching = arrive;
         this.go(place);
         return true;
+    }
+
+    go(address: string | undefined): void {
+        if (address === undefined) return;
+        const [chapter, spot] = this.chapterAt(address);
+        if (chapter === undefined) location.assign(address);
+        else if (chapter !== this.bookmark) {
+            history.pushState(null, '', address);
+            this.$bookmark = address;
+        } else if (spot === this.spot) this.turn();
+        else this.openAt(this.$bookmark, spot);
+    }
+
+    openLink(event: MouseEvent): void {
+        const link = linkAt(event);
+        if (link === undefined || this.chapterAt(link)[0] !== this.bookmark) return;
+        event.preventDefault();
+        this.go(link);
+    }
+
+    chapterAt(address: string): [$PublicChapter | undefined, string] {
+        const home = this.cover?.mention?.identifier ?? '';
+        const [path, spot = ''] = decodeURIComponent(address).split('#');
+        if (path !== '' && path !== home) return [undefined, ''];
+        const chapters = this.text.find($PublicChapter);
+        const place = spot === '' ? home : `${home}#${spot}`;
+        const chapter = chapters.find(chapter => chapter.mention?.identifier === place);
+        return chapter === undefined ? [chapters.find(chapter => holds(chapter, spot)), spot] : [chapter, ''];
     }
 
     marginsIn(chapters: $PublicChapter[]): $Margin[] {
@@ -599,13 +671,10 @@ export class $Book extends $PublicBook {
     }
 
     place(): void {
-        for (const margin of this.margins) {
-            const element = document.getElementById(String(margin.writing?.id.value ?? ''));
-            if (element !== null) margin.measure(element);
-        }
+        for (const margin of this.margins) margin.arrange(document.getElementById(String(margin.writing?.id.value ?? '')));
     }
 
-    within(event: MouseEvent, margin: $Margin): boolean {
+    within(event: Point, margin: $Margin): boolean {
         const box = document.getElementById(String(margin.writing?.id.value ?? ''))?.getBoundingClientRect();
         return box !== undefined && event.clientX >= box.left && event.clientX <= box.right;
     }
@@ -622,20 +691,28 @@ export class $Book extends $PublicBook {
         return target?.nodeType === Node.ELEMENT_NODE && target.closest('input, textarea, select, [contenteditable]') !== null;
     }
 
-    protected go(place: string | undefined): void {
-        if (place === undefined || place === this.$bookmark) return;
-        if (!this.text.find($Chapter).some(chapter => chapter.mention?.identifier === place)) {
-            location.assign(place);
-            return;
-        }
-        history.pushState(null, '', place);
-        dispatchEvent(new PopStateEvent('popstate'));
+    protected openAt(address: string | undefined, spot: string): void {
+        const turned = address !== this.$bookmark;
+        if (!whereabouts.move(spot) && !turned) return;
+        restDiagrams();
+        this._at = undefined;
+        if (turned) super.$bookmark = address;
+        else requestAnimationFrame(() => this.turn());
     }
 
     protected listen(): void {
+        if (manuscript.enter(location.search)) {
+            manuscript.spot = this.spot;
+            history.replaceState(history.state, '', `${location.pathname}${location.hash}`);
+        }
+        const link = (event: MouseEvent): void => this.openLink(event);
         const press = (event: MouseEvent): void => this.press(event);
         const key = (event: KeyboardEvent): void => this.key(event);
         const down = (event: PointerEvent): void => this.down(event);
+        const enter = (event: Event): void => this.enter(event.target);
+        const turn = (event: MouseEvent): void => {
+            if (!opensDiagram(event)) this.presentations.forEach(presentation => presentation.turnAt(event));
+        };
         const move = (event: PointerEvent): void => this.move(event);
         const up = (): void => this.up();
         const select = (): void => this.select();
@@ -656,40 +733,41 @@ export class $Book extends $PublicBook {
         const moved = (event: Event): void => {
             if (!(event.target instanceof Element) || event.target.closest('.pd-annotation-catalogue') === null) this.catalogue?.release();
         };
-        const ended = (): void => {
-            this._aimed = undefined;
-        };
         const pages = new ResizeObserver(place);
         for (const page of document.querySelectorAll('.pa-page')) pages.observe(page);
         document.fonts.addEventListener('loadingdone', place);
         phones.addEventListener('change', restore);
         addEventListener('scroll', scrolled, { passive: true });
-        addEventListener('scrollend', ended);
         addEventListener('pointerover', over);
         for (const kind of ['wheel', 'touchmove', 'keydown']) addEventListener(kind, moved, { passive: true });
         addEventListener('click', press);
+        addEventListener('click', link);
         addEventListener('keydown', key);
         addEventListener('pointerdown', down, true);
+        addEventListener('focusin', enter);
         addEventListener('pointermove', move);
         addEventListener('pointerup', up, true);
         addEventListener('pointercancel', up, true);
         addEventListener('mouseup', select);
+        addEventListener('click', turn, true);
         addEventListener('click', guard, true);
         void this[next]('unmount').then(() => {
             pages.disconnect();
             document.fonts.removeEventListener('loadingdone', place);
             phones.removeEventListener('change', restore);
             removeEventListener('scroll', scrolled);
-            removeEventListener('scrollend', ended);
             removeEventListener('pointerover', over);
             for (const kind of ['wheel', 'touchmove', 'keydown']) removeEventListener(kind, moved);
             removeEventListener('click', press);
+            removeEventListener('click', link);
             removeEventListener('keydown', key);
             removeEventListener('pointerdown', down, true);
+            removeEventListener('focusin', enter);
             removeEventListener('pointermove', move);
             removeEventListener('pointerup', up, true);
             removeEventListener('pointercancel', up, true);
             removeEventListener('mouseup', select);
+            removeEventListener('click', turn, true);
             removeEventListener('click', guard, true);
         });
     }
@@ -697,14 +775,14 @@ export class $Book extends $PublicBook {
     protected reopen(kept: string[]): void {
         this._poppedOut = this.bookmark;
         this.$is = [PoppedOut, ...[this.$is].flat()];
-        const file = this.bookmark?.annotations.find($Append).find(append => `${append.$identifier}${append.$type}` === kept[0]);
+        const file = [...this.bookmark?.annotations.find($Append) ?? [], ...appendixFiles(this.bookmark)].find(append => fileName(append) === kept[0]);
         const editor = this.annotations.expressed($Editor);
         if (file !== undefined && editor !== undefined) editor.$openFile = file;
     }
 
     protected override turn(): void {
         scrollTo(0, 0);
-        if (this.spot !== undefined && this.bookmark?.mention?.identifier !== this.$bookmark) document.getElementById(this.spot)?.scrollIntoView();
+        if (this.spot !== '') document.getElementById(this.spot)?.scrollIntoView();
         const approaching = this._approaching;
         this._approaching = undefined;
         approaching?.();

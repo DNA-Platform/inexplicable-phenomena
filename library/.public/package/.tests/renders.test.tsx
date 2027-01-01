@@ -62,7 +62,7 @@ const counting = (): void => { counted.drawn = 0; counted.painted = 0; counted.c
 describe('a change costs one paint, and the draws around it are counted', () => {
     beforeEach(counting);
 
-    it('mounting draws three times and paints once: the render, React\'s development double, and chemistry\'s diff after the commit', async () => {
+    it('mounting draws twice and paints once: the render, and chemistry\'s diff after the commit', async () => {
         const writing = $(
             <Counting>
                 a quote
@@ -72,7 +72,7 @@ describe('a change costs one paint, and the draws around it are counted', () => 
         const Drawn = $(writing);
         await act(async () => { render(<Drawn />); });
         await settle();
-        expect(counted.drawn).toBe(3);
+        expect(counted.drawn).toBe(2);
         expect(counted.painted).toBe(1);
         expect(counted.committed).toBe(1);
     });
@@ -113,12 +113,12 @@ describe('a change costs one paint, and the draws around it are counted', () => 
         const Drawn = $(writing);
         await act(async () => { render(<Drawn />); });
         await settle();
-        expect(counted.drawn).toBe(3);
+        expect(counted.drawn).toBe(2);
         expect(counted.painted).toBe(1);
         expect(counted.committed).toBe(1);
     });
 
-    it('a cover that marks its writing with a class draws like any format: three draws, and its counted layer painted once', async () => {
+    it('a cover that marks its writing with a class draws like any format: two draws, and its counted layer painted once', async () => {
         const writing = $(
             <Counting>
                 a cover
@@ -130,7 +130,7 @@ describe('a change costs one paint, and the draws around it are counted', () => 
         await act(async () => { render(<Drawn />); });
         await settle();
         expect([...writing.classes]).toContain('pa-cover');
-        expect(counted.drawn).toBe(3);
+        expect(counted.drawn).toBe(2);
         expect(counted.painted).toBe(1);
         expect(counted.committed).toBe(1);
     });
@@ -146,7 +146,7 @@ describe('a change costs one paint, and the draws around it are counted', () => 
         const Drawn = $(writing);
         await act(async () => { render(<Drawn />); });
         await settle();
-        expect(counted.drawn).toBe(3);
+        expect(counted.drawn).toBe(2);
         expect(counted.painted).toBe(2);
         expect(counted.committed).toBe(2);
     });
@@ -214,12 +214,12 @@ describe('a paragraph made inline through $is is redrawn as a span at one paint'
 describe('a mention that stands its own annotation costs no more than any writing', () => {
     beforeEach(counting);
 
-    it('mounting draws three times, though the pass runs twice at its bond', async () => {
+    it('mounting draws twice, though the pass runs twice at its bond', async () => {
         const mention = $(<Mentioning>[The First Shelf](the-first-shelf)</Mentioning>) as unknown as $Mention;
         const Drawn = $(mention);
         await act(async () => { render(<Drawn />); });
         await settle();
-        expect(counted.drawn).toBe(3);
+        expect(counted.drawn).toBe(2);
         expect(String(mention.id)).toBe('the-first-shelf');
     });
 });
@@ -314,7 +314,7 @@ describe('a table that marks a composition\'s rows and cells costs nothing more'
         await act(async () => { render(<Control />); });
         await settle();
         const expected = { ...counted };
-        expect(expected).toEqual({ drawn: 12, painted: 1, committed: 1 });
+        expect(expected).toEqual({ drawn: 8, painted: 1, committed: 1 });
 
         counting();
         const book = tabled(<Table />);
@@ -345,7 +345,7 @@ describe('a writing that reads its book while it draws costs nothing more', () =
         await act(async () => { render(<Control />); });
         await settle();
         const expected = { ...counted };
-        expect(expected).toEqual({ drawn: 6, painted: 1, committed: 1 });
+        expect(expected).toEqual({ drawn: 4, painted: 1, committed: 1 });
 
         counting();
         const book = $(
@@ -378,7 +378,7 @@ describe('a writing that reads its book while it draws costs nothing more', () =
         await act(async () => { render(<Control />); });
         await settle();
         const expected = { ...counted };
-        expect(expected).toEqual({ drawn: 6, painted: 1, committed: 1 });
+        expect(expected).toEqual({ drawn: 4, painted: 1, committed: 1 });
 
         counting();
         read = undefined;
@@ -402,12 +402,12 @@ describe('a writing that reads its book while it draws costs nothing more', () =
 describe('a means that stands its own reference costs no more than any writing', () => {
     beforeEach(counting);
 
-    it('mounting draws three times, though the pass runs twice at its bond', async () => {
+    it('mounting draws twice, though the pass runs twice at its bond', async () => {
         const means = $(<Meaning>[Alan Turing](/complicated-url)</Meaning>) as unknown as $Means;
         const Drawn = $(means);
         await act(async () => { render(<Drawn />); });
         await settle();
-        expect(counted.drawn).toBe(3);
+        expect(counted.drawn).toBe(2);
         expect(means.annotations.find($Reference)[0].identifier).toBe('/complicated-url');
     });
 });
@@ -453,16 +453,12 @@ describe('a next that makes its reference at its bond costs no more than a means
     });
 });
 
-// THE BOOKMARK MOVES AND THE BOOK REDRAWS, AND SO DOES EVERY CHAPTER UNDER IT — the cascade, chemistry's and
-// pitched there on 2026-09-27: the lift draws a chemical's view on every React render of its component, so a
-// parent's redraw is its children's, though their state did not move; the diff guards only the settle pass. Probed
-// the same day on a book of three paragraphs: 3/9/1 at mount, 2/6/1 on one reactive write of the book, 0/0/0 on an
-// unchanged one. Doug: "This sounds like a chemistry bug that a change is so painful… I thought prop changes were
-// cheap." The numbers here pin the cascade so the pitch landing turns this promise red and it is rewritten.
-describe('a book turning to its bookmark costs the cascade, until chemistry ends it', () => {
+// The cascade that these numbers pinned has ended: chemistry draws a child again only when the child, its properties
+// or a chemical that it read has changed. The book draws, and the chapters under it do not.
+describe('a book turning to its bookmark draws itself and nothing under it', () => {
     beforeEach(counting);
 
-    it('mounts as any book; a bookmark moved after the mount redraws the book and its chapters, and a bookmark set where it stands draws nothing', async () => {
+    it('mounts as any book; a bookmark moved after the mount draws the book alone and paints nothing, and a bookmark set where it stands draws nothing', async () => {
         Element.prototype.scrollIntoView = () => {};
         const book = $(
             <Ledger bookmark="/a-paper/">
@@ -487,7 +483,7 @@ describe('a book turning to its bookmark costs the cascade, until chemistry ends
         await act(async () => { book.$bookmark = '/a-paper/the-argument/'; });
         await settle();
         expect(book.bookmark).toBe(book.parts[1]);
-        expect(counted).toEqual({ drawn: 6, painted: 1, committed: 1 });
+        expect(counted).toEqual({ drawn: 2, painted: 0, committed: 0 });
         expect(counted.drawn).toBeLessThan(mounted.drawn);
 
         counting();
@@ -498,13 +494,12 @@ describe('a book turning to its bookmark costs the cascade, until chemistry ends
 });
 
 // Doug, 2026-09-27: "I rely on you to make the most performant, elegant implementation of this possible as an example
-// of what is possible." A paginated book's move is the cascade above and two marks — the old page's taken back, the new
-// one's put — so the two chapters whose class changed redraw with what is under them: four draws over the cascade's six
-// here, one paint still. A bookmark set where it stands writes nothing.
-describe('a paginated book turning its page costs the cascade and two marks, and nothing when the page stands', () => {
+// of what is possible." A paginated book's move is the book and two marks: the old page's taken back, the new one's
+// put. What is under the two pages is not drawn. A bookmark set where it stands writes nothing.
+describe('a paginated book turning its page draws itself and two marks, and nothing when the page stands', () => {
     beforeEach(counting);
 
-    it('mounts as any book; a bookmark moved redraws the cascade and the two pages whose mark changed, and a bookmark set where it stands draws nothing', async () => {
+    it('mounts as any book; a bookmark moved draws nothing under the two pages whose mark changed, and a bookmark set where it stands draws nothing', async () => {
         Element.prototype.scrollIntoView = () => {};
         const book = $(
             <Ledger bookmark="/a-paper/">
@@ -531,7 +526,7 @@ describe('a paginated book turning its page costs the cascade and two marks, and
         await settle();
         expect([...book.parts[0].classes].sort()).toEqual(['pa-page', 'pd-canonical', 'pd-chapter']);
         expect([...book.parts[1].classes].sort()).toEqual(['pa-open', 'pa-page', 'pd-canonical', 'pd-chapter']);
-        expect(counted).toEqual({ drawn: 10, painted: 1, committed: 1 });
+        expect(counted).toEqual({ drawn: 2, painted: 0, committed: 0 });
 
         counting();
         await act(async () => { book.$bookmark = '/a-paper/the-argument/'; });

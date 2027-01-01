@@ -1,6 +1,7 @@
 import { basename } from 'node:path';
 import type { Diagnostic } from '../inventory/library';
-import { last, separator, spelt } from './language';
+import { catalogue, type Catalogue } from './configuration';
+import { escaped, last, separator, spelt } from './language';
 import { identifier } from '@dna-platform/public';
 import type { Naming, SpotId, Structure } from './structure';
 
@@ -24,6 +25,7 @@ export const faults = {
     unknownReference: 'UNKNOWN-REFERENCE',
     notListed: 'NOT-LISTED',
     chapterNotListed: 'CHAPTER-NOT-LISTED',
+    fileNotListed: 'FILE-NOT-LISTED',
     notASubject: 'NOT-A-SUBJECT',
     noLibrary: 'NO-LIBRARY',
     twoLibraries: 'TWO-LIBRARIES',
@@ -76,7 +78,7 @@ const owes = (relation: 'subject' | 'topic', name: string, facing: 'up' | 'down'
 const speaks = (relation: 'subject' | 'topic'): string =>
     relation === 'subject' ? 'catalogue' : 'topical catalogue';
 
-export const wellformed = (structure: Structure): Diagnostic[] => {
+export const wellformed = (structure: Structure, chosen: Catalogue = catalogue.defaults): Diagnostic[] => {
     const wrong: Diagnostic[] = [];
     const books = [...structure.spots.values()].filter(spot => spot.kind === 'book');
 
@@ -269,6 +271,30 @@ export const wellformed = (structure: Structure): Diagnostic[] => {
         const table = wrote(structure, `${spot.book}/.table.tsx`);
         wrong.push({ fault: faults.chapterNotListed, at: table.at, file: table.file, says: `"${called(structure, spot.id)}" is a chapter of "${called(structure, spot.book)}" and its table of contents does not refer to it — a table refers to every chapter of its book, itself among them, $[[ ./${called(structure, spot.id)} ]]` });
     }
+
+    // An index lists the files beside each chapter. Doug, 2027-01-01, on this check: "We want it enforcing
+    // what is in the book". An entry for a file that its chapter does not have is refused in every library.
+    // A file that the index leaves out is refused when the library has set `index`, because a library may
+    // have no index. An entry that is a type alone is not refused: `.Doug` has the form of a file with no
+    // identifier, and it is how a catalogue shows the name of a book.
+    const beside = new Map(structure.inserting.map(one => [one.path, one.accompanying]));
+    const indexed = new Set<string>();
+    for (const one of structure.indexed) {
+        const file = `${one.identifier}${one.type}`;
+        indexed.add(`${one.by} ${one.of} ${file}`);
+        if (one.identifier === '' || beside.get(wrote(structure, one.of).file)?.some(held => held.identifier === one.identifier && held.type === one.type) === true) continue;
+        wrong.push({ fault: faults.unknownFile, at: wrote(structure, one.by).at, file: one.at.file, says: `line ${one.at.line} lists "${file}" beside "${called(structure, one.of)}", and that chapter has no such file. The name of a file beside a chapter is the name of the chapter, one character, then ${file}` });
+    }
+    if (chosen.index)
+        for (const spot of structure.spots.values()) {
+            if (spot.kind === 'anchor') continue;
+            for (const held of beside.get(spot.file) ?? []) {
+                const file = `${held.identifier}${held.type}`;
+                if (indexed.has(`${spot.book} ${spot.id} ${file}`)) continue;
+                const table = wrote(structure, `${spot.book}/.table.tsx`);
+                wrong.push({ fault: faults.fileNotListed, at: table.at, file: table.file, says: `${held.file} is a file beside "${called(structure, spot.id)}", and the index of "${called(structure, spot.book)}" does not list it. The entry to write is $[[ ${file} ]]( ./${escaped(called(structure, spot.id))} )` });
+            }
+        }
 
     // The answering half of a catalogue edge is written in the table. A statement in another file that
     // the catalogue contains a book is in the wrong place: a reader reads the table of contents, so

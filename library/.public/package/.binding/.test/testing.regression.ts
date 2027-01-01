@@ -2,6 +2,7 @@ import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { bound, pulled } from './galleys';
+import { manifest } from '../manifest/manifest';
 
 const words = ['configure', 'inventory', 'catalogue', 'assemble', 'resolve', 'specify', 'test'];
 
@@ -9,9 +10,9 @@ describe('a book that carries its tests', () => {
     const galley = pulled();
     afterAll(() => { galley.remove(); });
 
-    const bind = (): string => {
+    const bind = (said = words): string => {
         try {
-            return bound(galley, words);
+            return bound(galley, said);
         } catch (error) {
             const { stdout, stderr } = error as { stdout?: string; stderr?: string };
             return `${stdout ?? ''}\n${stderr ?? ''}`;
@@ -36,6 +37,18 @@ process.exitCode = kept ? 0 : 1;
         writeFileSync(tests, promise(`/@fs/${galley.library.replaceAll('\\', '/')}/paper/2-the-evidence.tsx`));
         expect(bind()).toMatch(/^test +1 book tested · 0 unchanged · paper: 1 of 1 promises kept/mu);
         expect(bind()).toMatch(/^test +0 books tested · 1 unchanged \(/mu);
+    });
+
+    it('is not tested by a bind that is not asked to test, and is named in the record until its tests pass', () => {
+        writeFileSync(tests, `${readFileSync(tests, 'utf8')}// changed\n`);
+        const plain = bind([]);
+        expect(plain).not.toMatch(/^test /mu);
+        expect(plain).toMatch(/^not tested: paper · the deployment refuses this site/mu);
+        expect(manifest.read(galley.binding).untested).toEqual(['paper']);
+        const asked = bind(['tested']);
+        expect(asked).toMatch(/^test +1 book tested · 0 unchanged · paper: 1 of 1 promises kept/mu);
+        expect(asked).not.toMatch(/^not tested/mu);
+        expect(manifest.read(galley.binding).untested).toEqual([]);
     });
 
     it('refuses the bind when a promise is broken, says everything the tests said, and tests it again until it is kept', () => {
