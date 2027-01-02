@@ -2,71 +2,81 @@
   "books": [
     {
       "folder": ".public",
-      "digest": "c6b8ad32c454bd6f",
-      "walked": 185
+      "digest": "87f6be348e841f47",
+      "walked": 188,
+      "passed": {
+        ".table~unit-tests.ts": "2c2beafad158834d"
+      }
     },
     {
       "folder": ".subject",
-      "digest": "60b146b67bcc001f",
-      "walked": 78
+      "digest": "1273ebc2a281b329",
+      "walked": 81,
+      "passed": {
+        ".table~unit-tests.ts": "7a487b113c4142ed"
+      }
     },
     {
       "folder": "chemistry",
-      "digest": "0b397f399ff2f97b",
-      "walked": 173
+      "digest": "c49ba843c1ef523f",
+      "walked": 176,
+      "passed": {
+        ".table~unit-tests.ts": "db590d7e009c8e2f"
+      }
     },
     {
       "folder": "design",
-      "digest": "3b92f811eb7bf6a3",
-      "walked": 432,
+      "digest": "5cddfdbf0150ab98",
+      "walked": 440,
       "passed": {
-        "o1.2-tests~promises-tests.mjs": "358859bc86a73c60"
+        ".table~unit-tests.ts": "6a3c85b101ff3fa5",
+        "o1.2-tests~view-tests.mjs": "819bd4eff5939e49"
       }
     },
     {
       "folder": "identity/.subject",
-      "digest": "eae5e2e1b158d234",
-      "walked": 251
+      "digest": "2c04b594723e7e94",
+      "walked": 254,
+      "passed": {
+        ".table~unit-tests.ts": "ade3bdc1fc13f5e1"
+      }
     },
     {
       "folder": "project",
-      "digest": "6e51864f4a10e974",
-      "walked": 62
+      "digest": "efaf81143021a9e4",
+      "walked": 65,
+      "passed": {
+        ".table~unit-tests.ts": "5d172bc45ad13026"
+      }
     },
     {
       "folder": "reference",
-      "digest": "f215bb14edab4ce8",
-      "walked": 834,
+      "digest": "b281bcc25ea8ec47",
+      "walked": 865,
       "passed": {
-        "1-on-chapters~unit-tests.ts": "3f7a16dd132d79e1",
-        "1.1-on-contents~unit-tests.ts": "a819df387c34f193",
-        "1.10-on-presentations~browser-tests.mjs": "ca3c5e6b87b1ed9b",
-        "1.10-on-presentations~unit-tests.ts": "d1628a94d753320c",
-        "1.7-on-margins~browser-tests.mjs": "3bd914414d9c4977",
-        "1.8-on-interactions~browser-tests.mjs": "7a0d256b76eba7d5",
-        "1.8-on-interactions~unit-tests.ts": "1d3862e4cfb03b59",
-        "2-on-books~browser-tests.mjs": "dbe1eaaf2595c5b8",
-        "2-on-books~unit-tests.ts": "c8f1d65f2d10ead3",
-        "2.3-on-designs~browser-tests.mjs": "7ce233880128c60e",
-        "2.3.1-on-object-models~unit-tests.ts": "6c34c74674832d9c",
-        "2.3.2-on-wireframes~browser-tests.mjs": "fe4e0d0856547b88",
-        "2.3.2-on-wireframes~unit-tests.ts": "7a4a2c290bc2dc5e",
-        "2.3.3-on-abstractions~browser-tests.mjs": "931c2904870312b5",
-        "2.3.3-on-abstractions~library-tests.ts": "f359c2c88bcfd93a",
-        "2.3.3-on-abstractions~unit-tests.ts": "faa55ed35479e989",
-        "2.3.4-on-code-abstractions~browser-tests.mjs": "63154bfc9159bf6e",
-        "2.3.4-on-code-abstractions~unit-tests.ts": "3a2f71384a218e48",
-        "2.4.1-on-appendices~unit-tests.ts": "0a793bd46213809f",
-        "2.4.10-on-indexes~unit-tests.ts": "09576432b01e6882",
-        "2.4.2-on-content-catalogues~browser-tests.mjs": "04d08becab36b4ab",
-        "2.4.3-on-editors~browser-tests.mjs": "7e2bfe5253b4fd0c",
-        "2.4.7-on-annotation-catalogues~browser-tests.mjs": "51469733afa83a82",
-        "2.4.8-on-tests~view-tests.mjs": "5bafc18171be496b",
-        "2.4.8-on-tests~visit-tests.mjs": "bba34bb285eadd23",
-        "2.4.9-on-section-catalogues~browser-tests.mjs": "eade4097e4f2f38e",
-        "3.1-on-journeys~unit-tests.ts": "6f819e6bdfa664b7",
-        "3.3-on-interactives~browser-tests.mjs": "c702e5f69250ba04",
-        "3.3-on-interactives~unit-tests.ts": "c615f7d5fad3574e"
+        ".table~unit-tests.ts": "744471f0dd7c6dc8",
+        "1-on-chapters~unit-tests.ts": "71e90c96dd86cc9c",
+        "1.1-on-contents~unit-tests.ts": "3fd2c44cabc27d66",
+        "1.10-on-presentations~unit-tests.ts": "95ee8dbaa7196180",
+        "1.7-on-margins~unit-tests.ts": "6c499334ebdec31f",
+        "1.8-on-interactions~unit-tests.ts": "27f925674e25623b",
+        "2-on-books~unit-tests.ts": "f046c5b93e28009b",
+        "2.3-on-designs~unit-tests.ts": "30a9bc87ebf6477f",
+        "2.3.1-on-object-models~unit-tests.ts": "bdac98c8f3dd912c",
+        "2.3.2-on-wireframes~unit-tests.ts": "de4b95a6613a5cf7",
+        "2.3.3-on-abstractions~unit-tests.ts": "d9ea9f724266e5fe",
+        "2.3.4-on-code-abstractions~unit-tests.ts": "548534111ebedbc5",
+        "2.4.1-on-appendices~unit-tests.ts": "d33cc393c2b5676d",
+        "2.4.10-on-indexes~unit-tests.ts": "75a19fee20b15712",
+        "2.4.11-on-assurances~unit-tests.ts": "3579e6555086c240",
+        "2.4.2-on-content-catalogues~unit-tests.ts": "439d5774df6ea57a",
+        "2.4.3-on-editors~unit-tests.ts": "1c2c23a71874d630",
+        "2.4.7-on-annotation-catalogues~unit-tests.ts": "37f4839949c22f68",
+        "2.4.8-on-tests~unit-tests.ts": "e7b0d0e4a33f322e",
+        "2.4.8-on-tests~view-tests.mjs": "755468bcf632ba6a",
+        "2.4.9-on-section-catalogues~unit-tests.ts": "eeb35289fbb01c44",
+        "3.1-on-journeys~unit-tests.ts": "797341d9b8e0859f",
+        "3.3-on-interactives~unit-tests.ts": "6f0b2c7aacba8698"
       }
     }
   ]

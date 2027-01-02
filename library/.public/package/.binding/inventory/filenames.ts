@@ -46,6 +46,11 @@ export type Accompanying = { file: string; identifier: string; type: string };
 
 export const isTests = ({ identifier }: Accompanying): boolean => /(?:^|[^\p{L}\p{N}])tests$/u.test(identifier);
 
+// A file of unit tests is a file of tests whose name ends in unit tests, `1-the-plate~unit-tests.ts`. A
+// unit test calls the code directly and opens no page, so it runs without the library being served. Every
+// other file of tests opens the library in a browser.
+export const isUnitTests = ({ identifier }: Accompanying): boolean => /(?:^|[^\p{L}\p{N}])unit[^\p{L}\p{N}]tests$/u.test(identifier);
+
 // Two files with one identifier and one type, named for the diagnostic that refuses them.
 export type Clashing = Accompanying & { writing: string };
 

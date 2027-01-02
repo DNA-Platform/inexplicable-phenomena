@@ -1,4 +1,4 @@
-import { Content, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
+import { Append, Content, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
 import { Chapter } from '../reference/1-on-chapters~code.tsx';
 import { TableOfContents } from '../reference/1.1-on-contents~code.tsx';
 import { Fold } from '../reference/1.4-on-parts~code.tsx';
@@ -165,6 +165,27 @@ export const chapter = () => (
                     <Content>$[[ ./Table of Contents ]]</Content>
                 </Word>
             </Paragraph>
+            <Paragraph>
+                <Index />
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./Table of Contents )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ unit-tests.ts ]]( ./Table of Contents )</Content>
+                </Word>
+            </Paragraph>
         </Section>
+        <Append
+            identifier="unit-tests"
+            type=".ts"
+        >
+            ![[ unit-tests.ts ]]
+        </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
+        </Append>
     </Chapter>
 );

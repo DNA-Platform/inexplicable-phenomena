@@ -23,7 +23,6 @@ export const chapter = () => (
             In the Navigator, the <Means>$[[ Section Catalogue ]]( ./On Section Catalogues )</Means> of the current chapter and the <Means>$[[ Annotation Catalogue ]]( ./On Annotation Catalogues )</Means> are below the Content Catalogue. The three are the Contents, Sections and Annotations panes, and each pane has a head of the same form.
         </Paragraph>
         <Listing identifier="code" />
-        <Listing identifier="browser-tests" />
         <Append
             identifier="part"
             type=".tsx"
@@ -37,10 +36,16 @@ export const chapter = () => (
             ![[ code.tsx ]]
         </Append>
         <Append
-            identifier="browser-tests"
-            type=".mjs"
+            identifier="assurances"
+            type=".md"
         >
-            ![[ browser-tests.mjs ]]
+            ![[ assurances.md ]]
+        </Append>
+        <Append
+            identifier="unit-tests"
+            type=".ts"
+        >
+            ![[ unit-tests.ts ]]
         </Append>
     </Chapter>
 );

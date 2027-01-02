@@ -1,8 +1,8 @@
 import { ElementType, KeyboardEvent, ReactNode } from 'react';
-import { $, $Chemical } from '@dna-platform/chemistry';
-import { $Append, $Chapter, $Figure, $Paragraph, $Section, $Word, $Writing, Code as code, ContainerProps } from '@dna-platform/public';
+import { $, $check, $Chemical } from '@dna-platform/chemistry';
+import { $Annotation, $Append, $Chapter, $Figure, $Paragraph, $Section, $Word, $Writing, AnnotationSpecification, Code as code, ContainerProps, specify } from '@dna-platform/public';
 import { chapterPlace } from './1-on-chapters~code.tsx';
-import { appendixFile, appendixFiles, fileName } from './2.4.1-on-appendices~code.tsx';
+import { appendixFile, fileName } from './2.4.1-on-appendices~code.tsx';
 import { specifying } from './2.4.5-on-specifications~code.tsx';
 import { $Option, $Switch } from './2.4.6-on-switches~code.tsx';
 import { $Editor, WordsAwaySwitch as wordsAwaySwitch } from './2.4.3-on-editors~code.tsx';
@@ -90,6 +90,17 @@ export class $PoppedOut extends $Option {
     }
 }
 
+export class $Unlisted extends $Annotation {
+    override specification = new UnlistedSpecification();
+}
+
+export class UnlistedSpecification extends AnnotationSpecification {
+    @specify('unlisted is an annotation on a file that a chapter appends')
+    $isOnAnAppend(writing: $Writing): void {
+        $check(writing instanceof $Append, 'unlisted is an annotation on a file that a chapter appends, and this is not one');
+    }
+}
+
 export class $Listing extends $Paragraph {
     $identifier = '';
     $type = '';
@@ -102,7 +113,7 @@ export class $Listing extends $Paragraph {
     protected _shared?: $Append;
     protected languages: Record<string, string> = { tsx: 'typescript', ts: 'typescript', mjs: 'javascript', js: 'javascript', css: 'css', html: 'xml', svg: 'xml', json: 'json', md: 'markdown' };
     get editor(): $Editor | undefined { return this._editor ??= this.book?.annotations.expressed($Editor); }
-    get appends(): $Append[] { return this._appends ??= [...this.chapter?.annotations.find($Append).reverse() ?? [], ...appendixFiles(this.chapter)]; }
+    get appends(): $Append[] { return this._appends ??= this.chapter?.annotations.find($Append).reverse() ?? []; }
     get files(): $Append[] {
         const appends = this.appends;
         if (this.$identifier !== '') {
@@ -111,7 +122,7 @@ export class $Listing extends $Paragraph {
             return shared === undefined ? named : [shared];
         }
         const figures = this.figures;
-        return appends.filter(append => !figures.some(figure => figure.append === append));
+        return appends.filter(append => append.annotations.expressed($Unlisted) === undefined && !figures.some(figure => figure.append === append));
     }
     get figures(): $Figure[] {
         if (this._figures !== undefined) return this._figures;
@@ -315,7 +326,12 @@ export class $Illustrator extends $Paragraph {
         return book?.bookmark ?? book?.cover;
     }
     get illustrations(): $Listing[] { return this.open?.text.find($Listing) ?? []; }
-    get tabs(): $Append[] { return chapterTabs(this.open); }
+    get tabs(): $Append[] {
+        const tabs = chapterTabs(this.open);
+        const wanted = this.editor?.$openFile;
+        const isResource = wanted !== undefined && !tabs.includes(wanted) && this.open?.annotations.find($Append).includes(wanted) === true;
+        return isResource ? [...tabs, wanted] : tabs;
+    }
     get openFile(): $Append | undefined {
         const tabs = this.tabs;
         const wanted = this.editor?.$openFile;
@@ -344,6 +360,7 @@ export class $Illustrator extends $Paragraph {
         if (open === undefined || file === undefined) return null;
         const Bar = $(illustratorBar);
         const Margin = $(margin);
+        const Listing = $(listing);
         const shown = this.illustrations.filter(illustration => illustration.files.includes(file));
         this._drawn = this.kept(shown);
         return (
@@ -373,6 +390,19 @@ export class $Illustrator extends $Paragraph {
                             </div>
                         );
                     })}
+                    {shown.length > 0 ? null : (
+                        <div
+                            key={fileName(file)}
+                            className="pd-drawn pa-shown"
+                        >
+                            <Listing
+                                chapter={open}
+                                identifier={file.$identifier}
+                                type={file.$type}
+                                illustrator={this}
+                            />
+                        </div>
+                    )}
                 </div>
             </>
         );
@@ -519,6 +549,7 @@ export const WrapSwitch = $($WrapSwitch);
 export const UnnumberedCode = $($UnnumberedCode);
 export const NumbersSwitch = $($NumbersSwitch);
 export const PoppedOut = $($PoppedOut);
+export const Unlisted = $($Unlisted);
 export const Listing = $($Listing);
 export const ListingBar = $($ListingBar);
 export const FileTab = $($FileTab);

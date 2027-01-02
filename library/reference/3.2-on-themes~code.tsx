@@ -107,7 +107,7 @@ export class $Theme extends $PublicTheme {
     style: ElementType = selection.div.withConfig({ componentId: 'theme-style' })`${this.parts()}`;
 
     protected parts(): RuleSet[] {
-        return [this.page(), this.levels(), this.labels(), this.links(), this.apparatus(), this.figures(), this.front(), this.navigation(), this.listing(), this.insets(), this.squares(), this.wireframes(), this.margins(), this.looks(), this.abstractions()];
+        return [this.page(), this.levels(), this.labels(), this.links(), this.apparatus(), this.figures(), this.front(), this.navigation(), this.listing(), this.insets(), this.squares(), this.wireframes(), this.margins(), this.looks(), this.abstractions(), this.hierarchy()];
     }
 
     protected squares(): RuleSet {
@@ -467,7 +467,7 @@ export class $Theme extends $PublicTheme {
             .pd-front { display: none; }
             .pd-book:has(.pa-cover.pa-open) .pd-front { display: flex; }
             .pd-book:has(.pa-cover.pa-open) .pd-running-head, .pd-book:has(.pa-cover.pa-open) .pa-cover.pa-open { display: none; }
-            .pd-front { --front-width: min(calc((100vh - 7 * ${({ theme }) => theme.space}) * 2 / 3), calc(min(${({ theme }) => theme.measure}, 100vw) - 2 * ${({ theme }) => theme.space})); position: relative; box-sizing: border-box; width: var(--front-width); font-size: calc(var(--front-width) / 22); flex-direction: column; align-items: center; text-align: center; aspect-ratio: 2 / 3; margin: 0 auto calc(2 * ${({ theme }) => theme.space}); padding: 3em 2em 1.75em; border: 1px solid color-mix(in srgb, ${({ theme }) => theme.ink} 50%, ${({ theme }) => theme.paper}); box-shadow: inset 0 0 0 .375em ${({ theme }) => theme.paper}, inset 0 0 0 calc(.375em + 1px) color-mix(in srgb, ${({ theme }) => theme.ink} 35%, ${({ theme }) => theme.paper}), 2px 12px 28px -12px rgba(0, 0, 0, .45); background: ${({ theme }) => theme.paper}; }
+            .pd-front { --front-width: min(calc((100vh - 7 * ${({ theme }) => theme.space}) * 2 / 3), calc(min(${({ theme }) => theme.measure}, 100vw) - 2 * ${({ theme }) => theme.space})); position: relative; inset-inline-start: min(0px, calc((100% - var(--front-width)) / 2)); box-sizing: border-box; width: var(--front-width); font-size: calc(var(--front-width) / 22); flex-direction: column; align-items: center; text-align: center; aspect-ratio: 2 / 3; margin: 0 auto calc(2 * ${({ theme }) => theme.space}); padding: 3em 2em 1.75em; border: 1px solid color-mix(in srgb, ${({ theme }) => theme.ink} 50%, ${({ theme }) => theme.paper}); box-shadow: inset 0 0 0 .375em ${({ theme }) => theme.paper}, inset 0 0 0 calc(.375em + 1px) color-mix(in srgb, ${({ theme }) => theme.ink} 35%, ${({ theme }) => theme.paper}), 2px 12px 28px -12px rgba(0, 0, 0, .45); background: ${({ theme }) => theme.paper}; }
             .pd-front::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 1.25em; background: linear-gradient(to right, color-mix(in srgb, ${({ theme }) => theme.ink} 22%, transparent), color-mix(in srgb, ${({ theme }) => theme.ink} 5%, transparent) 55%, transparent); z-index: 1; pointer-events: none; }
             .pd-front > a, .pd-front .pd-word { display: block; }
             .pd-front .pa-reference { color: inherit; text-decoration: none; }
@@ -647,6 +647,41 @@ export class $Theme extends $PublicTheme {
             .pd-math, .pd-date { white-space: nowrap; }
             .pd-equation { position: relative; counter-increment: equation; }
             .pd-equation::after { content: '(' counter(equation) ')'; position: absolute; inset-inline-end: 0; top: 50%; transform: translateY(-50%); }
+        `;
+    }
+
+    protected hierarchy(): RuleSet {
+        return css`
+            .pd-hierarchy { --card-ink: var(--glow); --card-dim: var(--dim); --card-rule: color-mix(in oklch, var(--glow) 18%, transparent); --card-new: var(--string); --card-said: var(--name); --card-note: var(--note); display: block; padding: 10px 14px 12px 6px; background: var(--night); margin-block: ${({ theme }) => theme.space}; font: 400 12.5px/20px ${({ theme }) => theme.codeFont}; color: var(--card-ink); }
+            .pd-listing .pd-hierarchy { margin: 0; padding: 10px 14px 14px 6px; background: none; }
+            .pd-hierarchy .pd-card { margin: 0; padding: 0; }
+            .pd-hierarchy .pd-card-head { display: flex; align-items: center; gap: 6px; min-height: 24px; border-radius: 3px; }
+            .pd-hierarchy .pd-card-head:hover { background: color-mix(in oklch, var(--glow) 5%, transparent); }
+            .pd-hierarchy .pd-fold { flex: none; width: 14px; height: 24px; padding: 0; border: 0; background: none; color: var(--card-dim); cursor: pointer; }
+            .pd-hierarchy .pd-fold::before { content: ''; display: inline-block; box-sizing: border-box; width: 6px; height: 6px; margin-bottom: 3px; border: solid currentColor; border-width: 0 1.2px 1.2px 0; transform: rotate(45deg); }
+            .pd-hierarchy .pd-fold[aria-expanded='false']::before { margin: 0 2px 0 0; transform: rotate(-45deg); }
+            .pd-hierarchy .pd-fold:disabled { visibility: hidden; }
+            .pd-hierarchy .pd-fold:hover { color: var(--card-ink); }
+            .pd-hierarchy .pd-class { padding: 0 4px; border: 0; background: none; font: inherit; font-weight: 500; color: inherit; cursor: pointer; }
+            .pd-hierarchy .pd-class[aria-pressed='true'] { background: color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 24%, transparent); }
+            .pd-hierarchy .pd-base { color: color-mix(in oklch, var(--card-said) 70%, var(--night)); white-space: nowrap; }
+            .pd-hierarchy .pd-remark { color: var(--card-dim); white-space: nowrap; }
+            .pd-hierarchy .pd-remark { font: italic 400 12px/1 ${({ theme }) => theme.font}; }
+            .pd-hierarchy .pd-card.pd-planned > .pd-card-head .pd-class { color: var(--card-new); font-style: italic; }
+            .pd-hierarchy .pd-card.pd-struck > .pd-card-head .pd-class { text-decoration: line-through; color: var(--card-dim); }
+            .pd-hierarchy .pd-members { display: none; margin: 0 0 4px 18px; padding: 2px 0 2px 10px; border-inline-start: 1px solid var(--card-rule); }
+            .pd-hierarchy .pd-card.pd-shown > .pd-members, .pd-book.pa-detailed .pd-hierarchy .pd-members { display: block; }
+            .pd-hierarchy .pd-member { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; line-height: 18px; }
+            .pd-hierarchy .pd-member.pd-protected { color: var(--card-dim); }
+            .pd-hierarchy .pd-member.pd-planned { color: var(--card-new); font-style: italic; }
+            .pd-hierarchy .pd-says { display: block; font: italic 12px/18px ${({ theme }) => theme.font}; color: var(--card-said); }
+            .pd-hierarchy .pd-children { margin-inline-start: 7px; padding-inline-start: 11px; border-inline-start: 1px solid var(--card-rule); }
+            .pd-hierarchy .pd-card.pd-folded > .pd-children { display: none; }
+            .pd-hierarchy .pd-canonical-interactive { flex: none; margin-inline-start: 4px; color: ${({ theme }) => theme.dougsTiffanyBlue}; opacity: 0; transition: opacity .15s ease; }
+            .pd-hierarchy .pd-card-head:hover > .pd-canonical-interactive, .pd-hierarchy .pd-canonical-interactive:focus-visible, .pd-hierarchy .pd-card.pd-noted > .pd-card-head > .pd-canonical-interactive, .pd-hierarchy .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; }
+            .pd-hierarchy .pd-card.pd-noted > .pd-card-head > .pd-canonical-interactive { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
+            .pd-hierarchy .pd-note { display: block; box-sizing: border-box; width: calc(100% - 18px); margin: 2px 0 6px 18px; padding: 4px 10px; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--card-note); font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: var(--card-ink); white-space: pre-wrap; }
+            .pd-hierarchy textarea.pd-note { field-sizing: content; min-height: 3lh; overflow: hidden; outline: 0; resize: none; }
         `;
     }
 

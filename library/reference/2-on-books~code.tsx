@@ -10,7 +10,7 @@ import { RunningHead as runningHead } from './1.5-on-running-heads~code.tsx';
 import { Theme } from './3.2-on-themes~code.tsx';
 import { journey, manuscript, whereabouts } from './3.1-on-journeys~code.tsx';
 import { Illustrator as illustrator, PoppedOut, chapterTabs } from './2.4.4-on-listings~code.tsx';
-import { appendixFiles, appendixOf, fileName } from './2.4.1-on-appendices~code.tsx';
+import { appendixOf, fileName } from './2.4.1-on-appendices~code.tsx';
 import { $Editor, $EditorMode, Editor as editor, EditorMode as editorMode } from './2.4.3-on-editors~code.tsx';
 import { $Branch, $ContentCatalogue, $PartNavigation, Branch as branch, ContentCatalogue as contentCatalogue } from './2.4.2-on-content-catalogues~code.tsx';
 import { $Margin, margins, NavigatorInteractives, notes, phone, withMargin, writings } from './1.7-on-margins~code.tsx';
@@ -436,7 +436,8 @@ export class $Book extends $PublicBook {
         const doing = element?.closest('.pd-bookmark-interactive, .pd-catalogue-bookmark') ? 'Bookmark' : element?.closest('.pd-fold-interactive, .pd-figures-fold-interactive') ? 'Fold' : element?.closest('.pd-catalogue-highlight') ? 'Highlight' : element?.closest('.pd-summary-interactive, .pa-summarized') ? 'Summary' : element?.closest('.pd-canonical-interactive, .pd-catalogue-note') ? 'Note' : undefined;
         const named = interactions.plain && element?.closest('.pa-page .pd-paragraph') ? null : element?.closest('.pa-page .pd-paragraph a, .pd-diagram .pd-n, .pd-diagram .pd-t, .pd-wireframe .pd-region-name');
         const word = doing ?? named?.textContent?.trim();
-        const lit = word === undefined ? undefined : `${doing === undefined ? 'word' : 'doing'} ${word}`;
+        const inWireframe = element !== null && element.closest('.pd-wireframe') !== null;
+        const lit = word === undefined ? undefined : `${doing === undefined ? 'word' : 'doing'} ${word} ${inWireframe}`;
         if (lit === this._lit) return;
         this._lit = lit;
         CSS.highlights.delete('pa-lit-figure');
@@ -448,7 +449,7 @@ export class $Book extends $PublicBook {
         CSS.highlights.set('pa-lit-figure', new Highlight(...ranges('.pd-diagram :is(a, span)', true)));
         if (doing !== undefined) return;
         CSS.highlights.set('pa-lit-word', new Highlight(...ranges('.pa-page.pa-open .pd-paragraph a', false)));
-        if (element?.closest('.pd-wireframe') !== null) return;
+        if (inWireframe) return;
         for (const wireframeElement of document.querySelectorAll<HTMLElement>('.pd-wireframe :is([data-region], [data-part])'))
             wireframeElement.toggleAttribute('data-lit', key(wireframeElement.dataset.region ?? wireframeElement.dataset.part ?? '') === key(word));
     }
@@ -775,7 +776,7 @@ export class $Book extends $PublicBook {
     protected reopen(kept: string[]): void {
         this._poppedOut = this.bookmark;
         this.$is = [PoppedOut, ...[this.$is].flat()];
-        const file = [...this.bookmark?.annotations.find($Append) ?? [], ...appendixFiles(this.bookmark)].find(append => fileName(append) === kept[0]);
+        const file = this.bookmark?.annotations.find($Append).find(append => fileName(append) === kept[0]);
         const editor = this.annotations.expressed($Editor);
         if (file !== undefined && editor !== undefined) editor.$openFile = file;
     }
@@ -796,6 +797,7 @@ export class $Book extends $PublicBook {
         const part = this.bookmark?.annotations.expressed($Part)?.name ?? '';
         if (part === this._part) return;
         this._part = part;
+        this.catalogue?.mark();
         for (const section of this.sections) {
             for (const fold of section.text.find($Fold)) fold.$shut = undefined;
             for (const entry of section.text.find($Paragraph)) {

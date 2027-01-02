@@ -14,7 +14,7 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A Listing shows the files beside a <Means>$[[ Chapter ]]( ./On Chapters )</Means>, each appended to the Chapter as shown above. The bar of a Listing has a tab for each file and the <Means>$[[ Switches ]]( ./On Switches )</Means> that change how the code is displayed. A file that a code block already shows in the text is not listed again.
+            A Listing shows the files beside a <Means>$[[ Chapter ]]( ./On Chapters )</Means>, each appended to the Chapter as shown above. The bar of a Listing has a tab for each file and the <Means>$[[ Switches ]]( ./On Switches )</Means> that change how the code is displayed. A file that a code block already shows in the text is not listed again. A file that is Unlisted stands in the resources of its chapter and in no Listing, so the Illustrator shows it only when a reader clicks it there.
         </Paragraph>
         <Listing identifier="code" />
         <Append
@@ -28,6 +28,12 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ code.tsx ]]
+        </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
         </Append>
     </Chapter>
 );

@@ -1,4 +1,4 @@
-import { Content, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
+import { Append, Content, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
 import { Chapter } from './1-on-chapters~code.tsx';
 import { TableOfContents } from './1.1-on-contents~code.tsx';
 import { Fold } from './1.4-on-parts~code.tsx';
@@ -36,6 +36,9 @@ export const chapter = () => (
             <Paragraph>
                 <Index />
                 <Word>
+                    <Content>$[[ assurances.md ]]( ./On Contents )</Content>
+                </Word>
+                <Word>
                     <Content>$[[ code.tsx ]]( ./On Contents )</Content>
                 </Word>
                 <Word>
@@ -53,6 +56,9 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <Index />
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./On Covers )</Content>
+                </Word>
                 <Word>
                     <Content>$[[ code.tsx ]]( ./On Covers )</Content>
                 </Word>
@@ -93,7 +99,7 @@ export const chapter = () => (
             <Paragraph>
                 <Index />
                 <Word>
-                    <Content>$[[ browser-tests.mjs ]]( ./On Interactions )</Content>
+                    <Content>$[[ assurances.md ]]( ./On Interactions )</Content>
                 </Word>
                 <Word>
                     <Content>$[[ code.tsx ]]( ./On Interactions )</Content>
@@ -132,10 +138,13 @@ export const chapter = () => (
             <Paragraph>
                 <Index />
                 <Word>
-                    <Content>$[[ browser-tests.mjs ]]( ./On Margins )</Content>
+                    <Content>$[[ assurances.md ]]( ./On Margins )</Content>
                 </Word>
                 <Word>
                     <Content>$[[ code.tsx ]]( ./On Margins )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ unit-tests.ts ]]( ./On Margins )</Content>
                 </Word>
                 <Word>
                     <Content>$[[ Notes ]]( ./On Margins )</Content>
@@ -174,6 +183,9 @@ export const chapter = () => (
             <Paragraph>
                 <Index />
                 <Word>
+                    <Content>$[[ assurances.md ]]( ./On Navigations )</Content>
+                </Word>
+                <Word>
                     <Content>$[[ code.tsx ]]( ./On Navigations )</Content>
                 </Word>
                 <Word>
@@ -191,6 +203,9 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <Index />
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./On Parts )</Content>
+                </Word>
                 <Word>
                     <Content>$[[ code.tsx ]]( ./On Parts )</Content>
                 </Word>
@@ -216,7 +231,7 @@ export const chapter = () => (
             <Paragraph>
                 <Index />
                 <Word>
-                    <Content>$[[ browser-tests.mjs ]]( ./On Presentations )</Content>
+                    <Content>$[[ assurances.md ]]( ./On Presentations )</Content>
                 </Word>
                 <Word>
                     <Content>$[[ code.tsx ]]( ./On Presentations )</Content>
@@ -249,6 +264,9 @@ export const chapter = () => (
             <Paragraph>
                 <Index />
                 <Word>
+                    <Content>$[[ assurances.md ]]( ./On Running Heads )</Content>
+                </Word>
+                <Word>
                     <Content>$[[ code.tsx ]]( ./On Running Heads )</Content>
                 </Word>
                 <Word>
@@ -279,6 +297,9 @@ export const chapter = () => (
             <Paragraph>
                 <Index />
                 <Word>
+                    <Content>$[[ assurances.md ]]( ./On Synopses )</Content>
+                </Word>
+                <Word>
                     <Content>$[[ code.tsx ]]( ./On Synopses )</Content>
                 </Word>
                 <Word>
@@ -300,6 +321,15 @@ export const chapter = () => (
                     <Content>$[[ ./Table of Contents ]]</Content>
                 </Word>
             </Paragraph>
+            <Paragraph>
+                <Index />
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./Table of Contents )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ unit-tests.ts ]]( ./Table of Contents )</Content>
+                </Word>
+            </Paragraph>
         </Section>
         <Section>
             <Fold>$[[ ./On Books ]]</Fold>
@@ -307,9 +337,6 @@ export const chapter = () => (
                 <Index />
                 <Word>
                     <Content>$[[ book.tsx ]]( ./On Books )</Content>
-                </Word>
-                <Word>
-                    <Content>$[[ browser-tests.mjs ]]( ./On Books )</Content>
                 </Word>
                 <Word>
                     <Content>$[[ code.tsx ]]( ./On Books )</Content>
@@ -344,10 +371,10 @@ export const chapter = () => (
                 <Paragraph>
                     <Index />
                     <Word>
-                        <Content>$[[ book.tsx ]]( ./On Designs )</Content>
+                        <Content>$[[ assurances.md ]]( ./On Designs )</Content>
                     </Word>
                     <Word>
-                        <Content>$[[ browser-tests.mjs ]]( ./On Designs )</Content>
+                        <Content>$[[ book.tsx ]]( ./On Designs )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ chapter.tsx ]]( ./On Designs )</Content>
@@ -360,6 +387,9 @@ export const chapter = () => (
                     </Word>
                     <Word>
                         <Content>$[[ theme.tsx ]]( ./On Designs )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ unit-tests.ts ]]( ./On Designs )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ Design ]]( ./On Designs )</Content>
@@ -404,6 +434,9 @@ export const chapter = () => (
                 <Paragraph>
                     <Index />
                     <Word>
+                        <Content>$[[ assurances.md ]]( ./On Object Models )</Content>
+                    </Word>
+                    <Word>
                         <Content>$[[ class.json ]]( ./On Object Models )</Content>
                     </Word>
                     <Word>
@@ -434,7 +467,7 @@ export const chapter = () => (
                 <Paragraph>
                     <Index />
                     <Word>
-                        <Content>$[[ browser-tests.mjs ]]( ./On Wireframes )</Content>
+                        <Content>$[[ assurances.md ]]( ./On Wireframes )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ code.tsx ]]( ./On Wireframes )</Content>
@@ -455,7 +488,7 @@ export const chapter = () => (
                 <Paragraph>
                     <Index />
                     <Word>
-                        <Content>$[[ browser-tests.mjs ]]( ./On Abstractions )</Content>
+                        <Content>$[[ assurances.md ]]( ./On Abstractions )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ code.tsx ]]( ./On Abstractions )</Content>
@@ -464,7 +497,7 @@ export const chapter = () => (
                         <Content>$[[ example.txt ]]( ./On Abstractions )</Content>
                     </Word>
                     <Word>
-                        <Content>$[[ library-tests.ts ]]( ./On Abstractions )</Content>
+                        <Content>$[[ figures-check.ts ]]( ./On Abstractions )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ unit-tests.ts ]]( ./On Abstractions )</Content>
@@ -494,7 +527,7 @@ export const chapter = () => (
                 <Paragraph>
                     <Index />
                     <Word>
-                        <Content>$[[ browser-tests.mjs ]]( ./On Code Abstractions )</Content>
+                        <Content>$[[ assurances.md ]]( ./On Code Abstractions )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ code.tsx ]]( ./On Code Abstractions )</Content>
@@ -545,10 +578,13 @@ export const chapter = () => (
                 <Paragraph>
                     <Index />
                     <Word>
-                        <Content>$[[ browser-tests.mjs ]]( ./On Annotation Catalogues )</Content>
+                        <Content>$[[ assurances.md ]]( ./On Annotation Catalogues )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ code.tsx ]]( ./On Annotation Catalogues )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ unit-tests.ts ]]( ./On Annotation Catalogues )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ AnnotationCatalogue ]]( ./On Annotation Catalogues )</Content>
@@ -559,6 +595,9 @@ export const chapter = () => (
                 </Paragraph>
                 <Paragraph>
                     <Index />
+                    <Word>
+                        <Content>$[[ assurances.md ]]( ./On Appendices )</Content>
+                    </Word>
                     <Word>
                         <Content>$[[ code.tsx ]]( ./On Appendices )</Content>
                     </Word>
@@ -573,18 +612,39 @@ export const chapter = () => (
                     </Word>
                 </Paragraph>
                 <Paragraph>
+                    <Content>$[[ ./On Assurances ]]</Content>
+                </Paragraph>
+                <Paragraph>
+                    <Index />
+                    <Word>
+                        <Content>$[[ examples.md ]]( ./On Assurances )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ reading.mjs ]]( ./On Assurances )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ specification.md ]]( ./On Assurances )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ unit-tests.ts ]]( ./On Assurances )</Content>
+                    </Word>
+                </Paragraph>
+                <Paragraph>
                     <Content>$[[ ./On Content Catalogues ]]</Content>
                 </Paragraph>
                 <Paragraph>
                     <Index />
                     <Word>
-                        <Content>$[[ browser-tests.mjs ]]( ./On Content Catalogues )</Content>
+                        <Content>$[[ assurances.md ]]( ./On Content Catalogues )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ code.tsx ]]( ./On Content Catalogues )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ part.tsx ]]( ./On Content Catalogues )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ unit-tests.ts ]]( ./On Content Catalogues )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ Arrangement ]]( ./On Content Catalogues )</Content>
@@ -635,13 +695,16 @@ export const chapter = () => (
                 <Paragraph>
                     <Index />
                     <Word>
+                        <Content>$[[ assurances.md ]]( ./On Editors )</Content>
+                    </Word>
+                    <Word>
                         <Content>$[[ book.tsx ]]( ./On Editors )</Content>
                     </Word>
                     <Word>
-                        <Content>$[[ browser-tests.mjs ]]( ./On Editors )</Content>
+                        <Content>$[[ code.tsx ]]( ./On Editors )</Content>
                     </Word>
                     <Word>
-                        <Content>$[[ code.tsx ]]( ./On Editors )</Content>
+                        <Content>$[[ unit-tests.ts ]]( ./On Editors )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ Mode ]]( ./On Editors )</Content>
@@ -671,6 +734,9 @@ export const chapter = () => (
                         <Content>$[[ contents.mjs ]]( ./On Indexes )</Content>
                     </Word>
                     <Word>
+                        <Content>$[[ contents-check.ts ]]( ./On Indexes )</Content>
+                    </Word>
+                    <Word>
                         <Content>$[[ declarations.mjs ]]( ./On Indexes )</Content>
                     </Word>
                     <Word>
@@ -688,6 +754,9 @@ export const chapter = () => (
                 </Paragraph>
                 <Paragraph>
                     <Index />
+                    <Word>
+                        <Content>$[[ assurances.md ]]( ./On Listings )</Content>
+                    </Word>
                     <Word>
                         <Content>$[[ chapter.tsx ]]( ./On Listings )</Content>
                     </Word>
@@ -714,6 +783,9 @@ export const chapter = () => (
                     </Word>
                     <Word>
                         <Content>$[[ PoppedOut ]]( ./On Listings )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ Unlisted ]]( ./On Listings )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ Listing ]]( ./On Listings )</Content>
@@ -743,10 +815,16 @@ export const chapter = () => (
                 <Paragraph>
                     <Index />
                     <Word>
-                        <Content>$[[ browser-tests.mjs ]]( ./On Section Catalogues )</Content>
+                        <Content>$[[ assurances.md ]]( ./On Section Catalogues )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ code.tsx ]]( ./On Section Catalogues )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ unit-tests.ts ]]( ./On Section Catalogues )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ FileEntry ]]( ./On Section Catalogues )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ SectionCatalogue ]]( ./On Section Catalogues )</Content>
@@ -769,6 +847,9 @@ export const chapter = () => (
                 </Paragraph>
                 <Paragraph>
                     <Index />
+                    <Word>
+                        <Content>$[[ assurances.md ]]( ./On Switches )</Content>
+                    </Word>
                     <Word>
                         <Content>$[[ code.tsx ]]( ./On Switches )</Content>
                     </Word>
@@ -800,13 +881,19 @@ export const chapter = () => (
                         <Content>$[[ photographs.mjs ]]( ./On Tests )</Content>
                     </Word>
                     <Word>
-                        <Content>$[[ reader.mjs ]]( ./On Tests )</Content>
+                        <Content>$[[ sample-book.ts ]]( ./On Tests )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ simulated-page.ts ]]( ./On Tests )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ simulated-window.ts ]]( ./On Tests )</Content>
+                    </Word>
+                    <Word>
+                        <Content>$[[ unit-tests.ts ]]( ./On Tests )</Content>
                     </Word>
                     <Word>
                         <Content>$[[ view-tests.mjs ]]( ./On Tests )</Content>
-                    </Word>
-                    <Word>
-                        <Content>$[[ visit-tests.mjs ]]( ./On Tests )</Content>
                     </Word>
                 </Paragraph>
             </Section>
@@ -843,6 +930,9 @@ export const chapter = () => (
             <Paragraph>
                 <Index />
                 <Word>
+                    <Content>$[[ assurances.md ]]( ./On Journeys )</Content>
+                </Word>
+                <Word>
                     <Content>$[[ code.tsx ]]( ./On Journeys )</Content>
                 </Word>
                 <Word>
@@ -866,6 +956,9 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <Index />
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./On References )</Content>
+                </Word>
                 <Word>
                     <Content>$[[ code.tsx ]]( ./On References )</Content>
                 </Word>
@@ -897,7 +990,7 @@ export const chapter = () => (
                     <Content>$[[ abstraction.txt ]]( ./On Interactives )</Content>
                 </Word>
                 <Word>
-                    <Content>$[[ browser-tests.mjs ]]( ./On Interactives )</Content>
+                    <Content>$[[ assurances.md ]]( ./On Interactives )</Content>
                 </Word>
                 <Word>
                     <Content>$[[ code.tsx ]]( ./On Interactives )</Content>
@@ -956,6 +1049,9 @@ export const chapter = () => (
             </Paragraph>
             <Paragraph>
                 <Index />
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./On Themes )</Content>
+                </Word>
                 <Word>
                     <Content>$[[ code.tsx ]]( ./On Themes )</Content>
                 </Word>
@@ -1030,5 +1126,17 @@ export const chapter = () => (
                 </Word>
             </Paragraph>
         </Section>
+        <Append
+            identifier="unit-tests"
+            type=".ts"
+        >
+            ![[ unit-tests.ts ]]
+        </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
+        </Append>
     </Chapter>
 );

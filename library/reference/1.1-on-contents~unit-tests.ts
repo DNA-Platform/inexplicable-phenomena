@@ -34,33 +34,33 @@ const walked = (book: $Book, turn: 'next' | 'previous', from?: $Chapter): (strin
 describe('the order of the chapters of a Book', () => {
     const contents = (): ReactNode => createElement(Section, { key: 'one' }, createElement(Heading, null, 'Chapters'), entry('Circles'), index('Circles', 'code.tsx', 'Circle'), entry('Squares'), entry('Shapes'));
 
-    it('is the order of the contents, and not the order of the files', () => {
+    it('is the order of the contents, and not the order of the files [see: TableOfContents:chapters, On Chapters:this.turn(1)]', () => {
         const book = bookWith(contents());
         assert.deepEqual(names(book.text.find($Chapter)), ['A Book', 'Contents', 'Shapes', 'Circles', 'Squares']);
         assert.deepEqual(walked(book, 'next', book.cover), ['A Book', 'Contents', 'Circles', 'Squares', 'Shapes']);
     });
 
-    it('is the same order backwards', () => {
+    it('is the same order backwards [see: On Chapters:this.turn(-1)]', () => {
         const book = bookWith(contents());
         assert.deepEqual(walked(book, 'previous', book.text.find($Chapter)[2]), ['Shapes', 'Squares', 'Circles', 'Contents', 'A Book']);
     });
 
-    it('goes into a part and out of it', () => {
+    it('goes into a part and out of it [see: TableOfContents:const named]', () => {
         const book = bookWith(createElement(Section, { key: 'one' }, createElement(Fold, null, link('Squares')), createElement(Section, { key: 'two' }, createElement(Fold, null, link('Circles')))), createElement(Section, { key: 'three' }, createElement(Heading, null, 'More'), entry('Shapes')));
         assert.deepEqual(walked(book, 'next', book.table), ['Contents', 'Squares', 'Circles', 'Shapes']);
     });
 
-    it('has a chapter once, where the contents name it first', () => {
+    it('has a chapter once, where the contents name it first [see: TableOfContents:new Set(]', () => {
         const book = bookWith(createElement(Section, { key: 'one' }, createElement(Heading, null, createElement(Content, null, link('Squares', 'Chapters'))), entry('Circles'), entry('Squares'), entry('Shapes')));
         assert.deepEqual(walked(book, 'next', book.table), ['Contents', 'Squares', 'Circles', 'Shapes']);
     });
 
-    it('keeps a chapter that the contents leave out, after the others', () => {
+    it('keeps a chapter that the contents leave out, after the others [see: TableOfContents:...chapters]', () => {
         const book = bookWith(createElement(Section, { key: 'one' }, createElement(Heading, null, 'Chapters'), entry('Squares')));
         assert.deepEqual(walked(book, 'next', book.table), ['Contents', 'Squares', 'Shapes', 'Circles']);
     });
 
-    it('is in the arrows at the foot of a chapter', () => {
+    it('is in the arrows at the foot of a chapter [see: On Navigations:function turns, Chapter:turn]', () => {
         const book = bookWith(contents());
         const circles = book.text.find($Chapter)[3];
         assert.deepEqual(turns(circles, book).map(turn => turn.key), ['previous', 'table', 'next']);
@@ -69,22 +69,22 @@ describe('the order of the chapters of a Book', () => {
 });
 
 describe('the index of a Book', () => {
-    it('has each name that the contents give, with the chapter that the name links to', () => {
+    it('has each name that the contents give, with the chapter that the name links to [see: TableOfContents:index, Index:entries]', () => {
         const book = bookWith(createElement(Section, { key: 'one' }, createElement(Heading, null, 'Chapters'), entry('Circles'), index('Circles', 'Circle', 'Arc'), entry('Squares'), index('Squares', 'Square')));
         assert.deepEqual(named(book), [['Circle', 'Circles'], ['Arc', 'Circles'], ['Square', 'Squares']]);
     });
 
-    it('has the names of a part, and of an entry inside a part', () => {
+    it('has the names of a part, and of an entry inside a part [see: TableOfContents:const within]', () => {
         const book = bookWith(createElement(Section, { key: 'one' }, createElement(Fold, null, link('Shapes')), index('Shapes', 'Shape'), createElement(Section, { key: 'two' }, createElement(Fold, null, link('Circles')), index('Circles', 'Circle'))));
         assert.deepEqual(named(book), [['Shape', 'Shapes'], ['Circle', 'Circles']]);
     });
 
-    it('has no file, because every chapter can have a file with the same name', () => {
+    it('has no file, because every chapter can have a file with the same name [see: Index:names]', () => {
         const book = bookWith(createElement(Section, { key: 'one' }, createElement(Heading, null, 'Chapters'), entry('Circles'), index('Circles', 'code.tsx', 'Circle')));
         assert.deepEqual(named(book), [['Circle', 'Circles']]);
     });
 
-    it('is empty where the contents name nothing', () => {
+    it('is empty where the contents name nothing [see: TableOfContents:const indexes]', () => {
         assert.deepEqual(named(bookWith(createElement(Section, { key: 'one' }, createElement(Heading, null, 'Chapters'), entry('Circles')))), []);
     });
 });

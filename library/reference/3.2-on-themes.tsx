@@ -14,7 +14,7 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A Theme defines the look of every <Means>$[[ Book ]]( ./On Books )</Means> in the <Means>$[[ Library ]]( ./On Libraries )</Means>: one typeface, pencil-grey text on a white background, and code on a dark background. A Book that needs a different look <Mention>[[[ has a Theme of its own ]]]</Mention>, which changes only the values that differ, as shown above, and a registration applies it to the Book, as <Means>$[[ On $Chemistry ]]( ./On Chemistry )</Means> shows.
+            A Theme defines the look of every <Means>$[[ Book ]]( ./On Books )</Means> in the <Means>$[[ Library ]]( ./On Libraries )</Means>: one typeface, pencil-grey text on a white background, and code on a dark background. A Book that needs a different look <Mention>[[[ has a Theme of its own ]]]</Mention>, which changes only the values that differ, as shown above, and a registration applies it to the Book, as <Means>$[[ On $Chemistry ]]( ./On Chemistry )</Means> shows. The typefaces are files of the site, so a page asks no other server for anything.
         </Paragraph>
         <Paragraph>
             Every color in the Theme has a line that states its source.
@@ -55,6 +55,12 @@ export const chapter = () => (
             type=".woff2"
         >
             ![[ italic.woff2 ]]
+        </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
         </Append>
     </Chapter>
 );

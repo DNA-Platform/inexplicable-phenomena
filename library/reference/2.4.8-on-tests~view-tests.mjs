@@ -1,19 +1,9 @@
-import { develop, judged, keep, views } from './2.4.8-on-tests~photographs.mjs';
-import { promises } from './2.4.8-on-tests~reader.mjs';
+import { laptop, phone, testViews } from './2.4.8-on-tests~photographs.mjs';
 
-const asked = process.argv.slice(2);
-const approving = asked[0] === 'approve';
-const named = approving ? asked.slice(1) : asked;
-const names = Object.keys(views).filter(name => named.length === 0 || named.some(words => approving ? name === words : name.includes(words)));
-if (names.length === 0 || approving && names.length !== named.length) {
-    console.log(`An approval takes the whole name of each view, and nothing was approved. The views are:\n${Object.keys(views).join('\n')}`);
-    process.exitCode = 1;
-} else if (approving) {
-    await keep(await develop(names));
-    console.log(`approved: ${names.join('; ')}`);
-} else {
-    const seen = await develop(names);
-    const { check, report } = promises('the view');
-    for (const name of names) check(`${name} looks as it was approved`, ...judged(name, seen[name]));
-    report();
-}
+await testViews(import.meta.url, 'the views of the manual', {
+    'the cover': [laptop, 'public-reference-manual/', async () => undefined],
+    'a book, its contents': [laptop, 'public-reference-manual/#table-of-contents', async () => undefined],
+    'a part of the manual': [laptop, 'public-reference-manual/#on-chapters', async () => undefined],
+    'a chapter of the manual': [laptop, 'public-reference-manual/#on-interactives', async () => undefined],
+    'on a phone, the contents': [phone, 'public-reference-manual/#table-of-contents', async () => undefined],
+});

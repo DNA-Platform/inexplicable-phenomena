@@ -22,7 +22,6 @@ export const chapter = () => (
         </Paragraph>
         <Listing identifier="code" />
         <Listing identifier="unit-tests" />
-        <Listing identifier="browser-tests" />
         <Append
             identifier="manual"
             type=".json"
@@ -42,10 +41,10 @@ export const chapter = () => (
             ![[ unit-tests.ts ]]
         </Append>
         <Append
-            identifier="browser-tests"
-            type=".mjs"
+            identifier="assurances"
+            type=".md"
         >
-            ![[ browser-tests.mjs ]]
+            ![[ assurances.md ]]
         </Append>
     </Chapter>
 );

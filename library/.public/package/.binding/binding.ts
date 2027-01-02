@@ -36,7 +36,9 @@ import type { App, Chunk, Shared } from './manifest/manifest';
 // page and writes the records again. Until 2026-10-17 that required deleting two files by hand
 // before every measurement. From a copy, run `npm run build -- fresh`, so that the sync runs first.
 // `tsx binding.ts tested` also runs the tests of the books. Without that word a bind runs no test, and it
-// names the books that it left untested, in its last line and in the manifest.
+// names the books that it left untested, in its last line and in the manifest. `tsx binding.ts unit` runs
+// only their unit tests. Each of the two runs only the files whose book has changed since they passed, and with
+// `fresh` it runs all of them.
 //
 // The task `resolve` runs before the task `specify`. `catalogue/reading.ts` reads the name of every
 // book from the source in a tenth of a second, so the catalogue phase has the name and the address
@@ -53,6 +55,7 @@ type State = {
     library: string;
     scope: string[];
     fresh: boolean;
+    unit: boolean;
     chosen?: Configuration;
     found?: Library;
     held?: Catalogue;
@@ -283,7 +286,7 @@ export const tasks: Task[] = [
     { name: 'test', run: async state => {
         const found = need(state.found, 'test');
         const scope = state.scope.length ? state.scope : found.books.map(book => book.folder);
-        const { tested, unchanged, answers, failures } = await testing(state.binding, found, scope, state.fresh, need(state.chosen, 'test'), binderDigest(state.binding));
+        const { tested, unchanged, answers, failures } = await testing(state.binding, found, scope, state.fresh, need(state.chosen, 'test'), binderDigest(state.binding), state.unit);
         manifest.write(state.binding, { ...manifest.read(state.binding), untested: waiting(state) });
         if (failures.length) {
             for (const answer of answers.filter(one => !one.kept)) console.error(`\n${answer.out.trim()}\n`);
@@ -355,12 +358,12 @@ const binderDigest = (binding: string, chosen?: Configuration): string => {
     return hash.digest('hex').slice(0, 16);
 };
 
-export const bind = async (binding: string, only: string[] = [], scope: string[] = [], fresh = false, tested = false): Promise<State> => {
+export const bind = async (binding: string, only: string[] = [], scope: string[] = [], fresh = false, tested = false, unit = false): Promise<State> => {
     const { host, face, library } = around(binding);
-    const state: State = { binding, host, face, library, scope, fresh, assembled: [], written: [], bundled: [], rendered: [], placed: [], departed: false, drawn: [], pages: {}, chunks: {} };
+    const state: State = { binding, host, face, library, scope, fresh, unit: unit && !tested, assembled: [], written: [], bundled: [], rendered: [], placed: [], departed: false, drawn: [], pages: {}, chunks: {} };
     const unknown = only.filter(name => !tasks.some(task => task.name === name));
     if (unknown.length) throw new Error(`no such task: ${unknown.join(', ')} — the tasks are ${tasks.map(task => task.name).join(', ')}`);
-    const chosen = only.length ? tasks.filter(task => only.includes(task.name)) : tasks.filter(task => tested || task.name !== 'test');
+    const chosen = only.length ? tasks.filter(task => only.includes(task.name)) : tasks.filter(task => tested || unit || task.name !== 'test');
     const started = Date.now();
     for (const task of chosen) {
         const at = Date.now();
@@ -384,7 +387,7 @@ export const bind = async (binding: string, only: string[] = [], scope: string[]
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const said = process.argv.slice(2);
     const names = tasks.map(task => task.name);
-    // An argument is the name of a task, the folder of a book, `fresh` or `tested`.
-    const words = ['fresh', 'tested'];
-    await bind(dirname(fileURLToPath(import.meta.url)), said.filter(one => names.includes(one)), said.filter(one => !names.includes(one) && !words.includes(one)), said.includes('fresh'), said.includes('tested'));
+    // An argument is the name of a task, the folder of a book, `fresh`, `tested` or `unit`.
+    const words = ['fresh', 'tested', 'unit'];
+    await bind(dirname(fileURLToPath(import.meta.url)), said.filter(one => names.includes(one)), said.filter(one => !names.includes(one) && !words.includes(one)), said.includes('fresh'), said.includes('tested'), said.includes('unit'));
 }

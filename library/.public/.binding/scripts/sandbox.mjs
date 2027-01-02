@@ -5,8 +5,8 @@
 //
 // It copies the library as it is at that moment to a temporary folder and serves the copy on a free port, with the
 // configuration of the binder and no watcher. Then it starts the runner of the copy with the words that it was
-// given, so the files of tests come from the same moment as the chapters. The workbench is not used and does not
-// have to be open. At the end the sandbox stops its server and removes its folder. It exits as the runner does.
+// given, so the files of tests come from the same moment as the chapters. The site of the workbench is not
+// used and the workbench does not have to be open. When it is open, the tests use its browser. At the end the sandbox stops its server and removes its folder. It exits as the runner does.
 //
 // The copy has no packages of its own. A link leads to the node_modules of the repository, so a change to the
 // built package or to chemistry during a run does reach the run. The sandbox removes the link before it removes
@@ -22,6 +22,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, loadConfigFromFile } from 'vite';
+import { openWorkbench } from './open.mjs';
 
 const binding = dirname(dirname(fileURLToPath(import.meta.url)));
 const library = dirname(dirname(binding));
@@ -66,7 +67,8 @@ try {
     const address = `http://localhost:${server.httpServer.address().port}${given.base}`;
     console.log(`The copy took ${taken}, and the server was ready after ${seconds(began)}: ${address}`);
 
-    const runner = spawn(process.execPath, [join(copied, 'scripts', 'runner.mjs'), ...process.argv.slice(2)], { stdio: 'inherit', env: { ...process.env, BINDING_ADDRESS: address } });
+    const browser = (await openWorkbench(library))?.browser;
+    const runner = spawn(process.execPath, [join(copied, 'scripts', 'runner.mjs'), ...process.argv.slice(2)], { stdio: 'inherit', env: { ...process.env, BINDING_ADDRESS: address, ...browser === undefined ? {} : { BINDING_BROWSER: browser } } });
     process.exitCode = await new Promise(resolve => runner.on('close', resolve));
 } finally {
     await remove();

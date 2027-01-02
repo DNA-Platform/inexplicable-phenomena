@@ -4,7 +4,7 @@ import { $Theme } from './3.2-on-themes~code.tsx';
 
 export class $DesignTheme extends $Theme {
     protected override parts(): RuleSet[] {
-        return [...super.parts(), this.viewer(), this.hierarchy()];
+        return [...super.parts(), this.viewer()];
     }
 
     protected viewer(): RuleSet {
@@ -67,40 +67,6 @@ export class $DesignTheme extends $Theme {
         `;
     }
 
-    protected hierarchy(): RuleSet {
-        return css`
-            .pd-hierarchy { --card-ink: var(--glow); --card-dim: var(--dim); --card-rule: color-mix(in oklch, var(--glow) 18%, transparent); --card-new: var(--string); --card-said: var(--name); --card-note: var(--note); display: block; padding: 10px 14px 12px 6px; background: var(--night); margin-block: ${({ theme }) => theme.space}; font: 400 12.5px/20px ${({ theme }) => theme.codeFont}; color: var(--card-ink); }
-            .pd-listing .pd-hierarchy { margin: 0; padding: 10px 14px 14px 6px; background: none; }
-            .pd-hierarchy .pd-card { margin: 0; padding: 0; }
-            .pd-hierarchy .pd-card-head { display: flex; align-items: center; gap: 6px; min-height: 24px; border-radius: 3px; }
-            .pd-hierarchy .pd-card-head:hover { background: color-mix(in oklch, var(--glow) 5%, transparent); }
-            .pd-hierarchy .pd-fold { flex: none; width: 14px; height: 24px; padding: 0; border: 0; background: none; color: var(--card-dim); cursor: pointer; }
-            .pd-hierarchy .pd-fold::before { content: ''; display: inline-block; box-sizing: border-box; width: 6px; height: 6px; margin-bottom: 3px; border: solid currentColor; border-width: 0 1.2px 1.2px 0; transform: rotate(45deg); }
-            .pd-hierarchy .pd-fold[aria-expanded='false']::before { margin: 0 2px 0 0; transform: rotate(-45deg); }
-            .pd-hierarchy .pd-fold:disabled { visibility: hidden; }
-            .pd-hierarchy .pd-fold:hover { color: var(--card-ink); }
-            .pd-hierarchy .pd-class { padding: 0 4px; border: 0; background: none; font: inherit; font-weight: 500; color: inherit; cursor: pointer; }
-            .pd-hierarchy .pd-class[aria-pressed='true'] { background: color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 24%, transparent); }
-            .pd-hierarchy .pd-base { color: color-mix(in oklch, var(--card-said) 70%, var(--night)); white-space: nowrap; }
-            .pd-hierarchy .pd-remark { color: var(--card-dim); white-space: nowrap; }
-            .pd-hierarchy .pd-remark { font: italic 400 12px/1 ${({ theme }) => theme.font}; }
-            .pd-hierarchy .pd-card.pd-planned > .pd-card-head .pd-class { color: var(--card-new); font-style: italic; }
-            .pd-hierarchy .pd-card.pd-struck > .pd-card-head .pd-class { text-decoration: line-through; color: var(--card-dim); }
-            .pd-hierarchy .pd-members { display: none; margin: 0 0 4px 18px; padding: 2px 0 2px 10px; border-inline-start: 1px solid var(--card-rule); }
-            .pd-hierarchy .pd-card.pd-shown > .pd-members, .pd-book.pa-detailed .pd-hierarchy .pd-members { display: block; }
-            .pd-hierarchy .pd-member { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; line-height: 18px; }
-            .pd-hierarchy .pd-member.pd-protected { color: var(--card-dim); }
-            .pd-hierarchy .pd-member.pd-planned { color: var(--card-new); font-style: italic; }
-            .pd-hierarchy .pd-says { display: block; font: italic 12px/18px ${({ theme }) => theme.font}; color: var(--card-said); }
-            .pd-hierarchy .pd-children { margin-inline-start: 7px; padding-inline-start: 11px; border-inline-start: 1px solid var(--card-rule); }
-            .pd-hierarchy .pd-card.pd-folded > .pd-children { display: none; }
-            .pd-hierarchy .pd-canonical-interactive { flex: none; margin-inline-start: 4px; color: ${({ theme }) => theme.dougsTiffanyBlue}; opacity: 0; transition: opacity .15s ease; }
-            .pd-hierarchy .pd-card-head:hover > .pd-canonical-interactive, .pd-hierarchy .pd-canonical-interactive:focus-visible, .pd-hierarchy .pd-card.pd-noted > .pd-card-head > .pd-canonical-interactive, .pd-hierarchy .pd-canonical-interactive[aria-pressed='true'] { opacity: 1; }
-            .pd-hierarchy .pd-card.pd-noted > .pd-card-head > .pd-canonical-interactive { color: ${({ theme }) => theme.dougsTiffanyBlue}; }
-            .pd-hierarchy .pd-note { display: block; box-sizing: border-box; width: calc(100% - 18px); margin: 2px 0 6px 18px; padding: 4px 10px; border: 0; border-inline-start: 2px solid ${({ theme }) => theme.dougsTiffanyBlue}; background: var(--card-note); font: 400 ${({ theme }) => theme.size}/1.45 ${({ theme }) => theme.font}; color: var(--card-ink); white-space: pre-wrap; }
-            .pd-hierarchy textarea.pd-note { field-sizing: content; min-height: 3lh; overflow: hidden; outline: 0; resize: none; }
-        `;
-    }
 }
 
 export const DesignTheme = $($DesignTheme);

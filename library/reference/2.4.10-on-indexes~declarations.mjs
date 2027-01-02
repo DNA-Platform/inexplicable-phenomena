@@ -1,7 +1,8 @@
-import { existsSync, readdirSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { library, parse } from './2.4.10-on-indexes~contents.mjs';
+import { referencesIn } from './2.4.11-on-assurances~reading.mjs';
 
 const ts = createRequire(import.meta.url)('typescript');
 const longest = 140;
@@ -12,6 +13,18 @@ const short = text => {
 };
 
 const isPrinted = modifier => modifier.kind !== ts.SyntaxKind.ExportKeyword && modifier.kind !== ts.SyntaxKind.Decorator;
+
+export const readUses = (file, name) => {
+    const source = parse(file);
+    const names = new Set([name, `$${name}`]);
+    const found = new Set();
+    const visit = node => {
+        if (ts.isIdentifier(node) && names.has(node.text)) found.add(source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1);
+        ts.forEachChild(node, visit);
+    };
+    visit(source);
+    return [...found];
+};
 
 const signature = (node, source) => {
     const modifiers = ts.canHaveModifiers(node) ? (ts.getModifiers(node) ?? []).filter(isPrinted).map(modifier => modifier.getText(source)) : [];
@@ -60,6 +73,25 @@ export const readDeclarations = file => {
             return node.declarationList.declarations.map(one => ({ ...at, kind: 'constant', name: one.name.getText(source), signature: signature(one, source), members: [] }));
         return [];
     });
+};
+
+const testing = new Set(['it', 'test', 'check']);
+
+const textOf = node => ts.isStringLiteralLike(node) ? node.text : ts.isTemplateExpression(node) ? node.getText().slice(1, -1) : undefined;
+
+export const readTests = file => {
+    const source = parse(file);
+    const tests = [];
+    const add = (node, text) => {
+        tests.push({ line: source.getLineAndCharacterOfPosition(node.getStart()).line + 1, name: text.replace(/\s*\[see: [^\]]+\]$/u, ''), see: referencesIn(text) });
+    };
+    const visit = node => {
+        if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && testing.has(node.expression.text) && node.arguments.length > 1 && textOf(node.arguments[0]) !== undefined) add(node, textOf(node.arguments[0]));
+        if (ts.isPropertyAssignment(node) && ts.isStringLiteral(node.name) && ts.isArrowFunction(node.initializer)) add(node, node.name.text);
+        ts.forEachChild(node, visit);
+    };
+    visit(source);
+    return tests;
 };
 
 const sources = folder => readdirSync(folder, { withFileTypes: true }).flatMap(entry =>

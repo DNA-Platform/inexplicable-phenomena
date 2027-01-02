@@ -1,8 +1,8 @@
 import { ReactNode } from 'react';
-import hljs from 'highlight.js';
 import { $, $Chemical } from '@dna-platform/chemistry';
 import { html } from '@/utilities/Html';
 import { $Figure } from './Figure';
+import { hljs } from './Languages';
 
 export type Highlighter = (text: string, language: string) => string;
 

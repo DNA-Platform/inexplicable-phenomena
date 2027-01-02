@@ -1,4 +1,5 @@
-import hljs, { Mode } from 'highlight.js';
+import type { Mode } from 'highlight.js';
+import hljs from 'highlight.js/lib/core';
 import { $ } from '@dna-platform/chemistry';
 import { $Code, Highlighter, highlighting } from '@dna-platform/public';
 

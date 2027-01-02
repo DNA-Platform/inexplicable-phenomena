@@ -79,10 +79,16 @@ export const chapter = () => (
             ![[ theme.tsx ]]
         </Append>
         <Append
-            identifier="browser-tests"
-            type=".mjs"
+            identifier="unit-tests"
+            type=".ts"
         >
-            ![[ browser-tests.mjs ]]
+            ![[ unit-tests.ts ]]
+        </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
         </Append>
     </Chapter>
 );

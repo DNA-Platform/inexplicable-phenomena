@@ -52,7 +52,8 @@ describe('the figures', () => {
     });
 
     // THE THREE PROPS — Doug, 2026-09-29: "Yes to the three props; highlight.js through its React wrapper, classes only"
-    // and, on the grammars, "I want you to support the grammars of most, if not all code." A language given lights
+    // and, on the grammars, "I want you to support the grammars of most, if not all code", which he changed on
+    // 2027-01-02 to the languages that the library shows and a few more. A language given lights
     // what the author wrote; numbered, each line stands in a span the sheet counts, a token spanning lines carried
     // across them; a highlighter handed as a prop replaces highlight.js; a language nothing knows prints escaped.
     it('Code lights a language given as a prop, numbers its lines when asked, takes another highlighter, and escapes a language it does not know', () => {
@@ -100,6 +101,19 @@ describe('the figures', () => {
             </Paragraph>
         ));
         expect(unknown).toContain('<code class="language-no-such-language">a &lt; b &amp;&amp; c &gt; d</code>');
+    });
+
+    it.each([
+        ['tsx', 'const x = 1;'], ['ts', 'const x = 1;'], ['mjs', 'const x = 1;'], ['json', '{ "x": 1 }'], ['html', '<p>x</p>'], ['md', '# x'],
+        ['css', 'p { color: red; }'], ['sh', 'echo "x"'], ['ps1', 'Write-Output "x"'], ['py', 'return 1'], ['r', 'x <- 1'], ['sql', 'select 1'],
+        ['tex', '\\frac{1}{2}'], ['yaml', 'x: 1'], ['diff', '+ x']
+    ])('Code lights %s', (language, text) => {
+        const lit = served(shelf(
+            <Paragraph>
+                <Code language={language}>{text}</Code>
+            </Paragraph>
+        ));
+        expect(lit).toContain('<span class="hljs-');
     });
 
     it('Image draws the picture an append holds by its address, fetched when it nears the screen and decoded off the main thread, and one whose address the author wrote', () => {

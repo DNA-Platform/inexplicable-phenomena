@@ -50,5 +50,11 @@ export const chapter = () => (
         >
             ![[ unit-tests.ts ]]
         </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
+        </Append>
     </Chapter>
 );

@@ -35,8 +35,7 @@ export const chapter = () => (
         </Paragraph>
         <Listing identifier="code" />
         <Listing identifier="unit-tests" />
-        <Listing identifier="library-tests" />
-        <Listing identifier="browser-tests" />
+        <Listing identifier="figures-check" />
         <Append
             identifier="example"
             type=".txt"
@@ -56,16 +55,16 @@ export const chapter = () => (
             ![[ unit-tests.ts ]]
         </Append>
         <Append
-            identifier="library-tests"
+            identifier="figures-check"
             type=".ts"
         >
-            ![[ library-tests.ts ]]
+            ![[ figures-check.ts ]]
         </Append>
         <Append
-            identifier="browser-tests"
-            type=".mjs"
+            identifier="assurances"
+            type=".md"
         >
-            ![[ browser-tests.mjs ]]
+            ![[ assurances.md ]]
         </Append>
     </Chapter>
 );

@@ -1,12 +1,12 @@
 import { basename, join } from 'node:path';
 import type { Configuration } from '../configuration/configuration';
 import { handedPlaces, heard, lastLine } from '../children';
-import { isTests } from '../inventory/filenames';
+import { isTests, isUnitTests } from '../inventory/filenames';
 import type { Book, Diagnostic, Library } from '../inventory/library';
 import { graph } from '../manifest/graph';
 import { fixed } from '../specification/specifying';
 
-export type Suite = { folder: string; file: string; runner: string };
+export type Suite = { folder: string; file: string; runner: string; isUnit: boolean };
 export type Answer = { suite: Suite; kept: boolean; out: string };
 export type Verdict = { tested: Suite[]; unchanged: Suite[]; answers: Answer[]; failures: Diagnostic[] };
 
@@ -14,7 +14,7 @@ type Assessment = { suite: Suite; digest: string; isUnchanged: boolean };
 
 export const suitesOf = (book: Book, chosen: Configuration): Suite[] =>
     [...book.resources.values()].flat().filter(isTests)
-        .map(resource => ({ folder: book.folder, file: join(book.path, resource.file), runner: chosen.testing.runners[resource.type] }));
+        .map(resource => ({ folder: book.folder, file: join(book.path, resource.file), runner: chosen.testing.runners[resource.type], isUnit: isUnitTests(resource) }));
 
 const run = async (binding: string, suites: Suite[]): Promise<Answer[]> => {
     const { [handedPlaces]: _, ...environment } = process.env;
@@ -46,15 +46,22 @@ const assess = (binding: string, books: Book[], chosen: Configuration, binder: s
 export const untested = (binding: string, found: Library, chosen: Configuration, binder: string): string[] =>
     [...new Set(assess(binding, found.books, chosen, binder).filter(one => !one.isUnchanged).map(one => one.suite.folder))];
 
-export const testing = async (binding: string, found: Library, folders: string[], fresh: boolean, chosen: Configuration, binder: string): Promise<Verdict> => {
+// With `unit`, only the files of unit tests are run, and the record of every other file stays as it was.
+export const testing = async (binding: string, found: Library, folders: string[], fresh: boolean, chosen: Configuration, binder: string, unit = false): Promise<Verdict> => {
     const asked = new Set(folders);
-    const assessed = assess(binding, found.books.filter(book => asked.has(book.folder)), chosen, binder);
+    const all = assess(binding, found.books.filter(book => asked.has(book.folder)), chosen, binder);
+    const assessed = all.filter(one => !unit || one.suite.isUnit);
     const stale = assessed.filter(one => fresh || !one.isUnchanged);
     const answers = stale.length > 0 ? await run(binding, stale.map(one => one.suite)) : [];
 
     const broken = answers.filter(answer => !answer.kept);
     const refused = new Set(broken.map(answer => answer.suite.file));
-    const passed = new Map<string, Record<string, string>>(assessed.map(one => [one.suite.folder, {}]));
+    const before = new Map(graph.read(binding).books.map(entry => [entry.folder, entry.passed]));
+    const passed = new Map<string, Record<string, string>>(all.map(one => [one.suite.folder, {}]));
+    for (const { suite } of all.filter(one => !assessed.includes(one))) {
+        const digest = before.get(suite.folder)?.[basename(suite.file)];
+        if (digest !== undefined) Object.assign(passed.get(suite.folder) ?? {}, { [basename(suite.file)]: digest });
+    }
     for (const { suite, digest } of assessed)
         if (!refused.has(suite.file)) Object.assign(passed.get(suite.folder) ?? {}, { [basename(suite.file)]: digest });
     graph.write(binding, { books: graph.read(binding).books.map(entry => ({ ...entry, passed: passed.get(entry.folder) ?? entry.passed })) });

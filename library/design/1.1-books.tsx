@@ -1,4 +1,4 @@
-import { Heading, Means, Paragraph, Parenthetical, Section, Title } from '@dna-platform/public';
+import { Append, Heading, Means, Paragraph, Parenthetical, Section, Title } from '@dna-platform/public';
 import { Chapter, Subtitle } from '../reference/1-on-chapters~code.tsx';
 import { Summary } from '../reference/1.9-on-summaries~code.tsx';
 import { Presentation } from '../reference/1.10-on-presentations~code.tsx';
@@ -8,6 +8,7 @@ import { Diagram, Principal } from '../reference/2.3.3-on-abstractions~code.tsx'
 import { CodeAbstraction } from '../reference/2.3.4-on-code-abstractions~code.tsx';
 import { DesktopMark, PhoneMark, Preview, TabletMark, Viewer } from '../reference/2.3-on-designs~code.tsx';
 import { Looks } from '../reference/2.4.2-on-content-catalogues~code.tsx';
+import { Unlisted } from '../reference/2.4.4-on-listings~code.tsx';
 import { Marked, Quiet } from '../reference/3.4-on-references~code.tsx';
 
 export const chapter = () => (
@@ -127,7 +128,7 @@ export const chapter = () => (
                         lit="Sections"
                     />
                     <Paragraph>
-                        <Means><Marked />$[[ Sections ]]( Public Reference Manual / On Section Catalogues )</Means> lists the sections of the open chapter, in two levels, directly below <Means>$[[ ./Contents ]]</Means>. A long chapter needs contents of its own, so the second pane gives the chapter what the first gives the book. At its end, under the name this, you open the files that the chapter itself is made of.
+                        <Means><Marked />$[[ Sections ]]( Public Reference Manual / On Section Catalogues )</Means> lists the sections of the open chapter, in two levels, directly below <Means>$[[ ./Contents ]]</Means>. A long chapter needs contents of its own, so the second pane gives the chapter what the first gives the book. At its end, under the name resources, you open the files that the chapter itself is made of.
                         <Summary>
                             Sections lists the sections of the open chapter, as Contents lists the chapters of the book.
                         </Summary>
@@ -659,5 +660,42 @@ export const chapter = () => (
         </Section>
         <Viewer />
         <CodeAbstraction />
+        <Append
+            identifier="design"
+            type=".html"
+        >
+            ![[ design.html ]]
+        </Append>
+        <Append
+            identifier="content"
+            type=".html"
+        >
+            <Unlisted />
+            ![[ content.html ]]
+        </Append>
+        <Append
+            identifier="interactives"
+            type=".html"
+        >
+            ![[ interactives.html ]]
+        </Append>
+        <Append
+            identifier="regions"
+            type=".json"
+        >
+            ![[ regions.json ]]
+        </Append>
+        <Append
+            identifier="abstraction"
+            type=".txt"
+        >
+            ![[ abstraction.txt ]]
+        </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
+        </Append>
     </Chapter>
 );

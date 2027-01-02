@@ -8,15 +8,15 @@ const chapter = (name?: string, book?: string): Parameters<typeof chapterPlace>[
 }) as unknown as Parameters<typeof chapterPlace>[0];
 
 describe('the place of a chapter', () => {
-    it('is the name of its book and its own name, joined by a slash between spaces', () => {
+    it('is the name of its book and its own name, joined by a slash between spaces [see: chapterPlace]', () => {
         assert.equal(chapterPlace(chapter('Books', '.Public Design')), '.Public Design / Books');
     });
 
-    it('is different for two chapters of one name in two books', () => {
+    it('is different for two chapters of one name in two books [see: chapterPlace:book?.title?.name]', () => {
         assert.notEqual(chapterPlace(chapter('Tests', 'Design')), chapterPlace(chapter('Tests', 'Identity')));
     });
 
-    it('keeps the slash where a name is missing, so a chapter with no book has no place of another', () => {
+    it('keeps the slash where a name is missing, so a chapter with no book has no place of another [see: chapterPlace:chapter?.title?.name]', () => {
         assert.equal(chapterPlace(chapter('Books')), ' / Books');
         assert.equal(chapterPlace(chapter(undefined, 'Design')), 'Design / ');
         assert.equal(chapterPlace(undefined), ' / ');

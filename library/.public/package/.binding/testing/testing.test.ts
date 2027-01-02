@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { read } from '../.test/galleys';
 import { misaccounted } from '../inventory/accounting';
-import { accompanying, isTests } from '../inventory/filenames';
+import { accompanying, isTests, isUnitTests } from '../inventory/filenames';
 import type { Book } from '../inventory/library';
 import { testing } from './configuration';
 import { suitesOf } from './testing';
@@ -19,6 +19,15 @@ describe('a file of tests', () => {
         for (const file of ['1-the-argument~tests-reader.mjs', '1-the-argument~contests.mjs', '1-the-argument~test.mjs', '1-the-argument.mjs'])
             expect(isRun(file), file).toBe(false);
         expect(isTests(accompanying('2-on-tests.mjs', '2-on-tests.tsx'))).toBe(false);
+    });
+
+    it('is one of unit tests when its name ends in unit tests, and needs no site', () => {
+        const { chosen, found } = read();
+        const paper = found.books.find(book => book.folder === 'paper') as Book;
+        const files = ['1-the-argument~unit-tests.ts', '1-the-argument~browser-tests.mjs', '1-the-argument~community-tests.mjs'];
+        expect(files.map(file => isUnitTests(accompanying(file, chapter)))).toEqual([true, false, false]);
+        const holding: Book = { ...paper, resources: new Map([[chapter, files.map(file => accompanying(file, chapter))]]) };
+        expect(suitesOf(holding, chosen).map(suite => suite.isUnit)).toEqual([true, false, false]);
     });
 
     it('is run by what .pubconfig says runs its type, and refused when nothing does', () => {

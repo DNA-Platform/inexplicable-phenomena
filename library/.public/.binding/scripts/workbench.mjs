@@ -32,18 +32,16 @@
 // This file is in the scripts folder of the library's own binding. The binding is the folder above it, and the
 // library is two folders above the binding.
 import { execSync, spawn } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, watch, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
-import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { placeOfWorkbench } from './open.mjs';
 
 const binding = dirname(dirname(fileURLToPath(import.meta.url)));
 const library = dirname(dirname(binding));
-const kept = join(tmpdir(), `workbench-${createHash('sha1').update(library).digest('hex').slice(0, 8)}`);
-const note = join(kept, 'open.json');
+const { folder: kept, note } = placeOfWorkbench(library);
 const devices = { desk: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } };
 const built = `http://localhost:4343${JSON.parse(readFileSync(join(binding, '.pubconfig'), 'utf8')).resolution?.base ?? '/'}`;
 const [verb, ...words] = process.argv.slice(2);
@@ -85,6 +83,7 @@ const open = async () => {
     const start = () => puppeteer.launch({ headless: true, ignoreDefaultArgs: ['--hide-scrollbars'] });
     let browser = await start();
     const tabs = new Map();
+    const most = 4;
     let saved = 0;
     watch(library, { recursive: true }, () => { saved = Date.now(); });
 
@@ -109,6 +108,8 @@ const open = async () => {
         const key = `${device} ${address}`;
         const held = tabs.get(key);
         if (held !== undefined && !held.page.isClosed()) {
+            tabs.delete(key);
+            tabs.set(key, held);
             await held.page.bringToFront();
             if (fresh) {
                 await held.page.goto('about:blank');
@@ -125,6 +126,13 @@ const open = async () => {
         await page.goto(address, { waitUntil: 'load' });
         await drawn(page);
         tabs.set(key, opened);
+        // Every open tab loads again at every save, and twelve of them made a look take ten seconds. The tab that
+        // was looked at longest ago goes first.
+        for (const old of [...tabs.keys()].slice(0, -most)) {
+            const { page: last } = tabs.get(old);
+            tabs.delete(old);
+            await last.close().catch(() => undefined);
+        }
         return opened;
     };
 

@@ -294,6 +294,15 @@ export class $ContentCatalogue extends $Format {
         .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a { display: flex; flex: 1; align-items: center; min-width: 0; }
         .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a::before { content: ''; flex: none; box-sizing: border-box; width: 8px; height: 8px; margin-inline: 4px; border: 1px solid color-mix(in srgb, ${({ theme }) => theme.ink} 45%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & .pd-section-catalogue .pd-catalogue-entry > a > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder { display: block; font-family: ${({ theme }) => theme.codeFont}; font-size: .92em; }
+        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder:first-child { margin-block-start: 10px; }
+        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder > .pd-toggle { display: flex; justify-content: flex-start; width: auto; padding: 0 12px 0 calc(1.5rem - 16px); color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder > .pd-toggle::before { flex: none; margin: 0 5px 3px; color: color-mix(in srgb, ${({ theme }) => theme.ink} 55%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder > .pd-toggle[aria-expanded='false']::before { margin: 0 6px 0 4px; }
+        .pd-book.pa-editing & .pd-section-catalogue > .pd-folder > .pd-toggle:hover { color: ${({ theme }) => theme.ink}; }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-file { display: flex; align-items: center; height: 22px; padding: 0 12px 0 calc(1.5rem + 26px); white-space: nowrap; }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-file > a { min-width: 0; overflow: hidden; text-overflow: ellipsis; cursor: pointer; color: color-mix(in srgb, ${({ theme }) => theme.ink} 70%, ${({ theme }) => theme.paper}); }
+        .pd-book.pa-editing & .pd-section-catalogue .pd-file > a:is(:hover, [aria-pressed='true']) { color: ${({ theme }) => theme.ink}; }
         .pd-book.pa-editing & :is(a.pd-canonical-interactive:has(+ a > .pd-paragraph.pa-open), .pd-catalogue-entry.pa-here > a)::before { border-color: oklch(from ${({ theme }) => theme.dougsTiffanyBlue} .58 max(c, .085) h); background: color-mix(in srgb, ${({ theme }) => theme.dougsTiffanyBlue} 45%, transparent); }
         .pd-book.pa-editing & { font: 400 13px/22px ${({ theme }) => theme.font}; color: color-mix(in srgb, ${({ theme }) => theme.ink} 78%, ${({ theme }) => theme.paper}); }
         .pd-book.pa-editing & > .pd-parts:not(:empty), .pd-book.pa-editing & .pd-catalogue-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: nowrap; align-items: center; min-height: 33px; margin: 0; padding: 0 10px 0 1.5rem; background: ${({ theme }) => theme.tint}; box-shadow: inset 0 -1px 0 color-mix(in srgb, ${({ theme }) => theme.ink} 7%, ${({ theme }) => theme.paper}); }
@@ -360,6 +369,7 @@ export class $ContentCatalogue extends $Format {
     get section(): $Section | undefined {
         return this.name === '' ? undefined : this.parts.find(section => section.text.find($Fold)[0]?.name === this.name);
     }
+    protected get marked(): $Section | undefined { return this.parts.find(section => [...section.classes].includes('pa-open')); }
     protected get layer(): ElementType {
         if (this._layer !== undefined) return this._layer;
         const Style = this.style as ElementType;
@@ -391,6 +401,15 @@ export class $ContentCatalogue extends $Format {
                 <Annotations />
             </Style>
         );
+    }
+
+    mark(): void {
+        const writing = this.chapter;
+        const open = this.section;
+        const marked = this.marked;
+        if (writing === undefined || marked === open) return;
+        marked?.classes.revert(writing);
+        open?.classes.add(writing, 'pa-open');
     }
 
     hold(element: HTMLElement | null): void {
@@ -467,11 +486,7 @@ export class $ContentCatalogue extends $Format {
     override defines(writing: $Writing): void {
         writing.classes.add(this, 'pa-content-catalogue');
         writing.containers.add(this, this.layer);
-        const open = this.section;
-        const opened = this.parts.find(section => [...section.classes].includes('pa-open'));
-        if (opened === open) return;
-        opened?.classes.revert(writing);
-        open?.classes.add(writing, 'pa-open');
+        if (this.marked === undefined) this.mark();
     }
 
     override erase(writing: $Writing): void {

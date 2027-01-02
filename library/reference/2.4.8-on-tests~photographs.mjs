@@ -1,87 +1,39 @@
 import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const puppeteer = createRequire(import.meta.url)('puppeteer');
 const library = process.env.BINDING_ADDRESS ?? 'http://localhost:5173/inexplicable-phenomena/';
-const here = dirname(fileURLToPath(import.meta.url));
-const record = join(here, '2.4.8-on-tests~approved.json');
-const sheet = join(here, '2.4.8-on-tests~approved.png');
 const photographs = join(tmpdir(), 'the-library-tests', 'view');
-mkdirSync(photographs, { recursive: true });
+
+const results = name => {
+    const all = [];
+    const check = (sentence, passed, seen) => all.push({ sentence, passed: Boolean(passed), seen });
+    const report = () => {
+        for (const { sentence, passed, seen } of all) console.log(`${passed ? 'PASS' : 'MISS'}  ${sentence}  ${JSON.stringify(seen)}`);
+        const passed = all.filter(result => result.passed).length;
+        console.log(`${name}: ${passed} of ${all.length}`);
+        process.exitCode = passed === all.length ? 0 : 1;
+    };
+    return { check, report };
+};
 
 const small = 4;
 const noise = 4;
 const tile = 48;
-const laptop = { width: 1536, height: 864 };
-const tablet = { width: 820, height: 1180 };
-const phone = { width: 390, height: 844, isMobile: true, hasTouch: true };
-const books = 'public-design/#books';
-const regions = { the: 'the caption of the first figure of the open chapter', at: '.pa-page.pa-open .pd-wireframe .pd-caption > [aria-hidden="false"]', words: null };
-const first = { the: 'the first paragraph of the open chapter', at: '.pa-page.pa-open .pd-paragraph:not(.pa-parenthetical)', words: 6 };
+export const laptop = { width: 1536, height: 864 };
+export const tablet = { width: 820, height: 1180 };
+export const phone = { width: 390, height: 844, isMobile: true, hasTouch: true };
 
-export const views = {
-    'the library, its cover': [laptop, 'public-library/', async () => undefined],
-    'the library, its first chapter': [laptop, 'public-library/', async see => see.turn('Library')],
-    'a book, its cover': [laptop, 'public-identity/', async () => undefined],
-    'a book, its contents': [laptop, 'public-reference-manual/#table-of-contents', async () => undefined],
-    'a part of the manual': [laptop, 'public-reference-manual/#on-chapters', async () => undefined],
-    'a chapter of the manual': [laptop, 'public-reference-manual/#on-interactives', async () => undefined],
-    'a chapter of the project': [laptop, 'public-project/', async see => see.turn('Project')],
-    'a chapter of words and pictures': [laptop, 'public-identity/#my-sense-of-aesthetics', async () => undefined],
-    'a chapter of figures': [laptop, books, async () => undefined],
-    'the title, pointed at': [laptop, books, async see => see.over('Books', 'title')],
-    'a figure, pointed at': [laptop, books, async see => see.over(regions)],
-    'a figure, folded and bookmarked': [laptop, books, async see => {
-        await see.over(regions);
-        await see.press('Bookmark');
-        await see.press('Fold');
-        await see.away();
-    }],
-    'a paragraph, pointed at': [laptop, books, async see => see.over(first)],
-    'a paragraph, highlighted': [laptop, books, async see => {
-        await see.drag(first);
-        await see.away();
-    }],
-    'a paragraph, with a note open': [laptop, books, async see => {
-        await see.over(first);
-        await see.press('Write a note');
-        await see.type('A thought about this.');
-        await see.rest();
-        await see.over(first);
-    }],
-    'a paragraph, held for its summary': [laptop, books, async see => {
-        await see.over(first);
-        await see.hold('Hold for summary');
-    }],
-    'every figure folded': [laptop, books, async see => {
-        await see.over('Books', 'title');
-        await see.press('Fold every figure beneath');
-        await see.away();
-    }],
-    'the abstractions, in the Illustrator': [laptop, books, async see => {
-        await see.press('abstraction.txt');
-        await see.away();
-    }],
-    'the illustrations, in the light': [laptop, books, async see => {
-        await see.press('light illustrations');
-        await see.away();
-    }],
-    'the Illustrator, over the words': [laptop, books, async see => {
-        await see.press('slide the illustrator over the words');
-        await see.away();
-    }],
-    'on a tablet, a chapter of figures': [tablet, books, async () => undefined],
-    'on a tablet, a chapter of words': [tablet, 'public-identity/#my-sense-of-aesthetics', async () => undefined],
-    'on a phone, the cover': [phone, 'public-library/', async () => undefined],
-    'on a phone, a chapter of figures': [phone, books, async () => undefined],
-    'on a phone, the contents': [phone, 'public-reference-manual/#table-of-contents', async () => undefined],
-    'on a phone, a chapter of words': [phone, 'public-identity/#my-sense-of-aesthetics', async () => undefined],
+const openBrowser = async () => {
+    const shared = process.env.BINDING_BROWSER === undefined ? undefined : await puppeteer.connect({ browserWSEndpoint: process.env.BINDING_BROWSER, protocolTimeout: 30000, defaultViewport: null }).catch(() => undefined);
+    const browser = shared ?? await puppeteer.launch({ headless: true, protocolTimeout: 30000 });
+    return { browser, close: () => shared === undefined ? browser.close() : browser.disconnect() };
 };
 
-export const approved = () => {
+const approved = record => {
     const { lines = [], views: kept = {} } = existsSync(record) ? JSON.parse(readFileSync(record, 'utf8')) : {};
     return Object.fromEntries(Object.entries(kept).map(([name, { look, ...one }]) => [name, { ...one, look: Object.fromEntries(Object.entries(look).map(([what, list]) => [what, list.map(at => lines[at])])) }]));
 };
@@ -306,18 +258,19 @@ const digest = text => {
     return hash.toString(36);
 };
 
-const file = name => join(photographs, `${name.toLowerCase().replace(/[^a-z]+/gu, '-')}.png`);
+const file = (folder, name) => join(folder, `${name.toLowerCase().replace(/[^a-z]+/gu, '-')}.png`);
 
-export const develop = async (names = Object.keys(views), abreast = 3) => {
-    const browser = await puppeteer.launch({ headless: true, protocolTimeout: 30000 });
+const develop = async ({ views, record, sheet, folder }, names, abreast = 2) => {
+    const { browser, close } = await openBrowser();
     const seen = {};
-    const held = approved();
+    const held = approved(record);
     const contact = existsSync(sheet) ? readFileSync(sheet, 'base64') : '';
     const take = async name => {
         const [size, address, reach] = views[name];
         const context = await browser.createBrowserContext();
         const page = await context.newPage();
         try {
+            await (await page.createCDPSession()).send('Emulation.setScrollbarsHidden', { hidden: true });
             await page.setViewport({ ...size, deviceScaleFactor: 1 });
             await page.setRequestInterception(true);
             page.on('request', request => { if (request.isNavigationRequest() && request.frame() !== page.mainFrame()) void request.abort(); else void request.continue(); });
@@ -332,7 +285,7 @@ export const develop = async (names = Object.keys(views), abreast = 3) => {
             const { changed, reduced } = await compared(page, picture, contact, contact === '' ? null : at);
             const squares = [...new Set(changed.map(([left, top]) => `${Math.floor(left / tile) * tile} ${Math.floor(top / tile) * tile}`))].map(one => one.split(' ').map(Number));
             const near = squares.length === 0 ? '' : await page.evaluate((left, top, size) => window.sight.near(left, top, size), ...squares[0], tile);
-            writeFileSync(file(name), Buffer.from(squares.length === 0 ? picture : await marked(page, picture, squares), 'base64'));
+            writeFileSync(file(folder, name), Buffer.from(squares.length === 0 ? picture : await marked(page, picture, squares), 'base64'));
             seen[name] = { words: digest(words), look, squares, near, reduced, size: [Math.floor(size.width / small), Math.floor(size.height / small)] };
         } catch (error) {
             seen[name] = { lost: error.message };
@@ -344,22 +297,22 @@ export const develop = async (names = Object.keys(views), abreast = 3) => {
     try {
         await Promise.all(Array.from({ length: abreast }, async () => { while (waiting.length > 0) await take(waiting.shift()); }));
     } finally {
-        await browser.close();
+        await close();
     }
     return seen;
 };
 
-export const judged = (name, now, before = approved()[name]) => {
+const judged = (photograph, now, before) => {
     if (now.lost !== undefined) return [false, now.lost];
     if (before === undefined) return [false, 'nobody has approved this view yet'];
-    if (now.words === before.words) return [now.squares.length === 0, now.squares.length === 0 ? 'the same picture' : { changed: `${now.squares.length} places, the first by "${now.near}"`, photograph: file(name) }];
+    if (now.words === before.words) return [now.squares.length === 0, now.squares.length === 0 ? 'the same picture' : { changed: `${now.squares.length} places, the first by "${now.near}"`, photograph }];
     const lost = Object.entries(before.look).flatMap(([what, list]) => [...list.filter(one => !now.look[what].includes(one)).map(one => `${what} without ${one}`), ...now.look[what].filter(one => !list.includes(one)).map(one => `${what} with ${one}`)]);
-    return [lost.length === 0, lost.length === 0 ? 'its words have changed and its look has not' : { changed: lost.slice(0, 6), photograph: file(name) }];
+    return [lost.length === 0, lost.length === 0 ? 'its words have changed and its look has not' : { changed: lost.slice(0, 6), photograph }];
 };
 
-export const keep = async seen => {
+const keep = async ({ views, record, sheet }, seen) => {
     for (const [name, { lost }] of Object.entries(seen)) if (lost !== undefined) throw new Error(`${name}: ${lost}`);
-    const before = approved();
+    const before = approved(record);
     const names = Object.keys(views).filter(name => seen[name] !== undefined || before[name] !== undefined);
     const sizes = Object.fromEntries(names.map(name => [name, seen[name]?.size ?? before[name].size]));
     const places = {};
@@ -371,8 +324,9 @@ export const keep = async seen => {
         left += width + 12;
         tall = Math.max(tall, height);
     }
-    const browser = await puppeteer.launch({ headless: true });
-    const page = await browser.newPage();
+    const { browser, close } = await openBrowser();
+    const context = await browser.createBrowserContext();
+    const page = await context.newPage();
     const picture = await page.evaluate(async (contact, names, places, sizes, before, fresh, height) => {
         const drawn = async data => { const image = new Image(); image.src = `data:image/png;base64,${data}`; await image.decode(); return image; };
         const canvas = document.createElement('canvas');
@@ -388,9 +342,35 @@ export const keep = async seen => {
         }
         return canvas.toDataURL('image/png').split(',')[1];
     }, existsSync(sheet) ? readFileSync(sheet, 'base64') : '', names, places, sizes, before, Object.fromEntries(Object.entries(seen).map(([name, { reduced }]) => [name, reduced])), top + tall + 12);
-    await browser.close();
+    await context.close();
+    await close();
     const lines = [...new Set(names.flatMap(name => Object.values((seen[name] ?? before[name]).look).flat()))].sort();
     const kept = Object.fromEntries(names.map(name => { const { words, look } = seen[name] ?? before[name]; return [name, { at: places[name], size: sizes[name], words, look: Object.fromEntries(Object.entries(look).map(([what, list]) => [what, list.map(one => lines.indexOf(one))])) }]; }));
     writeFileSync(sheet, Buffer.from(picture, 'base64'));
     writeFileSync(record, `${JSON.stringify({ lines, views: kept }, null, 1).replace(/\[\s+([\d,\s]*?)\s*\]/gu, (all, numbers) => `[${numbers.replace(/\s+/gu, ' ')}]`)}\n`);
+};
+
+export const testViews = async (address, title, views) => {
+    const beside = fileURLToPath(address).replace(/view-tests\.mjs$/u, '');
+    const album = { views, record: `${beside}approved.json`, sheet: `${beside}approved.png`, folder: join(photographs, basename(beside).replace(/~$/u, '')) };
+    mkdirSync(album.folder, { recursive: true });
+    const asked = process.argv.slice(2);
+    const approving = asked[0] === 'approve';
+    const named = approving ? asked.slice(1) : asked;
+    const names = Object.keys(views).filter(name => named.length === 0 || named.some(words => approving ? name === words : name.includes(words)));
+    if (names.length === 0 || approving && names.length !== named.length) {
+        console.log(`An approval takes the whole name of each view, and nothing was approved. The views are:\n${Object.keys(views).join('\n')}`);
+        process.exitCode = 1;
+        return;
+    }
+    const seen = await develop(album, names);
+    if (approving) {
+        await keep(album, seen);
+        console.log(`approved: ${names.join('; ')}`);
+        return;
+    }
+    const before = approved(album.record);
+    const { check, report } = results(title);
+    for (const name of names) check(`${name} looks as it was approved`, ...judged(file(album.folder, name), seen[name], before[name]));
+    report();
 };

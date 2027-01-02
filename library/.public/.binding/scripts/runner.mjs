@@ -7,7 +7,9 @@
 // A file of tests is a file beside a chapter, with a name that ends in tests.mjs or tests.ts. With no word the
 // runner runs them all. With words it runs the files whose path contains one of the words. The unit tests run
 // first. A browser test opens the library at the address of the workbench, or at BINDING_ADDRESS when that is set,
-// so open the workbench before a browser test runs. The runner prints the folder of the photographs, and it exits
+// so open the workbench before a browser test runs. While the workbench is open, a browser test uses its browser too,
+// in a session of its own with empty storage, and starts none. A test that needs a screen of another scale starts a
+// browser, because the scale of a browser is set when it starts. The runner prints the folder of the photographs, and it exits
 // with 1 when a file is broken. The runner ends a file that runs for 20 minutes. For a file that threw, it prints the
 // message of the error and then the last lines of the output.
 
@@ -15,7 +17,8 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { photos } from '../../../reference/2.4.8-on-tests~reader.mjs';
+import { tmpdir } from 'node:os';
+import { openWorkbench } from './open.mjs';
 
 const library = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const binding = join(library, '.public', '.binding');
@@ -52,12 +55,15 @@ const counted = lines => {
     return { passed: Number(pass[1]), missed: Number(fail?.[1] ?? 0) === 0 ? [] : missed };
 };
 
+const browser = process.env.BINDING_BROWSER ?? (await openWorkbench(library))?.browser;
+const env = browser === undefined ? process.env : { ...process.env, BINDING_BROWSER: browser };
+
 let kept = 0;
 let made = 0;
 const broken = [];
 for (const file of chosen) {
     const type = file.slice(file.lastIndexOf('.'));
-    const ran = spawnSync(process.execPath, [...runners[type], file], { cwd: binding, encoding: 'utf8', timeout: limit });
+    const ran = spawnSync(process.execPath, [...runners[type], file], { cwd: binding, encoding: 'utf8', timeout: limit, env });
     const lines = `${ran.stdout ?? ''}${ran.stderr ?? ''}`.split('\n');
     const { passed, missed } = counted(lines);
     const threw = lines.some(line => /^Node\.js v\d/u.test(line.trim()));
@@ -75,6 +81,6 @@ for (const file of chosen) {
     }
     if (missed.length > 0 || unfinished) broken.push(named(file));
 }
-console.log(`\nPhotographs in ${photos}`);
+console.log(`\nPhotographs in ${join(tmpdir(), 'the-library-tests')}`);
 console.log(`${kept} of ${made} kept in ${chosen.length} files of tests${broken.length === 0 ? '' : `; broken: ${broken.join(', ')}`}`);
 process.exitCode = broken.length === 0 ? 0 : 1;

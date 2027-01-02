@@ -90,5 +90,11 @@ export const chapter = () => (
         >
             ![[ abstraction.txt ]]
         </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
+        </Append>
     </Chapter>
 );

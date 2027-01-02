@@ -1,6 +1,6 @@
 // Recapture: a page of the library, captured again into a design page that already exists.
 //
-//     node library/.public/.binding/scripts/recapture.mjs public-design/#books library/design/o1.1-files~books-design.html
+//     node library/.public/.binding/scripts/recapture.mjs public-design/#books library/design/1.1-books~design.html
 //
 // It takes a place in the library and the file of a design. It opens the place in a browser of its own, at the
 // address of the workbench or at BINDING_ADDRESS when that is set, and it shows the abstraction tab of the
@@ -10,14 +10,15 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { library } from '../../../reference/2.4.8-on-tests~reader.mjs';
+
+const library = process.env.BINDING_ADDRESS ?? 'http://localhost:5173/inexplicable-phenomena/';
 
 const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer');
 
 const [place, file] = process.argv.slice(2);
 if (file === undefined) {
-    console.log('give the place and its design, as: public-design/#books library/design/o1.1-files~books-design.html');
+    console.log('give the place and its design, as: public-design/#books library/design/1.1-books~design.html');
     process.exit(1);
 }
 const design = readFileSync(file, 'utf8');

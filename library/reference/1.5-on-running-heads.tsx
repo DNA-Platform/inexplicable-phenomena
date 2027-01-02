@@ -14,7 +14,7 @@ export const chapter = () => (
             type=".tsx"
         />
         <Paragraph>
-            A Running Head is the name of the <Means>$[[ Book ]]( ./On Books )</Means> at the top of every <Means>$[[ Chapter ]]( ./On Chapters )</Means>, followed by a square. The name links to the Chapter at which the Book starts, and the square links to the <Means>$[[ Cover ]]( ./On Covers )</Means>.
+            A Running Head is the name of the <Means>$[[ Book ]]( ./On Books )</Means> at the top of every <Means>$[[ Chapter ]]( ./On Chapters )</Means>, followed by a square. The name links to the Chapter at which the Book starts, or to the Cover from the Table of Contents, and the square links to the <Means>$[[ Cover ]]( ./On Covers )</Means>.
         </Paragraph>
         <Paragraph>
             <Mention>[[[ A Book renders its Running Head itself ]]]</Mention>, as above, so no Chapter declares one.
@@ -31,6 +31,12 @@ export const chapter = () => (
             type=".tsx"
         >
             ![[ code.tsx ]]
+        </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
         </Append>
     </Chapter>
 );

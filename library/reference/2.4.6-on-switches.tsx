@@ -32,5 +32,11 @@ export const chapter = () => (
         >
             ![[ code.tsx ]]
         </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
+        </Append>
     </Chapter>
 );

@@ -19,7 +19,7 @@ export const chapter = () => (
             A program beside this chapter reads the Tables of Contents of every book from a terminal, with no browser and no bind. Its argument is a path of names, as a file system has: a book, a part, a chapter, a file, a class, a member. The last name alone is enough when it occurs once in the library. The program turns every link of a Table of Contents into the path of a real file.
         </Paragraph>
         <Paragraph>
-            It prints what stands at that path: the contents of a book, the files and the classes of a chapter, the members of a class with their lines and the classes it extends, or the code of one member. A word at the end of the path chooses another view of the same place: its source, its documentation or its uses.
+            It prints what stands at that path: the contents of a book, the files and the classes of a chapter, the members of a class with their lines and the classes it extends, or the code of one member. A word at the end of the path chooses another view: the source of a place, its documentation, its uses, the resources or the tests of a chapter, the references of a chapter in both directions, or every line of the library that has given words.
         </Paragraph>
         <Listing />
         <Append
@@ -33,6 +33,12 @@ export const chapter = () => (
             type=".mjs"
         >
             ![[ contents.mjs ]]
+        </Append>
+        <Append
+            identifier="contents-check"
+            type=".ts"
+        >
+            ![[ contents-check.ts ]]
         </Append>
         <Append
             identifier="declarations"

@@ -1,4 +1,4 @@
-import { Content, Heading, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
+import { Append, Content, Heading, Paragraph, Parenthetical, Section, Title, Word } from '@dna-platform/public';
 import { Chapter } from '../reference/1-on-chapters~code.tsx';
 import { TableOfContents } from '../reference/1.1-on-contents~code.tsx';
 import { Fold } from '../reference/1.4-on-parts~code.tsx';
@@ -24,6 +24,15 @@ export const chapter = () => (
                     <Content>$[[ Contents ]]( ./Table of Contents )</Content>
                 </Word>
             </Paragraph>
+            <Paragraph>
+                <Index />
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./Table of Contents )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ unit-tests.ts ]]( ./Table of Contents )</Content>
+                </Word>
+            </Paragraph>
         </Section>
         <Section>
             <Heading>
@@ -33,12 +42,36 @@ export const chapter = () => (
                 <Content>$[[ ./Books ]]</Content>
             </Paragraph>
             <Paragraph>
+                <Index />
+                <Word>
+                    <Content>$[[ abstraction.txt ]]( ./Books )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./Books )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ content.html ]]( ./Books )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ design.html ]]( ./Books )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ interactives.html ]]( ./Books )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ regions.json ]]( ./Books )</Content>
+                </Word>
+            </Paragraph>
+            <Paragraph>
                 <Content>$[[ ./Designs ]]</Content>
             </Paragraph>
             <Paragraph>
                 <Index />
                 <Word>
                     <Content>$[[ abstraction.txt ]]( ./Designs )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./Designs )</Content>
                 </Word>
             </Paragraph>
             <Paragraph>
@@ -48,6 +81,9 @@ export const chapter = () => (
                 <Index />
                 <Word>
                     <Content>$[[ abstraction.txt ]]( ./Manuals )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./Manuals )</Content>
                 </Word>
                 <Word>
                     <Content>$[[ design.html ]]( ./Manuals )</Content>
@@ -75,21 +111,6 @@ export const chapter = () => (
             <Paragraph>
                 <Index />
                 <Word>
-                    <Content>$[[ books-abstraction.txt ]]( ./Files )</Content>
-                </Word>
-                <Word>
-                    <Content>$[[ books-design.html ]]( ./Files )</Content>
-                </Word>
-                <Word>
-                    <Content>$[[ books-interactives.html ]]( ./Files )</Content>
-                </Word>
-                <Word>
-                    <Content>$[[ books-regions.json ]]( ./Files )</Content>
-                </Word>
-                <Word>
-                    <Content>$[[ content.html ]]( ./Files )</Content>
-                </Word>
-                <Word>
                     <Content>$[[ design.ts ]]( ./Files )</Content>
                 </Word>
                 <Word>
@@ -102,7 +123,16 @@ export const chapter = () => (
             <Paragraph>
                 <Index />
                 <Word>
-                    <Content>$[[ promises-tests.mjs ]]( ./Tests )</Content>
+                    <Content>$[[ approved.json ]]( ./Tests )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ approved.png ]]( ./Tests )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ assurances.md ]]( ./Tests )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ view-tests.mjs ]]( ./Tests )</Content>
                 </Word>
             </Paragraph>
             <Paragraph>
@@ -115,5 +145,17 @@ export const chapter = () => (
                 </Word>
             </Paragraph>
         </Section>
+        <Append
+            identifier="unit-tests"
+            type=".ts"
+        >
+            ![[ unit-tests.ts ]]
+        </Append>
+        <Append
+            identifier="assurances"
+            type=".md"
+        >
+            ![[ assurances.md ]]
+        </Append>
     </Chapter>
 );

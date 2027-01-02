@@ -23,6 +23,8 @@ export const parse = file => ts.createSourceFile(file, readFileSync(file, 'utf8'
 
 export const links = text => [...text.matchAll(/\[\[ (.+?) \]\](?:\( (.+?) \))?/gu)].map(([, name, address = name]) => ({ name: name.replace(/^\.\//u, ''), address }));
 
+export const references = text => [...text.matchAll(/\$\[\[ (.+?) \]\](?:\( (.+?) \))?/gu)].map(({ 1: name, 2: address = name, index }) => ({ address, line: text.slice(0, index).split('\n').length }));
+
 export const plain = text => text.replace(/[$*]*\[\[ (.+?) \]\](?:\( .+? \))?/gu, (_, name) => name.replace(/^\.\//u, '')).replace(/\{'(.+?)'\}/gu, '$1').replace(/\s+/gu, ' ').trim();
 
 export const tag = node => ts.isJsxElement(node) ? node.openingElement.tagName.text : ts.isJsxSelfClosingElement(node) ? node.tagName.text : undefined;
