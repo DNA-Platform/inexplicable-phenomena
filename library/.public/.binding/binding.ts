@@ -290,7 +290,7 @@ export const tasks: Task[] = [
             for (const failure of failures) console.error(problem(failure));
             throw new Error(`the library breaks its promises: ${plural(failures.length, 'file')} of tests in ${[...new Set(failures.map(one => one.at))].join(', ')}`);
         }
-        return `${plural(tested.length, 'book')} tested · ${unchanged.length} unchanged${answers.map(answer => ` · ${answer.suite.folder}: ${lastLine(answer.out) || 'passed'}`).join('')}`;
+        return `${plural(tested.length, 'test file')} run · ${unchanged.length} unchanged${answers.map(answer => ` · ${answer.suite.folder}: ${lastLine(answer.out) || 'passed'}`).join('')}`;
     } },
 ];
 

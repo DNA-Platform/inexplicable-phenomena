@@ -69,6 +69,7 @@ export const isDeclaration = (file: string): boolean => file.endsWith('.d.ts');
 // need the paper in the library. We need to be able to read it." A sketch since 2026-12-15, the HTML
 // that a design book has beside a chapter, so that one file can be opened at a device that its
 // address names. Doug: "a served html page is a perfectly good resource that the binder can serve".
+// A typeface since 2027-01-02, so that a library asks no other server for one.
 // These resources are imported in the form that the bundler emits, an address. The render copies
 // them into the face beside the pages of the book, and no pass reads them for references, because
 // their bytes are not writing. Every other resource is text, and a literal inserts it at its
@@ -79,6 +80,7 @@ export const contentTypes: Record<string, string> = {
     '.jpeg': 'image/jpeg',
     '.pdf': 'application/pdf',
     '.html': 'text/html; charset=utf-8',
+    '.woff2': 'font/woff2',
 };
 export const byAddress = (type: string): boolean => type in contentTypes;
 

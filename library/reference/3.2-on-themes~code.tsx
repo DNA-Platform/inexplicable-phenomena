@@ -136,9 +136,6 @@ export class $Theme extends $PublicTheme {
 
     protected abstractions(): RuleSet {
         return css`
-            @font-face { font-family: 'Figure Mono'; font-weight: 400; font-style: normal; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Regular.woff2') format('woff2'); }
-            @font-face { font-family: 'Figure Mono'; font-weight: 700; font-style: normal; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Bold.woff2') format('woff2'); }
-            @font-face { font-family: 'Figure Mono'; font-weight: 400; font-style: italic; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Italic.woff2') format('woff2'); }
             .pd-abstraction { --sheet: var(--night); --well: color-mix(in oklch, var(--night) 80%, black); --line: color-mix(in oklch, var(--glow) 86%, var(--sheet)); --bright: color-mix(in oklch, var(--glow) 40%, white); }
             .pd-book.pa-light-code .pd-abstraction { --bright: color-mix(in oklch, var(--glow) 40%, black); }
             .pd-abstraction .pd-plates { display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; padding: 14px; background: var(--night); }

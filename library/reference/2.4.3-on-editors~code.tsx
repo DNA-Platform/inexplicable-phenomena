@@ -50,7 +50,6 @@ export class $WordsAwaySwitch extends $Switch {
 
 export class $Editor extends $Format {
     specification = new OfABookSpecification();
-    stylesheet = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap';
     $openFile: $Append | undefined = undefined;
     override style: ElementType = selection.div.withConfig({ componentId: 'editor-style' })`
         body:has(& > .pd-book.pa-editing) { margin: 0; }
@@ -121,15 +120,6 @@ export class $Editor extends $Format {
         if (open === undefined || open.is($Cover) || open === book.synopsis || open.is($TableOfContents)) return false;
         if (book.is($EditorMode)) return true;
         return appendixOf(book).includes(open);
-    }
-
-    override note(): ReactNode {
-        return (
-            <link
-                rel="stylesheet"
-                href={this.stylesheet}
-            />
-        );
     }
 
     override defines(writing: $Writing): void {

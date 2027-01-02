@@ -12,7 +12,8 @@ export type Entry = {
     folder: string;
     digest: string;
     walked: number;
-    tested?: string;
+    // The digest at which each file of tests last passed, by the name of the file.
+    passed?: Record<string, string>;
 };
 
 export type Graph = { books: Entry[] };
@@ -26,9 +27,6 @@ const bytes = (file: string): Buffer | string => (existsSync(file) ? readFileSyn
 // file of a book imports the manual of its library, and the code of the manual is a resource of the
 // chapters of the manual.
 const codeTypes = ['.ts', '.tsx', '.js', '.mjs'];
-
-const codeFiles = (book: Book): string[] =>
-    [...book.resources.values()].flat().filter(resource => codeTypes.includes(resource.type)).map(resource => join(book.path, resource.file));
 
 const resourceFiles = (book: Book): string[] =>
     [...book.resources.values()].flat().map(resource => join(book.path, resource.file));
@@ -99,6 +97,14 @@ const digestOf = (file: string): string => {
     return digest;
 };
 
+const hashed = (files: Iterable<string>, fixed: string[]): string => {
+    const hash = createHash('sha256');
+    for (const file of [...files].sort()) hash.update(file).update(digestOf(file));
+    for (const one of fixed) hash.update(one);
+
+    return hash.digest('hex').slice(0, 16);
+};
+
 export const graph = {
     at: (binding: string): string => join(binding, '.graph.json'),
     // The empty graph, from which a bind that runs with `fresh` starts. Sprint 110.
@@ -126,20 +132,21 @@ export const graph = {
     // its code imports, directly or indirectly (the cover of another book, the manual of its library,
     // the imports of the manual); and the inputs that the caller names as fixed, which are the packages
     // that the book depends on. A book whose digest is unchanged is not read again. Delete
-    // `.graph.json` to read every book again.
-    digest(book: Book, fixed: string[]): string {
-        const own = [join(book.path, '.book.tsx'), ...book.files.map(name => join(book.path, name)), ...resourceFiles(book)];
+    // `.graph.json` to read every book again. A caller can name files of the book that count by their
+    // names and not by their contents.
+    digest(book: Book, fixed: string[], named: string[] = []): string {
+        const own = [join(book.path, '.book.tsx'), ...book.files.map(name => join(book.path, name)), ...resourceFiles(book)].filter(file => !named.includes(file));
         const reached = new Set<string>(own);
-        for (const file of [...own, ...codeFiles(book)])
+        for (const file of own)
             if (codeTypes.some(type => file.endsWith(type)))
                 for (const one of closure(file)) reached.add(one);
-        const hash = createHash('sha256');
-        for (const file of [...reached].sort())
-            hash.update(file).update(digestOf(file));
-        for (const one of fixed) hash.update(one);
 
-        return hash.digest('hex').slice(0, 16);
+        return hashed(reached, [...fixed, ...named]);
     },
+
+    // The inputs of one file as bytes: the file, every file that it imports, directly or indirectly, and
+    // the inputs that the caller names as fixed.
+    fileDigest: (file: string, fixed: string[]): string => hashed(closure(file), fixed),
 };
 
 // The number of files that the books depend on, for a caller that reports the count: the union of the

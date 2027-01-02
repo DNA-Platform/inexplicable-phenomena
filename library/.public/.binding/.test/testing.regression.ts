@@ -1,4 +1,4 @@
-import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { bound, pulled } from './galleys';
@@ -35,8 +35,8 @@ process.exitCode = kept ? 0 : 1;
         expect(named).not.toBe(text);
         writeFileSync(chapter, named);
         writeFileSync(tests, promise(`/@fs/${galley.library.replaceAll('\\', '/')}/paper/2-the-evidence.tsx`));
-        expect(bind()).toMatch(/^test +1 book tested · 0 unchanged · paper: 1 of 1 promises kept/mu);
-        expect(bind()).toMatch(/^test +0 books tested · 1 unchanged \(/mu);
+        expect(bind()).toMatch(/^test +1 test file run · 0 unchanged · paper: 1 of 1 promises kept/mu);
+        expect(bind()).toMatch(/^test +0 test files run · 1 unchanged \(/mu);
     });
 
     it('is not tested by a bind that is not asked to test, and is named in the record until its tests pass', () => {
@@ -46,9 +46,37 @@ process.exitCode = kept ? 0 : 1;
         expect(plain).toMatch(/^not tested: paper · the deployment refuses this site/mu);
         expect(manifest.read(galley.binding).untested).toEqual(['paper']);
         const asked = bind(['tested']);
-        expect(asked).toMatch(/^test +1 book tested · 0 unchanged · paper: 1 of 1 promises kept/mu);
+        expect(asked).toMatch(/^test +1 test file run · 0 unchanged · paper: 1 of 1 promises kept/mu);
         expect(asked).not.toMatch(/^not tested/mu);
         expect(manifest.read(galley.binding).untested).toEqual([]);
+    });
+
+    it('runs again only the file of tests that changed or missed a promise, and every file when the book changes', () => {
+        const text = readFileSync(chapter, 'utf8');
+        const second = tests.replace('~tests', '~second-tests');
+        const kept = readFileSync(tests, 'utf8');
+        const both = /^test +2 test files run · 0 unchanged/mu;
+        const onlyOne = /^test +1 test file run · 1 unchanged/mu;
+
+        writeFileSync(second, promise('nowhere.tsx'));
+        writeFileSync(chapter, text.replace('        <Catchword />', '        <Append identifier="second-tests" type=".mjs">![[ second-tests.mjs ]]</Append>\n        <Catchword />'));
+        expect(bind()).toMatch(/1-the-argument~second-tests\.mjs\(1,1\): error BROKEN-PROMISE/u);
+        expect(manifest.read(galley.binding).untested).toEqual(['paper']);
+
+        writeFileSync(second, kept);
+        expect(bind()).toMatch(onlyOne);
+        expect(manifest.read(galley.binding).untested).toEqual([]);
+
+        writeFileSync(tests, `${kept}// changed again\n`);
+        expect(bind([])).toMatch(/^not tested: paper/mu);
+        expect(bind()).toMatch(onlyOne);
+
+        writeFileSync(chapter, readFileSync(chapter, 'utf8').replace('        <Catchword />', '        {/* changed */}\n        <Catchword />'));
+        expect(bind()).toMatch(both);
+
+        rmSync(second);
+        writeFileSync(chapter, text);
+        expect(bind()).toMatch(/^test +1 test file run · 0 unchanged/mu);
     });
 
     it('refuses the bind when a promise is broken, says everything the tests said, and tests it again until it is kept', () => {
@@ -70,7 +98,7 @@ process.exitCode = kept ? 0 : 1;
         expect(refused).toMatch(/^inventory +FAILED/mu);
         expect(refused).toMatch(/error NO-RUNNER: paper/u);
         writeFileSync(settings, JSON.stringify({ ...JSON.parse(readFileSync(settings, 'utf8')), testing: { runners: { '.cjs': 'node' } } }, null, 2));
-        expect(bind()).toMatch(/^test +1 book tested · 0 unchanged · paper: run by what \.pubconfig says/mu);
+        expect(bind()).toMatch(/^test +1 test file run · 0 unchanged · paper: run by what \.pubconfig says/mu);
         writeFileSync(settings, JSON.stringify({ ...JSON.parse(readFileSync(settings, 'utf8')), testing: { runners: { '.cjs': 'no-such-program' } } }, null, 2));
         writeFileSync(other, "console.log('changed');\n");
         expect(bind()).toMatch(/no-such-program could not be started/u);

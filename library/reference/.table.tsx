@@ -963,6 +963,18 @@ export const chapter = () => (
                     <Content>$[[ narrower.tsx ]]( ./On Themes )</Content>
                 </Word>
                 <Word>
+                    <Content>$[[ latin.woff2 ]]( ./On Themes )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ regular.woff2 ]]( ./On Themes )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ bold.woff2 ]]( ./On Themes )</Content>
+                </Word>
+                <Word>
+                    <Content>$[[ italic.woff2 ]]( ./On Themes )</Content>
+                </Word>
+                <Word>
                     <Content>$[[ Theme ]]( ./On Themes )</Content>
                 </Word>
             </Paragraph>

@@ -2,40 +2,72 @@
   "books": [
     {
       "folder": ".public",
-      "digest": "4a95e9df92292ab7",
+      "digest": "c6b8ad32c454bd6f",
       "walked": 185
     },
     {
       "folder": ".subject",
-      "digest": "bb0a13d48f8a27fb",
+      "digest": "60b146b67bcc001f",
       "walked": 78
     },
     {
       "folder": "chemistry",
-      "digest": "90a341eff82ca2b9",
+      "digest": "0b397f399ff2f97b",
       "walked": 173
     },
     {
       "folder": "design",
-      "digest": "1f7edff2acdd63d9",
+      "digest": "3b92f811eb7bf6a3",
       "walked": 432,
-      "tested": "75dd5c5d69c87468"
+      "passed": {
+        "o1.2-tests~promises-tests.mjs": "358859bc86a73c60"
+      }
     },
     {
       "folder": "identity/.subject",
-      "digest": "ee1d78f4df968a71",
+      "digest": "eae5e2e1b158d234",
       "walked": 251
     },
     {
       "folder": "project",
-      "digest": "7e45550e133e7135",
+      "digest": "6e51864f4a10e974",
       "walked": 62
     },
     {
       "folder": "reference",
-      "digest": "aaffb0ca4e7c9889",
-      "walked": 830,
-      "tested": "4e832fbb21bf33a6"
+      "digest": "f215bb14edab4ce8",
+      "walked": 834,
+      "passed": {
+        "1-on-chapters~unit-tests.ts": "3f7a16dd132d79e1",
+        "1.1-on-contents~unit-tests.ts": "a819df387c34f193",
+        "1.10-on-presentations~browser-tests.mjs": "ca3c5e6b87b1ed9b",
+        "1.10-on-presentations~unit-tests.ts": "d1628a94d753320c",
+        "1.7-on-margins~browser-tests.mjs": "3bd914414d9c4977",
+        "1.8-on-interactions~browser-tests.mjs": "7a0d256b76eba7d5",
+        "1.8-on-interactions~unit-tests.ts": "1d3862e4cfb03b59",
+        "2-on-books~browser-tests.mjs": "dbe1eaaf2595c5b8",
+        "2-on-books~unit-tests.ts": "c8f1d65f2d10ead3",
+        "2.3-on-designs~browser-tests.mjs": "7ce233880128c60e",
+        "2.3.1-on-object-models~unit-tests.ts": "6c34c74674832d9c",
+        "2.3.2-on-wireframes~browser-tests.mjs": "fe4e0d0856547b88",
+        "2.3.2-on-wireframes~unit-tests.ts": "7a4a2c290bc2dc5e",
+        "2.3.3-on-abstractions~browser-tests.mjs": "931c2904870312b5",
+        "2.3.3-on-abstractions~library-tests.ts": "f359c2c88bcfd93a",
+        "2.3.3-on-abstractions~unit-tests.ts": "faa55ed35479e989",
+        "2.3.4-on-code-abstractions~browser-tests.mjs": "63154bfc9159bf6e",
+        "2.3.4-on-code-abstractions~unit-tests.ts": "3a2f71384a218e48",
+        "2.4.1-on-appendices~unit-tests.ts": "0a793bd46213809f",
+        "2.4.10-on-indexes~unit-tests.ts": "09576432b01e6882",
+        "2.4.2-on-content-catalogues~browser-tests.mjs": "04d08becab36b4ab",
+        "2.4.3-on-editors~browser-tests.mjs": "7e2bfe5253b4fd0c",
+        "2.4.7-on-annotation-catalogues~browser-tests.mjs": "51469733afa83a82",
+        "2.4.8-on-tests~view-tests.mjs": "5bafc18171be496b",
+        "2.4.8-on-tests~visit-tests.mjs": "bba34bb285eadd23",
+        "2.4.9-on-section-catalogues~browser-tests.mjs": "eade4097e4f2f38e",
+        "3.1-on-journeys~unit-tests.ts": "6f819e6bdfa664b7",
+        "3.3-on-interactives~browser-tests.mjs": "c702e5f69250ba04",
+        "3.3-on-interactives~unit-tests.ts": "c615f7d5fad3574e"
+      }
     }
   ]
 }

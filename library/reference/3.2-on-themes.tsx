@@ -32,5 +32,29 @@ export const chapter = () => (
         >
             ![[ code.tsx ]]
         </Append>
+        <Append
+            identifier="latin"
+            type=".woff2"
+        >
+            ![[ latin.woff2 ]]
+        </Append>
+        <Append
+            identifier="regular"
+            type=".woff2"
+        >
+            ![[ regular.woff2 ]]
+        </Append>
+        <Append
+            identifier="bold"
+            type=".woff2"
+        >
+            ![[ bold.woff2 ]]
+        </Append>
+        <Append
+            identifier="italic"
+            type=".woff2"
+        >
+            ![[ italic.woff2 ]]
+        </Append>
     </Chapter>
 );

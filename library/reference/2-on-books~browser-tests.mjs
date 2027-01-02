@@ -336,9 +336,12 @@ try {
     check('and from the first chapter it goes back to the cover, and the page is not loaded again', covered.address === '' && covered.chapter === 'public-design' && !covered.loaded, covered);
 
     const print = await printed();
+    const elsewhere = new Set();
+    page.on('request', request => { if (/^(?:https?|wss?):/u.test(request.url()) && !request.url().startsWith(print.address)) elsewhere.add(new URL(request.url()).host); });
     try {
         await arrive(page, `${print.address}public-design/#books`);
         await arrival(page);
+        const typefaces = await page.evaluate(() => [...document.fonts].filter(({ family, status }) => family.includes('Mono') && status !== 'unloaded').map(({ family, weight, status }) => `${family} ${weight} ${status}`));
         const [paragraph, figure] = await page.evaluate(() => ['.pd-paragraph.pa-margin', '.pd-figure.pa-margin'].map(kind => {
             const writing = [...document.querySelectorAll(`.pa-page.pa-open ${kind}`)].find(one => one.checkVisibility({ visibilityProperty: true }) && one.textContent.length > 80);
             return writing.querySelector('.pd-canonical-interactive').getAttribute('aria-label').replace('a note on ', '');
@@ -365,6 +368,7 @@ try {
             if (names.length > 0) unstyled[book] = names;
         }
         check('every printed book keeps its styles when the app takes the page over from the print', print.books.length > 0 && Object.keys(unstyled).length === 0, { books: print.books.length, unstyled });
+        check('and no printed book asks another server for anything, its typefaces and its sketches included', elsewhere.size === 0 && typefaces.length > 0 && typefaces.every(one => one.endsWith(' loaded')), { elsewhere: [...elsewhere], typefaces });
     } catch (error) {
         check('each printed page loads and shows the place in its address', false, error.message);
     } finally {
